@@ -22,24 +22,20 @@ test("els controls de seqüències es diuen en l'idioma de l'app", async ({
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
 
   // B6: els dos botons eren català hardcodat, sense passar per react-intl
-  await page
-    .getByRole("button", { name: "Afegeix una seqüència" })
-    .first()
-    .click();
+  await page.getByRole("button", { name: "Afegeix una seqüència" }).click();
   await expect(
     page.getByRole("button", { name: "Accions de «Seqüència 2»" }),
   ).toBeVisible();
-  // Les seqüències ja no són pestanyes: són al menú lateral
   await expect(
-    page.getByRole("list", { name: "Seqüències del document" }),
+    page.getByRole("tablist", { name: "Número de seqüència" }),
   ).toBeVisible();
 
-  // B4: els tabs i el menú lateral comparteixen un sol parell de missatges
+  // B4: els tabs i el drawer comparteixen un sol parell de missatges
   await expect(page.getByRole("tab", { name: "Edició" })).toBeVisible();
   await expect(page.getByRole("tab", { name: "Vista" })).toBeVisible();
-  const menu = page.getByRole("navigation", { name: "Menú" }).first();
-  await expect(menu.getByRole("button", { name: "Edició" })).toBeVisible();
-  await expect(menu.getByRole("button", { name: "Vista" })).toBeVisible();
+  await page.getByRole("button", { name: "Menú principal" }).click();
+  await expect(page.getByRole("button", { name: "Edició" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Vista" })).toBeVisible();
 });
 
 test("la columna de la pàgina de vista té tots els controls amb nom", async ({
@@ -69,12 +65,8 @@ test("els botons de restaurar del modal diuen cadascun el seu àmbit", async ({
   page,
 }) => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page
-    .getByRole("navigation", { name: "Menú" })
-    .first()
-    .getByRole("button", { name: "Configuracions" })
-    .click();
-  await page.getByRole("menuitem", { name: "Usuari" }).click();
+  await page.getByRole("button", { name: "Menú principal" }).click();
+  await page.getByRole("button", { name: "Configuració" }).click();
 
   await page.getByRole("tab", { name: "El meu estil" }).click();
   await expect(

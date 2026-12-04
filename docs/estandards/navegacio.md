@@ -42,8 +42,9 @@ Font única de veritat: `apps/web/src/components/AppTabs/`. Cobreix els tabs d'e
   Les etiquetes surten de `@shared/messages/navigation.lang`, **compartides amb el drawer**: el
   mateix destí no es pot dir de dues maneres segons per on s'hi arriba (era B4 del backlog).
 - ✅ **`SettingsDialog`** — 4 tabs declarats a l'array `SETTINGS_TABS` (valor + icona + missatge); qui els pinta, dins d'un `Tabs` scrollable, és `AppFullScreenDialog`.
-- ➖ **`TabsSequences`** — ja no té tabs (2026-12-04): pinta la seqüència oberta (capçalera i
-  graella). Les seqüències es trien al menú lateral (vegeu més avall).
+- ➖ **`TabsSequences`** — fora d'aquest estàndard. Amb l'**edició d'abans**, els seus tabs són
+  números de seqüència, sense icona ni text traduïble. Amb l'**edició nova** no en té: les
+  seqüències es trien al menú lateral (vegeu més avall).
 
 ---
 
@@ -52,6 +53,12 @@ Font única de veritat: `apps/web/src/components/AppTabs/`. Cobreix els tabs d'e
 Font única de veritat: `components/AppNavigationDrawer/` (el menú, `SidebarItem` i
 `sidebarLayout.ts`). El pinta **una sola vegada** `BarNavigation`; les Novetats en pinten un de
 propi, només per sobre.
+
+- **Només amb l'edició nova** (`useEditLayout().isNew`: sempre al mòbil, i a l'escriptori si
+  l'usuari la tria). Amb l'**edició d'abans** tot queda com era: el logotip obre el calaix d'abans
+  (`AppNavigationDrawerClassic`, que `LogoMenu` pinta quan no rep `onOpen`) i les seqüències són
+  pestanyes. La tria és una de sola per a tota l'app (un magatzem a `useEditLayout`), i canviar-la
+  a l'edició canvia el menú a l'instant. El calaix d'abans se'n va amb l'edició d'abans (B42).
 
 - **Com el d'un xat, segons l'amplada** (`useSidebarDevice`): a l'**escriptori** (des de `lg`),
   obert i fix al costat del contingut, i es pot plegar a la tira d'icones amb el botó de dalt; a la

@@ -1513,24 +1513,15 @@ Inconsistència de forma o deute intern, sense un moment concret d'acció equivo
   pictogrames, cerca a dalt) i la nova (la del mòbil: capçalera de la seqüència i barra de baix). Es
   passa d'una a l'altra amb l'interruptor de l'edició (`EditLayoutSwitch`, `useEditLayout`).
 - **Per què és una entrada**: dues pantalles són el doble de codi i de proves, i la d'abans manté
-  `PictogramAmount` només per a ella.
+  `PictogramAmount`, les pestanyes verticals de `TabsSequences` i el calaix d'abans
+  (`AppNavigationDrawerClassic`) només per a ella.
 - **Quan**: **quan ho decideixi l'usuari** (D34), sense data. En retirar-la: treure l'interruptor,
-  la clau `editLayout` del navegador i la branca d'escriptori de `EditSequencesPage`, i
-  `PictogramAmount` si no el fa servir ningú més.
-- **2026-12-04**: les pestanyes de seqüències ja no hi són a cap de les dues pantalles (les
-  seqüències es trien al menú lateral), i el botó de tornar a la d'abans ha passat a la barra de
-  baix, al costat de la cerca.
-
-### B43 — «Redueix la lletra de tot el document» no fa res si la seqüència té estil propi ✅ Resolta
-
-*(Trobada en revisar els textos, pas 12 de `docs/plans/PLA-estils.md`, 2026-11-22.)*
-
-- **Què**: l'avís «el text no hi cap» oferia reduir la lletra de l'estil del document. Amb els estils
-  de seqüència (pas 4) i els de l'app (pas 9, que porten la seva lletra), la lletra d'una seqüència
-  amb estil propi és la del seu estil: el snackbar deia que s'havia reduït i la targeta no canviava.
-- **Resolta** el mateix dia: si la seqüència té estil propi, l'opció és «Redueix la lletra de tota
-  la seqüència a _x_» (`fitSequenceTextThunk`), que en fa una còpia amb la mida nova; vegeu el
-  fonament 03, §5 i §6. Proves: `sequenceStyle.test.ts` i `TextOverflowWarning.test.tsx`.
+  la clau `editLayout` del navegador, la branca d'escriptori de `EditSequencesPage` i de
+  `TabsSequences`, `AppNavigationDrawerClassic` (i la branca sense `onOpen` de `LogoMenu` i de
+  `NewsNavBar`), i `PictogramAmount` si no el fa servir ningú més.
+- **2026-12-04**: l'edició nova té el menú lateral amb les seqüències (com les converses d'un xat),
+  sense pestanyes, fletxes ni lliscament; el botó de tornar a la d'abans és a la barra de baix, al
+  costat de la cerca. La d'abans es queda com era: logotip, calaix i pestanyes.
 
 ### B45 — Avisar del límit de seqüències d'un document 🔴 Oberta
 

@@ -1,7 +1,7 @@
 # Estudi: quantes seqüències hi caben, i com avisar-ne
 
-*(2026-12-04, branca `claude/sidebar-menu-sequences-awksev`. Encàrrec: ara que les seqüències són
-al menú lateral, com les converses d'un xat, saber quantes en podem guardar amb tot el que l'app ja
+*(2026-12-04, branca `claude/sidebar-menu-sequences-awksev`. Encàrrec: ara que a l'edició nova les
+seqüències són al menú lateral, com les converses d'un xat, saber quantes en podem guardar amb tot el que l'app ja
 desa al navegador, i muntar una estratègia d'avís per al límit.)*
 
 **Resposta curta.** El document **no va a `localStorage`**: va a IndexedDB, on hi ha centenars de

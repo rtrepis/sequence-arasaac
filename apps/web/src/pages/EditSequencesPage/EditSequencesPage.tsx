@@ -1,10 +1,12 @@
-import { Divider, Stack } from "@mui/material";
+import { Divider, Stack, Typography } from "@mui/material";
 import PictogramAmount from "../../components/PictogramAmount/PictogramAmount";
 import MagicSearch from "@features/pictogram/components/MagicSearch";
 import React, { useState } from "react";
 import TabsSequences from "../../components/TabsSequences/TabsSequences";
 import { FeedbackProgress } from "@/context/FeedbackContext";
+import { FormattedMessage } from "react-intl";
 import useArasaacKeywords from "../../features/pictogram/hooks/useArasaacKeywords";
+import { messages } from "./EditSequencesPage.lang";
 import EditBottomBar from "@features/sequence/components/EditBottomBar/EditBottomBar";
 import EditLayoutSwitch from "@features/sequence/components/EditLayoutSwitch/EditLayoutSwitch";
 import useEditLayout from "@features/sequence/hooks/useEditLayout";
@@ -57,8 +59,21 @@ const EditSequencesPage = (): React.ReactElement => {
       </Stack>
       <Divider />
       <FeedbackProgress />
-      {/* Sense pestanyes: les seqüències es trien al menú lateral */}
-      <TabsSequences />
+      <Stack
+        direction={{ xs: "row", md: "column" }}
+        alignItems={{ xs: "center", md: "stretch" }}
+        flexWrap="wrap"
+      >
+        {/* Etiqueta de la tira de seqüències. En verd es quedava a 2,1:1 sobre
+            el full; en gris fa de rètol, que és el que és */}
+        <Typography
+          color="text.secondary"
+          sx={{ whiteSpace: "nowrap", mr: { xs: 1, md: 0 } }}
+        >
+          <FormattedMessage {...messages.sequences} />
+        </Typography>
+        <TabsSequences />
+      </Stack>
     </>
   );
 };

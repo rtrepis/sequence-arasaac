@@ -32,30 +32,19 @@ const openEditor = async (context: BrowserContext): Promise<Page> => {
 };
 
 const loadFixture = async (page: Page) => {
+  await page.getByRole("button", { name: "Menú principal" }).click();
   await page.setInputFiles('input[type="file"]', FIXTURE);
-  await expect(
-    page
-      .getByRole("list", { name: "Seqüències del document" })
-      .getByRole("button")
-      .nth(1),
-  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("tab", { name: "2" })).toBeVisible();
 };
 
 /** Afegeix una seqüència: canvi de contingut que dispara l'escriptura. */
 const addSequence = async (page: Page) => {
-  const before = await page
-    .getByRole("list", { name: "Seqüències del document" })
-    .getByRole("button")
-    .count();
-  await page
-    .getByRole("button", { name: "Afegeix una seqüència" })
-    .first()
-    .click();
-  await expect(
-    page
-      .getByRole("list", { name: "Seqüències del document" })
-      .getByRole("button"),
-  ).toHaveCount(before + 1);
+  const before = await page.getByRole("tab", { name: /^\d+$/ }).count();
+  await page.getByRole("button", { name: "Afegeix una seqüència" }).click();
+  await expect(page.getByRole("tab", { name: /^\d+$/ })).toHaveCount(
+    before + 1,
+  );
   // Marge per al debounce d'1 s de l'esborrany
   await page.waitForTimeout(1600);
 };
@@ -75,40 +64,20 @@ test("la pestanya del fons no s'endú la feina de l'altra", async ({
   // amb el mateix nombre a totes dues, la prova passaria fins i tot amb la feina
   // perduda
   const tabB = await openEditor(context);
-  await expect(
-    tabB
-      .getByRole("list", { name: "Seqüències del document" })
-      .getByRole("button")
-      .nth(2),
-  ).toBeVisible();
+  await expect(tabB.getByRole("tab", { name: "3" })).toBeVisible();
   await addSequence(tabB);
   await addSequence(tabB);
-  await expect(
-    tabB
-      .getByRole("list", { name: "Seqüències del document" })
-      .getByRole("button")
-      .nth(4),
-  ).toBeVisible();
+  await expect(tabB.getByRole("tab", { name: "5" })).toBeVisible();
 
   // Pestanya A torna al primer pla amb el document de fa una estona i hi toca:
   // abans, aquesta escriptura deixava a IndexedDB la seva versió, de 4
   await tabA.bringToFront();
   await addSequence(tabA);
-  await expect(
-    tabA
-      .getByRole("list", { name: "Seqüències del document" })
-      .getByRole("button")
-      .nth(3),
-  ).toBeVisible();
+  await expect(tabA.getByRole("tab", { name: "4" })).toBeVisible();
 
   // El que es restaura en recarregar continua sent la feina bona, la de 5
   await tabB.reload({ waitUntil: "domcontentloaded" });
-  await expect(
-    tabB
-      .getByRole("list", { name: "Seqüències del document" })
-      .getByRole("button")
-      .nth(4),
-  ).toBeVisible();
+  await expect(tabB.getByRole("tab", { name: "5" })).toBeVisible();
 });
 
 test("la pestanya bloquejada ho diu i deixa de prometre que desa", async ({
@@ -121,12 +90,7 @@ test("la pestanya bloquejada ho diu i deixa de prometre que desa", async ({
   await addSequence(tabA);
 
   const tabB = await openEditor(context);
-  await expect(
-    tabB
-      .getByRole("list", { name: "Seqüències del document" })
-      .getByRole("button")
-      .nth(2),
-  ).toBeVisible();
+  await expect(tabB.getByRole("tab", { name: "3" })).toBeVisible();
   await addSequence(tabB);
 
   await tabA.bringToFront();
@@ -157,12 +121,7 @@ test("amb una sola pestanya no canvia res", async ({ context }) => {
     page.getByRole("alert").filter({ hasText: "pestanya" }),
   ).toHaveCount(0);
   await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(
-    page
-      .getByRole("list", { name: "Seqüències del document" })
-      .getByRole("button")
-      .nth(2),
-  ).toBeVisible();
+  await expect(page.getByRole("tab", { name: "3" })).toBeVisible();
 
   // Recarregar sense tocar res no ha d'escriure cap esborrany nou: amagar la
   // pestanya just després no pot fer saltar cap conflicte

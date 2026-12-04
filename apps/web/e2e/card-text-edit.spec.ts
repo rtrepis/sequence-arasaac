@@ -25,13 +25,10 @@ test.beforeEach(async ({ page }) => {
 /** Carrega el document de prova: la primera seqüència té un pictograma, «prova». */
 const loadFixture = async (page: Page): Promise<void> => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  // El menú lateral és obert a l'escriptori: l'input del fitxer ja hi és
+  await page.getByRole("button", { name: "Menú principal" }).click();
   await page.setInputFiles('input[type="file"]', FIXTURE);
-  await expect(
-    page
-      .getByRole("list", { name: "Seqüències del document" })
-      .getByRole("button"),
-  ).toHaveCount(2);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("tab", { name: "2" })).toBeVisible();
 };
 
 /** La targeta per com comença el seu nom: el de la prova acaba amb «personalitzat» */

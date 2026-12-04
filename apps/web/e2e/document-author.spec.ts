@@ -17,6 +17,8 @@ test.beforeEach(async ({ page }) => {
 /** Obre `02-diverses-pestanyes.saac`, que porta l'autor «Aula de Suport». */
 const openFixture = async (page: Page): Promise<void> => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Menú principal" }).click();
+  await page.keyboard.press("Escape");
   await page
     .locator('input[type="file"]')
     .first()
@@ -40,7 +42,8 @@ const authorField = (page: Page) =>
   page.getByRole("textbox", { name: /autor/i }).first();
 
 const downloadedAuthor = async (page: Page): Promise<unknown> => {
-  await page.getByRole("button", { name: "Descarrega", exact: true }).click();
+  await page.getByRole("button", { name: "Menú principal" }).click();
+  await page.getByRole("button", { name: "Descarrega" }).click();
   const dialog = page.getByRole("dialog", { name: "Desa i descarrega" });
   const download = page.waitForEvent("download");
   await dialog.getByRole("button", { name: "Desa el document" }).click();

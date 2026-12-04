@@ -36,15 +36,13 @@ test("«Desa el document» és l'única acció, i s'endú sempre l'estil", async
   page,
 }) => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Menú principal" }).click();
   await page.setInputFiles('input[type="file"]', FIXTURE);
-  await expect(
-    page
-      .getByRole("list", { name: "Seqüències del document" })
-      .getByRole("button")
-      .nth(1),
-  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("tab", { name: "2" })).toBeVisible();
 
-  await page.getByRole("button", { name: "Descarrega", exact: true }).click();
+  await page.getByRole("button", { name: "Menú principal" }).click();
+  await page.getByRole("button", { name: "Descarrega" }).click();
   const dialog = page.getByRole("dialog");
   // Ni caselles ni «Desa l'estil»: desar només l'estil viu al panell d'estil
   await expect(dialog.getByRole("checkbox")).toHaveCount(0);
@@ -74,7 +72,9 @@ test("«Desa el document» és l'única acció, i s'endú sempre l'estil", async
 test("el snackbar no tapa el botó d'estat en mòbil", async ({ page }) => {
   await page.setViewportSize(MOBILE);
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Menú principal" }).click();
   await page.setInputFiles('input[type="file"]', FIXTURE);
+  await page.keyboard.press("Escape");
 
   const fab = page.getByRole("button", { name: /On es desa la feina/ });
   await expect(fab).toBeVisible();

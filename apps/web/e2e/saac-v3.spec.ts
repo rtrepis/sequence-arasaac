@@ -39,6 +39,8 @@ test.beforeEach(async ({ page }) => {
 
 const openFixture = async (page: Page, name: string): Promise<void> => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Menú principal" }).click();
+  await page.keyboard.press("Escape");
   await page
     .locator('input[type="file"]')
     .first()
@@ -59,7 +61,8 @@ const tabTo = async (
 };
 
 const saveDocument = async (page: Page) => {
-  await page.getByRole("button", { name: "Descarrega", exact: true }).click();
+  await page.getByRole("button", { name: "Menú principal" }).click();
+  await page.getByRole("button", { name: "Descarrega" }).click();
   const dialog = page.getByRole("dialog", { name: "Desa i descarrega" });
   const download = page.waitForEvent("download");
   await dialog.getByRole("button", { name: "Desa el document" }).click();
@@ -84,7 +87,8 @@ test("desar dona un .saac en format v3", async ({ page }) => {
 
 test("el diàleg de desar explica què es guarda", async ({ page }) => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Descarrega", exact: true }).click();
+  await page.getByRole("button", { name: "Menú principal" }).click();
+  await page.getByRole("button", { name: "Descarrega" }).click();
   const dialog = page.getByRole("dialog", { name: "Desa i descarrega" });
   await expect(
     dialog.getByRole("heading", { name: "Què es guarda en un document?" }),
@@ -139,6 +143,8 @@ test("un estil obert com a document pregunta què se'n fa", async ({ page }) => 
   // Primer un document, perquè l'estil s'hi pugui aplicar
   await openFixture(page, "01-una-pestanya.saac");
   await expect(page.getByText("Fitxer carregat correctament")).toBeVisible();
+  await page.getByRole("button", { name: "Menú principal" }).click();
+  await page.keyboard.press("Escape");
   await page
     .locator('input[type="file"]')
     .first()
@@ -169,14 +175,18 @@ test("flux amb teclat: obrir un fitxer antic, canviar un pictograma, Restableix 
 }) => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
 
-  // Obrir: «Carrega», al menú lateral (obert a l'escriptori), amb el teclat;
-  // el selector de fitxers és del sistema operatiu
+  // Obrir: el menú i «Carrega» amb el teclat; el selector de fitxers és del
+  // sistema operatiu
+  const menu = page.getByRole("button", { name: "Menú principal" });
+  await tabTo(page, menu);
+  await page.keyboard.press("Enter");
   const load = page.getByRole("button", { name: "Carrega", exact: true });
+  // El menú s'obre amb una transició: s'espera que hi sigui abans de tabular
   await expect(load).toBeVisible();
   await tabTo(page, load);
   await expect(load).toBeFocused();
-  // Amb la màquina carregada, el primer Enter pot no arribar a obrir el
-  // selector: es torna a provar, sempre amb el teclat
+  // Amb la màquina carregada, el primer Enter pot arribar abans que el menú
+  // estigui a punt: es torna a provar, sempre amb el teclat
   let chooser = null;
   for (let attempt = 0; attempt < 3 && !chooser; attempt++) {
     const waiting = page
@@ -184,7 +194,11 @@ test("flux amb teclat: obrir un fitxer antic, canviar un pictograma, Restableix 
       .catch(() => null);
     await page.keyboard.press("Enter");
     chooser = await waiting;
-    if (!chooser) await tabTo(page, load);
+    if (!chooser && !(await load.isVisible())) {
+      await tabTo(page, menu);
+      await page.keyboard.press("Enter");
+      await tabTo(page, load);
+    }
   }
   expect(chooser).not.toBeNull();
   await chooser!.setFiles(path.join(FIXTURES, "01-una-pestanya.saac"));
@@ -224,11 +238,10 @@ test("flux amb teclat: obrir un fitxer antic, canviar un pictograma, Restableix 
   await page.keyboard.press("Enter");
   await expect(dialog).toBeHidden();
 
-  // Desa, des del menú lateral
-  const download = page.getByRole("button", {
-    name: "Descarrega",
-    exact: true,
-  });
+  // Desa
+  await tabTo(page, menu);
+  await page.keyboard.press("Enter");
+  const download = page.getByRole("button", { name: "Descarrega" });
   await tabTo(page, download);
   await page.keyboard.press("Enter");
   const saveDialog = page.getByRole("dialog", { name: "Desa i descarrega" });

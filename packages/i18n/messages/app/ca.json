@@ -3917,5 +3917,12 @@
   "features.sequence.navList.pictogramCount": {
     "message": "{count, plural, =0 {Sense pictogrames} one {# pictograma} other {# pictogrames}}",
     "description": "Segona línia de cada seqüència a la llista del menú lateral: quants pictogrames té"
+  },
+  "components.tabsSequences.sequenceNumber": {
+    "message": "Número de seqüència",
+    "description": "Nom accessible de la llista de tabs de seqüències"
+  },
+  "view.editSequences.sequences.label": {
+    "message": "Seqüències"
   }
 }

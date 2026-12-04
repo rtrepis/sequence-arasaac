@@ -1010,5 +1010,7 @@
   "components.appNavigationDrawer.expand": "Espandi il menu",
   "features.sequence.navList.title": "Sequenze",
   "features.sequence.navList.listLabel": "Sequenze del documento",
-  "features.sequence.navList.pictogramCount": "{count, plural, =0 {Nessun pittogramma} one {# pittogramma} other {# pittogrammi}}"
+  "features.sequence.navList.pictogramCount": "{count, plural, =0 {Nessun pittogramma} one {# pittogramma} other {# pittogrammi}}",
+  "components.tabsSequences.sequenceNumber": "Numero di sequenza",
+  "view.editSequences.sequences.label": "Sequenze"
 }

@@ -56,13 +56,10 @@ test.beforeEach(async ({ page }) => {
 
 const loadFixture = async (page: Page) => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Menú principal" }).click();
   await page.setInputFiles('input[type="file"]', FIXTURE);
-  await expect(
-    page
-      .getByRole("list", { name: "Seqüències del document" })
-      .getByRole("button")
-      .nth(1),
-  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("tab", { name: "2" })).toBeVisible();
 };
 
 test("desar el primer esborrany demana que no el desallotgin", async ({
@@ -118,10 +115,5 @@ test("un navegador sense l'API no en surt perjudicat", async ({ page }) => {
   // empitjorar res
   await page.waitForTimeout(1600);
   await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(
-    page
-      .getByRole("list", { name: "Seqüències del document" })
-      .getByRole("button")
-      .nth(1),
-  ).toBeVisible();
+  await expect(page.getByRole("tab", { name: "2" })).toBeVisible();
 });

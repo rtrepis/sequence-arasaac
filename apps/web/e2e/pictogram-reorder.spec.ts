@@ -29,7 +29,9 @@ const card = (page: Page, name: string) =>
  */
 const loadThreeCards = async (page: Page): Promise<void> => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Menú principal" }).click();
   await page.setInputFiles('input[type="file"]', FIXTURE);
+  await page.keyboard.press("Escape");
   // Al mòbil no hi ha pestanyes (pla dels estils, pas 8): s'espera la targeta
   await expect(card(page, "prova, pictograma 1")).toBeVisible();
 

@@ -27,13 +27,11 @@ test.beforeEach(async ({ page }) => {
 /** Carrega el document de prova: dues seqüències, la segona amb dos pictogrames. */
 const loadFixture = async (page: Page): Promise<void> => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Menú principal" }).click();
   await page.setInputFiles('input[type="file"]', FIXTURE);
-  await expect(
-    page
-      .getByRole("list", { name: "Seqüències del document" })
-      .getByRole("button")
-      .nth(1),
-  ).toBeVisible();
+  // El drawer és modal: mentre és obert tapa els tabs de seqüències
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("tab", { name: "2" })).toBeVisible();
 };
 
 /**
@@ -48,34 +46,20 @@ const removeOpenSequence = async (page: Page): Promise<void> => {
 test("una seqüència buida s'esborra sense preguntar res", async ({ page }) => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: "Afegeix una seqüència" }).click();
-  await expect(
-    page
-      .getByRole("list", { name: "Seqüències del document" })
-      .getByRole("button")
-      .nth(1),
-  ).toBeVisible();
+  await expect(page.getByRole("tab", { name: "2" })).toBeVisible();
 
   await removeOpenSequence(page);
 
   // Sense res a perdre, la confirmació només seria fricció
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(
-    page
-      .getByRole("list", { name: "Seqüències del document" })
-      .getByRole("button")
-      .nth(1),
-  ).toHaveCount(0);
+  await expect(page.getByRole("tab", { name: "2" })).toHaveCount(0);
 });
 
 test("una seqüència amb pictogrames confirma, i diu quants en perd", async ({
   page,
 }) => {
   await loadFixture(page);
-  await page
-    .getByRole("list", { name: "Seqüències del document" })
-    .getByRole("button")
-    .nth(1)
-    .click();
+  await page.getByRole("tab", { name: "2" }).click();
 
   await removeOpenSequence(page);
   const dialog = page.getByRole("dialog");
@@ -85,30 +69,16 @@ test("una seqüència amb pictogrames confirma, i diu quants en perd", async ({
 
   // Cancel·lar no ha de tocar res
   await dialog.getByRole("button", { name: "Cancel·la" }).click();
-  await expect(
-    page
-      .getByRole("list", { name: "Seqüències del document" })
-      .getByRole("button")
-      .nth(1),
-  ).toBeVisible();
+  await expect(page.getByRole("tab", { name: "2" })).toBeVisible();
 
   await removeOpenSequence(page);
   await page.getByRole("button", { name: "Treu la seqüència" }).click();
-  await expect(
-    page
-      .getByRole("list", { name: "Seqüències del document" })
-      .getByRole("button")
-      .nth(1),
-  ).toHaveCount(0);
+  await expect(page.getByRole("tab", { name: "2" })).toHaveCount(0);
 });
 
 test("cap botó no queda armat en obrir la confirmació", async ({ page }) => {
   await loadFixture(page);
-  await page
-    .getByRole("list", { name: "Seqüències del document" })
-    .getByRole("button")
-    .nth(1)
-    .click();
+  await page.getByRole("tab", { name: "2" }).click();
   await removeOpenSequence(page);
   await expect(page.getByRole("dialog")).toBeVisible();
 
@@ -127,23 +97,14 @@ test("cap botó no queda armat en obrir la confirmació", async ({ page }) => {
   await expect(page.getByRole("dialog")).toBeVisible();
 
   await page.getByRole("button", { name: "Cancel·la" }).click();
-  await expect(
-    page
-      .getByRole("list", { name: "Seqüències del document" })
-      .getByRole("button")
-      .nth(1),
-  ).toBeVisible();
+  await expect(page.getByRole("tab", { name: "2" })).toBeVisible();
 });
 
 test("al menú contextual, esborrar va l'últim i separat de la resta", async ({
   page,
 }) => {
   await loadFixture(page);
-  await page
-    .getByRole("list", { name: "Seqüències del document" })
-    .getByRole("button")
-    .nth(0)
-    .click();
+  await page.getByRole("tab", { name: "1" }).click();
   // La targeta pel seu nom: el botó d'estil de la capçalera també porta una
   // marca a dins, i un selector per estructura l'agafava a ell
   await page

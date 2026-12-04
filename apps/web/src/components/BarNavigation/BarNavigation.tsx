@@ -13,6 +13,7 @@ import HideOnScroll, {
 import React, { useEffect, useState } from "react";
 import TabsEditView from "../TabsEditView/TabsEditView";
 import LogoMenu from "../LogoMenu/LogoMenu";
+import useEditLayout from "@features/sequence/hooks/useEditLayout";
 import { useLocation } from "react-router-dom";
 import { FLOATING_BOTTOM_INSET } from "@/style/appShape";
 import { FLOATING_INSET_VARIABLE } from "@components/FloatingLayer";
@@ -44,14 +45,16 @@ const BarNavigation = ({ children }: BarProps): React.ReactElement => {
   const [routeAnnouncement, setRouteAnnouncement] = useState("");
 
   // El menú lateral, com el d'un xat (`sidebarLayout.ts`): obert a
-  // l'escriptori, la tira d'icones a la tauleta i tancat al mòbil
+  // l'escriptori, la tira d'icones a la tauleta i tancat al mòbil. Només amb
+  // l'edició nova; amb la d'abans, el logotip obre el calaix de sempre (B42)
+  const { isNew } = useEditLayout();
   const device = useSidebarDevice();
   // El menú per sobre del contingut: al mòbil, i la tauleta desplegada
   const [overlayOpen, setOverlayOpen] = useState(false);
   // A l'escriptori es pot plegar a la tira d'icones
   const [collapsed, setCollapsed] = useState(false);
   const docked =
-    device === "mobile"
+    !isNew || device === "mobile"
       ? undefined
       : device === "tablet" || collapsed
         ? "mini"
@@ -104,12 +107,14 @@ const BarNavigation = ({ children }: BarProps): React.ReactElement => {
         "@media print": { pl: 0 },
       }}
     >
-      <AppNavigationDrawer
-        open={overlayOpen}
-        onClose={() => setOverlayOpen(false)}
-        docked={docked}
-        onToggleDocked={handleToggleDocked}
-      />
+      {isNew && (
+        <AppNavigationDrawer
+          open={overlayOpen}
+          onClose={() => setOverlayOpen(false)}
+          docked={docked}
+          onToggleDocked={handleToggleDocked}
+        />
+      )}
       {/* Regió aria-live per anunciar canvis de ruta als lectors de pantalla */}
       <Box
         aria-live="assertive"
@@ -157,9 +162,11 @@ const BarNavigation = ({ children }: BarProps): React.ReactElement => {
                 alignItems={"center"}
                 height={"50px"}
               >
-                {/* Al mòbil, el logotip obre el menú; a la tauleta i a
+                {/* Amb l'edició d'abans, el logotip obre el seu calaix. Amb
+                    la nova, al mòbil obre el menú lateral; a la tauleta i a
                     l'escriptori el menú ja hi és, amb el seu botó */}
-                {device === "mobile" && (
+                {!isNew && <LogoMenu />}
+                {isNew && device === "mobile" && (
                   <LogoMenu onOpen={() => setOverlayOpen(true)} />
                 )}
                 {/* El nom s'escurça en mòbil per deixar amplada al tab actiu;

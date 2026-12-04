@@ -61,12 +61,8 @@ const setVisibility = (page: Page, state: "hidden" | "visible") =>
   }, state);
 
 const logIn = async (page: Page) => {
-  await page
-    .getByRole("navigation", { name: "Menú" })
-    .first()
-    .getByRole("button", { name: "Configuracions" })
-    .click();
-  await page.getByRole("menuitem", { name: "Inicia sessió" }).click();
+  await page.getByRole("button", { name: "Menú principal" }).click();
+  await page.getByRole("button", { name: "Inicia sessió" }).click();
   await page.locator('input[autocomplete="email"]').fill(EMAIL);
   await page
     .locator('input[autocomplete="current-password"]')
