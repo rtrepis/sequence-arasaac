@@ -66,13 +66,20 @@ const mockBackend = async (page: Page, refreshErrorCode: string) => {
 const loadFixtureAndLogIn = async (page: Page) => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
 
-  await page.getByRole("button", { name: "Menú principal" }).click();
   await page.setInputFiles('input[type="file"]', FIXTURE);
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("tab", { name: "2" })).toBeVisible();
+  await expect(
+    page
+      .getByRole("list", { name: "Seqüències del document" })
+      .getByRole("button")
+      .nth(1),
+  ).toBeVisible();
 
-  await page.getByRole("button", { name: "Menú principal" }).click();
-  await page.getByRole("button", { name: "Inicia sessió" }).click();
+  await page
+    .getByRole("navigation", { name: "Menú" })
+    .first()
+    .getByRole("button", { name: "Configuracions" })
+    .click();
+  await page.getByRole("menuitem", { name: "Inicia sessió" }).click();
   // Pel camp, i no per l'etiqueta: MUI hi afegeix l'asterisc de «required» i
   // «Contrasenya» també és dins de «Mostra la contrasenya»
   await page.locator('input[autocomplete="email"]').fill(EMAIL);
@@ -125,12 +132,20 @@ test("la sessió caduca: es diu, es neteja l'estat i s'ofereix tornar a entrar",
   ).toBeVisible();
 
   // I l'estat s'ha netejat: el calaix torna a oferir entrar, no el correu
-  await page.getByRole("button", { name: "Menú principal" }).click();
-  await expect(page.getByRole("button", { name: "Inicia sessió" })).toBeVisible();
+  await page
+    .getByRole("navigation", { name: "Menú" })
+    .first()
+    .getByRole("button", { name: "Configuracions" })
+    .click();
+  await expect(
+    page.getByRole("menuitem", { name: "Inicia sessió" }),
+  ).toBeVisible();
   await expect(page.getByText(EMAIL)).toHaveCount(0);
 });
 
-test("amb el compte suspès no es convida a tornar a entrar", async ({ page }) => {
+test("amb el compte suspès no es convida a tornar a entrar", async ({
+  page,
+}) => {
   await mockBackend(page, "ACCOUNT_SUSPENDED");
   await loadFixtureAndLogIn(page);
   await tryToSaveToCloud(page);
@@ -150,10 +165,13 @@ test("qui no ha entrat mai no rep cap avís de sessió", async ({ page }) => {
   await mockBackend(page, "REFRESH_TOKEN_EXPIRED");
 
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
   await page.setInputFiles('input[type="file"]', FIXTURE);
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("tab", { name: "2" })).toBeVisible();
+  await expect(
+    page
+      .getByRole("list", { name: "Seqüències del document" })
+      .getByRole("button")
+      .nth(1),
+  ).toBeVisible();
 
   // La restauració silenciosa de l'arrencada també rep 401 del refresc
   await expect(

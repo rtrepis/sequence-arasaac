@@ -28,10 +28,13 @@ const stubNetwork = async (page: Page) => {
 
 const loadFixture = async (page: Page) => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  // El menú lateral és obert a l'escriptori: l'input del fitxer ja hi és
   await page.setInputFiles('input[type="file"]', FIXTURE);
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("tab", { name: "2" })).toBeVisible();
+  await expect(
+    page
+      .getByRole("list", { name: "Seqüències del document" })
+      .getByRole("button"),
+  ).toHaveCount(2);
 };
 
 const statusFab = (page: Page) =>
@@ -50,7 +53,11 @@ test("d'avui diu l'hora; d'un altre dia, també el dia", async ({ page }) => {
 
   // L'endemà, la mateixa còpia s'ha de datar
   await page.clock.setSystemTime(new Date("2026-08-29T09:00:00"));
-  await page.getByRole("tab", { name: "1" }).click();
+  await page
+    .getByRole("list", { name: "Seqüències del document" })
+    .getByRole("button")
+    .nth(0)
+    .click();
 
   await expect(statusFab(page)).toHaveAccessibleName(
     /Descarregat en un fitxer el 28\/8\/26 a les \d{1,2}:\d{2}/,
@@ -70,7 +77,11 @@ test("una feina d'ahir a última hora surt amb data, encara que faci poc", async
 
   // Quaranta minuts després, però ja és un altre dia de calendari
   await page.clock.setSystemTime(new Date("2026-08-29T00:30:00"));
-  await page.getByRole("tab", { name: "1" }).click();
+  await page
+    .getByRole("list", { name: "Seqüències del document" })
+    .getByRole("button")
+    .nth(0)
+    .click();
 
   await expect(statusFab(page)).toHaveAccessibleName(
     /Descarregat en un fitxer el 28\/8\/26/,

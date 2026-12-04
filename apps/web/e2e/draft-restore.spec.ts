@@ -32,10 +32,13 @@ test.beforeEach(async ({ page }) => {
 /** Carrega el fitxer d'exemple des del menú i espera que hi sigui. */
 const loadFixture = async (page: import("@playwright/test").Page) => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
   await page.setInputFiles('input[type="file"]', FIXTURE);
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("tab", { name: "2" })).toBeVisible();
+  await expect(
+    page
+      .getByRole("list", { name: "Seqüències del document" })
+      .getByRole("button")
+      .nth(1),
+  ).toBeVisible();
 };
 
 test("un document amb còpia en fitxer no torna com a «només en aquest dispositiu»", async ({
@@ -50,7 +53,12 @@ test("un document amb còpia en fitxer no torna com a «només en aquest disposi
   await page.waitForTimeout(1500);
   await page.reload({ waitUntil: "domcontentloaded" });
 
-  await expect(page.getByRole("tab", { name: "2" })).toBeVisible();
+  await expect(
+    page
+      .getByRole("list", { name: "Seqüències del document" })
+      .getByRole("button")
+      .nth(1),
+  ).toBeVisible();
   await expect(fab).toHaveAccessibleName(/Descarregat en un fitxer/);
 });
 

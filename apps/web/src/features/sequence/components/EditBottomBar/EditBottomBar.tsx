@@ -44,11 +44,22 @@ import {
   setFloatingInset,
 } from "@components/FloatingLayer";
 import { useVisibleViewport } from "@components/AppBottomSheet/useVisibleViewport";
+import { SIDEBAR_WIDTH_VARIABLE } from "@components/AppNavigationDrawer/sidebarLayout";
 
 /** Com a molt, els pictogrames d'una seqüència (el límit del comptador d'abans) */
 const MAX_PICTOGRAMS = 60;
 
-const EditBottomBar = (): React.ReactElement => {
+interface EditBottomBarProps {
+  /**
+   * Un botó al final de la barra, al costat de la cerca. A l'escriptori hi va
+   * el de tornar a l'edició d'abans (`EditLayoutSwitch`); al mòbil, res
+   */
+  endAction?: React.ReactNode;
+}
+
+const EditBottomBar = ({
+  endAction,
+}: EditBottomBarProps): React.ReactElement => {
   const layerId = `edit-bottom-bar-${useId()}`;
   const barRef = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(0);
@@ -133,7 +144,8 @@ const EditBottomBar = (): React.ReactElement => {
       data-testid="edit-bottom-bar"
       sx={{
         position: "fixed",
-        left: 0,
+        // Comença on acaba el menú lateral, si n'hi ha (`BarNavigation`)
+        left: `var(${SIDEBAR_WIDTH_VARIABLE}, 0px)`,
         right: 0,
         bottom: `${viewport.bottom}px`,
         zIndex: (theme) => theme.zIndex.appBar - 1,
@@ -181,6 +193,7 @@ const EditBottomBar = (): React.ReactElement => {
         <Box sx={{ flexGrow: 1, minWidth: 0 }}>
           <MagicSearch showHelperText={false} bottomBar />
         </Box>
+        {endAction && <Box sx={{ flexShrink: 0 }}>{endAction}</Box>}
       </Stack>
 
       {/* S'obre cap amunt: a sota no hi ha res */}

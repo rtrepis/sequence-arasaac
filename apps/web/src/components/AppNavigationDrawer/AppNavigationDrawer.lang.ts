@@ -1,7 +1,25 @@
 import { defineMessages } from "react-intl";
 
-// Traduccions per al drawer de navegació compartit (LogoMenu + NewsNavBar)
+// Traduccions del menú lateral (BarNavigation, LogoMenu i NewsNavBar)
 const messages = defineMessages({
+  sidebar: {
+    id: "components.appNavigationDrawer.sidebar",
+    defaultMessage: "Menú",
+    description:
+      "Nom accessible del menú lateral de l'app (navegació, document i seqüències)",
+  },
+  collapse: {
+    id: "components.appNavigationDrawer.collapse",
+    defaultMessage: "Plega el menú",
+    description:
+      "Botó de dalt del menú lateral obert, a l'escriptori: el deixa en una tira d'icones",
+  },
+  expand: {
+    id: "components.appNavigationDrawer.expand",
+    defaultMessage: "Desplega el menú",
+    description:
+      "Botó de dalt de la tira d'icones del menú lateral: mostra el menú sencer, amb el text i les seqüències",
+  },
   welcome: {
     id: "components.appNavigationDrawer.welcome",
     defaultMessage: "Inici",

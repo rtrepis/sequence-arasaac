@@ -29,10 +29,6 @@ import {
   Typography,
 } from "@mui/material";
 import {
-  MdAdd,
-  MdArrowDropDown,
-  MdChevronLeft,
-  MdChevronRight,
   MdEdit,
   MdMoreHoriz,
   MdOutlineDriveFileRenameOutline,
@@ -42,7 +38,6 @@ import {
   MdTune,
 } from "react-icons/md";
 import { useIntl } from "react-intl";
-import { shallowEqual } from "react-redux";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import { useFeedback } from "@/context/FeedbackContext";
 import { APP_TOUCH_TARGET_MIN } from "@/style/appShape";
@@ -51,7 +46,6 @@ import { AppDialog, AppDialogActions } from "@components/AppDialog";
 import ConfirmDialog from "@components/ConfirmDialog/ConfirmDialog";
 import confirmMessages from "@components/ConfirmDialog/ConfirmDialog.lang";
 import {
-  changeActiveSAACActionCreator,
   removeSequenceActionCreator,
   sequenceRenamedActionCreator,
 } from "@features/sequence/store/documentSlice";
@@ -62,17 +56,14 @@ import { customizedMark } from "@features/sequence/components/PictEdit/PictEditM
 import StyleGallery from "@features/sequence/components/StyleGallery/StyleGallery";
 import galleryMessages from "@features/sequence/components/StyleGallery/StyleGallery.lang";
 import freeLayoutMessages from "@features/free-layout/components/FreeLayoutPages/FreeLayoutPages.lang";
-import tabsMessages from "@components/TabsSequences/TabsSequences.lang";
-import { useSequenceName } from "@features/free-layout/components/FreeLayoutPages/useSequenceName";
-import { addNewSequenceThunk } from "@features/free-layout/store/freeLayoutThunks";
 import messages from "./SequenceHeader.lang";
 
 interface SequenceHeaderProps {
   /** La clau de la seqüència oberta */
   sequenceKey: number;
   /**
-   * La capçalera del mòbil (pas 8): amb les fletxes ‹ ›, «2 de 5» i la llista
-   * de seqüències, perquè no hi ha pestanyes (D19)
+   * La capçalera de l'edició nova (pas 8), arran de la graella. Les
+   * seqüències ja no es passen d'aquí: es trien al menú lateral
    */
   compact?: boolean;
 }
@@ -88,10 +79,6 @@ const SequenceHeader = ({
   const menuButtonId = useId();
   const renameTitleId = useId();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const listId = useId();
-  const listButtonId = useId();
-  const listButtonRef = useRef<HTMLButtonElement>(null);
-  const [listOpen, setListOpen] = useState(false);
 
   const amount = useAppSelector(
     (state) => Object.keys(state.document.content).length,
@@ -99,20 +86,6 @@ const SequenceHeader = ({
   const savedName = useAppSelector(
     (state) => state.document.sequenceNames?.[sequenceKey],
   );
-  // La llista de seqüències del mòbil: el nom i quants pictogrames té cadascuna
-  const sequenceName = useSequenceName();
-  const counts = useAppSelector(
-    (state) =>
-      Object.keys(state.document.content).map(
-        (key) => state.document.content[Number(key)].length,
-      ),
-    shallowEqual,
-  );
-  const sequenceList = counts.map((count, key) => ({
-    key,
-    count,
-    label: sequenceName(key),
-  }));
   const styleName = useAppSelector((state) => {
     const named = namedStyleOf(
       state.document.styles,
@@ -210,31 +183,6 @@ const SequenceHeader = ({
     minHeight: APP_TOUCH_TARGET_MIN,
   };
 
-  const arrow = (direction: -1 | 1) => {
-    const target = sequenceKey + direction;
-    const label = intl.formatMessage(
-      direction < 0 ? messages.previous : messages.next,
-    );
-    return (
-      <Tooltip title={label}>
-        <span>
-          <IconButton
-            aria-label={label}
-            disabled={target < 0 || target >= amount}
-            onClick={() => dispatch(changeActiveSAACActionCreator(target))}
-            sx={touchTarget}
-          >
-            {direction < 0 ? (
-              <MdChevronLeft aria-hidden />
-            ) : (
-              <MdChevronRight aria-hidden />
-            )}
-          </IconButton>
-        </span>
-      </Tooltip>
-    );
-  };
-
   return (
     <Box
       component="header"
@@ -242,7 +190,6 @@ const SequenceHeader = ({
       sx={{ px: compact ? 0 : 1, py: 0.5, "@media print": { display: "none" } }}
     >
       <Stack direction="row" alignItems="center" gap={0.25}>
-        {compact && arrow(-1)}
         {/* El nom, que es canvia tocant-lo, i el botó d'estil al costat */}
         <Stack
           direction="row"
@@ -305,36 +252,6 @@ const SequenceHeader = ({
           </Tooltip>
         </Stack>
 
-        {/* Al mòbil, «2 de 5» obre la llista de seqüències (D19) */}
-        {compact && (
-          <StyledButton
-            ref={listButtonRef}
-            id={listButtonId}
-            variant="outlined"
-            color="inherit"
-            aria-haspopup="menu"
-            aria-controls={listOpen ? listId : undefined}
-            aria-expanded={listOpen ? "true" : undefined}
-            aria-label={intl.formatMessage(messages.sequenceListLabel, {
-              number: sequenceKey + 1,
-              total: amount,
-            })}
-            onClick={() => setListOpen(true)}
-            endIcon={<MdArrowDropDown aria-hidden />}
-            sx={{
-              minHeight: 36,
-              whiteSpace: "nowrap",
-              flexShrink: 0,
-              px: 1.25,
-            }}
-          >
-            {intl.formatMessage(messages.sequenceCount, {
-              number: sequenceKey + 1,
-              total: amount,
-            })}
-          </StyledButton>
-        )}
-
         <Tooltip title={actionsLabel}>
           <IconButton
             ref={menuButtonRef}
@@ -349,61 +266,7 @@ const SequenceHeader = ({
             <MdMoreHoriz aria-hidden />
           </IconButton>
         </Tooltip>
-        {compact && arrow(1)}
       </Stack>
-
-      {compact && (
-        <Menu
-          id={listId}
-          anchorEl={listButtonRef.current}
-          open={listOpen}
-          onClose={() => setListOpen(false)}
-          slotProps={{ list: { "aria-labelledby": listButtonId } }}
-          anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
-          transformOrigin={{ vertical: "top", horizontal: "right" }}
-        >
-          {sequenceList.map(({ key, label, count }) => (
-            <MenuItem
-              key={key}
-              selected={key === sequenceKey}
-              aria-current={key === sequenceKey ? "true" : undefined}
-              sx={{ minHeight: APP_TOUCH_TARGET_MIN }}
-              onClick={() => {
-                setListOpen(false);
-                dispatch(changeActiveSAACActionCreator(key));
-              }}
-            >
-              <ListItemText
-                primary={`${key + 1}. ${label}`}
-                secondary={intl.formatMessage(messages.pictogramCount, {
-                  count,
-                })}
-              />
-            </MenuItem>
-          ))}
-          <Divider />
-          <MenuItem
-            sx={{ minHeight: APP_TOUCH_TARGET_MIN }}
-            onClick={() => {
-              setListOpen(false);
-              // Va a l'última pàgina, segons la seva disposició
-              dispatch(addNewSequenceThunk(amount));
-              dispatch(changeActiveSAACActionCreator(amount));
-              showSnackbar({
-                message: intl.formatMessage(messages.added),
-                severity: "success",
-              });
-            }}
-          >
-            <ListItemIcon>
-              <MdAdd aria-hidden />
-            </ListItemIcon>
-            <ListItemText>
-              {intl.formatMessage(tabsMessages.addSequence)}
-            </ListItemText>
-          </MenuItem>
-        </Menu>
-      )}
 
       <Menu
         id={menuId}

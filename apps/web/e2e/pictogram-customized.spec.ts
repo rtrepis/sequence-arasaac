@@ -49,8 +49,6 @@ const marks = (page: Page) => page.getByTestId("customized-mark");
 
 const openDocument = async (page: Page) => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
-  await page.keyboard.press("Escape");
   await page.locator('input[type="file"]').first().setInputFiles(FIXTURE);
   await expect(page.getByText("Fitxer carregat correctament")).toBeVisible();
 };

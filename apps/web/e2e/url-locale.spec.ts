@@ -11,8 +11,12 @@ test.beforeEach(async ({ page }) => {
 /** Desa el castellà com a idioma d'un usuari sense compte, com ho fa l'app. */
 const preferSpanish = async (page: Page): Promise<void> => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
-  await page.getByRole("button", { name: "Configuració" }).click();
+  await page
+    .getByRole("navigation", { name: "Menú" })
+    .first()
+    .getByRole("button", { name: "Configuracions" })
+    .click();
+  await page.getByRole("menuitem", { name: "Usuari" }).click();
   await page.getByRole("button", { name: "es", exact: true }).click();
   await expect(page).toHaveURL(/\/es\/create-sequence/);
 };
@@ -21,8 +25,12 @@ test("canviar l'idioma a la configuració porta la mateixa pàgina a l'idioma no
   page,
 }) => {
   await page.goto("/ca/view-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
-  await page.getByRole("button", { name: "Configuració" }).click();
+  await page
+    .getByRole("navigation", { name: "Menú" })
+    .first()
+    .getByRole("button", { name: "Configuracions" })
+    .click();
+  await page.getByRole("menuitem", { name: "Usuari" }).click();
 
   // Marcat, el que es veu
   await expect(
@@ -51,7 +59,7 @@ test("un enllaç amb idioma s'obre en aquell idioma, encara que se n'hagi desat 
 
   // Es queda en català: la URL mana
   await expect(
-    page.getByRole("button", { name: "Menú principal" }),
+    page.getByRole("navigation", { name: "Menú" }).first(),
   ).toBeVisible();
   await page.waitForTimeout(1000);
   await expect(page).toHaveURL(/\/ca\/create-sequence/);

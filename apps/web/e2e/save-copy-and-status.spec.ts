@@ -71,16 +71,22 @@ const mockBackend = async (page: Page): Promise<void> => {
 
 const loadFixture = async (page: Page): Promise<void> => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  // El menú lateral és obert a l'escriptori: l'input del fitxer ja hi és
   await page.setInputFiles('input[type="file"]', FIXTURE);
-  // El calaix és modal: mentre és obert tapa els tabs de seqüències
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("tab", { name: "2" })).toBeVisible();
+  await expect(
+    page
+      .getByRole("list", { name: "Seqüències del document" })
+      .getByRole("button"),
+  ).toHaveCount(2);
 };
 
 const logIn = async (page: Page): Promise<void> => {
-  await page.getByRole("button", { name: "Menú principal" }).click();
-  await page.getByRole("button", { name: "Inicia sessió" }).click();
+  await page
+    .getByRole("navigation", { name: "Menú" })
+    .first()
+    .getByRole("button", { name: "Configuracions" })
+    .click();
+  await page.getByRole("menuitem", { name: "Inicia sessió" }).click();
   await page.locator('input[autocomplete="email"]').fill(EMAIL);
   await page
     .locator('input[autocomplete="current-password"]')
@@ -121,8 +127,15 @@ test("amb còpia en fitxer, el primer canvi diu que la còpia s'ha quedat enrere
     (fab) => getComputedStyle(fab).borderColor,
   );
 
-  await page.getByRole("button", { name: "Afegeix una seqüència" }).click();
-  await expect(page.getByRole("tab", { name: "3" })).toBeVisible();
+  await page
+    .getByRole("button", { name: "Afegeix una seqüència" })
+    .first()
+    .click();
+  await expect(
+    page
+      .getByRole("list", { name: "Seqüències del document" })
+      .getByRole("button"),
+  ).toHaveCount(3);
 
   // Ni «desat» ni «només en aquest dispositiu»: la còpia hi és, però és d'abans
   await expect(statusFab(page)).toHaveAccessibleName(
@@ -156,7 +169,10 @@ test("es pot desar una còpia sense tocar l'original, i cal donar-li un nom prop
   await expect(statusFab(page)).toHaveAccessibleName(/Desat al núvol a les/);
 
   // Es continua treballant: la còpia del núvol es queda enrere
-  await page.getByRole("button", { name: "Afegeix una seqüència" }).click();
+  await page
+    .getByRole("button", { name: "Afegeix una seqüència" })
+    .first()
+    .click();
   await expect(statusFab(page)).toHaveAccessibleName(
     /Amb canvis nous des del desat al núvol de les/,
   );
@@ -188,10 +204,17 @@ test("tancar la sessió tanca el document, i abans avisa si no té còpia", asyn
   await mockBackend(page);
   await loadFixture(page);
   await logIn(page);
-  await page.getByRole("button", { name: "Afegeix una seqüència" }).click();
+  await page
+    .getByRole("button", { name: "Afegeix una seqüència" })
+    .first()
+    .click();
 
-  await page.getByRole("button", { name: "Menú principal" }).click();
-  await page.getByRole("button", { name: "Tanca sessió" }).click();
+  await page
+    .getByRole("navigation", { name: "Menú" })
+    .first()
+    .getByRole("button", { name: /^Configuracions · sessió iniciada/ })
+    .click();
+  await page.getByRole("menuitem", { name: "Tanca sessió" }).click();
 
   const dialog = page.getByRole("dialog");
   await expect(dialog).toContainText("Tanques la sessió?");
@@ -202,17 +225,30 @@ test("tancar la sessió tanca el document, i abans avisa si no té còpia", asyn
 
   // Cancel·lar no toca res
   await dialog.getByRole("button", { name: "Cancel·la" }).click();
-  await expect(page.getByRole("tab", { name: "3" })).toBeVisible();
+  await expect(
+    page
+      .getByRole("list", { name: "Seqüències del document" })
+      .getByRole("button"),
+  ).toHaveCount(3);
 
-  await page.getByRole("button", { name: "Menú principal" }).click();
-  await page.getByRole("button", { name: "Tanca sessió" }).click();
+  await page
+    .getByRole("navigation", { name: "Menú" })
+    .first()
+    .getByRole("button", { name: /^Configuracions · sessió iniciada/ })
+    .click();
+  await page.getByRole("menuitem", { name: "Tanca sessió" }).click();
   await page
     .getByRole("dialog")
     .getByRole("button", { name: "Tanca sessió" })
     .click();
 
   // El document se'n va amb la sessió: ni a pantalla ni a l'esborrany
-  await expect(page.getByRole("tab", { name: "2" })).toHaveCount(0);
+  await expect(
+    page
+      .getByRole("list", { name: "Seqüències del document" })
+      .getByRole("button")
+      .nth(1),
+  ).toHaveCount(0);
   await expect(page.getByRole("alert")).toContainText(
     "El document també s'ha tancat",
   );

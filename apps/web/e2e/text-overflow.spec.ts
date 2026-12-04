@@ -25,10 +25,13 @@ test.beforeEach(async ({ page }) => {
 /** Document de prova amb una paraula massa llarga al primer pictograma. */
 const loadWithLongWord = async (page: Page): Promise<void> => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  // El menú lateral és obert a l'escriptori: l'input del fitxer ja hi és
   await page.setInputFiles('input[type="file"]', FIXTURE);
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("tab", { name: "2" })).toBeVisible();
+  await expect(
+    page
+      .getByRole("list", { name: "Seqüències del document" })
+      .getByRole("button"),
+  ).toHaveCount(2);
 
   await page
     .getByRole("button", { name: /^prova, pictograma 1/ })

@@ -1291,9 +1291,6 @@
     "message": "Dalt",
     "description": "Type of setting text position"
   },
-  "view.editSequences.sequences.label": {
-    "message": "Seqüències"
-  },
   "view.welcome.arcadeLink": {
     "message": "https://demo.arcade.software/oTarQPTesgFaBcLzXTFd?embed"
   },
@@ -1873,10 +1870,6 @@
   "components.tabsSequences.addSequence": {
     "message": "Afegeix una seqüència",
     "description": "Tooltip del botó que afegeix una seqüència nova"
-  },
-  "components.tabsSequences.sequenceNumber": {
-    "message": "Número de seqüència",
-    "description": "Nom accessible de la llista de tabs de seqüències"
   },
   "components.pictEdit.tooltipReset": {
     "message": "Torna aquest pictograma a l'estil de la seva seqüència. Es pot desfer.",
@@ -3881,29 +3874,9 @@
     "message": "Només aquest bloc té aquest estil. La seqüència fa servir «{name}».",
     "description": "Marca «reassignat» (tooltip i nom accessible) i ajuda sota la fila «Estil» d'un bloc amb un estil que no és el de la seva seqüència; {name} és l'estil de la seqüència"
   },
-  "features.sequence.header.previous": {
-    "message": "Seqüència anterior",
-    "description": "Fletxa ‹ de la capçalera de l'edició al mòbil: va a la seqüència anterior (alternativa a lliscar)"
-  },
-  "features.sequence.header.next": {
-    "message": "Seqüència següent",
-    "description": "Fletxa › de la capçalera de l'edició al mòbil: va a la seqüència següent (alternativa a lliscar)"
-  },
-  "features.sequence.header.sequenceCount": {
-    "message": "{number} de {total}",
-    "description": "Botó de la capçalera de l'edició al mòbil: quina seqüència és la oberta i quantes n'hi ha. Obre la llista"
-  },
-  "features.sequence.header.sequenceListLabel": {
-    "message": "Seqüència {number} de {total}. Totes les seqüències",
-    "description": "Nom accessible del botó «2 de 5»: diu on ets i que obre la llista de seqüències"
-  },
-  "features.sequence.header.pictogramCount": {
-    "message": "{count, plural, =0 {Sense pictogrames} one {# pictograma} other {# pictogrames}}",
-    "description": "Segona línia de cada seqüència a la llista de seqüències del mòbil"
-  },
   "features.sequence.header.added": {
     "message": "S'ha afegit una seqüència.",
-    "description": "Confirmació després d'«Afegeix una seqüència» a la llista de seqüències del mòbil"
+    "description": "Confirmació després d'«Afegeix una seqüència» (la barra de baix de l'edició o el menú lateral)"
   },
   "features.sequence.bottomBar.add": {
     "message": "Afegeix",
@@ -3920,5 +3893,29 @@
   "features.sequence.bottomBar.full": {
     "message": "Una seqüència pot tenir {max} pictogrames com a molt.",
     "description": "Avís d'«Afegeix un pictograma» quan la seqüència ja té el màxim de pictogrames"
+  },
+  "components.appNavigationDrawer.sidebar": {
+    "message": "Menú",
+    "description": "Nom accessible del menú lateral de l'app (navegació, document i seqüències)"
+  },
+  "components.appNavigationDrawer.collapse": {
+    "message": "Plega el menú",
+    "description": "Botó de dalt del menú lateral obert, a l'escriptori: el deixa en una tira d'icones"
+  },
+  "components.appNavigationDrawer.expand": {
+    "message": "Desplega el menú",
+    "description": "Botó de dalt de la tira d'icones del menú lateral: mostra el menú sencer, amb el text i les seqüències"
+  },
+  "features.sequence.navList.title": {
+    "message": "Seqüències",
+    "description": "Títol de la secció del menú lateral amb les seqüències del document obert"
+  },
+  "features.sequence.navList.listLabel": {
+    "message": "Seqüències del document",
+    "description": "Nom accessible de la llista de seqüències del menú lateral: triar-ne una l'obre a l'edició"
+  },
+  "features.sequence.navList.pictogramCount": {
+    "message": "{count, plural, =0 {Sense pictogrames} one {# pictograma} other {# pictogrames}}",
+    "description": "Segona línia de cada seqüència a la llista del menú lateral: quants pictogrames té"
   }
 }

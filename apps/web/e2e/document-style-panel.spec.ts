@@ -39,15 +39,23 @@ test.beforeEach(async ({ page }) => {
 });
 
 const openFile = async (page: Page, file: string) => {
-  await page.getByRole("button", { name: "Menú principal" }).click();
-  await page.keyboard.press("Escape");
   await page.locator('input[type="file"]').first().setInputFiles(file);
 };
 
 const openStylePanel = async (page: Page) => {
-  await page.getByRole("button", { name: "Menú principal" }).click();
-  // Cada apartat de la configuració és una entrada del menú, que hi va directe
-  await page.getByRole("button", { name: "El meu estil", exact: true }).click();
+  // Cada apartat de la configuració és una entrada del menú del botó de baix
+  // del menú lateral, que hi va directe. Al mòbil, el menú s'obre amb el logo
+  if ((page.viewportSize()?.width ?? 1280) < 600)
+    await page.getByRole("button", { name: "Menú principal" }).click();
+  // El botó de baix del menú, no la roda dentada de la barra, que es diu igual
+  await page
+    .getByRole("navigation", { name: "Menú" })
+    .filter({ visible: true })
+    .getByRole("button", { name: "Configuracions" })
+    .click();
+  await page
+    .getByRole("menuitem", { name: "El meu estil", exact: true })
+    .click();
   await expect(page.getByRole("tab", { name: "El meu estil" })).toHaveAttribute(
     "aria-selected",
     "true",

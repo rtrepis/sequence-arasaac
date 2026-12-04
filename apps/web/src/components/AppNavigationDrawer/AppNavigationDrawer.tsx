@@ -1,15 +1,19 @@
-import React, { ChangeEvent, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import React, { ChangeEvent, useId, useRef, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import {
   Box,
   Divider,
   Drawer,
   List,
-  ListItem,
   ListItemButton,
   ListItemIcon,
   ListItemText,
+  Menu,
+  MenuItem,
+  Tooltip,
+  Typography,
 } from "@mui/material";
+import { MdMenu, MdMenuOpen, MdOutlinePostAdd } from "react-icons/md";
 import {
   AiOutlineCloudDownload,
   AiOutlineCloudUpload,
@@ -22,6 +26,7 @@ import {
   AiOutlineRead,
   AiOutlineFileAdd,
   AiOutlineSafety,
+  AiOutlineSetting,
   AiOutlineUser,
 } from "react-icons/ai";
 import { useIntl } from "react-intl";
@@ -42,7 +47,19 @@ import SaveDocumentModal from "@features/backend/documents/components/SaveDocume
 import documentMessages from "@features/backend/documents/components/DocumentModals.lang";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { RootState } from "@app/store";
-import { startNewDocumentThunk } from "@features/sequence/store/documentSlice";
+import {
+  changeActiveSAACActionCreator,
+  startNewDocumentThunk,
+} from "@features/sequence/store/documentSlice";
+import { addNewSequenceThunk } from "@features/free-layout/store/freeLayoutThunks";
+import SequenceNavList from "@features/sequence/components/SequenceNavList/SequenceNavList";
+import sequenceListMessages from "@features/sequence/components/SequenceNavList/SequenceNavList.lang";
+import sequenceHeaderMessages from "@features/sequence/components/SequenceHeader/SequenceHeader.lang";
+import settingsMessages from "@features/user-settings/components/SettingsDialog/SettingsDialog.lang";
+import tabsMessages from "@components/TabsSequences/TabsSequences.lang";
+import { APP_TOUCH_TARGET_MIN } from "@/style/appShape";
+import SidebarItem from "./SidebarItem";
+import { SIDEBAR_WIDTH_FULL, SIDEBAR_WIDTH_MINI } from "./sidebarLayout";
 import {
   getDocumentDurability,
   isWorkAtRisk,
@@ -60,20 +77,46 @@ import { useFeedback } from "../../context/FeedbackContext";
 const selectDocumentStatus = (state: RootState) => state.documentStatus;
 
 interface AppNavigationDrawerProps {
+  /** El menú sencer per sobre del contingut (mòbil, o la tauleta desplegada) */
   open: boolean;
   onClose: () => void;
+  /**
+   * El menú fix al costat del contingut (`BarNavigation`, tauleta i
+   * escriptori): obert (`full`) o la tira d'icones (`mini`). Sense, només hi ha
+   * el menú per sobre, com a les Novetats
+   */
+  docked?: "full" | "mini";
+  /** El botó de dalt del menú fix: el plega, el desplega o l'obre per sobre */
+  onToggleDocked?: () => void;
 }
 
-// Drawer de navegació compartit per LogoMenu (BarNavigation) i NewsNavBar
+/**
+ * El menú lateral de l'app, com el d'un xat (`sidebarLayout.ts`): dalt,
+ * «Afegeix una seqüència»; després els destins, el document i **les
+ * seqüències del document**, com les converses; a baix, la configuració i el
+ * compte. Hi ha una sola instància: els diàlegs que obre no es dupliquen encara
+ * que el menú es pinti fix i per sobre alhora.
+ */
 const AppNavigationDrawer = ({
   open,
   onClose,
+  docked,
+  onToggleDocked,
 }: AppNavigationDrawerProps): React.ReactElement => {
   const intl = useIntl();
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { showSnackbar } = useFeedback();
   const { openFile, announceOpenedDocument } = useOpenSaacFile();
+  const { pathname } = useLocation();
+  const isEditPage = pathname.includes("create-sequence");
+  const isViewPage = pathname.includes("view-sequence");
+  const accountButtonId = useId();
+  const accountMenuId = useId();
+  const [accountAnchor, setAccountAnchor] = useState<HTMLElement | null>(null);
+  const sequenceAmount = useAppSelector(
+    (state) => Object.keys(state.document.content).length,
+  );
 
   // Estat d'autenticació
   const { userEmail, isAdmin } = useAppSelector((state) => state.auth);
@@ -218,6 +261,34 @@ const AppNavigationDrawer = ({
     setDownloadOpen(true);
   };
 
+  // Les accions del menú de baix (configuració i compte) tanquen primer el menú
+  const fromAccountMenu = (action: () => void) => () => {
+    setAccountAnchor(null);
+    action();
+  };
+
+  const goToEdit = () => {
+    if (!isEditPage) navigate(`/${locale}/create-sequence`);
+  };
+
+  // Com «Nou xat»: afegeix una seqüència al document i l'obre a l'edició
+  const handleAddSequence = () => {
+    onClose();
+    // Va a l'última pàgina, segons la seva disposició
+    dispatch(addNewSequenceThunk(sequenceAmount));
+    dispatch(changeActiveSAACActionCreator(sequenceAmount));
+    goToEdit();
+    showSnackbar({
+      message: intl.formatMessage(sequenceHeaderMessages.added),
+      severity: "success",
+    });
+  };
+
+  const handleSequenceSelected = () => {
+    onClose();
+    goToEdit();
+  };
+
   // Obrir descàrrega: tanca el drawer i obre el modal
   const handleDownloadOpen = () => {
     onClose();
@@ -239,9 +310,225 @@ const AppNavigationDrawer = ({
     if (file) void openFile(file, "open");
   };
 
+  const settingsLabel = intl.formatMessage(settingsMessages.settings);
+  const accountLabel =
+    ACCOUNTS_ENABLED && isLoggedIn && userEmail
+      ? intl.formatMessage(settingsMessages.settingsLoggedIn, {
+          email: userEmail,
+        })
+      : settingsLabel;
+
+  /**
+   * El contingut del menú. `collapsed`: la tira d'icones, amb el que es fa més
+   * sovint i prou; la resta és al menú sencer, a un clic del botó de dalt.
+   */
+  const renderContent = (collapsed: boolean, withToggle: boolean) => (
+    <Box
+      sx={{
+        width: collapsed ? SIDEBAR_WIDTH_MINI : SIDEBAR_WIDTH_FULL,
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        overflowX: "hidden",
+      }}
+      role="navigation"
+      aria-label={intl.formatMessage(messages.sidebar)}
+    >
+      {/* Dalt: el botó que plega o desplega el menú, i el «Nou xat» */}
+      <List dense={!collapsed}>
+        {withToggle && onToggleDocked && (
+          <SidebarItem
+            // Arrenglerat amb les icones de sota, també amb el menú obert:
+            // és un botó d'icona, sense text
+            collapsed
+            alignStart={!collapsed}
+            icon={
+              collapsed ? <MdMenu aria-hidden /> : <MdMenuOpen aria-hidden />
+            }
+            label={intl.formatMessage(
+              collapsed ? messages.expand : messages.collapse,
+            )}
+            onClick={onToggleDocked}
+          />
+        )}
+        <SidebarItem
+          collapsed={collapsed}
+          icon={<MdOutlinePostAdd aria-hidden />}
+          label={intl.formatMessage(tabsMessages.addSequence)}
+          onClick={handleAddSequence}
+        />
+      </List>
+
+      <Divider />
+
+      {/* Els destins */}
+      <List dense={!collapsed}>
+        {!collapsed && (
+          <>
+            <SidebarItem
+              collapsed={false}
+              icon={<AiOutlineHome aria-hidden />}
+              label={intl.formatMessage(messages.welcome)}
+              to="/"
+              onClick={onClose}
+            />
+            <SidebarItem
+              collapsed={false}
+              icon={<AiOutlineRead aria-hidden />}
+              label={intl.formatMessage(messages.news)}
+              to={`/${locale}/news`}
+              onClick={onClose}
+            />
+          </>
+        )}
+        <SidebarItem
+          collapsed={collapsed}
+          icon={<AiOutlineEdit aria-hidden />}
+          label={intl.formatMessage(navigationMessages.edit)}
+          selected={isEditPage}
+          onClick={() => handleNavigate(`/${locale}/create-sequence`)}
+        />
+        <SidebarItem
+          collapsed={collapsed}
+          icon={<AiOutlineEye aria-hidden />}
+          label={intl.formatMessage(navigationMessages.view)}
+          selected={isViewPage}
+          onClick={() => handleNavigate(`/${locale}/view-sequence`)}
+        />
+      </List>
+
+      {!collapsed && (
+        <>
+          <Divider />
+
+          {/* El document, amb les operacions del botó d'estat */}
+          <List dense>
+            {/* Amb el document buit no hi ha res a buidar, com al botó d'estat */}
+            <SidebarItem
+              collapsed={false}
+              icon={<AiOutlineFileAdd aria-hidden />}
+              label={intl.formatMessage(statusFabMessages.actionNew)}
+              onClick={handleNewDocument}
+              disabled={durability === "pristine"}
+            />
+            <SidebarItem
+              collapsed={false}
+              icon={<AiOutlineDownload aria-hidden />}
+              label={intl.formatMessage(messages.download)}
+              onClick={handleDownloadOpen}
+            />
+            <SidebarItem
+              collapsed={false}
+              icon={<AiOutlineFolderOpen aria-hidden />}
+              label={intl.formatMessage(messages.load)}
+              onClick={handleLoadClick}
+            />
+          </List>
+
+          <Divider />
+
+          {/* Les seqüències del document, com les converses: és l'única part
+              que es desplaça, i la configuració es queda sempre a baix */}
+          <Typography
+            variant="overline"
+            color="text.secondary"
+            sx={{ px: 2, pt: 1 }}
+          >
+            {intl.formatMessage(sequenceListMessages.title)}
+          </Typography>
+          <Box sx={{ flexGrow: 1, minHeight: 0, overflowY: "auto" }}>
+            <SequenceNavList
+              onSelected={handleSequenceSelected}
+              showActive={isEditPage}
+            />
+          </Box>
+        </>
+      )}
+
+      {/* A la tira d'icones, l'espai empeny la configuració a baix */}
+      {collapsed && <Box sx={{ flexGrow: 1 }} />}
+
+      <Divider />
+
+      {/* A baix: la configuració i el compte, en un sol botó que obre el
+          menú. Amb sessió, hi surt la rodona de l'usuari */}
+      <List dense={!collapsed}>
+        {collapsed ? (
+          <Tooltip title={accountLabel} placement="right">
+            <ListItemButton
+              id={accountButtonId}
+              aria-label={accountLabel}
+              aria-haspopup="menu"
+              aria-controls={accountAnchor ? accountMenuId : undefined}
+              aria-expanded={accountAnchor ? "true" : undefined}
+              onClick={(event) => setAccountAnchor(event.currentTarget)}
+              sx={{
+                minHeight: APP_TOUCH_TARGET_MIN,
+                justifyContent: "center",
+                px: 0,
+              }}
+            >
+              {ACCOUNTS_ENABLED && isLoggedIn ? (
+                <UserAvatar email={userEmail} />
+              ) : (
+                <AiOutlineSetting aria-hidden size={20} />
+              )}
+            </ListItemButton>
+          </Tooltip>
+        ) : (
+          <ListItemButton
+            id={accountButtonId}
+            aria-label={accountLabel}
+            aria-haspopup="menu"
+            aria-controls={accountAnchor ? accountMenuId : undefined}
+            aria-expanded={accountAnchor ? "true" : undefined}
+            onClick={(event) => setAccountAnchor(event.currentTarget)}
+            sx={{ minHeight: APP_TOUCH_TARGET_MIN }}
+          >
+            <ListItemIcon sx={{ minWidth: 40, fontSize: "1.25rem" }}>
+              {ACCOUNTS_ENABLED && isLoggedIn ? (
+                <UserAvatar email={userEmail} />
+              ) : (
+                <AiOutlineSetting aria-hidden size={20} />
+              )}
+            </ListItemIcon>
+            <ListItemText
+              primary={
+                ACCOUNTS_ENABLED && isLoggedIn
+                  ? (userEmail ?? "")
+                  : settingsLabel
+              }
+              primaryTypographyProps={{ noWrap: true }}
+            />
+          </ListItemButton>
+        )}
+      </List>
+    </Box>
+  );
+
   return (
     <>
-      {/* Drawer de navegació (des de l'esquerra) */}
+      {/* El menú fix, al costat del contingut (tauleta i escriptori) */}
+      {docked && (
+        <Drawer
+          variant="permanent"
+          anchor="left"
+          sx={{
+            "@media print": { display: "none" },
+            "& .MuiDrawer-paper": {
+              width:
+                docked === "mini" ? SIDEBAR_WIDTH_MINI : SIDEBAR_WIDTH_FULL,
+              boxSizing: "border-box",
+              overflowX: "hidden",
+            },
+          }}
+        >
+          {renderContent(docked === "mini", true)}
+        </Drawer>
+      )}
+
+      {/* El menú sencer per sobre del contingut (mòbil, o la tauleta quan es
+          desplega). Sense el botó de plegar: es tanca com qualsevol calaix */}
       <Drawer
         anchor="left"
         variant="temporary"
@@ -249,192 +536,106 @@ const AppNavigationDrawer = ({
         onClose={onClose}
         ModalProps={{ keepMounted: true }}
       >
-        <Box
-          sx={{
-            width: 240,
-            pt: 1,
-            height: "100%",
-            display: "flex",
-            flexDirection: "column",
-          }}
-          role="navigation"
-        >
-          {/* Secció 1: Navegació per pàgines */}
-          <List>
-            <ListItemButton component={Link} to="/" onClick={onClose}>
-              <ListItemIcon>
-                <AiOutlineHome />
-              </ListItemIcon>
-              <ListItemText primary={intl.formatMessage(messages.welcome)} />
-            </ListItemButton>
-
-            <ListItemButton
-              component={Link}
-              to={`/${locale}/news`}
-              onClick={onClose}
-            >
-              <ListItemIcon>
-                <AiOutlineRead />
-              </ListItemIcon>
-              <ListItemText primary={intl.formatMessage(messages.news)} />
-            </ListItemButton>
-
-            <ListItemButton
-              onClick={() => handleNavigate(`/${locale}/create-sequence`)}
-            >
-              <ListItemIcon>
-                <AiOutlineEdit />
-              </ListItemIcon>
-              <ListItemText
-                primary={intl.formatMessage(navigationMessages.edit)}
-              />
-            </ListItemButton>
-
-            <ListItemButton
-              onClick={() => handleNavigate(`/${locale}/view-sequence`)}
-            >
-              <ListItemIcon>
-                <AiOutlineEye />
-              </ListItemIcon>
-              <ListItemText
-                primary={intl.formatMessage(navigationMessages.view)}
-              />
-            </ListItemButton>
-          </List>
-
-          <Divider />
-
-          {/* Secció 2: Operacions de fitxer, amb les del botó d'estat */}
-          <List>
-            {/* Amb el document buit no hi ha res a buidar, com al botó d'estat */}
-            <ListItemButton
-              onClick={handleNewDocument}
-              disabled={durability === "pristine"}
-            >
-              <ListItemIcon>
-                <AiOutlineFileAdd />
-              </ListItemIcon>
-              <ListItemText
-                primary={intl.formatMessage(statusFabMessages.actionNew)}
-              />
-            </ListItemButton>
-
-            <ListItemButton onClick={handleDownloadOpen}>
-              <ListItemIcon>
-                <AiOutlineDownload />
-              </ListItemIcon>
-              <ListItemText primary={intl.formatMessage(messages.download)} />
-            </ListItemButton>
-
-            <ListItemButton onClick={handleLoadClick}>
-              <ListItemIcon>
-                <AiOutlineFolderOpen />
-              </ListItemIcon>
-              <ListItemText primary={intl.formatMessage(messages.load)} />
-            </ListItemButton>
-          </List>
-
-          <Divider />
-
-          {/* Secció 3: Configuració, un apartat per entrada */}
-          <List>
-            {VISIBLE_SETTINGS_TABS.map(({ value, icon, message }) => (
-              <ListItemButton
-                key={value}
-                onClick={() => handleSettingsOpen(value)}
-              >
-                <ListItemIcon>{icon}</ListItemIcon>
-                <ListItemText primary={intl.formatMessage(message)} />
-              </ListItemButton>
-            ))}
-          </List>
-
-          {/* Espai flexible: empeny autenticació al fons */}
-          <Box sx={{ flexGrow: 1 }} />
-
-          {/* Amb les funcions de compte apagades no hi ha sessió ni porta
-              per obrir-ne cap: la secció sencera no existeix */}
-          {ACCOUNTS_ENABLED && (
-            <>
-              <Divider />
-
-              {/* Secció 3: Autenticació */}
-              {!isLoggedIn ? (
-                <List>
-                  <ListItemButton onClick={handleAuthModalOpen}>
-                    <ListItemIcon>
-                      <AiOutlineUser />
-                    </ListItemIcon>
-                    <ListItemText
-                      primary={intl.formatMessage(authMessages.loginItem)}
-                    />
-                  </ListItemButton>
-                </List>
-              ) : (
-                <List>
-                  {/* Fila no interactiva: Avatar + email */}
-                  <ListItem>
-                    <ListItemIcon>
-                      <UserAvatar email={userEmail} />
-                    </ListItemIcon>
-                    <ListItemText
-                      primary={userEmail ?? ""}
-                      primaryTypographyProps={{
-                        variant: "body2",
-                        noWrap: true,
-                        title: userEmail ?? "",
-                      }}
-                    />
-                  </ListItem>
-
-                  <ListItemButton onClick={handleSaveToCloud}>
-                    <ListItemIcon>
-                      <AiOutlineCloudUpload />
-                    </ListItemIcon>
-                    <ListItemText
-                      primary={intl.formatMessage(authMessages.saveDocument)}
-                    />
-                  </ListItemButton>
-
-                  <ListItemButton onClick={handleLoadFromCloud}>
-                    <ListItemIcon>
-                      <AiOutlineCloudDownload />
-                    </ListItemIcon>
-                    <ListItemText
-                      primary={intl.formatMessage(authMessages.loadDocument)}
-                    />
-                  </ListItemButton>
-
-                  {/* Accés al panell d'administració. L'enllaç sí que es tradueix,
-                    encara que la pàgina de darrere només existeixi en català
-                    (excepció declarada al CLAUDE.md): el drawer és superfície
-                    traduïda i una paraula catalana enmig d'una llista francesa no
-                    es pot llegir */}
-                  {isAdmin && (
-                    <ListItemButton onClick={() => handleNavigate("/admin")}>
-                      <ListItemIcon>
-                        <AiOutlineSafety />
-                      </ListItemIcon>
-                      <ListItemText
-                        primary={intl.formatMessage(messages.admin)}
-                      />
-                    </ListItemButton>
-                  )}
-
-                  <ListItemButton onClick={handleLogout}>
-                    <ListItemIcon>
-                      <AiOutlineClose />
-                    </ListItemIcon>
-                    <ListItemText
-                      primary={intl.formatMessage(authMessages.logout)}
-                    />
-                  </ListItemButton>
-                </List>
-              )}
-            </>
-          )}
-        </Box>
+        {renderContent(false, false)}
       </Drawer>
+
+      {/* El menú de la configuració i el compte, que s'obre cap amunt */}
+      <Menu
+        id={accountMenuId}
+        anchorEl={accountAnchor}
+        open={accountAnchor !== null}
+        onClose={() => setAccountAnchor(null)}
+        slotProps={{ list: { "aria-labelledby": accountButtonId } }}
+        anchorOrigin={{ vertical: "top", horizontal: "left" }}
+        transformOrigin={{ vertical: "bottom", horizontal: "left" }}
+      >
+        {/* Cada apartat de la configuració és una entrada */}
+        {VISIBLE_SETTINGS_TABS.map(({ value, icon, message }) => (
+          <MenuItem
+            key={value}
+            sx={{ minHeight: APP_TOUCH_TARGET_MIN }}
+            onClick={fromAccountMenu(() => handleSettingsOpen(value))}
+          >
+            <ListItemIcon>{icon}</ListItemIcon>
+            <ListItemText>{intl.formatMessage(message)}</ListItemText>
+          </MenuItem>
+        ))}
+
+        {/* Amb les funcions de compte apagades no hi ha sessió ni porta per
+            obrir-ne cap: la secció sencera no existeix */}
+        {ACCOUNTS_ENABLED && <Divider />}
+        {ACCOUNTS_ENABLED && !isLoggedIn && (
+          <MenuItem
+            sx={{ minHeight: APP_TOUCH_TARGET_MIN }}
+            onClick={fromAccountMenu(handleAuthModalOpen)}
+          >
+            <ListItemIcon>
+              <AiOutlineUser aria-hidden />
+            </ListItemIcon>
+            <ListItemText>
+              {intl.formatMessage(authMessages.loginItem)}
+            </ListItemText>
+          </MenuItem>
+        )}
+        {ACCOUNTS_ENABLED &&
+          isLoggedIn && [
+            <MenuItem
+              key="save"
+              sx={{ minHeight: APP_TOUCH_TARGET_MIN }}
+              onClick={fromAccountMenu(handleSaveToCloud)}
+            >
+              <ListItemIcon>
+                <AiOutlineCloudUpload aria-hidden />
+              </ListItemIcon>
+              <ListItemText>
+                {intl.formatMessage(authMessages.saveDocument)}
+              </ListItemText>
+            </MenuItem>,
+            <MenuItem
+              key="load"
+              sx={{ minHeight: APP_TOUCH_TARGET_MIN }}
+              onClick={fromAccountMenu(handleLoadFromCloud)}
+            >
+              <ListItemIcon>
+                <AiOutlineCloudDownload aria-hidden />
+              </ListItemIcon>
+              <ListItemText>
+                {intl.formatMessage(authMessages.loadDocument)}
+              </ListItemText>
+            </MenuItem>,
+            // Accés al panell d'administració. L'enllaç sí que es tradueix,
+            // encara que la pàgina de darrere només existeixi en català
+            // (excepció declarada al CLAUDE.md): el menú és superfície
+            // traduïda i una paraula catalana enmig d'una llista francesa no
+            // es pot llegir
+            isAdmin && (
+              <MenuItem
+                key="admin"
+                sx={{ minHeight: APP_TOUCH_TARGET_MIN }}
+                onClick={fromAccountMenu(() => handleNavigate("/admin"))}
+              >
+                <ListItemIcon>
+                  <AiOutlineSafety aria-hidden />
+                </ListItemIcon>
+                <ListItemText>
+                  {intl.formatMessage(messages.admin)}
+                </ListItemText>
+              </MenuItem>
+            ),
+            <MenuItem
+              key="logout"
+              sx={{ minHeight: APP_TOUCH_TARGET_MIN }}
+              onClick={fromAccountMenu(handleLogout)}
+            >
+              <ListItemIcon>
+                <AiOutlineClose aria-hidden />
+              </ListItemIcon>
+              <ListItemText>
+                {intl.formatMessage(authMessages.logout)}
+              </ListItemText>
+            </MenuItem>,
+          ]}
+      </Menu>
 
       {/* Input ocult per carregar fitxers */}
       <input

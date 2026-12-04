@@ -1,6 +1,6 @@
 # Navegació: tabs i senyal de sessió
 
-> **Quan llegir-lo:** abans de tocar `AppTabs/`, `TabsEditView`, els tabs del modal de configuracions, `BarNavigation` o `UserAvatar`.
+> **Quan llegir-lo:** abans de tocar `AppTabs/`, `TabsEditView`, els tabs del modal de configuracions, `BarNavigation`, el menú lateral (`AppNavigationDrawer`) o `UserAvatar`.
 
 ## Estàndard de tabs (icona + text)
 
@@ -42,9 +42,40 @@ Font única de veritat: `apps/web/src/components/AppTabs/`. Cobreix els tabs d'e
   Les etiquetes surten de `@shared/messages/navigation.lang`, **compartides amb el drawer**: el
   mateix destí no es pot dir de dues maneres segons per on s'hi arriba (era B4 del backlog).
 - ✅ **`SettingsDialog`** — 4 tabs declarats a l'array `SETTINGS_TABS` (valor + icona + missatge); qui els pinta, dins d'un `Tabs` scrollable, és `AppFullScreenDialog`.
-- ➖ **`TabsSequences`** — fora d'aquest estàndard: els seus tabs són números de seqüència, sense icona ni text traduïble; té la seva pròpia branca `isMobile` (horitzontal scrollable).
+- ➖ **`TabsSequences`** — ja no té tabs (2026-12-04): pinta la seqüència oberta (capçalera i
+  graella). Les seqüències es trien al menú lateral (vegeu més avall).
 
 ---
+
+## Menú lateral
+
+Font única de veritat: `components/AppNavigationDrawer/` (el menú, `SidebarItem` i
+`sidebarLayout.ts`). El pinta **una sola vegada** `BarNavigation`; les Novetats en pinten un de
+propi, només per sobre.
+
+- **Com el d'un xat, segons l'amplada** (`useSidebarDevice`): a l'**escriptori** (des de `lg`),
+  obert i fix al costat del contingut, i es pot plegar a la tira d'icones amb el botó de dalt; a la
+  **tauleta** (de `sm` a `lg`), la tira d'icones, i el botó de dalt obre el menú sencer per sobre;
+  al **mòbil** (per sota de `sm`), tancat, i l'obre el logotip de la barra. El logotip només hi és
+  al mòbil: a la resta, el menú ja és a la vista.
+- **Ordre**: dalt, «Afegeix una seqüència» (el «Nou xat»); després els destins (Inici · Novetats ·
+  Edició · Vista), el document (Document nou · Descarrega · Carrega) i **les seqüències del
+  document** (`SequenceNavList`), com les converses, que és l'única part que es desplaça; a baix,
+  un sol botó amb la configuració i el compte, que obre un menú cap amunt (un apartat de la
+  configuració per entrada, i entrar, desar al núvol, administració o tancar la sessió). Amb
+  sessió, el botó porta la rodona de l'usuari i el correu.
+- **Les seqüències només es trien aquí.** Ni pestanyes, ni fletxes, ni lliscament, ni la llista
+  «2 de 5». Triar-ne una l'obre a l'edició (hi porta si s'és a la vista) i tanca el menú si era per
+  sobre. L'oberta es marca només a l'edició (`aria-current`).
+- **La tira d'icones** porta el que es fa més sovint: desplegar, afegir una seqüència, Edició, Vista
+  i, a baix, la configuració. Cada icona té el nom al tooltip (a la dreta) i a l'`aria-label`.
+- **El contingut comença on acaba el menú.** `BarNavigation` declara l'amplada a la variable CSS
+  `--app-sidebar-width` (`SIDEBAR_WIDTH_VARIABLE`); les capes fixes que van de punta a punta (la
+  barra de l'app, la barra de baix de l'edició, el panell de baix i l'escenari de la vista al mòbil)
+  hi comencen. Els càlculs que surten de l'amplada de la finestra, com l'escala del full a la vista,
+  li resten l'amplada del menú amb `useSidebarWidth()`.
+- **No s'imprimeix**: el menú fix porta `@media print { display: none }`, i la impressió només pinta
+  el full (`usePrintSheet`).
 
 ## Senyal de sessió (la rodona de l'usuari)
 

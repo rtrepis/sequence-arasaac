@@ -1,12 +1,10 @@
-import { Divider, Stack, Typography } from "@mui/material";
+import { Divider, Stack } from "@mui/material";
 import PictogramAmount from "../../components/PictogramAmount/PictogramAmount";
 import MagicSearch from "@features/pictogram/components/MagicSearch";
 import React, { useState } from "react";
 import TabsSequences from "../../components/TabsSequences/TabsSequences";
 import { FeedbackProgress } from "@/context/FeedbackContext";
-import { FormattedMessage } from "react-intl";
 import useArasaacKeywords from "../../features/pictogram/hooks/useArasaacKeywords";
-import { messages } from "./EditSequencesPage.lang";
 import EditBottomBar from "@features/sequence/components/EditBottomBar/EditBottomBar";
 import EditLayoutSwitch from "@features/sequence/components/EditLayoutSwitch/EditLayoutSwitch";
 import useEditLayout from "@features/sequence/hooks/useEditLayout";
@@ -23,18 +21,20 @@ const EditSequencesPage = (): React.ReactElement => {
   };
   // La pantalla nova (pas 8 del pla dels estils): la capçalera de la
   // seqüència, la graella i la barra de baix. Al mòbil sempre; a l'escriptori,
-  // si l'usuari la tria, amb el botó per tornar a la d'abans (pas 10)
+  // si l'usuari la tria, amb el botó per tornar a la d'abans (pas 10) a la
+  // barra de baix, al costat de la cerca
   if (isNew)
     return (
       <>
-        {canChoose && (
-          <Stack direction="row" justifyContent="flex-end" marginBlockEnd={1}>
-            <EditLayoutSwitch current="new" onChoose={choose} />
-          </Stack>
-        )}
         <FeedbackProgress />
         <TabsSequences newLayout />
-        <EditBottomBar />
+        <EditBottomBar
+          endAction={
+            canChoose ? (
+              <EditLayoutSwitch current="new" onChoose={choose} />
+            ) : undefined
+          }
+        />
       </>
     );
 
@@ -57,21 +57,8 @@ const EditSequencesPage = (): React.ReactElement => {
       </Stack>
       <Divider />
       <FeedbackProgress />
-      <Stack
-        direction={{ xs: "row", md: "column" }}
-        alignItems={{ xs: "center", md: "stretch" }}
-        flexWrap="wrap"
-      >
-        {/* Etiqueta de la tira de seqüències. En verd es quedava a 2,1:1 sobre
-            el full; en gris fa de rètol, que és el que és */}
-        <Typography
-          color="text.secondary"
-          sx={{ whiteSpace: "nowrap", mr: { xs: 1, md: 0 } }}
-        >
-          <FormattedMessage {...messages.sequences} />
-        </Typography>
-        <TabsSequences />
-      </Stack>
+      {/* Sense pestanyes: les seqüències es trien al menú lateral */}
+      <TabsSequences />
     </>
   );
 };

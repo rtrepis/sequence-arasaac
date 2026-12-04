@@ -130,8 +130,6 @@ const openFixture = async (
     await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
   // El menú es tanca abans de triar el fitxer: tancar-lo després, amb Esc, pot
   // arribar quan ja hi ha un diàleg obert (el d'un fitxer d'estil) i tancar-lo
-  await page.getByRole("button", { name: "Menú principal" }).click();
-  await page.keyboard.press("Escape");
   await page
     .locator('input[type="file"]')
     .first()
@@ -143,9 +141,12 @@ const expectLoaded = async (page: Page) =>
 
 /** Obre el panell «El meu estil» des de la configuració del menú. */
 const openStylePanel = async (page: Page) => {
-  await page.getByRole("button", { name: "Menú principal" }).click();
-  await page.getByRole("button", { name: "Configuració" }).click();
-  await page.getByRole("tab", { name: "El meu estil" }).click();
+  await page
+    .getByRole("navigation", { name: "Menú" })
+    .first()
+    .getByRole("button", { name: "Configuracions" })
+    .click();
+  await page.getByRole("menuitem", { name: "El meu estil" }).click();
 };
 
 /**
@@ -157,8 +158,7 @@ const downloadSaac = async (
   kind: "document" | "style",
 ): Promise<string> => {
   if (kind === "document") {
-    await page.getByRole("button", { name: "Menú principal" }).click();
-    await page.getByRole("button", { name: "Descarrega" }).click();
+    await page.getByRole("button", { name: "Descarrega", exact: true }).click();
   } else {
     await openStylePanel(page);
     await page
@@ -210,9 +210,10 @@ for (const [name, expected] of Object.entries(manifest)) {
       }
       await expectLoaded(page);
 
+      // Les seqüències són al menú lateral
       const tabs = page
-        .getByRole("tablist", { name: "Número de seqüència" })
-        .getByRole("tab");
+        .getByRole("list", { name: "Seqüències del document" })
+        .getByRole("button");
       await expect(tabs).toHaveCount(Object.keys(expected.pestanyes).length);
 
       // L'editor només pinta la pestanya activa
@@ -344,7 +345,11 @@ test.describe("estil del document", () => {
     const original = JSON.parse(await downloadSaac(page, "document")) as V3File;
 
     // El menú «⋯» de la seqüència oberta, a l'edició (pla dels estils, pas 5)
-    await page.getByRole("tab", { name: "1", exact: true }).click();
+    await page
+      .getByRole("list", { name: "Seqüències del document" })
+      .getByRole("button")
+      .nth(0)
+      .click();
     await page.getByRole("button", { name: /^Accions de «/ }).click();
     await page.getByRole("menuitem", { name: /— Canvia…$/ }).click();
     const gallery = page.getByRole("dialog", { name: "Galeria d'estils" });

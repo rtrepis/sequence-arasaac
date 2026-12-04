@@ -242,40 +242,12 @@ describe("SequenceHeader", () => {
     ).toBeInTheDocument();
   });
 
-  it("al mòbil, les fletxes i la llista «2 de 3» canvien de seqüència, i s'hi afegeix una seqüència", async () => {
+  it("ja no passa de seqüència: ni fletxes ni llista (es trien al menú lateral)", () => {
     const store = storeWith20();
-    const { rerender } = renderWithProviders(
-      <SequenceHeader sequenceKey={0} compact />,
-      { store },
-    );
-    expect(
-      screen.getByRole("button", { name: "Previous sequence" }),
-    ).toBeDisabled();
-    await userEvent.click(
-      screen.getByRole("button", { name: "Next sequence" }),
-    );
-    expect(store.getState().document.activeSAAC).toBe(1);
-
-    rerender(<SequenceHeader sequenceKey={1} compact />);
-    await userEvent.click(
-      screen.getByRole("button", { name: "Sequence 2 of 3. All sequences" }),
-    );
-    const list = screen.getByRole("menu");
-    expect(within(list).getAllByRole("menuitem")).toHaveLength(4);
-    await userEvent.click(
-      within(list).getByRole("menuitem", { name: /^3\. Nit/ }),
-    );
-    expect(store.getState().document.activeSAAC).toBe(2);
-
-    await userEvent.click(
-      await screen.findByRole("button", {
-        name: "Sequence 2 of 3. All sequences",
-      }),
-    );
-    await userEvent.click(
-      screen.getByRole("menuitem", { name: "Add sequence" }),
-    );
-    expect(Object.keys(store.getState().document.content)).toHaveLength(4);
-    expect(store.getState().document.activeSAAC).toBe(3);
+    renderWithProviders(<SequenceHeader sequenceKey={1} compact />, {
+      store,
+    });
+    for (const name of [/previous sequence/i, /next sequence/i, / of 3/])
+      expect(screen.queryByRole("button", { name })).not.toBeInTheDocument();
   });
 });

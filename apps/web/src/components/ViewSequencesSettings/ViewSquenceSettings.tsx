@@ -102,6 +102,10 @@ import {
   fullscreenScale,
 } from "@features/free-layout/hooks/usePageView";
 import { SectionTitle, SETTINGS_ROW_GAP } from "@/components/SettingsLayout";
+import {
+  SIDEBAR_WIDTH_VARIABLE,
+  useSidebarWidth,
+} from "@components/AppNavigationDrawer/sidebarLayout";
 
 /** La columna d'ajustos: el botó que l'amaga hi apunta amb `aria-controls`. */
 const SETTINGS_COLUMN_ID = "view-settings-column";
@@ -213,7 +217,9 @@ const ViewSequencesSettingsContent = ({
 }: ViewSequencesSettingsProps): React.ReactElement => {
   const intl = useIntl();
   const dispatch = useAppDispatch();
-  const [screenWidth, screenHeight] = useWindowResize();
+  const [windowWidth, screenHeight] = useWindowResize();
+  // L'amplada que queda per a la vista: la finestra menys el menú lateral fix
+  const screenWidth = windowWidth - useSidebarWidth();
 
   // Obtenir configuració des de Redux
   const initialViewSettings = useAppSelector((state) => state.ui.viewSettings);
@@ -1118,7 +1124,9 @@ const ViewSequencesSettingsContent = ({
               data-testid="view-mobile-stage"
               sx={(muiTheme) => ({
                 position: "fixed",
-                left: 0,
+                // Comença on acaba el menú lateral (la tira d'icones de la
+                // tauleta); al mòbil no n'hi ha
+                left: `var(${SIDEBAR_WIDTH_VARIABLE}, 0px)`,
                 right: 0,
                 // Sota la barra i els bàners de l'app; amb el panell a mig o a
                 // sencer, la barra s'amaga i el full en guanya l'alçada (els
