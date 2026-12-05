@@ -144,7 +144,8 @@ const EditBottomBar = ({
       data-testid="edit-bottom-bar"
       sx={{
         position: "fixed",
-        // Comença on acaba el menú lateral, si n'hi ha (`BarNavigation`)
+        // Comença on acaba el menú lateral (`AppShell`). La línia de dalt
+        // queda a l'alçada de la del peu del menú (`BOTTOM_BAR_HEIGHT`)
         left: `var(${SIDEBAR_WIDTH_VARIABLE}, 0px)`,
         right: 0,
         bottom: `${viewport.bottom}px`,

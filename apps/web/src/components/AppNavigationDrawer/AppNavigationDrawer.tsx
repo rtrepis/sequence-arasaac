@@ -13,7 +13,6 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
-import { MdMenu, MdMenuOpen, MdOutlinePostAdd } from "react-icons/md";
 import {
   AiOutlineCloudDownload,
   AiOutlineCloudUpload,
@@ -47,19 +46,19 @@ import SaveDocumentModal from "@features/backend/documents/components/SaveDocume
 import documentMessages from "@features/backend/documents/components/DocumentModals.lang";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { RootState } from "@app/store";
-import {
-  changeActiveSAACActionCreator,
-  startNewDocumentThunk,
-} from "@features/sequence/store/documentSlice";
-import { addNewSequenceThunk } from "@features/free-layout/store/freeLayoutThunks";
+import { startNewDocumentThunk } from "@features/sequence/store/documentSlice";
 import SequenceNavList from "@features/sequence/components/SequenceNavList/SequenceNavList";
 import sequenceListMessages from "@features/sequence/components/SequenceNavList/SequenceNavList.lang";
-import sequenceHeaderMessages from "@features/sequence/components/SequenceHeader/SequenceHeader.lang";
 import settingsMessages from "@features/user-settings/components/SettingsDialog/SettingsDialog.lang";
-import tabsMessages from "@components/TabsSequences/TabsSequences.lang";
 import { APP_TOUCH_TARGET_MIN } from "@/style/appShape";
 import SidebarItem from "./SidebarItem";
-import { SIDEBAR_WIDTH_FULL, SIDEBAR_WIDTH_MINI } from "./sidebarLayout";
+import SidebarTab from "./SidebarTab";
+import barMessages from "@components/BarNavigation/BarNavigation.lang";
+import {
+  BOTTOM_BAR_HEIGHT,
+  SIDEBAR_WIDTH_FULL,
+  SIDEBAR_WIDTH_MINI,
+} from "./sidebarLayout";
 import {
   getDocumentDurability,
   isWorkAtRisk,
@@ -81,20 +80,22 @@ interface AppNavigationDrawerProps {
   open: boolean;
   onClose: () => void;
   /**
-   * El menú fix al costat del contingut (`BarNavigation`, tauleta i
-   * escriptori): obert (`full`) o la tira d'icones (`mini`). Sense, només hi ha
-   * el menú per sobre, com a les Novetats
+   * El menú fix al costat del contingut (`AppShell`, tauleta i escriptori):
+   * obert (`full`) o la tira d'icones (`mini`). Sense, només hi ha el menú per
+   * sobre, com a les Novetats
    */
   docked?: "full" | "mini";
-  /** El botó de dalt del menú fix: el plega, el desplega o l'obre per sobre */
+  /** La pestanya del menú fix: el plega, el desplega o l'obre per sobre */
   onToggleDocked?: () => void;
+  /** On comença el menú per dalt: sota la franja verda de `AppShell` */
+  topOffset?: number;
 }
 
 /**
- * El menú lateral de l'app, com el d'un xat (`sidebarLayout.ts`): dalt,
- * «Afegeix una seqüència»; després els destins, el document i **les
+ * El menú lateral de la vista nova, com el d'un xat (`sidebarLayout.ts`): dalt,
+ * el logotip i el nom de l'app; després els destins, el document i **les
  * seqüències del document**, com les converses; a baix, la configuració i el
- * compte. Hi ha una sola instància: els diàlegs que obre no es dupliquen encara
+ * compte. S'obre i es tanca amb la pestanya de la vora (`SidebarTab`). Hi ha una sola instància: els diàlegs que obre no es dupliquen encara
  * que el menú es pinti fix i per sobre alhora.
  */
 const AppNavigationDrawer = ({
@@ -102,6 +103,7 @@ const AppNavigationDrawer = ({
   onClose,
   docked,
   onToggleDocked,
+  topOffset = 0,
 }: AppNavigationDrawerProps): React.ReactElement => {
   const intl = useIntl();
   const navigate = useNavigate();
@@ -114,10 +116,6 @@ const AppNavigationDrawer = ({
   const accountButtonId = useId();
   const accountMenuId = useId();
   const [accountAnchor, setAccountAnchor] = useState<HTMLElement | null>(null);
-  const sequenceAmount = useAppSelector(
-    (state) => Object.keys(state.document.content).length,
-  );
-
   // Estat d'autenticació
   const { userEmail, isAdmin } = useAppSelector((state) => state.auth);
   const isLoggedIn = useAppSelector(selectIsLoggedIn);
@@ -271,19 +269,6 @@ const AppNavigationDrawer = ({
     if (!isEditPage) navigate(`/${locale}/create-sequence`);
   };
 
-  // Com «Nou xat»: afegeix una seqüència al document i l'obre a l'edició
-  const handleAddSequence = () => {
-    onClose();
-    // Va a l'última pàgina, segons la seva disposició
-    dispatch(addNewSequenceThunk(sequenceAmount));
-    dispatch(changeActiveSAACActionCreator(sequenceAmount));
-    goToEdit();
-    showSnackbar({
-      message: intl.formatMessage(sequenceHeaderMessages.added),
-      severity: "success",
-    });
-  };
-
   const handleSequenceSelected = () => {
     onClose();
     goToEdit();
@@ -322,7 +307,7 @@ const AppNavigationDrawer = ({
    * El contingut del menú. `collapsed`: la tira d'icones, amb el que es fa més
    * sovint i prou; la resta és al menú sencer, a un clic del botó de dalt.
    */
-  const renderContent = (collapsed: boolean, withToggle: boolean) => (
+  const renderContent = (collapsed: boolean) => (
     <Box
       sx={{
         width: collapsed ? SIDEBAR_WIDTH_MINI : SIDEBAR_WIDTH_FULL,
@@ -334,30 +319,32 @@ const AppNavigationDrawer = ({
       role="navigation"
       aria-label={intl.formatMessage(messages.sidebar)}
     >
-      {/* Dalt: el botó que plega o desplega el menú, i el «Nou xat» */}
-      <List dense={!collapsed}>
-        {withToggle && onToggleDocked && (
-          <SidebarItem
-            // Arrenglerat amb les icones de sota, també amb el menú obert:
-            // és un botó d'icona, sense text
-            collapsed
-            alignStart={!collapsed}
-            icon={
-              collapsed ? <MdMenu aria-hidden /> : <MdMenuOpen aria-hidden />
-            }
-            label={intl.formatMessage(
-              collapsed ? messages.expand : messages.collapse,
-            )}
-            onClick={onToggleDocked}
-          />
+      {/* Dalt: el logotip i el nom de l'app; a la tira d'icones, el logotip
+          sol. El nom de la pàgina (h1) el porta `AppShell` */}
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: collapsed ? "center" : "flex-start",
+          gap: 1.5,
+          px: collapsed ? 0 : 2,
+          minHeight: APP_TOUCH_TARGET_MIN + 16,
+          flexShrink: 0,
+        }}
+      >
+        <img src="/favicon.png" alt="" height={25} width={34.16} />
+        {!collapsed && (
+          <Typography
+            component="span"
+            variant="h5"
+            fontWeight={800}
+            noWrap
+            aria-hidden
+          >
+            {intl.formatMessage(barMessages.title)}
+          </Typography>
         )}
-        <SidebarItem
-          collapsed={collapsed}
-          icon={<MdOutlinePostAdd aria-hidden />}
-          label={intl.formatMessage(tabsMessages.addSequence)}
-          onClick={handleAddSequence}
-        />
-      </List>
+      </Box>
 
       <Divider />
 
@@ -448,11 +435,24 @@ const AppNavigationDrawer = ({
       {/* A la tira d'icones, l'espai empeny la configuració a baix */}
       {collapsed && <Box sx={{ flexGrow: 1 }} />}
 
-      <Divider />
-
       {/* A baix: la configuració i el compte, en un sol botó que obre el
-          menú. Amb sessió, hi surt la rodona de l'usuari */}
-      <List dense={!collapsed}>
+          menú. Amb sessió, hi surt la rodona de l'usuari. La línia de dalt, a
+          la mateixa alçada que la de la barra de baix de l'edició */}
+      <List
+        dense={!collapsed}
+        sx={{
+          // Sense comptar-hi la línia, com a la barra de baix
+          height: BOTTOM_BAR_HEIGHT,
+          flexShrink: 0,
+          boxSizing: "content-box",
+          borderTop: 1,
+          borderColor: "divider",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          py: 0,
+        }}
+      >
         {collapsed ? (
           <Tooltip title={accountLabel} placement="right">
             <ListItemButton
@@ -519,24 +519,50 @@ const AppNavigationDrawer = ({
               width:
                 docked === "mini" ? SIDEBAR_WIDTH_MINI : SIDEBAR_WIDTH_FULL,
               boxSizing: "border-box",
-              overflowX: "hidden",
+              top: topOffset,
+              height: `calc(100% - ${topOffset}px)`,
+              // La pestanya surt per fora de la vora
+              overflow: "visible",
             },
           }}
         >
-          {renderContent(docked === "mini", true)}
+          {renderContent(docked === "mini")}
+          {onToggleDocked && (
+            <SidebarTab
+              placement="attached"
+              direction={docked === "full" ? "collapse" : "expand"}
+              label={intl.formatMessage(
+                docked === "full" ? messages.collapse : messages.expand,
+              )}
+              onClick={onToggleDocked}
+            />
+          )}
         </Drawer>
       )}
 
       {/* El menú sencer per sobre del contingut (mòbil, o la tauleta quan es
-          desplega). Sense el botó de plegar: es tanca com qualsevol calaix */}
+          desplega). La pestanya el torna a tancar */}
       <Drawer
         anchor="left"
         variant="temporary"
         open={open}
         onClose={onClose}
         ModalProps={{ keepMounted: true }}
+        sx={{
+          "& .MuiDrawer-paper": {
+            top: topOffset,
+            height: `calc(100% - ${topOffset}px)`,
+            overflow: "visible",
+          },
+        }}
       >
-        {renderContent(false, false)}
+        {renderContent(false)}
+        <SidebarTab
+          placement="attached"
+          direction="collapse"
+          label={intl.formatMessage(messages.collapse)}
+          onClick={onClose}
+        />
       </Drawer>
 
       {/* El menú de la configuració i el compte, que s'obre cap amunt */}

@@ -10,7 +10,7 @@ import {
   within,
 } from "@/test/renderWithProviders";
 import { resetEditLayoutForTests } from "@features/sequence/hooks/useEditLayout";
-import BarNavigation from "@components/BarNavigation/BarNavigation";
+import LayoutShell from "@components/AppShell/LayoutShell";
 import EditSequencesPage from "./EditSequencesPage";
 
 // Les paraules clau d'ARASAAC no fan res aquí, i sense xarxa la crida falla
@@ -58,9 +58,9 @@ describe("EditSequencesPage a l'escriptori", () => {
 
 describe("la barra de l'app segons l'edició", () => {
   const page = (
-    <BarNavigation>
+    <LayoutShell>
       <EditSequencesPage />
-    </BarNavigation>
+    </LayoutShell>
   );
 
   it("amb l'edició d'abans, el logotip obre el calaix i no hi ha menú lateral", () => {
@@ -79,10 +79,12 @@ describe("la barra de l'app segons l'edició", () => {
       screen.getByRole("button", { name: "Try the new editor" }),
     );
     // A jsdom cap mida no coincideix: és la tauleta, amb la tira d'icones, i
-    // el botó de dalt obre el menú sencer, amb les seqüències
-    const rail = screen.getAllByRole("navigation", { name: "Menu" })[0];
+    // la pestanya obre el menú sencer, amb les seqüències
+    expect(
+      screen.queryByRole("button", { name: "Main menu" }),
+    ).not.toBeInTheDocument();
     await userEvent.click(
-      within(rail).getByRole("button", { name: "Expand menu" }),
+      screen.getAllByRole("button", { name: "Expand menu" })[0],
     );
     expect(
       await screen.findByRole("list", { name: "Document sequences" }),

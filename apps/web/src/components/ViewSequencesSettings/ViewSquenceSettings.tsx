@@ -104,6 +104,8 @@ import {
 import { SectionTitle, SETTINGS_ROW_GAP } from "@/components/SettingsLayout";
 import {
   SIDEBAR_WIDTH_VARIABLE,
+  TOP_FIXED_VARIABLE,
+  TOP_HEIGHT_VARIABLE,
   useSidebarWidth,
 } from "@components/AppNavigationDrawer/sidebarLayout";
 
@@ -1130,8 +1132,11 @@ const ViewSequencesSettingsContent = ({
                 right: 0,
                 // Sota la barra i els bàners de l'app; amb el panell a mig o a
                 // sencer, la barra s'amaga i el full en guanya l'alçada (els
-                // bàners hi queden sota fins que el panell baixa)
-                top: panelRaised ? 0 : Math.max(APP_BAR_HEIGHT, bannersBottom),
+                // bàners hi queden sota fins que el panell baixa). La vista
+                // nova no té barra, només la franja verda, que no s'amaga
+                top: panelRaised
+                  ? `var(${TOP_FIXED_VARIABLE}, 0px)`
+                  : `max(var(${TOP_HEIGHT_VARIABLE}, ${APP_BAR_HEIGHT}px), ${bannersBottom}px)`,
                 bottom: MOBILE_STAGE_BOTTOM,
                 display: "flex",
                 flexDirection: "column",

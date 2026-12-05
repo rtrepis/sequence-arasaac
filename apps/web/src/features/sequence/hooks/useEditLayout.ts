@@ -7,8 +7,9 @@
 // la vista d'abans es retirarà (B42) i la preferència amb ella.
 //
 // La tria és **una de sola per a tota l'app**: no la llegeix només l'edició,
-// sinó també la barra (`BarNavigation`), que amb la nova pinta el menú lateral
-// i amb la d'abans, el calaix del logotip. Per això viu en un magatzem del
+// sinó també l'estructura de la pàgina (`LanguageLayout`): amb la nova,
+// `AppShell` i el menú lateral; amb la d'abans, `BarNavigation` i el calaix del
+// logotip. Per això viu en un magatzem del
 // mòdul i no en l'estat de cada component: si no, triar-la a l'edició no
 // canviaria el menú fins a recarregar.
 import { useSyncExternalStore } from "react";

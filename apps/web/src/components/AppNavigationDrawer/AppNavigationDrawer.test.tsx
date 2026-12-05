@@ -1,6 +1,7 @@
-// El menú lateral, com el d'un xat: «Afegeix una seqüència» dalt, les
+// El menú lateral de la vista nova, com el d'un xat: el logotip dalt, les
 // seqüències del document al mig, i la configuració i el compte a baix, en un
-// sol botó. Plegat, només les icones, amb el nom al nom accessible.
+// sol botó. Plegat, només les icones, amb el nom al nom accessible. S'obre i es
+// tanca amb la pestanya de la vora.
 import { describe, expect, it } from "vitest";
 import { createAppStore } from "@app/store";
 import {
@@ -14,25 +15,19 @@ import AppNavigationDrawer from "./AppNavigationDrawer";
 const noop = () => undefined;
 
 describe("AppNavigationDrawer fix", () => {
-  it("«Add sequence» afegeix una seqüència al document, l'obre i surt a la llista", async () => {
+  it("hi ha les seqüències del document, i afegir-ne és a la barra de baix", () => {
     const store = createAppStore();
     renderWithProviders(
       <AppNavigationDrawer open={false} onClose={noop} docked="full" />,
       { store },
     );
-    const before = Object.keys(store.getState().document.content).length;
+    const amount = Object.keys(store.getState().document.content).length;
     const nav = screen.getAllByRole("navigation", { name: "Menu" })[0];
-
-    await userEvent.click(
-      within(nav).getByRole("button", { name: "Add sequence" }),
-    );
-
-    expect(Object.keys(store.getState().document.content)).toHaveLength(
-      before + 1,
-    );
-    expect(store.getState().document.activeSAAC).toBe(before);
     const list = within(nav).getByRole("list", { name: "Document sequences" });
-    expect(within(list).getAllByRole("button")).toHaveLength(before + 1);
+    expect(within(list).getAllByRole("button")).toHaveLength(amount);
+    expect(
+      within(nav).queryByRole("button", { name: "Add sequence" }),
+    ).not.toBeInTheDocument();
   });
 
   it("plegat, cada icona té el seu nom, i la llista de seqüències no hi és", () => {
@@ -45,8 +40,12 @@ describe("AppNavigationDrawer fix", () => {
       />,
     );
     const nav = screen.getAllByRole("navigation", { name: "Menu" })[0];
-    for (const name of ["Expand menu", "Add sequence", "Edit", "View"])
+    for (const name of ["Edit", "View"])
       expect(within(nav).getByRole("button", { name })).toBeInTheDocument();
+    // La pestanya, a la vora del menú
+    expect(
+      screen.getByRole("button", { name: "Expand menu" }),
+    ).toBeInTheDocument();
     expect(
       within(nav).queryByRole("list", { name: "Document sequences" }),
     ).not.toBeInTheDocument();

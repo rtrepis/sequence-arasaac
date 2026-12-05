@@ -1,6 +1,6 @@
 import { defineMessages } from "react-intl";
 
-// Traduccions del menú lateral (BarNavigation, LogoMenu i NewsNavBar)
+// Traduccions del menú lateral (AppShell, LogoMenu i NewsNavBar)
 const messages = defineMessages({
   sidebar: {
     id: "components.appNavigationDrawer.sidebar",
