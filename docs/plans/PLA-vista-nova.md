@@ -21,7 +21,7 @@ exactament la d'abans. La vella se'n va amb B42.
 | V7 | A la vista, les accions principals van en una **barra de baix al mig**, com la de l'edició: Imprimir i el PDF amb text; girar el full i ajustar-lo, amb icona (2026-12-05) |
 | V8 | En passar d'Edició a Vista, el menú de l'esquerra **es plega a la tira d'icones** (a l'escriptori) i la columna d'ajustos de la dreta s'obre (2026-12-05) |
 | V9 | En tornar a Edició, el menú de l'esquerra **torna obert** (2026-12-05) |
-| V10 | Detalls abans de tancar (2026-12-05): el botó d'estil i el botó d'estat, de la mida dels controls de la casa; «⋯» de la seqüència amb **Duplica** i **Elimina** sempre; la seqüència, centrada a l'edició; la fila «Estil» del bloc, amb el nom retallat i la paleta al costat; l'entrada on s'és del menú, amb la vora dels toggles; la **pantalla sencera**, a la barra de baix de la vista; i el botó d'estat de la vista nova, **sense Descarrega ni Document nou** (ja són al menú) |
+| V10 | Detalls abans de tancar (2026-12-05): el botó d'estil i el botó d'estat, de la mida dels controls de la casa; «⋯» de la seqüència amb **Duplica** i **Elimina** sempre; la seqüència, centrada a l'edició (d'amplada i d'alçada, a l'espai que queda sota la capçalera); la fila «Estil» del bloc, amb el nom retallat i la paleta al costat; l'entrada on s'és del menú, amb la vora dels toggles; la **pantalla sencera**, a la barra de baix de la vista; i el botó d'estat de la vista nova, **sense Descarrega ni Document nou** (ja són al menú) |
 
 ## Fases
 

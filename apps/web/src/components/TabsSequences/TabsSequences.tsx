@@ -16,6 +16,9 @@ import StyledIconButton from "@/style/StyledIconButton";
 import { useIntl } from "react-intl";
 import messages from "./TabsSequences.lang";
 import SequenceHeader from "@features/sequence/components/SequenceHeader/SequenceHeader";
+import { FLOATING_INSET_VARIABLE } from "@components/FloatingLayer";
+import { FLOATING_BOTTOM_INSET } from "@/style/appShape";
+import useSpaceBelow from "./useSpaceBelow";
 
 interface TabsSequencesProps {
   /**
@@ -35,6 +38,8 @@ const TabsSequences = ({
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
   const value = useAppSelector((state) => state.document.activeSAAC);
+  // A la pantalla nova, l'espai fins al peu de la finestra
+  const [spaceRef, spaceBelow] = useSpaceBelow();
   // Nombre de tabs derivat de les claus de content (estat persistat en Redux)
   const amount = useAppSelector(
     (state) => Object.keys(state.document.content).length,
@@ -87,10 +92,33 @@ const TabsSequences = ({
   // s'afegeixen al menú lateral (`AppNavigationDrawer`), com les converses
   if (newLayout)
     return (
-      <Box sx={{ width: "100%", minHeight: "50vh" }}>
+      <Box
+        ref={spaceRef}
+        sx={{
+          width: "100%",
+          display: "flex",
+          flexDirection: "column",
+          // Fins on comença l'espai que el contingut deixa a baix per a la
+          // barra de baix i el que hi sura (el mateix de `AppShell`): sense
+          // passar-se'n, perquè la pàgina no es desplaci per res
+          minHeight:
+            spaceBelow > 0
+              ? `calc(${spaceBelow}px - max(${FLOATING_BOTTOM_INSET}px, var(${FLOATING_INSET_VARIABLE}, 0px)))`
+              : "50vh",
+        }}
+      >
         <SequenceHeader sequenceKey={value} compact />
-        {/* La seqüència, al mig de l'espai */}
-        <TabPanelSequence index={value} centered />
+        {/* La seqüència, al mig de l'espai que queda: d'amplada i d'alçada */}
+        <Box
+          sx={{
+            flex: 1,
+            display: "flex",
+            alignItems: "center",
+            minHeight: 0,
+          }}
+        >
+          <TabPanelSequence index={value} centered />
+        </Box>
       </Box>
     );
 
