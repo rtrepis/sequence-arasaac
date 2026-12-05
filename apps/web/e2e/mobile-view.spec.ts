@@ -300,7 +300,7 @@ const runSuite = (): void => {
     await expect(levelHeader).toBeInViewport();
   });
 
-  test("les sortides, a dalt, s'amaguen amb la barra quan el panell puja", async ({
+  test("les sortides, a dalt, s'amaguen quan el panell puja", async ({
     page,
   }) => {
     await openInView(page, FREE_PORTRAIT);
@@ -324,19 +324,18 @@ const runSuite = (): void => {
       page.getByTestId("app-bottom-sheet-header").getByText("Pàgina 1 de 2"),
     ).toBeVisible();
 
-    const bar = page.locator("header.MuiAppBar-root");
-    await expect(bar).toBeInViewport();
+    // La vista nova no té barra de dalt, només la franja verda, que no
+    // s'amaga (`docs/plans/PLA-vista-nova.md`)
+    await expect(page.locator("header.MuiAppBar-root")).toHaveCount(0);
     await page
       .getByRole("button", { name: "Mostra els ajustos" })
       .press("Enter");
     await expectSnap(page, "half");
-    await expect(bar).not.toBeInViewport();
     await expect(print).toBeHidden();
     await page
       .getByRole("button", { name: "Amaga els ajustos" })
       .press("Enter");
     await expectSnap(page, "collapsed");
-    await expect(bar).toBeInViewport();
     await expect(print).toBeVisible();
   });
 
