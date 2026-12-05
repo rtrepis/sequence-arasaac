@@ -34,7 +34,7 @@ Font única de veritat: `apps/web/src/components/AppTabs/`. Cobreix els tabs d'e
   i un infinitiu sol es llegeix com una acció pendent. **La regla s'aplica per idioma, no traduint
   mecànicament**: en anglès i en italià el terme estàndard del menú ja és «Edit» i «Modifica», i
   forçar-hi un nom seria pitjor.
-- **Marca curta en mòbil**: el `h1` de `BarNavigation` mostra `APP_SHORT_NAME` (**«SqAAC»**) per sota de `sm` i «SequenciAAC» a partir de `sm`, amb l'`aria-label` del `h1` sempre amb el nom sencer. **No fer servir «SAAC» sol com a nom curt**: és el terme genèric del sector (Sistemes Augmentatius i Alternatius de Comunicació) i es llegiria com a categoria, no com a marca; «SqAAC» conserva l'arrel del nom propi.
+- **Marca curta en mòbil**: el `h1` de `BarNavigation` mostra `APP_SHORT_NAME` (**«SqAAC»**) per sota de `sm` i «SequenciAAC» a partir de `sm`, amb l'`aria-label` del `h1` sempre amb el nom sencer. **No fer servir «SAAC» sol com a nom curt**: és el terme genèric del sector (Sistemes Augmentatius i Alternatius de Comunicació) i es llegiria com a categoria, no com a marca; «SqAAC» conserva l'arrel del nom propi. (És de la vista vella: al mòbil, la vista és sempre la nova, que no té barra.)
 
 ### Estat de migració
 
@@ -50,39 +50,50 @@ Font única de veritat: `apps/web/src/components/AppTabs/`. Cobreix els tabs d'e
 
 ## Menú lateral
 
-Font única de veritat: `components/AppNavigationDrawer/` (el menú, `SidebarItem` i
-`sidebarLayout.ts`). El pinta **una sola vegada** `BarNavigation`; les Novetats en pinten un de
-propi, només per sobre.
+Font única de veritat: `components/AppNavigationDrawer/` (el menú, `SidebarItem`, `SidebarTab` i
+`sidebarLayout.ts`). El pinta **una sola vegada** `AppShell`, l'estructura de la vista nova; les
+Novetats en pinten un de propi, només per sobre. Pla: `docs/plans/PLA-vista-nova.md`.
 
-- **Només amb l'edició nova** (`useEditLayout().isNew`: sempre al mòbil, i a l'escriptori si
-  l'usuari la tria). Amb l'**edició d'abans** tot queda com era: el logotip obre el calaix d'abans
-  (`AppNavigationDrawerClassic`, que `LogoMenu` pinta quan no rep `onOpen`) i les seqüències són
-  pestanyes. La tria és una de sola per a tota l'app (un magatzem a `useEditLayout`), i canviar-la
-  a l'edició canvia el menú a l'instant. El calaix d'abans se'n va amb l'edició d'abans (B42).
-
+- **Dues vistes, dues estructures** (`LayoutShell`, segons `useEditLayout().isNew`: la nova sempre
+  al mòbil, i a l'escriptori si l'usuari la tria). La **vella** és `BarNavigation`, sencera i sense
+  condicions: la barra verda amb el logotip, que obre el calaix d'abans
+  (`AppNavigationDrawerClassic`), Edició i Vista, i la configuració; i les seqüències en pestanyes.
+  La **nova** és `AppShell`: només la franja verda a dalt (`TOP_STRIP_HEIGHT`, la de la pàgina
+  d'inici), el menú lateral i el contingut. La tria és una de sola per a tota l'app i canvia
+  l'estructura a l'instant. La vella se'n va amb B42.
 - **Com el d'un xat, segons l'amplada** (`useSidebarDevice`): a l'**escriptori** (des de `lg`),
-  obert i fix al costat del contingut, i es pot plegar a la tira d'icones amb el botó de dalt; a la
-  **tauleta** (de `sm` a `lg`), la tira d'icones, i el botó de dalt obre el menú sencer per sobre;
-  al **mòbil** (per sota de `sm`), tancat, i l'obre el logotip de la barra. El logotip només hi és
-  al mòbil: a la resta, el menú ja és a la vista.
-- **Ordre**: dalt, «Afegeix una seqüència» (el «Nou xat»); després els destins (Inici · Novetats ·
-  Edició · Vista), el document (Document nou · Descarrega · Carrega) i **les seqüències del
-  document** (`SequenceNavList`), com les converses, que és l'única part que es desplaça; a baix,
-  un sol botó amb la configuració i el compte, que obre un menú cap amunt (un apartat de la
-  configuració per entrada, i entrar, desar al núvol, administració o tancar la sessió). Amb
-  sessió, el botó porta la rodona de l'usuari i el correu.
-- **Les seqüències només es trien aquí.** Ni pestanyes, ni fletxes, ni lliscament, ni la llista
-  «2 de 5». Triar-ne una l'obre a l'edició (hi porta si s'és a la vista) i tanca el menú si era per
-  sobre. L'oberta es marca només a l'edició (`aria-current`).
-- **La tira d'icones** porta el que es fa més sovint: desplegar, afegir una seqüència, Edició, Vista
-  i, a baix, la configuració. Cada icona té el nom al tooltip (a la dreta) i a l'`aria-label`.
-- **El contingut comença on acaba el menú.** `BarNavigation` declara l'amplada a la variable CSS
-  `--app-sidebar-width` (`SIDEBAR_WIDTH_VARIABLE`); les capes fixes que van de punta a punta (la
-  barra de l'app, la barra de baix de l'edició, el panell de baix i l'escenari de la vista al mòbil)
-  hi comencen. Els càlculs que surten de l'amplada de la finestra, com l'escala del full a la vista,
-  li resten l'amplada del menú amb `useSidebarWidth()`.
-- **No s'imprimeix**: el menú fix porta `@media print { display: none }`, i la impressió només pinta
-  el full (`usePrintSheet`).
+  obert i fix al costat del contingut, i es pot plegar a la tira d'icones; a la **tauleta** (de
+  `sm` a `lg`), la tira d'icones, i la pestanya obre el menú sencer per sobre; al **mòbil** (per
+  sota de `sm`), tancat. S'obre i es tanca **sempre amb la pestanya** (`SidebarTab`), que surt de la
+  vora del menú; al mòbil, amb el menú tancat, és enganxada a la vora esquerra de la pantalla.
+- **Ordre**: dalt, el logotip i «SequenciAAC» (plegat, només el logotip; el nom de la pàgina, l'h1,
+  el porta `AppShell` per als lectors de pantalla); després els destins (Inici · Novetats · Edició ·
+  Vista), el document (Document nou · Descarrega · Carrega) i **les seqüències del document**
+  (`SequenceNavList`), com les converses, que és l'única part que es desplaça; a baix, un sol botó
+  amb la configuració i el compte, que obre un menú cap amunt. Amb sessió, el botó porta la rodona
+  de l'usuari i el correu. **No hi ha «Afegeix una seqüència»**: és al «+» de la barra de baix.
+- **Cada seqüència té el seu «⋯»** (`SequenceActionsMenu`): canvia l'estil, canvia el nom,
+  restableix els pictogrames i treu-la. La capçalera de l'edició nova ja no en té: només el nom i,
+  a la dreta, el botó d'estil. (L'edició d'abans, sense menú lateral, conserva el «⋯» a la
+  capçalera.)
+- **Les seqüències només es trien aquí.** Ni pestanyes, ni fletxes, ni lliscament. Triar-ne una
+  l'obre a l'edició (hi porta si s'és a la vista) i tanca el menú si era per sobre. L'oberta es
+  marca només a l'edició (`aria-current`). A partir de 16, el títol diu quantes n'hi ha del màxim de
+  20 (`MAX_SEQUENCES`, B45).
+- **La tira d'icones** porta el que es fa més sovint: Edició, Vista i, a baix, la configuració.
+  Cada icona té el nom al tooltip (a la dreta) i a l'`aria-label`.
+- **El peu del menú i la barra de baix de l'edició fan la mateixa alçada** (`BOTTOM_BAR_HEIGHT`),
+  perquè les dues línies de sobre quadrin.
+- **Les entrades tenen la forma dels desplegables** (`menuListSx`, també al calaix d'abans):
+  arrodonides i separades de la vora, com els `MenuItem` del tema.
+- **El contingut comença on acaben el menú i la franja.** `AppShell` declara l'amplada del menú a
+  `--app-sidebar-width` (`SIDEBAR_WIDTH_VARIABLE`) i el que ocupa la part de dalt a
+  `--app-top-height` i `--app-top-fixed`; les capes fixes de punta a punta (la barra de baix de
+  l'edició, el panell de baix i l'escenari de la vista al mòbil) hi comencen. Sense declarar, valen
+  el de la vista vella. Els càlculs que surten de l'amplada de la finestra, com l'escala del full a
+  la vista, li resten l'amplada del menú amb `useSidebarWidth()`.
+- **No s'imprimeix**: el menú fix, la franja i la pestanya porten `@media print { display: none }`,
+  i la impressió només pinta el full (`usePrintSheet`).
 
 ## Senyal de sessió (la rodona de l'usuari)
 
