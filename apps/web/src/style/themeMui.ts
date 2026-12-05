@@ -2,7 +2,12 @@ import { createTheme, Theme } from "@mui/material";
 import "../style/fonts.css";
 import { fontList } from "../data/fontlist";
 import { appBackgrounds, appDividers, appPalette } from "./palette";
-import { APP_CORNER_RADIUS, APP_FIELD_RADIUS } from "./appShape";
+import {
+  APP_CORNER_RADIUS,
+  APP_FIELD_RADIUS,
+  APP_MENU_ITEM_INSET,
+  APP_MENU_ITEM_RADIUS,
+} from "./appShape";
 
 export const buildTheme = (mode: "light" | "dark"): Theme =>
   createTheme({
@@ -59,6 +64,25 @@ export const buildTheme = (mode: "light" | "dark"): Theme =>
       MuiAlert: {
         styleOverrides: {
           root: { borderRadius: `${APP_FIELD_RADIUS}px` },
+        },
+      },
+      // Els desplegables amb la forma del botó de la casa (V4 de
+      // `docs/plans/PLA-vista-nova.md`): la cantonada dels botons, i cada
+      // entrada arrodonida i separada de la vora, sense majúscules i en negreta
+      // (la negreta ja la porta `body1`). Els menús laterals fan el mateix
+      // amb `menuListSx`
+      MuiMenu: {
+        styleOverrides: {
+          paper: { borderRadius: `${APP_CORNER_RADIUS}px` },
+          list: { padding: `${APP_MENU_ITEM_INSET}px` },
+        },
+      },
+      MuiMenuItem: {
+        styleOverrides: {
+          root: {
+            borderRadius: `${APP_MENU_ITEM_RADIUS}px`,
+            textTransform: "none",
+          },
         },
       },
       MuiAppBar: {

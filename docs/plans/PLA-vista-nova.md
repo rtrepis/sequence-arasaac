@@ -51,5 +51,5 @@ exactament la d'abans. La vella se'n va amb B42.
 | 2 | ✅ Fet (2026-12-05): franja verda, logotip al menú, `SidebarTab`, `BOTTOM_BAR_HEIGHT` |
 | 3 | ✅ Fet (2026-12-05): `SequenceActionsMenu`, `RenameSequenceDialog`, `useSequenceStyleInfo`; botó d'estil flotant a la capçalera |
 | 4 | ✅ Fet (2026-12-05): `MAX_SEQUENCES` = 20, `useAddSequence`, compte des de 16. B45 resolta |
-| 5 | Pendent |
+| 5 | ✅ Fet (2026-12-05): `MuiMenu`, `MuiMenuItem` i `menuListSx` (els dos menús laterals); `APP_MENU_ITEM_RADIUS` |
 | 6 | Pendent |

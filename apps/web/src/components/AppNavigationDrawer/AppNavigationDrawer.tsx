@@ -51,6 +51,7 @@ import SequenceNavList from "@features/sequence/components/SequenceNavList/Seque
 import sequenceListMessages from "@features/sequence/components/SequenceNavList/SequenceNavList.lang";
 import settingsMessages from "@features/user-settings/components/SettingsDialog/SettingsDialog.lang";
 import { APP_TOUCH_TARGET_MIN } from "@/style/appShape";
+import { menuListSx } from "@/style/menuList";
 import {
   MAX_SEQUENCES,
   SEQUENCES_COUNT_FROM,
@@ -530,6 +531,7 @@ const AppNavigationDrawer = ({
           sx={{
             "@media print": { display: "none" },
             "& .MuiDrawer-paper": {
+              ...menuListSx,
               width:
                 docked === "mini" ? SIDEBAR_WIDTH_MINI : SIDEBAR_WIDTH_FULL,
               boxSizing: "border-box",
@@ -564,6 +566,7 @@ const AppNavigationDrawer = ({
         ModalProps={{ keepMounted: true }}
         sx={{
           "& .MuiDrawer-paper": {
+            ...menuListSx,
             top: topOffset,
             height: `calc(100% - ${topOffset}px)`,
             overflow: "visible",

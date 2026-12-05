@@ -26,6 +26,7 @@ import {
 } from "react-icons/ai";
 import { useIntl } from "react-intl";
 import messages from "./AppNavigationDrawer.lang";
+import { menuListSx } from "@/style/menuList";
 import navigationMessages from "@shared/messages/navigation.lang";
 import authMessages from "@features/backend/auth/components/AuthModal.lang";
 import {
@@ -252,6 +253,8 @@ const AppNavigationDrawerClassic = ({
         open={open}
         onClose={onClose}
         ModalProps={{ keepMounted: true }}
+        // Les entrades, amb la forma de les dels desplegables (V4)
+        sx={{ "& .MuiDrawer-paper": menuListSx }}
       >
         <Box
           sx={{

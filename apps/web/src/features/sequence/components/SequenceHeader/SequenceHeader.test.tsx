@@ -194,6 +194,24 @@ describe("SequenceHeader", () => {
     expect(within(gallery).queryByText("Del fitxer")).not.toBeInTheDocument();
   });
 
+  it("a l'edició d'abans, el «⋯» treu l'oberta, amb confirmació si té pictogrames", async () => {
+    const store = storeWith20();
+    renderWithProviders(<SequenceHeader sequenceKey={1} />, { store });
+    await userEvent.click(
+      screen.getByRole("button", { name: "Actions for “Sequence 2”" }),
+    );
+    await userEvent.click(
+      screen.getByRole("menuitem", { name: "Remove this sequence" }),
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "Remove sequence" }),
+    );
+    expect(store.getState().document.sequenceNames).toEqual({
+      0: "Matí",
+      1: "Nit",
+    });
+  });
+
   it("canvia el nom", async () => {
     const store = storeWith20();
     renderWithProviders(<SequenceHeader sequenceKey={1} />, { store });
@@ -210,7 +228,7 @@ describe("SequenceHeader", () => {
     ).toBeInTheDocument();
   });
 
-  it("no té «⋯»: les accions de la seqüència són al menú lateral", () => {
+  it("a l'edició nova no té «⋯»: les accions són al menú lateral", () => {
     const store = storeWith20();
     renderWithProviders(<SequenceHeader sequenceKey={1} compact />, {
       store,

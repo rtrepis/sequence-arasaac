@@ -9,12 +9,14 @@
 //   que la targeta, i el nom accessible diu «Personalitzat» i l'estil de base
 //   (fonament 03, §6).
 //
-// La resta d'accions de la seqüència (reanomenar, restablir, treure) són al
-// «⋯» de cada seqüència del menú lateral (`SequenceActionsMenu`).
+// A la vista nova, la resta d'accions de la seqüència (reanomenar, restablir,
+// treure) són al «⋯» de cada seqüència del menú lateral. A la vella, que no en
+// té, la capçalera és la d'abans: la paleta al costat del nom i el mateix «⋯»
+// (`SequenceActionsMenu`) a la dreta.
 //
 // Ni la marca ni el nom no surten mai a la vista, la impressió ni el PDF: la
 // capçalera és només de l'edició.
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import {
   Box,
   ButtonBase,
@@ -23,7 +25,7 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
-import { MdEdit, MdOutlinePalette, MdTune } from "react-icons/md";
+import { MdEdit, MdMoreHoriz, MdOutlinePalette, MdTune } from "react-icons/md";
 import { useIntl } from "react-intl";
 import { APP_TOUCH_TARGET_MIN } from "@/style/appShape";
 import { floatingControlSx } from "@/style/floatingControl";
@@ -31,6 +33,7 @@ import { customizedMark } from "@features/sequence/components/PictEdit/PictEditM
 import StyleGallery from "@features/sequence/components/StyleGallery/StyleGallery";
 import RenameSequenceDialog from "@features/sequence/components/SequenceActions/RenameSequenceDialog";
 import useSequenceStyleInfo from "@features/sequence/components/SequenceActions/useSequenceStyleInfo";
+import SequenceActionsMenu from "@features/sequence/components/SequenceActions/SequenceActionsMenu";
 import messages from "./SequenceHeader.lang";
 
 /**
@@ -42,7 +45,10 @@ const STYLE_BUTTON_WIDTH = 64;
 interface SequenceHeaderProps {
   /** La clau de la seqüència oberta */
   sequenceKey: number;
-  /** La capçalera de l'edició nova (pas 8), arran de la graella */
+  /**
+   * La capçalera de l'edició nova (pas 8), arran de la graella i amb el botó
+   * d'estil a la dreta. Sense, la de l'edició d'abans, amb el «⋯»
+   */
   compact?: boolean;
 }
 
@@ -54,8 +60,65 @@ const SequenceHeader = ({
   const { name, customized, styleLabel } = useSequenceStyleInfo(sequenceKey);
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [renaming, setRenaming] = useState(false);
+  // El «⋯» de l'edició d'abans
+  const menuId = useId();
+  const menuButtonId = useId();
+  const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
 
   const renameLabel = intl.formatMessage(messages.rename);
+  const actionsLabel = intl.formatMessage(messages.sequenceActions, { name });
+  const touchTarget = {
+    minWidth: APP_TOUCH_TARGET_MIN,
+    minHeight: APP_TOUCH_TARGET_MIN,
+  };
+
+  const customizedBadge = customized && (
+    // La mateixa marca que la targeta: un sol símbol per a la mateixa cosa
+    <Box
+      aria-hidden
+      data-testid="sequence-customized-mark"
+      sx={{
+        ...customizedMark,
+        position: "absolute",
+        right: compact ? 2 : 4,
+        bottom: compact ? 2 : 4,
+        width: 15,
+        height: 15,
+        fontSize: 9,
+      }}
+    >
+      <MdTune />
+    </Box>
+  );
+
+  const styleButton = (
+    <Tooltip title={styleLabel} enterTouchDelay={0}>
+      <IconButton
+        aria-label={styleLabel}
+        aria-haspopup="dialog"
+        data-testid="sequence-style"
+        onClick={() => setGalleryOpen(true)}
+        sx={
+          compact
+            ? [
+                // El control flotant de la casa, tan gran com un botó (V3)
+                floatingControlSx(),
+                {
+                  position: "relative",
+                  flexShrink: 0,
+                  width: STYLE_BUTTON_WIDTH,
+                  height: APP_TOUCH_TARGET_MIN,
+                  fontSize: 26,
+                },
+              ]
+            : { ...touchTarget, position: "relative", flexShrink: 0 }
+        }
+      >
+        <MdOutlinePalette aria-hidden />
+        {customizedBadge}
+      </IconButton>
+    </Tooltip>
+  );
 
   return (
     <Box
@@ -63,9 +126,9 @@ const SequenceHeader = ({
       data-testid="sequence-header"
       sx={{ px: compact ? 0 : 1, py: 0.5, "@media print": { display: "none" } }}
     >
-      <Stack direction="row" alignItems="center" gap={1}>
+      <Stack direction="row" alignItems="center" gap={compact ? 1 : 0.25}>
         {/* El nom, que es canvia tocant-lo */}
-        <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+        <Box sx={{ flexGrow: compact ? 1 : 0, minWidth: 0 }}>
           <Tooltip title={renameLabel}>
             <ButtonBase
               onClick={() => setRenaming(true)}
@@ -92,48 +155,26 @@ const SequenceHeader = ({
           </Tooltip>
         </Box>
 
-        {/* L'estil, a la dreta, amb l'aspecte del control flotant (V3). El
-            nom de l'estil, al tooltip i al nom accessible: a les targetes ja
-            es veu aplicat */}
-        <Tooltip title={styleLabel} enterTouchDelay={0}>
-          <IconButton
-            aria-label={styleLabel}
-            aria-haspopup="dialog"
-            data-testid="sequence-style"
-            onClick={() => setGalleryOpen(true)}
-            sx={[
-              floatingControlSx(),
-              {
-                position: "relative",
-                flexShrink: 0,
-                width: STYLE_BUTTON_WIDTH,
-                height: APP_TOUCH_TARGET_MIN,
-                fontSize: 26,
-              },
-            ]}
-          >
-            <MdOutlinePalette aria-hidden />
-            {customized && (
-              // La mateixa marca que la targeta: un sol símbol per a la
-              // mateixa cosa
-              <Box
-                aria-hidden
-                data-testid="sequence-customized-mark"
-                sx={{
-                  ...customizedMark,
-                  position: "absolute",
-                  right: 2,
-                  bottom: 2,
-                  width: 15,
-                  height: 15,
-                  fontSize: 9,
-                }}
-              >
-                <MdTune />
-              </Box>
-            )}
-          </IconButton>
-        </Tooltip>
+        {/* L'estil: a la vista nova, a la dreta, amb l'aspecte del control
+            flotant (V3); a la vella, al costat del nom, i el «⋯» a la dreta.
+            El nom de l'estil, al tooltip i al nom accessible: a les targetes
+            ja es veu aplicat */}
+        {styleButton}
+        {!compact && (
+          <Tooltip title={actionsLabel}>
+            <IconButton
+              id={menuButtonId}
+              aria-label={actionsLabel}
+              aria-haspopup="menu"
+              aria-controls={menuAnchor ? menuId : undefined}
+              aria-expanded={menuAnchor ? "true" : undefined}
+              onClick={(event) => setMenuAnchor(event.currentTarget)}
+              sx={{ ...touchTarget, flexShrink: 0, ml: "auto" }}
+            >
+              <MdMoreHoriz aria-hidden />
+            </IconButton>
+          </Tooltip>
+        )}
       </Stack>
 
       {galleryOpen && (
@@ -141,6 +182,16 @@ const SequenceHeader = ({
           open
           onClose={() => setGalleryOpen(false)}
           target={{ kind: "sequence", sequenceKey, name }}
+        />
+      )}
+
+      {!compact && (
+        <SequenceActionsMenu
+          sequenceKey={sequenceKey}
+          anchorEl={menuAnchor}
+          buttonId={menuButtonId}
+          menuId={menuId}
+          onCloseMenu={() => setMenuAnchor(null)}
         />
       )}
 
