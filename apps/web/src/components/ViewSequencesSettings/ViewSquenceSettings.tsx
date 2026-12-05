@@ -1197,11 +1197,9 @@ const ViewSequencesSettingsContent = ({
                 hideLabel={intl.formatMessage(messages.tooltipHideSettings)}
                 showLabel={intl.formatMessage(messages.tooltipShowSettings)}
                 onKeyDown={clearOnEscape}
+                header={crumbsNode}
               >
-                <Stack spacing={SETTINGS_ROW_GAP}>
-                  {crumbsNode}
-                  {settingsLevels}
-                </Stack>
+                <Stack spacing={SETTINGS_ROW_GAP}>{settingsLevels}</Stack>
               </ViewSettingsAside>
               <ViewActionsBar>{renderActions()}</ViewActionsBar>
             </NotPrint>

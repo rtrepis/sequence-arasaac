@@ -41,6 +41,11 @@ interface ViewSettingsAsideProps {
   hideLabel: string;
   showLabel: string;
   onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>;
+  /**
+   * El que va a dalt i no es desplaça (les molles): fora de la zona que es
+   * desplaça, perquè els ajustos no s'hi vegin passar per sobre
+   */
+  header?: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -52,6 +57,7 @@ const ViewSettingsAside = ({
   hideLabel,
   showLabel,
   onKeyDown,
+  header,
   children,
 }: ViewSettingsAsideProps): React.ReactElement => {
   // Només aparta el contingut la columna fixa i desplegada
@@ -95,6 +101,22 @@ const ViewSettingsAside = ({
           onClick={onToggle}
           testId="view-settings-tab"
         />
+        {/* La capçalera, de la línia de dalt fins a la vora dels ajustos: el
+            seu fons és el de la columna, i res no hi passa per sota */}
+        {header && (
+          <Box
+            sx={{
+              flexShrink: 0,
+              px: `${ASIDE_PADDING}px`,
+              py: 1,
+              borderBottom: 1,
+              borderColor: "divider",
+              bgcolor: "background.paper",
+            }}
+          >
+            {header}
+          </Box>
+        )}
         <Box
           id={id}
           onKeyDown={onKeyDown}
