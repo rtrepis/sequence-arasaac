@@ -18,6 +18,8 @@ import { useFloatingCorner } from "@components/FloatingLayer";
 import messages from "./NewsNavBar.lang";
 import HideOnScroll from "../../components/utils/HiddenOnScroll/HiddenOnScroll";
 import AppNavigationDrawer from "../../components/AppNavigationDrawer/AppNavigationDrawer";
+import AppNavigationDrawerClassic from "../../components/AppNavigationDrawer/AppNavigationDrawerClassic";
+import useEditLayout from "@features/sequence/hooks/useEditLayout";
 import { newsItems } from "../../data/newsItems";
 
 interface BarProps {
@@ -36,6 +38,11 @@ const NewsNavBar = (props: BarProps): React.ReactElement => {
   const intl = useIntl();
 
   const [drawerOpen, setDrawerOpen] = useState(false);
+  // El menú lateral és el de l'edició nova; amb la d'abans, el calaix d'abans
+  const { isNew } = useEditLayout();
+  const NavigationDrawer = isNew
+    ? AppNavigationDrawer
+    : AppNavigationDrawerClassic;
 
   // La fletxa de la dreta viu al racó inferior: els avisos del peu li han de
   // deixar l'espai lliure mentre s'és a les notícies
@@ -105,7 +112,7 @@ const NewsNavBar = (props: BarProps): React.ReactElement => {
       <Toolbar />
 
       {/* Drawer de navegacio compartit */}
-      <AppNavigationDrawer
+      <NavigationDrawer
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
       />

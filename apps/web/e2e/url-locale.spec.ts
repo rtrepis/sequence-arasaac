@@ -1,4 +1,5 @@
 import { test, expect, Page } from "@playwright/test";
+import { openAppMenu } from "./appNavigation";
 
 // B23: l'idioma el mana la URL, amb compte o sense. L'idioma desat només
 // decideix on aterra qui entra per l'arrel, i canviar-lo a la configuració
@@ -11,7 +12,7 @@ test.beforeEach(async ({ page }) => {
 /** Desa el castellà com a idioma d'un usuari sense compte, com ho fa l'app. */
 const preferSpanish = async (page: Page): Promise<void> => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.getByRole("button", { name: "Configuració" }).click();
   await page.getByRole("button", { name: "es", exact: true }).click();
   await expect(page).toHaveURL(/\/es\/create-sequence/);
@@ -21,7 +22,7 @@ test("canviar l'idioma a la configuració porta la mateixa pàgina a l'idioma no
   page,
 }) => {
   await page.goto("/ca/view-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.getByRole("button", { name: "Configuració" }).click();
 
   // Marcat, el que es veu

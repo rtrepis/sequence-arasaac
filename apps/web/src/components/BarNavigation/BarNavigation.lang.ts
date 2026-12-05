@@ -9,7 +9,8 @@ const messages = defineMessages({
   skipToContent: {
     id: "components.barNavigation.skipToContent",
     defaultMessage: "Skip to main content",
-    description: "Enllaç d'accés ràpid al contingut principal per a teclat/lector de pantalla",
+    description:
+      "Enllaç d'accés ràpid al contingut principal per a teclat/lector de pantalla",
   },
   mainNavigation: {
     id: "components.barNavigation.mainNavigation",

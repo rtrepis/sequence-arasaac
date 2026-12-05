@@ -6,6 +6,7 @@ import {
   waitFor,
 } from "@/test/renderWithProviders";
 import ViewSequencesSettings from "./ViewSquenceSettings";
+import { resetEditLayoutForTests } from "@features/sequence/hooks/useEditLayout";
 
 // L'espai del full a la pàgina de vista (`docs/plans/fets/PLA-mode-lliure.md`, §6,
 // «L'espai»): a partir d'escriptori, la columna d'ajustos es pot amagar i el
@@ -139,5 +140,59 @@ describe("la vista al mòbil", () => {
     expect(
       screen.queryByRole("region", { name: "Settings" }),
     ).not.toBeInTheDocument();
+  });
+});
+
+// La vista nova a partir de tauleta (fase 7 de `docs/plans/PLA-vista-nova.md`):
+// els ajustos en una columna fixa a la dreta, amb la seva pestanya, i les
+// accions en una barra de baix. Als tests, `matchMedia` no encaixa mai: és la
+// tauleta, amb la columna per sobre del full i plegada d'entrada.
+describe("la vista nova", () => {
+  afterEach(() => {
+    localStorage.removeItem("editLayout");
+    resetEditLayoutForTests();
+  });
+
+  const renderNewView = () => {
+    localStorage.setItem("editLayout", "new");
+    resetEditLayoutForTests();
+    setWindowSize(1366, 768);
+    return renderView();
+  };
+
+  it("les accions són a la barra de baix: imprimir i el PDF amb text", () => {
+    renderNewView();
+    const bar = screen.getByTestId("view-actions-bar");
+    expect(bar).toHaveTextContent("Print");
+    expect(bar).toHaveTextContent("Download PDF");
+    expect(
+      screen.getByRole("button", { name: "Page orientation" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Fit to width" }),
+    ).toBeInTheDocument();
+    // El botó d'amagar la columna de la vista vella ja no hi és: és la pestanya
+    expect(
+      screen.queryByRole("button", { name: "Hide view settings" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("la columna d'ajustos es desplega i es plega amb la pestanya", async () => {
+    renderNewView();
+    const aside = screen.getByTestId("view-settings-aside");
+    expect(aside).not.toBeVisible();
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Show view settings" }),
+    );
+
+    expect(aside).toBeVisible();
+    expect(document.getElementById("view-settings-column")).toBeVisible();
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Hide view settings" }),
+    );
+
+    expect(aside).not.toBeVisible();
   });
 });

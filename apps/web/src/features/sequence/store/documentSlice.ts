@@ -59,7 +59,6 @@ import { clearDraft } from "@features/sequence/storage/draftStorage";
 import { documentStatusClearedActionCreator } from "@features/sequence/store/documentStatusSlice";
 import { reportClientError } from "@features/backend/api/clientErrorReport";
 import { removeSequencePlacements } from "@features/free-layout/model/sheets";
-import { addNewSequenceToPages } from "@features/free-layout/model/pages";
 import { removeSequenceFromDocument } from "@features/sequence/utils/removeSequence";
 
 const getUniqueId = () => {
@@ -169,29 +168,15 @@ const documentSlice = createSlice({
     },
 
     // Crea una nova seqüència buida amb la clau indicada sense canviar l'actiu.
-    // Si el document té pàgines i l'última és automàtica, hi va al final
-    // (ADR-005): l'identificador del bloc es fa fora del reductor
-    addNewSequence: {
-      reducer: (
-        previousDocument,
-        action: PayloadAction<number, string, { blockId: string }>,
-      ) => {
-        previousDocument.content[action.payload] = [];
-        delete previousDocument.viewSettings[action.payload];
-        // Una seqüència nova no té nom ni estil propi: fa servir el del document
-        delete previousDocument.sequenceNames?.[action.payload];
-        delete previousDocument.sequenceStyleIds?.[action.payload];
-        if (previousDocument.pages)
-          previousDocument.pages = addNewSequenceToPages(
-            previousDocument.pages,
-            action.payload,
-            () => action.meta.blockId,
-          );
-      },
-      prepare: (key: number) => ({
-        payload: key,
-        meta: { blockId: newSaacId("pl") },
-      }),
+    // No va a cap pàgina (ADR-005, decisió 14 revisada el 2026-12-05)
+    addNewSequence: (previousDocument, action: PayloadAction<number>) => {
+      previousDocument.content[action.payload] = [];
+      delete previousDocument.viewSettings[action.payload];
+      // Una seqüència nova no té nom ni estil propi: fa servir el del document
+      delete previousDocument.sequenceNames?.[action.payload];
+      delete previousDocument.sequenceStyleIds?.[action.payload];
+      // I no va a cap pàgina: es col·loca des de la vista («Les seqüències
+      // que no són a cap pàgina»). Vegeu `addNewSequenceThunk`
     },
 
     // Els pictogrames nous reben l'identificador del fitxer v3 en néixer: així
@@ -645,6 +630,40 @@ const documentSlice = createSlice({
       previousDocument.sequenceNames = names;
     },
 
+    // Copia una seqüència a una altra clau, que ja ha de ser-hi (una de nova,
+    // feta amb `addNewSequence`): els pictogrames, amb identificadors nous
+    // del fitxer v3, la vista i l'estil. El nom el posa qui duplica
+    sequenceCopied: {
+      reducer: (
+        previousDocument,
+        action: PayloadAction<{ from: number; to: number; pictIds: string[] }>,
+      ) => {
+        const { from, to, pictIds } = action.payload;
+        const source = previousDocument.content[from];
+        if (source === undefined) return;
+        previousDocument.content[to] = source.map((pictogram, index) => ({
+          // Una còpia sencera: el JSON llegeix a través de l'esborrany d'Immer
+          ...(JSON.parse(JSON.stringify(pictogram)) as PictSequence),
+          id: pictIds[index],
+        }));
+        const view = previousDocument.viewSettings[from];
+        if (view) previousDocument.viewSettings[to] = { ...view };
+        const styleId = previousDocument.sequenceStyleIds?.[from];
+        if (styleId !== undefined)
+          previousDocument.sequenceStyleIds = {
+            ...previousDocument.sequenceStyleIds,
+            [to]: styleId,
+          };
+      },
+      prepare: (payload: { from: number; to: number; count: number }) => ({
+        payload: {
+          from: payload.from,
+          to: payload.to,
+          pictIds: Array.from({ length: payload.count }, () => newSaacId("p")),
+        },
+      }),
+    },
+
     // Treu una seqüència qualsevol, no només l'última (D21): les de després
     // baixen una clau, i amb elles tot el que hi apunta
     removeSequence: (previousDocument, action: PayloadAction<number>) =>
@@ -1006,6 +1025,7 @@ export const {
   sequenceStyleChanged: sequenceStyleChangedActionCreator,
   sequenceRenamed: sequenceRenamedActionCreator,
   removeSequence: removeSequenceActionCreator,
+  sequenceCopied: sequenceCopiedActionCreator,
   removeCloudImage: removeCloudImageActionCreator,
   replaceCloudImage: replaceCloudImageActionCreator,
   setDocumentId: setDocumentIdActionCreator,

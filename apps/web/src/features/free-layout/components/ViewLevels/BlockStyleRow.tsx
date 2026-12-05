@@ -7,14 +7,18 @@
 // - Si el bloc té un estil **reassignat**, una marca de «reassignat» (una altra
 //   forma) i el botó «Torna a l'estil de la seqüència» (D14). Totes dues marques
 //   poden sortir alhora.
-// - «Canvia…» obre la Galeria d'estils per a aquest bloc (D12): el mateix que
-//   «Tria un estil…» del menú «⋯» del bloc.
+// - La paleta (`StyleButton`, la mateixa de la capçalera de l'edició), al
+//   costat del nom, obre la Galeria d'estils per a aquest bloc (D12): el mateix
+//   que «Tria un estil…» del menú «⋯» del bloc. Només canvia aquest bloc, en
+//   aquesta pàgina: la seqüència i els seus altres blocs no es toquen.
+// - El nom, retallat amb «…» si no hi cap; i el que expliquen les marques, en
+//   text de lectura sota la fila.
 //
 // La columna no surt mai al paper ni a la pantalla completa: les marques
 // tampoc.
 import React, { useState } from "react";
-import { Box, IconButton, Stack, Tooltip, Typography } from "@mui/material";
-import { MdHelpOutline, MdOutlinePalette, MdTune } from "react-icons/md";
+import { Box, Stack, Tooltip, Typography } from "@mui/material";
+import { MdOutlinePalette, MdTune } from "react-icons/md";
 import { TbArrowBackUp } from "react-icons/tb";
 import { useIntl } from "react-intl";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
@@ -31,6 +35,7 @@ import {
   customizedMark,
   reassignedMark,
 } from "@features/sequence/components/PictEdit/PictEditModal.styled";
+import StyleButton from "@features/sequence/components/StyleButton/StyleButton";
 import StyleGallery from "@features/sequence/components/StyleGallery/StyleGallery";
 import galleryMessages from "@features/sequence/components/StyleGallery/StyleGallery.lang";
 import headerMessages from "@features/sequence/components/SequenceHeader/SequenceHeader.lang";
@@ -82,84 +87,90 @@ const BlockStyleRow = ({
     name: sequenceName,
   });
 
-  const touchTarget = {
-    minWidth: APP_TOUCH_TARGET_MIN,
-    minHeight: APP_TOUCH_TARGET_MIN,
-  };
+  // Les marques, a mida de lectura: les de la targeta (15 px) aquí no es
+  // veien
+  const markSize = { width: 24, height: 24, fontSize: 16, flexShrink: 0 };
+  // El que explica l'estil, en text que es llegeix: el que fa el bloc
+  // reassignat i què vol dir «Personalitzat»
+  const explanations = [
+    ...(reassigned ? [reassignedLabel] : []),
+    ...(customized ? [customizedHelp] : []),
+  ];
 
   return (
-    <SettingRow
-      title={intl.formatMessage(messages.blockStyle)}
-      labelId={`${LABEL_ID}-title`}
-      control="block"
-      helperId={`${LABEL_ID}-helper`}
-      helper={reassigned ? reassignedLabel : undefined}
-    >
-      <Stack gap={1} aria-labelledby={`${LABEL_ID}-title`} role="group">
-        <Stack direction="row" alignItems="center" gap={0.75} flexWrap="wrap">
-          {/* El valor, no un títol: sense la negreta de la fila */}
-          <Typography data-testid="block-style-name" fontWeight="normal">
-            {customized
-              ? intl.formatMessage(headerMessages.customized)
-              : baseName}
-          </Typography>
-          {customized && (
-            <>
-              {/* La mateixa marca que la targeta (D13) */}
-              <Box aria-hidden sx={customizedMark}>
-                <MdTune />
-              </Box>
-              <Tooltip title={customizedHelp} enterTouchDelay={0}>
-                <IconButton
-                  aria-label={customizedHelp}
-                  size="small"
-                  sx={touchTarget}
-                >
-                  <MdHelpOutline aria-hidden />
-                </IconButton>
-              </Tooltip>
-            </>
-          )}
-          {reassigned && (
-            <Tooltip title={reassignedLabel} enterTouchDelay={0}>
-              <Box
-                role="img"
-                aria-label={reassignedLabel}
-                data-testid="reassigned-mark"
-                sx={reassignedMark}
-              >
-                <MdOutlinePalette aria-hidden />
-              </Box>
-            </Tooltip>
-          )}
-        </Stack>
-        <Stack direction="row" gap={1} flexWrap="wrap">
-          <StyledButton
-            variant="outlined"
-            color="inherit"
-            aria-haspopup="dialog"
-            aria-describedby={reassigned ? `${LABEL_ID}-helper` : undefined}
-            onClick={() => setGalleryOpen(true)}
-            sx={{ minHeight: APP_TOUCH_TARGET_MIN }}
-          >
-            {intl.formatMessage(messages.blockStyleChange)}
-          </StyledButton>
-          {reassigned && (
-            <StyledButton
-              color="inherit"
-              startIcon={<TbArrowBackUp aria-hidden />}
-              onClick={() =>
-                dispatch(
-                  chooseBlockStyleThunk(placement.id, { name: sequenceName }),
-                )
-              }
-              sx={{ minHeight: APP_TOUCH_TARGET_MIN }}
+    <Stack gap={1}>
+      <SettingRow
+        title={intl.formatMessage(messages.blockStyle)}
+        labelId={`${LABEL_ID}-title`}
+        control="fill"
+      >
+        <Stack
+          direction="row"
+          alignItems="center"
+          justifyContent="flex-end"
+          gap={1}
+          aria-labelledby={`${LABEL_ID}-title`}
+          role="group"
+        >
+          {/* El valor, no un títol: sense la negreta de la fila. Si no hi
+              cap, es retalla amb «…» i el nom sencer és al tooltip */}
+          <Tooltip title={customized ? customizedHelp : baseName}>
+            <Typography
+              data-testid="block-style-name"
+              fontWeight="normal"
+              noWrap
+              sx={{ minWidth: 0 }}
             >
-              {intl.formatMessage(messages.blockStyleBackToSequence)}
-            </StyledButton>
+              {customized
+                ? intl.formatMessage(headerMessages.customized)
+                : baseName}
+            </Typography>
+          </Tooltip>
+          {customized && (
+            // La mateixa marca que la targeta (D13)
+            <Box aria-hidden sx={{ ...customizedMark, ...markSize }}>
+              <MdTune />
+            </Box>
           )}
+          {reassigned && (
+            <Box
+              role="img"
+              aria-label={reassignedLabel}
+              data-testid="reassigned-mark"
+              sx={{ ...reassignedMark, ...markSize }}
+            >
+              <MdOutlinePalette aria-hidden />
+            </Box>
+          )}
+          {/* El mateix botó que la capçalera de l'edició */}
+          <StyleButton
+            label={intl.formatMessage(messages.blockStyleChange)}
+            onClick={() => setGalleryOpen(true)}
+            aria-describedby={
+              explanations.length > 0 ? `${LABEL_ID}-helper` : undefined
+            }
+          />
         </Stack>
-      </Stack>
+      </SettingRow>
+      {explanations.length > 0 && (
+        <Typography id={`${LABEL_ID}-helper`} variant="body2">
+          {explanations.join(" ")}
+        </Typography>
+      )}
+      {reassigned && (
+        <StyledButton
+          color="inherit"
+          startIcon={<TbArrowBackUp aria-hidden />}
+          onClick={() =>
+            dispatch(
+              chooseBlockStyleThunk(placement.id, { name: sequenceName }),
+            )
+          }
+          sx={{ minHeight: APP_TOUCH_TARGET_MIN, alignSelf: "flex-start" }}
+        >
+          {intl.formatMessage(messages.blockStyleBackToSequence)}
+        </StyledButton>
+      )}
 
       {galleryOpen && (
         <StyleGallery
@@ -173,7 +184,7 @@ const BlockStyleRow = ({
           }}
         />
       )}
-    </SettingRow>
+    </Stack>
   );
 };
 

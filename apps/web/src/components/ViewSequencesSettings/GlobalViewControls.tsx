@@ -52,6 +52,11 @@ interface GlobalViewControlsProps {
   /** La fila de la direcció. A la columna de la vista és del nivell «Pàgina» */
   showDirection?: boolean;
   /**
+   * La fila de la pantalla sencera. A la vista nova és a la barra de baix, amb
+   * les accions (`docs/plans/PLA-vista-nova.md`, fase 7)
+   */
+  showFullscreen?: boolean;
+  /**
    * Files que van després de l'orientació i abans de l'espai entre
    * seqüències i la direcció: la disposició, al panell de la configuració
    */
@@ -73,6 +78,7 @@ const GlobalViewControls = ({
   onOrientationChange,
   showPaper = true,
   showDirection = true,
+  showFullscreen = true,
   afterOrientation,
 }: GlobalViewControlsProps): React.ReactElement => {
   const isFullscreen = pageSize === "FULLSCREEN";
@@ -116,7 +122,7 @@ const GlobalViewControls = ({
 
       {/* La pantalla sencera, sota la mida: la previsualització segueix la
           proporció de la pantalla en comptes de la d'un paper */}
-      {showPaper && (
+      {showPaper && showFullscreen && (
         <SettingRow
           title={<FormattedMessage {...messages.fullScreen} />}
           labelId={`${GLOBAL_CONTROLS_LABEL_ID}-fullscreen`}

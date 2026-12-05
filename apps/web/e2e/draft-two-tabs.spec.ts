@@ -1,6 +1,7 @@
 import { test, expect, Page, BrowserContext } from "@playwright/test";
 import path from "path";
 import { fileURLToPath } from "url";
+import { openAppMenu } from "./appNavigation";
 
 // Fixa el que va resoldre B19 del backlog d'UX: l'esborrany és un sol registre
 // per a tot el navegador i cada pestanya hi escrivia el seu document sense mirar
@@ -32,7 +33,7 @@ const openEditor = async (context: BrowserContext): Promise<Page> => {
 };
 
 const loadFixture = async (page: Page) => {
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.setInputFiles('input[type="file"]', FIXTURE);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("tab", { name: "2" })).toBeVisible();
@@ -42,7 +43,9 @@ const loadFixture = async (page: Page) => {
 const addSequence = async (page: Page) => {
   const before = await page.getByRole("tab", { name: /^\d+$/ }).count();
   await page.getByRole("button", { name: "Afegeix una seqüència" }).click();
-  await expect(page.getByRole("tab", { name: /^\d+$/ })).toHaveCount(before + 1);
+  await expect(page.getByRole("tab", { name: /^\d+$/ })).toHaveCount(
+    before + 1,
+  );
   // Marge per al debounce d'1 s de l'esborrany
   await page.waitForTimeout(1600);
 };
@@ -115,7 +118,9 @@ test("amb una sola pestanya no canvia res", async ({ context }) => {
   await addSequence(page);
 
   // Cap avís de conflicte, i el que es desa és el que hi ha
-  await expect(page.getByRole("alert").filter({ hasText: "pestanya" })).toHaveCount(0);
+  await expect(
+    page.getByRole("alert").filter({ hasText: "pestanya" }),
+  ).toHaveCount(0);
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.getByRole("tab", { name: "3" })).toBeVisible();
 
@@ -125,5 +130,7 @@ test("amb una sola pestanya no canvia res", async ({ context }) => {
     window.document.dispatchEvent(new Event("visibilitychange")),
   );
   await page.waitForTimeout(500);
-  await expect(page.getByRole("alert").filter({ hasText: "pestanya" })).toHaveCount(0);
+  await expect(
+    page.getByRole("alert").filter({ hasText: "pestanya" }),
+  ).toHaveCount(0);
 });

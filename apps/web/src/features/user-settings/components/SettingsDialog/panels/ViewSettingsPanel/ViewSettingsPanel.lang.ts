@@ -4,9 +4,9 @@ const messages = defineMessages({
   panelDescription: {
     id: "components.viewSettingsPanel.panelDescription",
     defaultMessage:
-      "The page and pictogram arrangement that new documents start with.",
+      "The page and pictogram arrangement that new documents and new pages start with.",
     description:
-      "Text explicatiu del panell «Vista» de la configuració: aquests valors només els agafen els documents nous",
+      "Text explicatiu del panell «Pàgina i distribució» de la configuració: aquests valors només els agafen els documents nous i les pàgines que s'hi afegeixen",
   },
   sectionPageFormat: {
     id: "components.viewSettingsPanel.sectionPageFormat",

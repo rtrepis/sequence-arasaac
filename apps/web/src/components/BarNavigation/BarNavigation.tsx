@@ -10,10 +10,10 @@ import NotPrint from "../utils/NotPrint/NotPrint";
 import HideOnScroll, {
   APP_BAR_HEIGHT,
 } from "../utils/HiddenOnScroll/HiddenOnScroll";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import TabsEditView from "../TabsEditView/TabsEditView";
 import LogoMenu from "../LogoMenu/LogoMenu";
-import { useLocation } from "react-router-dom";
+import useRouteAnnouncement from "./useRouteAnnouncement";
 import { FLOATING_BOTTOM_INSET } from "@/style/appShape";
 import { FLOATING_INSET_VARIABLE } from "@components/FloatingLayer";
 
@@ -31,28 +31,8 @@ const APP_SHORT_NAME = "SqAAC";
 
 const BarNavigation = ({ children }: BarProps): React.ReactElement => {
   const intl = useIntl();
-  const location = useLocation();
   // Anunci per a lectors de pantalla quan canvia la ruta
-  const [routeAnnouncement, setRouteAnnouncement] = useState("");
-
-  useEffect(() => {
-    const isView = location.pathname.includes("view-sequence");
-    const isEdit = location.pathname.includes("create-sequence");
-
-    let pageLabel = "";
-    if (isView) {
-      pageLabel = intl.formatMessage(messages.view);
-    } else if (isEdit) {
-      pageLabel = intl.formatMessage(messages.edit);
-    }
-
-    if (pageLabel) {
-      // Actualitza el títol del document per a lectors de pantalla i barra del navegador
-      document.title = `${pageLabel} — SequenciAAC`;
-      // Actualitza l'anunci de canvi de ruta
-      setRouteAnnouncement(pageLabel);
-    }
-  }, [location.pathname, intl]);
+  const routeAnnouncement = useRouteAnnouncement();
 
   return (
     <>

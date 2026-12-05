@@ -1,6 +1,7 @@
 import { test, expect, Page } from "@playwright/test";
 import path from "path";
 import { fileURLToPath } from "url";
+import { openAppMenu } from "./appNavigation";
 
 // El text d'un pictograma s'edita damunt de la seva targeta, a la graella
 // d'edició: clicant el text, amb F2 o amb «Edita el text» del menú contextual.
@@ -25,7 +26,7 @@ test.beforeEach(async ({ page }) => {
 /** Carrega el document de prova: la primera seqüència té un pictograma, «prova». */
 const loadFixture = async (page: Page): Promise<void> => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.setInputFiles('input[type="file"]', FIXTURE);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("tab", { name: "2" })).toBeVisible();

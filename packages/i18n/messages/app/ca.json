@@ -159,8 +159,8 @@
     "description": "Tab de vocabulari personal (paraules personalitzades)"
   },
   "components.viewSettingsPanel.panelDescription": {
-    "message": "La pàgina i la distribució dels pictogrames amb què comencen els documents nous.",
-    "description": "Text explicatiu del panell «Vista» de la configuració: aquests valors només els agafen els documents nous; un document obert no en rep res"
+    "message": "La pàgina i la distribució dels pictogrames amb què comencen els documents nous i les pàgines noves.",
+    "description": "Text explicatiu del panell «Pàgina i distribució» de la configuració: aquests valors només els agafen els documents nous i les pàgines que s'hi afegeixen; un document obert no en rep res més"
   },
   "components.viewSettingsPanel.sectionPageFormat": {
     "message": "Format de pàgina",
@@ -1291,9 +1291,6 @@
     "message": "Dalt",
     "description": "Type of setting text position"
   },
-  "view.editSequences.sequences.label": {
-    "message": "Seqüències"
-  },
   "view.welcome.arcadeLink": {
     "message": "https://demo.arcade.software/oTarQPTesgFaBcLzXTFd?embed"
   },
@@ -1873,10 +1870,6 @@
   "components.tabsSequences.addSequence": {
     "message": "Afegeix una seqüència",
     "description": "Tooltip del botó que afegeix una seqüència nova"
-  },
-  "components.tabsSequences.sequenceNumber": {
-    "message": "Número de seqüència",
-    "description": "Nom accessible de la llista de tabs de seqüències"
   },
   "components.pictEdit.tooltipReset": {
     "message": "Torna aquest pictograma a l'estil de la seva seqüència. Es pot desfer.",
@@ -3730,8 +3723,8 @@
     "description": "Etiqueta del camp del diàleg «Canvia el nom»"
   },
   "features.sequence.header.remove": {
-    "message": "Treu aquesta seqüència",
-    "description": "Acció del menú «⋯» de la seqüència: treu la seqüència oberta del document"
+    "message": "Elimina la seqüència",
+    "description": "Acció del menú «⋯» d'una seqüència: l'elimina del document"
   },
   "features.sequence.header.removed": {
     "message": "S'ha tret «{name}».",
@@ -3794,7 +3787,7 @@
     "description": "Nom d'un estil de l'app a la Galeria d'estils: el pictograma sol, amb el text a baix, sense cap marc. També s'escriu al document com a nom de l'estil"
   },
   "features.sequence.styleGallery.appStyle.categoryColor": {
-    "message": "Color de la categoria",
+    "message": "Clau Fitzgerald",
     "description": "Nom d'un estil de l'app a la Galeria d'estils: un marc gruixut del color de Fitzgerald de cada paraula. També s'escriu al document"
   },
   "features.sequence.styleGallery.appStyle.toCut": {
@@ -3870,8 +3863,8 @@
     "description": "Títol de la fila «Estil» del nivell «Bloc»: l'estil que pinta aquest bloc (el de la seqüència o un de reassignat)"
   },
   "features.freeLayout.levels.blockStyleChange": {
-    "message": "Canvia…",
-    "description": "Botó de la fila «Estil» del nivell «Bloc»: obre la Galeria d'estils per a aquest bloc"
+    "message": "Canvia l'estil d'aquest bloc",
+    "description": "Tooltip i nom accessible del botó de la paleta de la fila «Estil» del nivell «Bloc»: obre la Galeria d'estils per a aquest bloc"
   },
   "features.freeLayout.levels.blockStyleBackToSequence": {
     "message": "Torna a l'estil de la seqüència",
@@ -3881,29 +3874,9 @@
     "message": "Només aquest bloc té aquest estil. La seqüència fa servir «{name}».",
     "description": "Marca «reassignat» (tooltip i nom accessible) i ajuda sota la fila «Estil» d'un bloc amb un estil que no és el de la seva seqüència; {name} és l'estil de la seqüència"
   },
-  "features.sequence.header.previous": {
-    "message": "Seqüència anterior",
-    "description": "Fletxa ‹ de la capçalera de l'edició al mòbil: va a la seqüència anterior (alternativa a lliscar)"
-  },
-  "features.sequence.header.next": {
-    "message": "Seqüència següent",
-    "description": "Fletxa › de la capçalera de l'edició al mòbil: va a la seqüència següent (alternativa a lliscar)"
-  },
-  "features.sequence.header.sequenceCount": {
-    "message": "{number} de {total}",
-    "description": "Botó de la capçalera de l'edició al mòbil: quina seqüència és la oberta i quantes n'hi ha. Obre la llista"
-  },
-  "features.sequence.header.sequenceListLabel": {
-    "message": "Seqüència {number} de {total}. Totes les seqüències",
-    "description": "Nom accessible del botó «2 de 5»: diu on ets i que obre la llista de seqüències"
-  },
-  "features.sequence.header.pictogramCount": {
-    "message": "{count, plural, =0 {Sense pictogrames} one {# pictograma} other {# pictogrames}}",
-    "description": "Segona línia de cada seqüència a la llista de seqüències del mòbil"
-  },
   "features.sequence.header.added": {
     "message": "S'ha afegit una seqüència.",
-    "description": "Confirmació després d'«Afegeix una seqüència» a la llista de seqüències del mòbil"
+    "description": "Confirmació després d'«Afegeix una seqüència» (la barra de baix de l'edició o el menú lateral)"
   },
   "features.sequence.bottomBar.add": {
     "message": "Afegeix",
@@ -3920,5 +3893,60 @@
   "features.sequence.bottomBar.full": {
     "message": "Una seqüència pot tenir {max} pictogrames com a molt.",
     "description": "Avís d'«Afegeix un pictograma» quan la seqüència ja té el màxim de pictogrames"
+  },
+  "components.appNavigationDrawer.sidebar": {
+    "message": "Menú",
+    "description": "Nom accessible del menú lateral de l'app (navegació, document i seqüències)"
+  },
+  "components.appNavigationDrawer.collapse": {
+    "message": "Plega el menú",
+    "description": "Botó de dalt del menú lateral obert, a l'escriptori: el deixa en una tira d'icones"
+  },
+  "components.appNavigationDrawer.expand": {
+    "message": "Desplega el menú",
+    "description": "Botó de dalt de la tira d'icones del menú lateral: mostra el menú sencer, amb el text i les seqüències"
+  },
+  "features.sequence.navList.title": {
+    "message": "Seqüències",
+    "description": "Títol de la secció del menú lateral amb les seqüències del document obert"
+  },
+  "features.sequence.navList.listLabel": {
+    "message": "Seqüències del document",
+    "description": "Nom accessible de la llista de seqüències del menú lateral: triar-ne una l'obre a l'edició"
+  },
+  "features.sequence.navList.pictogramCount": {
+    "message": "{count, plural, =0 {Sense pictogrames} one {# pictograma} other {# pictogrames}}",
+    "description": "Segona línia de cada seqüència a la llista del menú lateral: quants pictogrames té"
+  },
+  "components.tabsSequences.sequenceNumber": {
+    "message": "Número de seqüència",
+    "description": "Nom accessible de la llista de tabs de seqüències"
+  },
+  "view.editSequences.sequences.label": {
+    "message": "Seqüències"
+  },
+  "features.sequence.addSequence.limitReached": {
+    "message": "Aquest document ja té {max} seqüències, el màxim. Per continuar, descarrega'l i comença'n un de nou.",
+    "description": "Avís quan es vol afegir una seqüència a un document que ja en té el màxim (B45). No s'afegeix"
+  },
+  "features.sequence.navList.titleCount": {
+    "message": "Seqüències · {count} de {max}",
+    "description": "Títol de la llista de seqüències del menú lateral quan el document s'acosta al màxim (B45): quantes en té i quantes en pot tenir"
+  },
+  "features.sequence.header.duplicate": {
+    "message": "Duplica",
+    "description": "Acció del menú «⋯» d'una seqüència al menú lateral: n'afegeix una còpia al final del document i l'obre"
+  },
+  "features.sequence.header.onlyOne": {
+    "message": "Un document té sempre una seqüència com a mínim: l'única no es pot eliminar.",
+    "description": "Avís quan es vol eliminar l'única seqüència d'un document. No s'elimina"
+  },
+  "features.sequence.addSequence.duplicated": {
+    "message": "S'ha duplicat «{name}».",
+    "description": "Confirmació després de «Duplica» al menú «⋯» d'una seqüència. {name} és el nom de la seqüència original"
+  },
+  "features.sequence.addSequence.copyName": {
+    "message": "{name} (còpia)",
+    "description": "Nom de la seqüència que surt de duplicar-ne una. {name} és el nom de l'original"
   }
 }

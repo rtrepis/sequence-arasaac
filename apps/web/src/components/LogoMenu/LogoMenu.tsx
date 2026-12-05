@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { IconButton } from "@mui/material";
 import { useIntl } from "react-intl";
 import messages from "./LogoMenu.lang";
-import AppNavigationDrawer from "../AppNavigationDrawer/AppNavigationDrawer";
+// El calaix de la vista vella; la nova té el menú lateral (`AppShell`)
+import AppNavigationDrawerClassic from "../AppNavigationDrawer/AppNavigationDrawerClassic";
 
 // Botó de logotip que obre el drawer de navegació principal
 const LogoMenu = (): React.ReactElement => {
@@ -20,7 +21,7 @@ const LogoMenu = (): React.ReactElement => {
         <img src="/favicon.png" alt="logo" height={25} width={34.16} />
       </IconButton>
 
-      <AppNavigationDrawer
+      <AppNavigationDrawerClassic
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
       />

@@ -2,6 +2,8 @@ import {
   Box,
   Collapse,
   Divider,
+  FormControlLabel,
+  Switch,
   GlobalStyles,
   Stack,
   Tooltip,
@@ -31,7 +33,11 @@ import {
   useScaleCalculator,
   usePrintDimensions,
 } from "@features/print/hooks/useScaleCalculator";
-import { isMediumScreen } from "@features/print/utils/pageFormat";
+import {
+  isMediumScreen,
+  PaperSize,
+  regionalPaperSize,
+} from "@features/print/utils/pageFormat";
 import { useFullscreen } from "@features/print/hooks/useFullScreen";
 import { useViewManager } from "@features/print/hooks/useViewManager";
 import { useAppSelector, useAppDispatch } from "@/app/hooks";
@@ -102,6 +108,16 @@ import {
   fullscreenScale,
 } from "@features/free-layout/hooks/usePageView";
 import { SectionTitle, SETTINGS_ROW_GAP } from "@/components/SettingsLayout";
+import {
+  SIDEBAR_WIDTH_VARIABLE,
+  TOP_FIXED_VARIABLE,
+  TOP_HEIGHT_VARIABLE,
+  useSidebarDevice,
+  useSidebarWidth,
+} from "@components/AppNavigationDrawer/sidebarLayout";
+import useEditLayout from "@features/sequence/hooks/useEditLayout";
+import ViewSettingsAside from "./ViewSettingsAside";
+import ViewActionsBar from "./ViewActionsBar";
 
 /** La columna d'ajustos: el botó que l'amaga hi apunta amb `aria-controls`. */
 const SETTINGS_COLUMN_ID = "view-settings-column";
@@ -213,7 +229,9 @@ const ViewSequencesSettingsContent = ({
 }: ViewSequencesSettingsProps): React.ReactElement => {
   const intl = useIntl();
   const dispatch = useAppDispatch();
-  const [screenWidth, screenHeight] = useWindowResize();
+  const [windowWidth, screenHeight] = useWindowResize();
+  // L'amplada que queda per a la vista: la finestra menys el menú lateral fix
+  const screenWidth = windowWidth - useSidebarWidth();
 
   // Obtenir configuració des de Redux
   const initialViewSettings = useAppSelector((state) => state.ui.viewSettings);
@@ -339,6 +357,17 @@ const ViewSequencesSettingsContent = ({
   const panelRaised = useFloatingRaised();
   const [bannersRef, bannersBottom] = useBannersBottom();
   const [settingsOpen, setSettingsOpen] = useState(true);
+  // La vista nova (`docs/plans/PLA-vista-nova.md`, fase 7): a partir de
+  // tauleta, els ajustos van a una columna fixa a la dreta, com el menú de
+  // l'esquerra, i les accions a una barra de baix. Al mòbil, com sempre, el
+  // panell de baix. La vella no canvia
+  const { isNew } = useEditLayout();
+  const isNewWide = isNew && isWideScreen;
+  // A l'escriptori, la columna aparta el full i comença desplegada; a la
+  // tauleta va per sobre del full i comença plegada
+  const sidebarDevice = useSidebarDevice();
+  const asideOverlay = sidebarDevice !== "desktop";
+  const [asideOpen, setAsideOpen] = useState(sidebarDevice === "desktop");
   const [fit, setFit] = useState<PreviewFit>("page");
   const settingsVisible = !isWideScreen || settingsOpen;
   // L'alçada de la columna: de la seva vora de dalt al peu de la finestra
@@ -351,6 +380,10 @@ const ViewSequencesSettingsContent = ({
   // del contenidor menys la de la columna (amb el separador i l'aire)
   const layoutRef = useRef<HTMLDivElement | null>(null);
   const layoutWidth = useElementWidth(layoutRef);
+  // A la vista nova, l'amplada del contenidor del full. Amb una `ref` de
+  // funció: el contenidor pot aparèixer després del muntatge (en passar de la
+  // vista vella a la nova, o en eixamplar la finestra)
+  const [newLayoutRef, newLayoutSize] = useElementSize();
   const columnWidth = useElementWidth(columnRef);
   const previewSpace =
     layoutWidth > 0 && columnWidth > 0
@@ -364,15 +397,20 @@ const ViewSequencesSettingsContent = ({
     scale: calculatedScale,
   } = useScaleCalculator(pageFormat, screenWidth, screenHeight, {
     fit: isWideScreen ? fit : "page",
-    settingsBeside: isWideScreen && settingsOpen,
+    settingsBeside: isWideScreen && !isNewWide && settingsOpen,
     // A l'escriptori, l'espai de debò que deixa la columna: amb finestres més
     // amples que el contenidor de l'app, o amb paper gran, el marge estimat no
     // n'hi ha prou i el full passava per sota de la columna
-    availableWidth: isWideScreen
-      ? previewSpace
-      : sheetArea.width > 0
-        ? sheetArea.width
-        : undefined,
+    // A la vista nova, la columna és fora del contenidor: tot és per al full
+    availableWidth: isNewWide
+      ? newLayoutSize.width > 0
+        ? newLayoutSize.width
+        : undefined
+      : isWideScreen
+        ? previewSpace
+        : sheetArea.width > 0
+          ? sheetArea.width
+          : undefined,
     // Al mòbil, el full s'encongeix per cabre sencer a sobre del panell (E1)
     availableHeight:
       !isWideScreen && sheetArea.height > 0 ? sheetArea.height : undefined,
@@ -727,6 +765,121 @@ const ViewSequencesSettingsContent = ({
     </Stack>
   );
 
+  /**
+   * Les accions de la barra de baix de la vista nova: girar el full i ajustar-lo
+   * amb icona (els ajustos de la mirada), i les sortides amb text, que són el
+   * que s'hi ve a fer. Amb la pantalla sencera, l'única sortida és la pantalla
+   * completa (vegeu `renderToolbar`).
+   */
+  // El paper d'abans de la pantalla sencera, per tornar-hi en apagar-la
+  // (com el selector de la columna, `GlobalViewControls`)
+  const lastPaperRef = useRef<PaperSize | null>(null);
+  if (pageSize !== "FULLSCREEN") lastPaperRef.current = pageSize;
+  const fullscreenSwitchId = "view-actions-fullscreen";
+  const renderActions = (): React.ReactElement => (
+    <>
+      {/* La pantalla sencera: a la vista nova, aquí i no a la columna. Canvia
+          què es fa amb el document (mirar-lo a la pantalla o imprimir-lo), i
+          per això va amb les sortides */}
+      <Tooltip title={intl.formatMessage(messages.fullScreenHelper)}>
+        <FormControlLabel
+          sx={{ mr: 1 }}
+          control={
+            <Switch
+              id={fullscreenSwitchId}
+              checked={isFullscreen}
+              onChange={(_, checked) =>
+                setPageSize(
+                  checked
+                    ? "FULLSCREEN"
+                    : (lastPaperRef.current ??
+                        regionalPaperSize(navigator.languages ?? [])),
+                )
+              }
+            />
+          }
+          label={intl.formatMessage(messages.fullScreen)}
+        />
+      </Tooltip>
+      {!isFullscreen && (
+        <>
+          <Tooltip title={intl.formatMessage(messages.tooltipOrientation)}>
+            <StyledIconButton
+              aria-label={intl.formatMessage(messages.tooltipOrientation)}
+              color="inherit"
+              sx={{ fontSize: "1.75rem" }}
+              onClick={toggleOrientation}
+            >
+              <MdScreenRotation />
+            </StyledIconButton>
+          </Tooltip>
+          <Tooltip
+            title={intl.formatMessage(
+              fit === "page"
+                ? messages.tooltipFitWidth
+                : messages.tooltipFitPage,
+            )}
+          >
+            <StyledIconButton
+              aria-label={intl.formatMessage(
+                fit === "page"
+                  ? messages.tooltipFitWidth
+                  : messages.tooltipFitPage,
+              )}
+              color="inherit"
+              sx={{ fontSize: "1.75rem" }}
+              onClick={() => {
+                setFit((current) => (current === "page" ? "width" : "page"));
+                scrollPageToTop(isFreeLayout ? activePage : 0);
+              }}
+            >
+              {fit === "page" ? (
+                <TbArrowAutofitWidth />
+              ) : (
+                <TbArrowAutofitHeight />
+              )}
+            </StyledIconButton>
+          </Tooltip>
+          <StyledButton
+            variant="contained"
+            size="large"
+            startIcon={<AiFillPrinter aria-hidden />}
+            onClick={handlePrint}
+          >
+            {intl.formatMessage(messages.tooltipPrint)}
+          </StyledButton>
+          {/* aria-disabled i no `disabled`: vegeu el mateix botó a
+              `renderToolbar` */}
+          <StyledButton
+            variant="outlined"
+            color="inherit"
+            size="large"
+            startIcon={<BsFilePdf aria-hidden />}
+            aria-disabled={isGenerating}
+            aria-busy={isGenerating}
+            onClick={handleDownloadPdf}
+          >
+            {intl.formatMessage(messages.tooltipDownloadPdf)}
+          </StyledButton>
+        </>
+      )}
+      {isFullscreen && !isInFullscreen && (
+        <StyledButton
+          variant="contained"
+          size="large"
+          startIcon={<AiOutlineFullscreen aria-hidden />}
+          onClick={
+            isFreeLayout
+              ? () => enterPageFullscreen(activePage)
+              : enterFullscreen
+          }
+        >
+          {intl.formatMessage(messages.tooltipFullscreen)}
+        </StyledButton>
+      )}
+    </>
+  );
+
   // Al mòbil, un toc a l'espai de la pàgina única, fora de les seqüències
   // (que aturen el seu): treu la selecció i obre el nivell «Pàgina» (D2). Les
   // seqüències no es mouen: un toc ja hi porta
@@ -935,6 +1088,7 @@ const ViewSequencesSettingsContent = ({
             pageSize={pageSize}
             sequenceCount={1}
             showDirection={false}
+            showFullscreen={!isNewWide}
             onPageSizeChange={setPageSize}
             onDirectionChange={handleDirectionChange}
             onSequenceSpaceChange={handleSequenceSpaceChange}
@@ -1022,7 +1176,35 @@ const ViewSequencesSettingsContent = ({
   return (
     <>
       <form onSubmit={(event) => event.preventDefault()}>
-        {isWideScreen ? (
+        {isNewWide ? (
+          <>
+            {/* La vista nova: el full fa tota l'amplada que queda entre el
+                menú i la columna, que són fixos */}
+            <Stack
+              ref={newLayoutRef}
+              direction="row"
+              flexWrap="nowrap"
+              justifyContent="center"
+            >
+              {sheets}
+            </Stack>
+            <NotPrint>
+              <ViewSettingsAside
+                id={SETTINGS_COLUMN_ID}
+                open={asideOpen}
+                onToggle={() => setAsideOpen((open) => !open)}
+                overlay={asideOverlay}
+                hideLabel={intl.formatMessage(messages.tooltipHideSettings)}
+                showLabel={intl.formatMessage(messages.tooltipShowSettings)}
+                onKeyDown={clearOnEscape}
+                header={crumbsNode}
+              >
+                <Stack spacing={SETTINGS_ROW_GAP}>{settingsLevels}</Stack>
+              </ViewSettingsAside>
+              <ViewActionsBar>{renderActions()}</ViewActionsBar>
+            </NotPrint>
+          </>
+        ) : isWideScreen ? (
           <Stack
             ref={layoutRef}
             direction="row"
@@ -1118,12 +1300,17 @@ const ViewSequencesSettingsContent = ({
               data-testid="view-mobile-stage"
               sx={(muiTheme) => ({
                 position: "fixed",
-                left: 0,
+                // Comença on acaba el menú lateral (la tira d'icones de la
+                // tauleta); al mòbil no n'hi ha
+                left: `var(${SIDEBAR_WIDTH_VARIABLE}, 0px)`,
                 right: 0,
                 // Sota la barra i els bàners de l'app; amb el panell a mig o a
                 // sencer, la barra s'amaga i el full en guanya l'alçada (els
-                // bàners hi queden sota fins que el panell baixa)
-                top: panelRaised ? 0 : Math.max(APP_BAR_HEIGHT, bannersBottom),
+                // bàners hi queden sota fins que el panell baixa). La vista
+                // nova no té barra, només la franja verda, que no s'amaga
+                top: panelRaised
+                  ? `var(${TOP_FIXED_VARIABLE}, 0px)`
+                  : `max(var(${TOP_HEIGHT_VARIABLE}, ${APP_BAR_HEIGHT}px), ${bannersBottom}px)`,
                 bottom: MOBILE_STAGE_BOTTOM,
                 display: "flex",
                 flexDirection: "column",

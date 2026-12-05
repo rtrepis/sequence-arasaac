@@ -1512,21 +1512,37 @@ Inconsistència de forma o deute intern, sense un moment concret d'acció equivo
   pictogrames, cerca a dalt) i la nova (la del mòbil: capçalera de la seqüència i barra de baix). Es
   passa d'una a l'altra amb l'interruptor de l'edició (`EditLayoutSwitch`, `useEditLayout`).
 - **Per què és una entrada**: dues pantalles són el doble de codi i de proves, i la d'abans manté
-  `PictogramAmount` i les pestanyes verticals de `TabsSequences` només per a ella.
+  `PictogramAmount`, les pestanyes verticals de `TabsSequences` i el calaix d'abans
+  (`AppNavigationDrawerClassic`) només per a ella.
 - **Quan**: **quan ho decideixi l'usuari** (D34), sense data. En retirar-la: treure l'interruptor,
   la clau `editLayout` del navegador, la branca d'escriptori de `EditSequencesPage` i de
-  `TabsSequences`, i `PictogramAmount` si no el fa servir ningú més.
+  `TabsSequences`, `AppNavigationDrawerClassic` (i la branca sense `onOpen` de `LogoMenu` i de
+  `NewsNavBar`), i `PictogramAmount` si no el fa servir ningú més.
+- **2026-12-04**: l'edició nova té el menú lateral amb les seqüències (com les converses d'un xat),
+  sense pestanyes, fletxes ni lliscament; el botó de tornar a la d'abans és a la barra de baix, al
+  costat de la cerca. La d'abans es queda com era: logotip, calaix i pestanyes.
 
-### B43 — «Redueix la lletra de tot el document» no fa res si la seqüència té estil propi ✅ Resolta
+### B45 — Avisar del límit de seqüències d'un document ✅ Resolta
 
-*(Trobada en revisar els textos, pas 12 de `docs/plans/PLA-estils.md`, 2026-11-22.)*
+*(Oberta amb el menú lateral de seqüències, branca `claude/sidebar-menu-sequences-awksev`,
+2026-12-04.)*
 
-- **Què**: l'avís «el text no hi cap» oferia reduir la lletra de l'estil del document. Amb els estils
-  de seqüència (pas 4) i els de l'app (pas 9, que porten la seva lletra), la lletra d'una seqüència
-  amb estil propi és la del seu estil: el snackbar deia que s'havia reduït i la targeta no canviava.
-- **Resolta** el mateix dia: si la seqüència té estil propi, l'opció és «Redueix la lletra de tota
-  la seqüència a _x_» (`fitSequenceTextThunk`), que en fa una còpia amb la mida nova; vegeu el
-  fonament 03, §5 i §6. Proves: `sequenceStyle.test.ts` i `TextOverflowWarning.test.tsx`.
+- **Què**: un document pot tenir tantes seqüències com es vulgui, i ningú no avisa de res. Amb el
+  menú lateral, afegir-ne és un clic, com obrir una conversa nova.
+- **Per què**: per espai no hi ha problema (l'esborrany és a IndexedDB, milers de seqüències), però
+  la vista, la impressió i el PDF les pinten totes, i el desat al núvol té un sostre de 12 MB.
+  L'estudi és `docs/estudis/ESTUDI-limit-sequencies.md`.
+- **Proposta**: quatre nivells (§4 de l'estudi): res fins a 24; el compte al títol del menú de 24 a
+  29; a partir de 30 s'afegeix i un snackbar `info` suggereix un document nou; a 100 no s'afegeix i
+  el snackbar `warning` ofereix «Descarrega». Mai `disabled`, i res no treu seqüències que ja hi
+  siguin. Una sola lògica per als tres llocs que afegeixen seqüències.
+- **Decisió prèvia**: les dues xifres, si hi ha límit dur, i si el nivell del compte val la pena
+  (§5 de l'estudi). Cal mesurar la vista i el PDF amb 30 i 100 seqüències a la tauleta.
+- **Resolta (2026-12-05)**, `docs/plans/PLA-vista-nova.md`, V6: un sol límit, **estricte, de 20**.
+  `MAX_SEQUENCES` i `useAddSequence` (`features/sequence/hooks/`), que fan servir el «+» de la barra
+  de baix i el botó de les pestanyes de l'edició d'abans. A partir de 16, el títol de la llista del
+  menú diu «Seqüències · 17 de 20»; a 20, no s'afegeix i un avís `warning` diu que es descarregui
+  i se'n comenci un de nou. El botó no es desactiva mai, i un document més gran s'obre sencer.
 
 ### B44 — La marca «personalitzat» no diu que el retoc és del vocabulari personal (D5) 🔴 Oberta
 

@@ -77,35 +77,6 @@ export const toAutoPages = (pages: DocumentPages): DocumentPages => ({
   ),
 });
 
-/**
- * Una seqüència nova, creada a l'edició. Si l'última pàgina és automàtica, hi
- * va al final: qui treballa en flux no ha de veure desaparèixer cap pestanya.
- * Si té plantilla, la seqüència queda sense col·locar: decidir a quina pàgina
- * va és de l'usuari.
- */
-export const addNewSequenceToPages = (
-  pages: DocumentPages,
-  sequenceKey: number,
-  newId: NewLayoutId,
-): DocumentPages => {
-  const last = pages.sheets.length - 1;
-  if (pages.sheets[last]?.mode !== "auto") return pages;
-  return {
-    ...pages,
-    sheets: pages.sheets.map((sheet, index) =>
-      index === last
-        ? {
-            ...sheet,
-            placements: [
-              ...sheet.placements,
-              newSequencePlacement(sequenceKey, newId),
-            ],
-          }
-        : sheet,
-    ),
-  };
-};
-
 // --- La disposició d'una pàgina (pas 7) ---
 
 /**

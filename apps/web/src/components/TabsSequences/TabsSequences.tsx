@@ -6,25 +6,23 @@ import {
   useTheme,
   useMediaQuery,
 } from "@mui/material";
-import React, { SyntheticEvent, useRef } from "react";
+import React, { SyntheticEvent } from "react";
 import TabPanelSequence from "../TabPanelSecuence/TabPanelSecuence";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import { changeActiveSAACActionCreator } from "@features/sequence/store/documentSlice";
-import { addNewSequenceThunk } from "@features/free-layout/store/freeLayoutThunks";
+import useAddSequence from "@features/sequence/hooks/useAddSequence";
 import { BsFileEarmarkPlus } from "react-icons/bs";
 import StyledIconButton from "@/style/StyledIconButton";
 import { useIntl } from "react-intl";
 import messages from "./TabsSequences.lang";
 import SequenceHeader from "@features/sequence/components/SequenceHeader/SequenceHeader";
 
-/** Quant ha de lliscar el dit, en horitzontal, per passar de seqüència. */
-const SWIPE_PX = 60;
-
 interface TabsSequencesProps {
   /**
    * La pantalla d'edició nova (pas 8 del pla dels estils): una seqüència per
-   * pantalla, amb la capçalera. Al mòbil sempre; a l'escriptori, si l'usuari
-   * la tria (pas 10, `useEditLayout`)
+   * pantalla, amb la capçalera, i sense pestanyes: les seqüències es trien al
+   * menú lateral. Al mòbil sempre; a l'escriptori, si l'usuari la tria (pas 10,
+   * `useEditLayout`)
    */
   newLayout?: boolean;
 }
@@ -37,7 +35,6 @@ const TabsSequences = ({
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
   const value = useAppSelector((state) => state.document.activeSAAC);
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
   // Nombre de tabs derivat de les claus de content (estat persistat en Redux)
   const amount = useAppSelector(
     (state) => Object.keys(state.document.content).length,
@@ -47,11 +44,8 @@ const TabsSequences = ({
     dispatch(changeActiveSAACActionCreator(newValue));
   };
 
-  const handleAddSequence = () => {
-    // Va a l'última pàgina, segons la seva disposició
-    dispatch(addNewSequenceThunk(amount));
-    dispatch(changeActiveSAACActionCreator(amount));
-  };
+  // Amb el límit de seqüències del document (`useAddSequence`)
+  const handleAddSequence = useAddSequence();
 
   /**
    * El número de la seqüència activa el diu la tinta del tema, no el verd: com a
@@ -89,47 +83,18 @@ const TabsSequences = ({
   );
 
   // La pantalla nova (pas 8 del pla dels estils): una seqüència per pantalla.
-  // Sense pestanyes: es passa de seqüència lliscant sobre la graella, amb les
-  // fletxes ‹ › o amb la llista «2 de 5» de la capçalera (D19)
-  if (newLayout) {
-    const swipe = {
-      onTouchStart: (event: React.TouchEvent) => {
-        const touch = event.touches[0];
-        touchStart.current = touch
-          ? { x: touch.clientX, y: touch.clientY }
-          : null;
-      },
-      onTouchEnd: (event: React.TouchEvent) => {
-        const start = touchStart.current;
-        touchStart.current = null;
-        const touch = event.changedTouches[0];
-        if (!start || !touch) return;
-        const dx = touch.clientX - start.x;
-        const dy = touch.clientY - start.y;
-        // Un lliscament horitzontal clar; el vertical és desplaçar-se. Moure
-        // una targeta demana mantenir el dit (250 ms) i no hi arriba
-        if (Math.abs(dx) < SWIPE_PX || Math.abs(dx) < Math.abs(dy) * 1.5)
-          return;
-        const next = value + (dx < 0 ? 1 : -1);
-        if (next < 0 || next >= amount) return;
-        dispatch(changeActiveSAACActionCreator(next));
-      },
-    };
+  // Sense pestanyes, ni fletxes, ni lliscament: les seqüències es trien i
+  // s'afegeixen al menú lateral (`AppNavigationDrawer`), com les converses
+  if (newLayout)
     return (
-      <Box sx={{ width: "100%" }}>
+      <Box sx={{ width: "100%", minHeight: "50vh" }}>
         <SequenceHeader sequenceKey={value} compact />
-        <Box
-          data-testid="sequence-swipe"
-          sx={{ touchAction: "pan-y", minHeight: "50vh" }}
-          {...swipe}
-        >
-          <TabPanelSequence index={value} />
-        </Box>
+        {/* La seqüència, al mig de l'espai */}
+        <TabPanelSequence index={value} centered />
       </Box>
     );
-  }
 
-  // Desktop: tabs verticals a l'esquerra + panel a la dreta
+  // L'edició d'abans: tabs verticals a l'esquerra + panel a la dreta
   return (
     <div style={{ display: "flex", flexDirection: "row" }}>
       <div
