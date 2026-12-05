@@ -83,6 +83,7 @@ Novetats en pinten un de propi, només per sobre. Pla: `docs/plans/PLA-vista-nov
   marca només a l'edició (`aria-current`). A partir de 16, el títol diu quantes n'hi ha del màxim de
   20 (`MAX_SEQUENCES`, B45).
 - **La tira d'icones** porta el que es fa més sovint: Edició, Vista i, a baix, la configuració.
+  Les seqüències i «Torna a l'edició d'abans» només hi són amb el menú obert.
   Cada icona té el nom al tooltip (a la dreta) i a l'`aria-label`.
 - **El peu del menú i la barra de baix de l'edició fan la mateixa alçada** (`BOTTOM_BAR_HEIGHT`),
   perquè les dues línies de sobre quadrin.

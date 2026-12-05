@@ -60,7 +60,9 @@ exactament la d'abans. La vella se'n va amb B42.
    de l'edició i la fila «Estil» del bloc (`APP_CONTROL_SIZE`). `useDuplicateSequence` i
    `sequenceCopied` (amb el límit de 20); «Elimina la seqüència» hi és sempre, i amb una sola
    seqüència diu per què no es pot. `SettingRow` guanya la variant `fill`. `menuListSx` pinta
-   la seleccionada i el ratolí amb la vora i l'ombra dels toggles.
+   la seleccionada i el ratolí amb la vora i l'ombra dels toggles. «Torna a l'edició d'abans» no
+   surt a la tira d'icones, com les seqüències; el «+» de la barra de baix de l'edició pren
+   l'aspecte del control flotant (`floatingControlSx`), com el botó d'estil i el d'estat.
 
 ## Estat
 

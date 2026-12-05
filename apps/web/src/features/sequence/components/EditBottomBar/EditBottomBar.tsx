@@ -27,7 +27,8 @@ import { MdAdd, MdOutlineAddBox, MdOutlinePostAdd } from "react-icons/md";
 import { useIntl } from "react-intl";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import { useFeedback } from "@/context/FeedbackContext";
-import { APP_CORNER_RADIUS, APP_TOUCH_TARGET_MIN } from "@/style/appShape";
+import { APP_TOUCH_TARGET_MIN } from "@/style/appShape";
+import { floatingControlSx } from "@/style/floatingControl";
 import useNewPictogram from "@features/pictogram/hooks/useNewPictogram";
 import { addPictogramActionCreator } from "@features/sequence/store/documentSlice";
 import useAddSequence from "@features/sequence/hooks/useAddSequence";
@@ -156,18 +157,19 @@ const EditBottomBar = (): React.ReactElement => {
             aria-controls={menuOpen ? menuId : undefined}
             aria-expanded={menuOpen ? "true" : undefined}
             onClick={() => setMenuOpen(true)}
-            sx={{
-              flexShrink: 0,
-              width: 48,
-              height: 48,
-              minWidth: APP_TOUCH_TARGET_MIN,
-              borderRadius: `${APP_CORNER_RADIUS}px`,
-              bgcolor: "primary.main",
-              color: "primary.contrastText",
-              "&:hover": { bgcolor: "primary.dark" },
-            }}
+            // El control flotant de la casa, com el botó d'estil i el d'estat
+            sx={[
+              floatingControlSx(),
+              {
+                flexShrink: 0,
+                width: 48,
+                height: 48,
+                minWidth: APP_TOUCH_TARGET_MIN,
+                fontSize: 28,
+              },
+            ]}
           >
-            <MdAdd aria-hidden size={28} />
+            <MdAdd aria-hidden />
           </IconButton>
         </Tooltip>
         <Box sx={{ flexGrow: 1, minWidth: 0 }}>

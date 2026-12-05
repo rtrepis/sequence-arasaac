@@ -55,9 +55,16 @@ describe("EditSequencesPage a l'escriptori", () => {
         name: "Back to the previous editor",
       }),
     ).not.toBeInTheDocument();
-    const nav = screen.getAllByRole("navigation", { name: "Menu" })[0];
+    // Als tests és la tauleta: a la tira d'icones no hi és (com les
+    // seqüències), i surt amb el menú desplegat
+    expect(
+      screen.queryByRole("button", { name: "Back to the previous editor" }),
+    ).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Expand menu" }));
     await userEvent.click(
-      within(nav).getByRole("button", { name: "Back to the previous editor" }),
+      await screen.findByRole("button", {
+        name: "Back to the previous editor",
+      }),
     );
     // La d'abans: la barra de dalt amb el logotip, i sense barra de baix
     expect(

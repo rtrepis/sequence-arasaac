@@ -469,11 +469,12 @@ const AppNavigationDrawer = ({
       {collapsed && <Box sx={{ flexGrow: 1 }} />}
 
       {/* Tornar a l'edició d'abans (B42): només a l'escriptori, on es pot
-          triar. Al mòbil la vista és sempre la nova */}
-      {canChooseLayout && (
-        <List dense={!collapsed} sx={{ flexShrink: 0 }}>
+          triar, i amb el menú obert, com les seqüències: a la tira d'icones
+          no hi és. Al mòbil la vista és sempre la nova */}
+      {canChooseLayout && !collapsed && (
+        <List dense sx={{ flexShrink: 0 }}>
           <SidebarItem
-            collapsed={collapsed}
+            collapsed={false}
             icon={<MdUndo aria-hidden />}
             label={intl.formatMessage(editLayoutMessages.backToClassic)}
             onClick={() => {
