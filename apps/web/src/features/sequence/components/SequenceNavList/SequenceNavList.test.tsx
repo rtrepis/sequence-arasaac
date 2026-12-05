@@ -1,6 +1,6 @@
 // Les seqüències del document al menú lateral, com les converses d'un xat:
 // el nom (o «Seqüència N»), quants pictogrames té, l'oberta marcada, i triar-ne
-// una l'obre.
+// una l'obre. Cada una té el seu «⋯» amb les accions de la seqüència.
 import { describe, expect, it, vi } from "vitest";
 import { createAppStore } from "@app/store";
 import {
@@ -35,7 +35,10 @@ describe("SequenceNavList", () => {
       { store: storeWithThree() },
     );
     const list = screen.getByRole("list", { name: "Document sequences" });
-    const items = within(list).getAllByRole("button");
+    // El botó de cada seqüència (sense el seu «⋯»)
+    const items = within(list)
+      .getAllByRole("listitem")
+      .map((item) => within(item).getAllByRole("button")[0]);
     expect(items).toHaveLength(3);
     expect(items[0]).toHaveTextContent("Matí");
     expect(items[0]).toHaveTextContent("2 pictograms");
@@ -52,7 +55,7 @@ describe("SequenceNavList", () => {
       <SequenceNavList onSelected={onSelected} showActive />,
       { store },
     );
-    await userEvent.click(screen.getAllByRole("button")[2]);
+    await userEvent.click(screen.getByRole("button", { name: /^Sequence 3/ }));
     expect(store.getState().document.activeSAAC).toBe(2);
     expect(onSelected).toHaveBeenCalledTimes(1);
   });
@@ -64,5 +67,50 @@ describe("SequenceNavList", () => {
     );
     for (const item of screen.getAllByRole("button"))
       expect(item).not.toHaveAttribute("aria-current");
+  });
+
+  it("el «⋯» d'una seqüència la treu, amb confirmació si té pictogrames", async () => {
+    const store = storeWithThree();
+    renderWithProviders(
+      <SequenceNavList onSelected={() => undefined} showActive />,
+      { store },
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "Actions for “Matí”" }),
+    );
+    await userEvent.click(
+      screen.getByRole("menuitem", { name: "Remove this sequence" }),
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "Remove sequence" }),
+    );
+    expect(Object.keys(store.getState().document.content)).toHaveLength(2);
+  });
+
+  it("el «⋯» canvia el nom i obre la galeria", async () => {
+    const store = storeWithThree();
+    renderWithProviders(
+      <SequenceNavList onSelected={() => undefined} showActive />,
+      { store },
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "Actions for “Sequence 2”" }),
+    );
+    await userEvent.click(screen.getByRole("menuitem", { name: "Rename" }));
+    await userEvent.type(
+      screen.getByRole("textbox", { name: "Sequence name" }),
+      "Tarda{Enter}",
+    );
+    expect(store.getState().document.sequenceNames?.[1]).toBe("Tarda");
+
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Actions for “Tarda”" }),
+    );
+    await userEvent.click(
+      screen.getByRole("menuitem", { name: /Style: .* — Change…/ }),
+    );
+    expect(
+      screen.getByRole("dialog", { name: /Style gallery/ }),
+    ).toBeInTheDocument();
   });
 });

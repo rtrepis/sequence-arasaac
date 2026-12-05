@@ -24,7 +24,7 @@ describe("AppNavigationDrawer fix", () => {
     const amount = Object.keys(store.getState().document.content).length;
     const nav = screen.getAllByRole("navigation", { name: "Menu" })[0];
     const list = within(nav).getByRole("list", { name: "Document sequences" });
-    expect(within(list).getAllByRole("button")).toHaveLength(amount);
+    expect(within(list).getAllByRole("listitem")).toHaveLength(amount);
     expect(
       within(nav).queryByRole("button", { name: "Add sequence" }),
     ).not.toBeInTheDocument();
