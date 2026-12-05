@@ -63,7 +63,9 @@ const openFirstWithSettings = async (page: Page) => {
   const settings = dialog.getByRole("button", {
     name: "Estil del pictograma",
   });
-  await settings.click();
+  // Comença obert; per si de cas, s'obre
+  if ((await settings.getAttribute("aria-expanded")) !== "true")
+    await settings.click();
   await expect(settings).toHaveAttribute("aria-expanded", "true");
   return { dialog, settings };
 };
@@ -349,13 +351,18 @@ test("axe: el formulari (configuració plegada i desplegada) i la graella", asyn
     new AxeBuilder({ page })
       .include('[data-testid="setting-accordion-header"]')
       .include('[data-testid="pict-edit-preview"]');
+  // L'acordió ja surt obert i la capçalera pot quedar sota el ratolí, que
+  // l'ombreja: es mira sense el ratolí a sobre
+  await page.mouse.move(0, 0);
   const collapsed = await changed().analyze();
   expect(collapsed.violations).toEqual([]);
 
   const settings = dialog.getByRole("button", {
     name: "Estil del pictograma",
   });
-  await settings.click();
+  // Comença obert; per si de cas, s'obre
+  if ((await settings.getAttribute("aria-expanded")) !== "true")
+    await settings.click();
   await expect(settings).toHaveAttribute("aria-expanded", "true");
   const expanded = await changed().analyze();
   expect(expanded.violations).toEqual([]);

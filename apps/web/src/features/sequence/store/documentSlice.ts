@@ -59,7 +59,6 @@ import { clearDraft } from "@features/sequence/storage/draftStorage";
 import { documentStatusClearedActionCreator } from "@features/sequence/store/documentStatusSlice";
 import { reportClientError } from "@features/backend/api/clientErrorReport";
 import { removeSequencePlacements } from "@features/free-layout/model/sheets";
-import { addNewSequenceToPages } from "@features/free-layout/model/pages";
 import { removeSequenceFromDocument } from "@features/sequence/utils/removeSequence";
 
 const getUniqueId = () => {
@@ -169,29 +168,15 @@ const documentSlice = createSlice({
     },
 
     // Crea una nova seqüència buida amb la clau indicada sense canviar l'actiu.
-    // Si el document té pàgines i l'última és automàtica, hi va al final
-    // (ADR-005): l'identificador del bloc es fa fora del reductor
-    addNewSequence: {
-      reducer: (
-        previousDocument,
-        action: PayloadAction<number, string, { blockId: string }>,
-      ) => {
-        previousDocument.content[action.payload] = [];
-        delete previousDocument.viewSettings[action.payload];
-        // Una seqüència nova no té nom ni estil propi: fa servir el del document
-        delete previousDocument.sequenceNames?.[action.payload];
-        delete previousDocument.sequenceStyleIds?.[action.payload];
-        if (previousDocument.pages)
-          previousDocument.pages = addNewSequenceToPages(
-            previousDocument.pages,
-            action.payload,
-            () => action.meta.blockId,
-          );
-      },
-      prepare: (key: number) => ({
-        payload: key,
-        meta: { blockId: newSaacId("pl") },
-      }),
+    // No va a cap pàgina (ADR-005, decisió 14 revisada el 2026-12-05)
+    addNewSequence: (previousDocument, action: PayloadAction<number>) => {
+      previousDocument.content[action.payload] = [];
+      delete previousDocument.viewSettings[action.payload];
+      // Una seqüència nova no té nom ni estil propi: fa servir el del document
+      delete previousDocument.sequenceNames?.[action.payload];
+      delete previousDocument.sequenceStyleIds?.[action.payload];
+      // I no va a cap pàgina: es col·loca des de la vista («Les seqüències
+      // que no són a cap pàgina»). Vegeu `addNewSequenceThunk`
     },
 
     // Els pictogrames nous reben l'identificador del fitxer v3 en néixer: així

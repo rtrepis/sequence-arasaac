@@ -63,6 +63,9 @@ exactament la d'abans. La vella se'n va amb B42.
    la seleccionada i el ratolí amb la vora i l'ombra dels toggles. «Torna a l'edició d'abans» no
    surt a la tira d'icones, com les seqüències; el «+» de la barra de baix de l'edició pren
    l'aspecte del control flotant (`floatingControlSx`), com el botó d'estil i el d'estat.
+   Una seqüència nova (o duplicada) ja no va a cap pàgina: només la primera hi és d'entrada
+   (ADR-005, decisió 14 revisada). El diàleg d'edició d'un pictograma s'obre amb l'acordió
+   «Estil del pictograma» desplegat.
 
 ## Estat
 

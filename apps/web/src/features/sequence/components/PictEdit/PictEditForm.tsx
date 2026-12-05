@@ -324,8 +324,9 @@ const PictEditForm = ({
     if (resetRequest) handleResetRef.current();
   }, [resetRequest]);
 
-  // L'acordió es controla des d'aquí
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  // L'acordió es controla des d'aquí. Comença obert: l'estil del pictograma
+  // és el que es ve a canviar al diàleg (`docs/plans/PLA-vista-nova.md`)
+  const [settingsOpen, setSettingsOpen] = useState(true);
   const rootRef = useRef<HTMLDivElement>(null);
 
   // La previsualització original es queda on és. Quan surt de la vista per
