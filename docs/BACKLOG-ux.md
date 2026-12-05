@@ -68,7 +68,6 @@ l'entrada.
 |---|---|---|---|---|
 | C1 | Botons que només diuen què fan amb el hover | En tauleta no hi ha hover, i la tauleta és el dispositiu habitual en AAC | M | Sí: on es fa lloc a les etiquetes visibles |
 | C28 | Girar el mòbil tanca el diàleg d'edició | Es pot perdre el que s'estava editant, i girar el mòbil és habitual | S | No |
-| B45 | Avisar del límit de seqüències d'un document | Ara les seqüències s'afegeixen d'un clic al menú lateral, i la vista i la impressió les pinten totes | M | Sí: les xifres (30 i 100) i si hi ha límit dur, `docs/estudis/ESTUDI-limit-sequencies.md` §5 |
 | C30 | «Pantalla sencera» i «Pantalla completa» es diuen igual fora del català | La notícia de la pantalla sencera ja ho ha de rodejar; com més tard, més textos el citen | S | Sí: el nom de l'interruptor en cada idioma |
 
 ### Més endavant
@@ -1523,7 +1522,7 @@ Inconsistència de forma o deute intern, sense un moment concret d'acció equivo
   sense pestanyes, fletxes ni lliscament; el botó de tornar a la d'abans és a la barra de baix, al
   costat de la cerca. La d'abans es queda com era: logotip, calaix i pestanyes.
 
-### B45 — Avisar del límit de seqüències d'un document 🔴 Oberta
+### B45 — Avisar del límit de seqüències d'un document ✅ Resolta
 
 *(Oberta amb el menú lateral de seqüències, branca `claude/sidebar-menu-sequences-awksev`,
 2026-12-04.)*
@@ -1539,6 +1538,11 @@ Inconsistència de forma o deute intern, sense un moment concret d'acció equivo
   siguin. Una sola lògica per als tres llocs que afegeixen seqüències.
 - **Decisió prèvia**: les dues xifres, si hi ha límit dur, i si el nivell del compte val la pena
   (§5 de l'estudi). Cal mesurar la vista i el PDF amb 30 i 100 seqüències a la tauleta.
+- **Resolta (2026-12-05)**, `docs/plans/PLA-vista-nova.md`, V6: un sol límit, **estricte, de 20**.
+  `MAX_SEQUENCES` i `useAddSequence` (`features/sequence/hooks/`), que fan servir el «+» de la barra
+  de baix i el botó de les pestanyes de l'edició d'abans. A partir de 16, el títol de la llista del
+  menú diu «Seqüències · 17 de 20»; a 20, no s'afegeix i un avís `warning` diu que es descarregui
+  i se'n comenci un de nou. El botó no es desactiva mai, i un document més gran s'obre sencer.
 
 ### B44 — La marca «personalitzat» no diu que el retoc és del vocabulari personal (D5) 🔴 Oberta
 

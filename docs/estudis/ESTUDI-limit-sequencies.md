@@ -115,4 +115,9 @@ On viu cada peça, si s'aprova:
 3. **Si el nivell 1 val la pena** o n'hi ha prou amb el 2: un compte que apareix al menú és poc
    intrusiu, però és un número més a la pantalla.
 
-L'estratègia és a `docs/BACKLOG-ux.md` com a **B45**, pendent d'aquestes decisions.
+L'estratègia és a `docs/BACKLOG-ux.md` com a **B45**.
+
+**Decidit (2026-12-05)**: un sol límit, **estricte, de 20 seqüències** (V6 de
+`docs/plans/PLA-vista-nova.md`), més baix que el tou d'aquest estudi. El compte surt al títol del
+menú a partir de 16; a 20 no s'afegeix i l'avís diu què fer. No hi ha nivell 2 (avís que deixa
+continuar).

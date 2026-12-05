@@ -1012,5 +1012,7 @@
   "features.sequence.navList.listLabel": "Séquences du document",
   "features.sequence.navList.pictogramCount": "{count, plural, =0 {Aucun pictogramme} one {# pictogramme} other {# pictogrammes}}",
   "components.tabsSequences.sequenceNumber": "Numéro de séquence",
-  "view.editSequences.sequences.label": "Séquences"
+  "view.editSequences.sequences.label": "Séquences",
+  "features.sequence.addSequence.limitReached": "Ce document contient déjà {max} séquences, le maximum. Pour continuer, téléchargez-le et commencez-en un nouveau.",
+  "features.sequence.navList.titleCount": "Séquences · {count} sur {max}"
 }

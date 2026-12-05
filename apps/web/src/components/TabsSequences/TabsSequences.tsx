@@ -10,7 +10,7 @@ import React, { SyntheticEvent } from "react";
 import TabPanelSequence from "../TabPanelSecuence/TabPanelSecuence";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import { changeActiveSAACActionCreator } from "@features/sequence/store/documentSlice";
-import { addNewSequenceThunk } from "@features/free-layout/store/freeLayoutThunks";
+import useAddSequence from "@features/sequence/hooks/useAddSequence";
 import { BsFileEarmarkPlus } from "react-icons/bs";
 import StyledIconButton from "@/style/StyledIconButton";
 import { useIntl } from "react-intl";
@@ -44,11 +44,8 @@ const TabsSequences = ({
     dispatch(changeActiveSAACActionCreator(newValue));
   };
 
-  const handleAddSequence = () => {
-    // Va a l'última pàgina, segons la seva disposició
-    dispatch(addNewSequenceThunk(amount));
-    dispatch(changeActiveSAACActionCreator(amount));
-  };
+  // Amb el límit de seqüències del document (`useAddSequence`)
+  const handleAddSequence = useAddSequence();
 
   /**
    * El número de la seqüència activa el diu la tinta del tema, no el verd: com a

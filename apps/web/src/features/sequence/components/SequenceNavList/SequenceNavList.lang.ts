@@ -8,6 +8,12 @@ const messages = defineMessages({
     description:
       "Títol de la secció del menú lateral amb les seqüències del document obert",
   },
+  titleCount: {
+    id: "features.sequence.navList.titleCount",
+    defaultMessage: "Seqüències · {count} de {max}",
+    description:
+      "Títol de la llista de seqüències del menú lateral quan el document s'acosta al màxim (B45): quantes en té i quantes en pot tenir",
+  },
   listLabel: {
     id: "features.sequence.navList.listLabel",
     defaultMessage: "Seqüències del document",

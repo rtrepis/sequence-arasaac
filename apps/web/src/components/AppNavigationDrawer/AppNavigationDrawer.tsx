@@ -51,6 +51,10 @@ import SequenceNavList from "@features/sequence/components/SequenceNavList/Seque
 import sequenceListMessages from "@features/sequence/components/SequenceNavList/SequenceNavList.lang";
 import settingsMessages from "@features/user-settings/components/SettingsDialog/SettingsDialog.lang";
 import { APP_TOUCH_TARGET_MIN } from "@/style/appShape";
+import {
+  MAX_SEQUENCES,
+  SEQUENCES_COUNT_FROM,
+} from "@features/sequence/hooks/useAddSequence";
 import SidebarItem from "./SidebarItem";
 import SidebarTab from "./SidebarTab";
 import barMessages from "@components/BarNavigation/BarNavigation.lang";
@@ -116,6 +120,10 @@ const AppNavigationDrawer = ({
   const accountButtonId = useId();
   const accountMenuId = useId();
   const [accountAnchor, setAccountAnchor] = useState<HTMLElement | null>(null);
+  const sequenceAmount = useAppSelector(
+    (state) => Object.keys(state.document.content).length,
+  );
+
   // Estat d'autenticació
   const { userEmail, isAdmin } = useAppSelector((state) => state.auth);
   const isLoggedIn = useAppSelector(selectIsLoggedIn);
@@ -421,7 +429,13 @@ const AppNavigationDrawer = ({
             color="text.secondary"
             sx={{ px: 2, pt: 1 }}
           >
-            {intl.formatMessage(sequenceListMessages.title)}
+            {/* A prop del límit, quantes n'hi ha i quantes en pot tenir */}
+            {sequenceAmount >= SEQUENCES_COUNT_FROM
+              ? intl.formatMessage(sequenceListMessages.titleCount, {
+                  count: sequenceAmount,
+                  max: MAX_SEQUENCES,
+                })
+              : intl.formatMessage(sequenceListMessages.title)}
           </Typography>
           <Box sx={{ flexGrow: 1, minHeight: 0, overflowY: "auto" }}>
             <SequenceNavList

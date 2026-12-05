@@ -218,7 +218,7 @@ tanca, s'actualitza l'índex en el mateix commit.**
   correus diaris de Resend.
 - `docs/estudis/ESTUDI-limit-sequencies.md` respon quantes seqüències hi caben al navegador (el
   document és a IndexedDB, no a `localStorage`: n'hi caben milers) i quins sostres arriben abans (la
-  vista i la impressió, el `PUT` de 12 MB al núvol), amb l'estratègia d'avís en quatre nivells (B45).
+  vista i la impressió, el `PUT` de 12 MB al núvol), i el límit que se'n va decidir: 20, estricte (B45, `useAddSequence`).
   **Consultar-lo abans de posar cap límit a les seqüències o de tocar com s'afegeixen.**
 - `docs/estudis/ESTUDI-aprimar-arquitectura.md`, `docs/estudis/ESTUDI-servidor-propi.md` i
   `docs/estudis/COMPARATIVA-opcions-infraestructura.md` (setembre, recuperats el 2026-11-21) estudien

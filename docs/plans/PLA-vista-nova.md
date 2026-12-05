@@ -50,6 +50,6 @@ exactament la d'abans. La vella se'n va amb B42.
 | 1 | ✅ Fet (2026-12-05): `AppShell`, `LayoutShell`, `useRouteAnnouncement`; `BarNavigation` torna a ser el de la base |
 | 2 | ✅ Fet (2026-12-05): franja verda, logotip al menú, `SidebarTab`, `BOTTOM_BAR_HEIGHT` |
 | 3 | ✅ Fet (2026-12-05): `SequenceActionsMenu`, `RenameSequenceDialog`, `useSequenceStyleInfo`; botó d'estil flotant a la capçalera |
-| 4 | Pendent |
+| 4 | ✅ Fet (2026-12-05): `MAX_SEQUENCES` = 20, `useAddSequence`, compte des de 16. B45 resolta |
 | 5 | Pendent |
 | 6 | Pendent |

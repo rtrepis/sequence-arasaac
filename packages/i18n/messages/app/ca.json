@@ -3924,5 +3924,13 @@
   },
   "view.editSequences.sequences.label": {
     "message": "Seqüències"
+  },
+  "features.sequence.addSequence.limitReached": {
+    "message": "Aquest document ja té {max} seqüències, el màxim. Per continuar, descarrega'l i comença'n un de nou.",
+    "description": "Avís quan es vol afegir una seqüència a un document que ja en té el màxim (B45). No s'afegeix"
+  },
+  "features.sequence.navList.titleCount": {
+    "message": "Seqüències · {count} de {max}",
+    "description": "Títol de la llista de seqüències del menú lateral quan el document s'acosta al màxim (B45): quantes en té i quantes en pot tenir"
   }
 }

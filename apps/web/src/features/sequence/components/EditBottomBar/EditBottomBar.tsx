@@ -29,13 +29,9 @@ import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import { useFeedback } from "@/context/FeedbackContext";
 import { APP_CORNER_RADIUS, APP_TOUCH_TARGET_MIN } from "@/style/appShape";
 import useNewPictogram from "@features/pictogram/hooks/useNewPictogram";
-import {
-  addPictogramActionCreator,
-  changeActiveSAACActionCreator,
-} from "@features/sequence/store/documentSlice";
-import { addNewSequenceThunk } from "@features/free-layout/store/freeLayoutThunks";
+import { addPictogramActionCreator } from "@features/sequence/store/documentSlice";
+import useAddSequence from "@features/sequence/hooks/useAddSequence";
 import tabsMessages from "@components/TabsSequences/TabsSequences.lang";
-import headerMessages from "@features/sequence/components/SequenceHeader/SequenceHeader.lang";
 import messages from "./EditBottomBar.lang";
 import MagicSearch from "@features/pictogram/components/MagicSearch";
 import {
@@ -73,9 +69,6 @@ const EditBottomBar = ({
   const [menuOpen, setMenuOpen] = useState(false);
   const { getPictogramEmptyWithDefaultSettings: pictogramEmpty } =
     useNewPictogram();
-  const amount = useAppSelector(
-    (state) => Object.keys(state.document.content).length,
-  );
   const pictogramCount = useAppSelector(
     (state) => state.document.content[state.document.activeSAAC]?.length ?? 0,
   );
@@ -96,15 +89,11 @@ const EditBottomBar = ({
     });
   };
 
+  // Amb el límit de seqüències del document (`useAddSequence`)
+  const addNewSequence = useAddSequence();
   const addSequence = () => {
     setMenuOpen(false);
-    // Va a l'última pàgina, segons la seva disposició
-    dispatch(addNewSequenceThunk(amount));
-    dispatch(changeActiveSAACActionCreator(amount));
-    showSnackbar({
-      message: intl.formatMessage(headerMessages.added),
-      severity: "success",
-    });
+    addNewSequence();
   };
 
   const addLabel = intl.formatMessage(messages.add);
