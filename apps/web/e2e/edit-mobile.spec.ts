@@ -90,7 +90,7 @@ test("el «⋯» de cada seqüència és al menú lateral, i no a la capçalera"
   const list = await openSidebar(page);
   await list.getByRole("button", { name: /^Accions de «Matí»/ }).click();
   await expect(
-    page.getByRole("menuitem", { name: "Treu aquesta seqüència" }),
+    page.getByRole("menuitem", { name: "Elimina la seqüència" }),
   ).toBeVisible();
 });
 

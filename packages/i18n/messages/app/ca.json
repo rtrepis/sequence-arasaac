@@ -159,8 +159,8 @@
     "description": "Tab de vocabulari personal (paraules personalitzades)"
   },
   "components.viewSettingsPanel.panelDescription": {
-    "message": "La pàgina i la distribució dels pictogrames amb què comencen els documents nous.",
-    "description": "Text explicatiu del panell «Vista» de la configuració: aquests valors només els agafen els documents nous; un document obert no en rep res"
+    "message": "La pàgina i la distribució dels pictogrames amb què comencen els documents nous i les pàgines noves.",
+    "description": "Text explicatiu del panell «Pàgina i distribució» de la configuració: aquests valors només els agafen els documents nous i les pàgines que s'hi afegeixen; un document obert no en rep res més"
   },
   "components.viewSettingsPanel.sectionPageFormat": {
     "message": "Format de pàgina",
@@ -3723,8 +3723,8 @@
     "description": "Etiqueta del camp del diàleg «Canvia el nom»"
   },
   "features.sequence.header.remove": {
-    "message": "Treu aquesta seqüència",
-    "description": "Acció del menú «⋯» de la seqüència: treu la seqüència oberta del document"
+    "message": "Elimina la seqüència",
+    "description": "Acció del menú «⋯» d'una seqüència: l'elimina del document"
   },
   "features.sequence.header.removed": {
     "message": "S'ha tret «{name}».",
@@ -3863,8 +3863,8 @@
     "description": "Títol de la fila «Estil» del nivell «Bloc»: l'estil que pinta aquest bloc (el de la seqüència o un de reassignat)"
   },
   "features.freeLayout.levels.blockStyleChange": {
-    "message": "Canvia…",
-    "description": "Botó de la fila «Estil» del nivell «Bloc»: obre la Galeria d'estils per a aquest bloc"
+    "message": "Canvia l'estil d'aquest bloc",
+    "description": "Tooltip i nom accessible del botó de la paleta de la fila «Estil» del nivell «Bloc»: obre la Galeria d'estils per a aquest bloc"
   },
   "features.freeLayout.levels.blockStyleBackToSequence": {
     "message": "Torna a l'estil de la seqüència",
@@ -3932,5 +3932,21 @@
   "features.sequence.navList.titleCount": {
     "message": "Seqüències · {count} de {max}",
     "description": "Títol de la llista de seqüències del menú lateral quan el document s'acosta al màxim (B45): quantes en té i quantes en pot tenir"
+  },
+  "features.sequence.header.duplicate": {
+    "message": "Duplica",
+    "description": "Acció del menú «⋯» d'una seqüència al menú lateral: n'afegeix una còpia al final del document i l'obre"
+  },
+  "features.sequence.header.onlyOne": {
+    "message": "Un document té sempre una seqüència com a mínim: l'única no es pot eliminar.",
+    "description": "Avís quan es vol eliminar l'única seqüència d'un document. No s'elimina"
+  },
+  "features.sequence.addSequence.duplicated": {
+    "message": "S'ha duplicat «{name}».",
+    "description": "Confirmació després de «Duplica» al menú «⋯» d'una seqüència. {name} és el nom de la seqüència original"
+  },
+  "features.sequence.addSequence.copyName": {
+    "message": "{name} (còpia)",
+    "description": "Nom de la seqüència que surt de duplicar-ne una. {name} és el nom de l'original"
   }
 }

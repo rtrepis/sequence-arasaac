@@ -25,6 +25,8 @@ import messages from "./PictEdit.lang";
 
 interface PictEditModalProps {
   sequence: Sequence;
+  /** Els pictogrames, al mig de l'espai (l'edició nova) */
+  centered?: boolean;
 }
 
 /** Id de la targeta dins de la llista ordenable: la posició, que és única */
@@ -46,6 +48,7 @@ const indexOfSortableId = (id: UniqueIdentifier): number =>
 
 const PictEditModalList = ({
   sequence,
+  centered = false,
 }: PictEditModalProps): React.ReactElement => {
   const intl = useIntl();
   const dispatch = useAppDispatch();
@@ -171,6 +174,7 @@ const PictEditModalList = ({
           container
           marginTop={0}
           flex={1}
+          justifyContent={centered ? "center" : undefined}
           onClickCapture={handlerClickCapture}
           onContextMenuCapture={handlerContextMenuCapture}
         >

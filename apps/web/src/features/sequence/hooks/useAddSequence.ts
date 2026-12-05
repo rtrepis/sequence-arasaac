@@ -1,7 +1,11 @@
 import { useIntl } from "react-intl";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import { useFeedback } from "@/context/FeedbackContext";
-import { changeActiveSAACActionCreator } from "@features/sequence/store/documentSlice";
+import {
+  changeActiveSAACActionCreator,
+  sequenceCopiedActionCreator,
+  sequenceRenamedActionCreator,
+} from "@features/sequence/store/documentSlice";
 import { addNewSequenceThunk } from "@features/free-layout/store/freeLayoutThunks";
 import headerMessages from "@features/sequence/components/SequenceHeader/SequenceHeader.lang";
 import messages from "./useAddSequence.lang";
@@ -50,6 +54,53 @@ const useAddSequence = (): (() => void) => {
     dispatch(changeActiveSAACActionCreator(amount));
     showSnackbar({
       message: intl.formatMessage(headerMessages.added),
+      severity: "success",
+    });
+  };
+};
+
+/**
+ * Duplica una seqüència: n'afegeix una al final (amb el mateix límit que
+ * `useAddSequence`), hi copia els pictogrames, la vista i l'estil, li posa el
+ * nom de l'original amb «(còpia)» i l'obre. Rep la clau i el nom que es veu.
+ */
+export const useDuplicateSequence = (): ((
+  key: number,
+  name: string,
+) => void) => {
+  const intl = useIntl();
+  const dispatch = useAppDispatch();
+  const { showSnackbar } = useFeedback();
+  const content = useAppSelector((state) => state.document.content);
+  const amount = Object.keys(content).length;
+
+  return (key, name) => {
+    if (amount >= MAX_SEQUENCES) {
+      showSnackbar({
+        message: intl.formatMessage(messages.limitReached, {
+          max: MAX_SEQUENCES,
+        }),
+        severity: "warning",
+      });
+      return;
+    }
+    dispatch(addNewSequenceThunk(amount));
+    dispatch(
+      sequenceCopiedActionCreator({
+        from: key,
+        to: amount,
+        count: content[key]?.length ?? 0,
+      }),
+    );
+    dispatch(
+      sequenceRenamedActionCreator({
+        key: amount,
+        name: intl.formatMessage(messages.copyName, { name }),
+      }),
+    );
+    dispatch(changeActiveSAACActionCreator(amount));
+    showSnackbar({
+      message: intl.formatMessage(messages.duplicated, { name }),
       severity: "success",
     });
   };

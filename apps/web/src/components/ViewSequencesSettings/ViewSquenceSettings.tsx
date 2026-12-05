@@ -2,6 +2,8 @@ import {
   Box,
   Collapse,
   Divider,
+  FormControlLabel,
+  Switch,
   GlobalStyles,
   Stack,
   Tooltip,
@@ -31,7 +33,11 @@ import {
   useScaleCalculator,
   usePrintDimensions,
 } from "@features/print/hooks/useScaleCalculator";
-import { isMediumScreen } from "@features/print/utils/pageFormat";
+import {
+  isMediumScreen,
+  PaperSize,
+  regionalPaperSize,
+} from "@features/print/utils/pageFormat";
 import { useFullscreen } from "@features/print/hooks/useFullScreen";
 import { useViewManager } from "@features/print/hooks/useViewManager";
 import { useAppSelector, useAppDispatch } from "@/app/hooks";
@@ -765,8 +771,36 @@ const ViewSequencesSettingsContent = ({
    * que s'hi ve a fer. Amb la pantalla sencera, l'única sortida és la pantalla
    * completa (vegeu `renderToolbar`).
    */
+  // El paper d'abans de la pantalla sencera, per tornar-hi en apagar-la
+  // (com el selector de la columna, `GlobalViewControls`)
+  const lastPaperRef = useRef<PaperSize | null>(null);
+  if (pageSize !== "FULLSCREEN") lastPaperRef.current = pageSize;
+  const fullscreenSwitchId = "view-actions-fullscreen";
   const renderActions = (): React.ReactElement => (
     <>
+      {/* La pantalla sencera: a la vista nova, aquí i no a la columna. Canvia
+          què es fa amb el document (mirar-lo a la pantalla o imprimir-lo), i
+          per això va amb les sortides */}
+      <Tooltip title={intl.formatMessage(messages.fullScreenHelper)}>
+        <FormControlLabel
+          sx={{ mr: 1 }}
+          control={
+            <Switch
+              id={fullscreenSwitchId}
+              checked={isFullscreen}
+              onChange={(_, checked) =>
+                setPageSize(
+                  checked
+                    ? "FULLSCREEN"
+                    : (lastPaperRef.current ??
+                        regionalPaperSize(navigator.languages ?? [])),
+                )
+              }
+            />
+          }
+          label={intl.formatMessage(messages.fullScreen)}
+        />
+      </Tooltip>
       {!isFullscreen && (
         <>
           <Tooltip title={intl.formatMessage(messages.tooltipOrientation)}>
@@ -1054,6 +1088,7 @@ const ViewSequencesSettingsContent = ({
             pageSize={pageSize}
             sequenceCount={1}
             showDirection={false}
+            showFullscreen={!isNewWide}
             onPageSizeChange={setPageSize}
             onDirectionChange={handleDirectionChange}
             onSequenceSpaceChange={handleSequenceSpaceChange}

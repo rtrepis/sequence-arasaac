@@ -33,6 +33,7 @@ import {
   isWorkAtRisk,
 } from "@features/sequence/store/documentStatusSlice";
 import { ASIDE_WIDTH_VARIABLE } from "@components/AppNavigationDrawer/sidebarLayout";
+import useEditLayout from "@features/sequence/hooks/useEditLayout";
 import { requestPersistentStorage } from "@features/sequence/storage/persistentStorage";
 import {
   APP_CONTROL_SIZE,
@@ -245,7 +246,11 @@ const DocumentStatusFab = (): ReactElement => {
     setIsDownloadOpen(true);
   };
 
-  const actions = [
+  // A la vista nova, «Descarrega» i «Document nou» ja són al menú lateral: el
+  // botó només diu on és la feina i, amb sessió, la desa al núvol
+  // (`docs/plans/PLA-vista-nova.md`)
+  const { isNew } = useEditLayout();
+  const allActions = [
     ...(isLoggedIn
       ? [
           {
@@ -274,6 +279,9 @@ const DocumentStatusFab = (): ReactElement => {
       disabled: durability === "pristine",
     },
   ];
+  const actions = isNew
+    ? allActions.filter((action) => action.key === "cloud")
+    : allActions;
 
   return (
     <>
@@ -354,7 +362,14 @@ const DocumentStatusFab = (): ReactElement => {
           FabProps={{
             sx: [
               floatingControlSx(fabColor),
-              { width: APP_CONTROL_SIZE, height: APP_CONTROL_SIZE },
+              // La icona, tan gran com la dels altres controls de la casa (el
+              // botó d'estil de la capçalera): la de MUI hi quedava petita
+              {
+                width: APP_CONTROL_SIZE,
+                height: APP_CONTROL_SIZE,
+                fontSize: 26,
+                "& svg": { fontSize: "inherit" },
+              },
             ],
           }}
         >

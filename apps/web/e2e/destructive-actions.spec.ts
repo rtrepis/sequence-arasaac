@@ -36,12 +36,12 @@ const loadFixture = async (page: Page): Promise<void> => {
 };
 
 /**
- * «Treu aquesta seqüència», del menú «⋯» de la seqüència oberta (pla dels
+ * «Elimina la seqüència», del menú «⋯» de la seqüència oberta (pla dels
  * estils, D21): treu l'oberta, no l'última.
  */
 const removeOpenSequence = async (page: Page): Promise<void> => {
   await page.getByRole("button", { name: /^Accions de «/ }).click();
-  await page.getByRole("menuitem", { name: "Treu aquesta seqüència" }).click();
+  await page.getByRole("menuitem", { name: "Elimina la seqüència" }).click();
 };
 
 test("una seqüència buida s'esborra sense preguntar res", async ({ page }) => {

@@ -42,7 +42,7 @@
   "components.defaultSettings.tab.user": "User",
   "components.defaultSettings.tab.view": "Page and arrangement",
   "components.defaultSettings.tab.vocabulary": "Personal vocabulary",
-  "components.viewSettingsPanel.panelDescription": "The page and pictogram arrangement that new documents start with.",
+  "components.viewSettingsPanel.panelDescription": "The page and pictogram arrangement that new documents and new pages start with.",
   "components.viewSettingsPanel.sectionPageFormat": "Page format",
   "components.viewSettingsPanel.sectionPictograms": "Pictogram arrangement",
   "components.defaultSettings.userPanel.interfaceLanguage": "Interface",
@@ -962,7 +962,7 @@
   "features.sequence.header.customized": "Customized",
   "features.sequence.header.customizedHelp": "The base style is “{name}”. {count, plural, one {# pictogram has its own tweaks.} other {# pictograms have their own tweaks.}}",
   "features.sequence.header.nameField": "Sequence name",
-  "features.sequence.header.remove": "Remove this sequence",
+  "features.sequence.header.remove": "Delete sequence",
   "features.sequence.header.removed": "“{name}” has been removed.",
   "features.sequence.header.rename": "Rename",
   "features.sequence.header.renameHelp": "The name is for you: it isn't printed. If you leave it empty, it will be called “Sequence {number}”.",
@@ -997,7 +997,7 @@
   "features.sequence.style.changed.blockStyle": "{common, select, true {The block uses “{name}”, on every page.} other {The block uses “{name}”.}}",
   "features.sequence.style.changed.blockStyleSequence": "{common, select, true {The block goes back to the sequence style (“{name}”), on every page.} other {The block goes back to the sequence style (“{name}”).}}",
   "features.freeLayout.levels.blockStyle": "Style",
-  "features.freeLayout.levels.blockStyleChange": "Change…",
+  "features.freeLayout.levels.blockStyleChange": "Change this block's style",
   "features.freeLayout.levels.blockStyleBackToSequence": "Back to the sequence style",
   "features.freeLayout.levels.blockStyleReassigned": "Only this block has this style. The sequence uses “{name}”.",
   "features.sequence.header.added": "A sequence has been added.",
@@ -1014,5 +1014,9 @@
   "components.tabsSequences.sequenceNumber": "Sequence number",
   "view.editSequences.sequences.label": "Sequences",
   "features.sequence.addSequence.limitReached": "This document already has {max} sequences, the maximum. To keep going, download it and start a new one.",
-  "features.sequence.navList.titleCount": "Sequences · {count} of {max}"
+  "features.sequence.navList.titleCount": "Sequences · {count} of {max}",
+  "features.sequence.header.duplicate": "Duplicate",
+  "features.sequence.header.onlyOne": "A document always has at least one sequence: the only one can't be deleted.",
+  "features.sequence.addSequence.duplicated": "“{name}” duplicated.",
+  "features.sequence.addSequence.copyName": "{name} (copy)"
 }

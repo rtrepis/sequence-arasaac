@@ -208,7 +208,7 @@ describe("SequenceHeader", () => {
       screen.getByRole("button", { name: "Actions for “Sequence 2”" }),
     );
     await userEvent.click(
-      screen.getByRole("menuitem", { name: "Remove this sequence" }),
+      screen.getByRole("menuitem", { name: "Delete sequence" }),
     );
     await userEvent.click(
       screen.getByRole("button", { name: "Remove sequence" }),

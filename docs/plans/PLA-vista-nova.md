@@ -21,6 +21,7 @@ exactament la d'abans. La vella se'n va amb B42.
 | V7 | A la vista, les accions principals van en una **barra de baix al mig**, com la de l'edició: Imprimir i el PDF amb text; girar el full i ajustar-lo, amb icona (2026-12-05) |
 | V8 | En passar d'Edició a Vista, el menú de l'esquerra **es plega a la tira d'icones** (a l'escriptori) i la columna d'ajustos de la dreta s'obre (2026-12-05) |
 | V9 | En tornar a Edició, el menú de l'esquerra **torna obert** (2026-12-05) |
+| V10 | Detalls abans de tancar (2026-12-05): el botó d'estil i el botó d'estat, de la mida dels controls de la casa; «⋯» de la seqüència amb **Duplica** i **Elimina** sempre; la seqüència, centrada a l'edició; la fila «Estil» del bloc, amb el nom retallat i la paleta al costat; l'entrada on s'és del menú, amb la vora dels toggles; la **pantalla sencera**, a la barra de baix de la vista; i el botó d'estat de la vista nova, **sense Descarrega ni Document nou** (ja són al menú) |
 
 ## Fases
 
@@ -55,6 +56,12 @@ exactament la d'abans. La vella se'n va amb B42.
    botó d'amagar la columna i la fila de botons de dalt de la columna de la vella no hi són.
    `AppShell` plega el menú en arribar a la vista i l'obre en tornar a l'edició.
 
+8. **Detalls abans de tancar** (V10). `StyleButton`, un sol botó d'estil per a la capçalera
+   de l'edició i la fila «Estil» del bloc (`APP_CONTROL_SIZE`). `useDuplicateSequence` i
+   `sequenceCopied` (amb el límit de 20); «Elimina la seqüència» hi és sempre, i amb una sola
+   seqüència diu per què no es pot. `SettingRow` guanya la variant `fill`. `menuListSx` pinta
+   la seleccionada i el ratolí amb la vora i l'ombra dels toggles.
+
 ## Estat
 
 | Fase | Estat |
@@ -66,3 +73,4 @@ exactament la d'abans. La vella se'n va amb B42.
 | 5 | ✅ Fet (2026-12-05): `MuiMenu`, `MuiMenuItem` i `menuListSx` (els dos menús laterals); `APP_MENU_ITEM_RADIUS` |
 | 6 | ✅ Fet (2026-12-05): galeria sense «L'estil del document» per a una seqüència (ADR-006 esmenat, fonament 03); «Clau Fitzgerald» |
 | 7 | ✅ Fet (2026-12-05): `ViewSettingsAside`, `ViewActionsBar`, `ASIDE_WIDTH_VARIABLE`; el menú es plega a la vista i torna obert a l'edició. Les proves en tauleta de debò, pendents |
+| 8 | ✅ Fet (2026-12-05): `StyleButton`, `useDuplicateSequence`, `SettingRow` `fill`, pantalla sencera a `ViewActionsBar` |

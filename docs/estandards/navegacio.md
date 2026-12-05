@@ -73,7 +73,9 @@ Novetats en pinten un de propi, només per sobre. Pla: `docs/plans/PLA-vista-nov
   amb la configuració i el compte, que obre un menú cap amunt. Amb sessió, el botó porta la rodona
   de l'usuari i el correu. **No hi ha «Afegeix una seqüència»**: és al «+» de la barra de baix.
 - **Cada seqüència té el seu «⋯»** (`SequenceActionsMenu`): canvia l'estil, canvia el nom,
-  restableix els pictogrames i treu-la. La capçalera de l'edició nova ja no en té: només el nom i,
+  duplica-la (una còpia al final, «_nom_ (còpia)», amb el límit de 20: `useDuplicateSequence`),
+  restableix els pictogrames i elimina-la. «Elimina la seqüència» hi és sempre: amb una sola
+  seqüència, un avís diu que el document n'ha de tenir una com a mínim. La capçalera de l'edició nova ja no en té: només el nom i,
   a la dreta, el botó d'estil. (L'edició d'abans, sense menú lateral, conserva el «⋯» a la
   capçalera.)
 - **Les seqüències només es trien aquí.** Ni pestanyes, ni fletxes, ni lliscament. Triar-ne una
@@ -85,7 +87,9 @@ Novetats en pinten un de propi, només per sobre. Pla: `docs/plans/PLA-vista-nov
 - **El peu del menú i la barra de baix de l'edició fan la mateixa alçada** (`BOTTOM_BAR_HEIGHT`),
   perquè les dues línies de sobre quadrin.
 - **Les entrades tenen la forma dels desplegables** (`menuListSx`, també al calaix d'abans):
-  arrodonides i separades de la vora, com els `MenuItem` del tema.
+  arrodonides i separades de la vora, com els `MenuItem` del tema. La seleccionada (on s'és) i la
+  que té el ratolí a sobre porten la marca dels toggles: la vora verda i l'ombra; la seleccionada,
+  també el tint.
 - **El contingut comença on acaben el menú i la franja.** `AppShell` declara l'amplada del menú a
   `--app-sidebar-width` (`SIDEBAR_WIDTH_VARIABLE`) i el que ocupa la part de dalt a
   `--app-top-height` i `--app-top-fixed`; les capes fixes de punta a punta (la barra de baix de
@@ -100,10 +104,12 @@ Novetats en pinten un de propi, només per sobre. Pla: `docs/plans/PLA-vista-nov
   pestanya (`SidebarTab` amb `side="end"`). A l'escriptori comença desplegada i aparta el contingut
   (declara la seva amplada a `--app-aside-width`, `ASIDE_WIDTH_VARIABLE`, que llegeixen `AppShell`,
   la barra de baix de la vista i el botó d'estat); a la tauleta va per sobre del full i comença
-  plegada. Les accions de la vista (girar, ajustar, Imprimir i el PDF; a la pantalla sencera, la
-  pantalla completa) són a la barra de baix (`ViewActionsBar`), germana de la de l'edició: la
+  plegada. Les accions de la vista (l'interruptor de la pantalla sencera, girar, ajustar, Imprimir
+  i el PDF; a la pantalla sencera, la pantalla completa) són a la barra de baix (`ViewActionsBar`), germana de la de l'edició: la
   mateixa alçada i la línia a la mateixa altura. Al mòbil, com sempre, el panell de baix. La vista
   vella no canvia.
+- **El botó d'estat de la vista nova només diu on és la feina** (i, amb sessió, la desa al núvol):
+  Descarrega i Document nou són al menú lateral i no es repeteixen al botó.
 - **No s'imprimeix**: el menú fix, la franja, la columna de la vista, la barra de baix i les pestanyes porten `@media print { display: none }`,
   i la impressió només pinta el full (`usePrintSheet`).
 

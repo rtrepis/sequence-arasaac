@@ -50,7 +50,7 @@ const LABELS: Record<
     theme: "Select theme",
     addSequence: "Add sequence",
     sequenceActions: /^Actions for “/,
-    removeSequence: "Remove this sequence",
+    removeSequence: "Delete sequence",
     suggestion: "house",
   },
 };
@@ -212,7 +212,7 @@ for (const locale of LOCALES) {
       await searchWord(page, secondWord);
       await page.waitForTimeout(800);
 
-      // «Treu aquesta seqüència», al menú «⋯» de la seqüència oberta
+      // «Elimina la seqüència», al menú «⋯» de la seqüència oberta
       await page.getByRole("button", { name: labels.sequenceActions }).click();
       await page.getByRole("menuitem", { name: labels.removeSequence }).click();
       const dialog = page.getByRole("dialog");

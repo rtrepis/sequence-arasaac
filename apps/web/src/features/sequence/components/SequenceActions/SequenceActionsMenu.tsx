@@ -1,8 +1,8 @@
 // El «⋯» d'una seqüència al menú lateral (`SequenceNavList`): «Estil: _nom_ —
-// Canvia…» (la Galeria d'estils), «Canvia el nom», «Restableix els
-// pictogrames» (només si n'hi ha de retocats) i «Treu aquesta seqüència», que
+// Canvia…» (la Galeria d'estils), «Canvia el nom», «Duplica», «Restableix els
+// pictogrames» (només si n'hi ha de retocats) i «Elimina la seqüència», que
 // és sola i l'última (`feedback-i-accions.md`). Abans era el «⋯» de la
-// capçalera de l'edició.
+// capçalera de l'edició, que l'edició d'abans conserva.
 import React, { useState } from "react";
 import {
   Divider,
@@ -12,6 +12,7 @@ import {
   MenuItem,
 } from "@mui/material";
 import {
+  MdContentCopy,
   MdOutlineDriveFileRenameOutline,
   MdOutlinePalette,
   MdOutlineRemoveCircleOutline,
@@ -26,6 +27,7 @@ import { removeSequenceActionCreator } from "@features/sequence/store/documentSl
 import { resetSequencePictogramsThunk } from "@features/sequence/store/styleSlice";
 import StyleGallery from "@features/sequence/components/StyleGallery/StyleGallery";
 import messages from "@features/sequence/components/SequenceHeader/SequenceHeader.lang";
+import { useDuplicateSequence } from "@features/sequence/hooks/useAddSequence";
 import RenameSequenceDialog from "./RenameSequenceDialog";
 import useSequenceStyleInfo from "./useSequenceStyleInfo";
 
@@ -83,10 +85,18 @@ const SequenceActionsMenu = ({
     });
   };
 
+  const duplicate = useDuplicateSequence();
+
   // Treure una seqüència s'endú els seus pictogrames i no es pot desfer. Si no
-  // en té cap, no hi ha res a perdre i la confirmació només seria fricció
+  // en té cap, no hi ha res a perdre i la confirmació només seria fricció.
+  // L'única no es pot treure: l'acció hi és igualment i diu per què
   const handleRemove = () => {
-    if (filled > 0) setConfirmRemove(true);
+    if (amount <= 1)
+      showSnackbar({
+        message: intl.formatMessage(messages.onlyOne),
+        severity: "info",
+      });
+    else if (filled > 0) setConfirmRemove(true);
     else removeSequence();
   };
 
@@ -121,6 +131,15 @@ const SequenceActionsMenu = ({
           </ListItemIcon>
           <ListItemText>{intl.formatMessage(messages.rename)}</ListItemText>
         </MenuItem>
+        <MenuItem
+          sx={{ minHeight: APP_TOUCH_TARGET_MIN }}
+          onClick={() => run(() => duplicate(sequenceKey, name))}
+        >
+          <ListItemIcon>
+            <MdContentCopy aria-hidden />
+          </ListItemIcon>
+          <ListItemText>{intl.formatMessage(messages.duplicate)}</ListItemText>
+        </MenuItem>
         {/* Només si hi ha retocs, com «Restableix l'estil» del pictograma */}
         {customized && (
           <MenuItem
@@ -137,20 +156,17 @@ const SequenceActionsMenu = ({
             </ListItemText>
           </MenuItem>
         )}
-        {/* L'acció que treu, sola i l'última. Un document té sempre una
-            seqüència */}
-        {amount > 1 && <Divider />}
-        {amount > 1 && (
-          <MenuItem
-            sx={{ minHeight: APP_TOUCH_TARGET_MIN, color: "error.main" }}
-            onClick={() => run(handleRemove)}
-          >
-            <ListItemIcon sx={{ color: "inherit" }}>
-              <MdOutlineRemoveCircleOutline aria-hidden />
-            </ListItemIcon>
-            <ListItemText>{intl.formatMessage(messages.remove)}</ListItemText>
-          </MenuItem>
-        )}
+        {/* L'acció que treu, sola i l'última */}
+        <Divider />
+        <MenuItem
+          sx={{ minHeight: APP_TOUCH_TARGET_MIN, color: "error.main" }}
+          onClick={() => run(handleRemove)}
+        >
+          <ListItemIcon sx={{ color: "inherit" }}>
+            <MdOutlineRemoveCircleOutline aria-hidden />
+          </ListItemIcon>
+          <ListItemText>{intl.formatMessage(messages.remove)}</ListItemText>
+        </MenuItem>
       </Menu>
 
       {galleryOpen && (

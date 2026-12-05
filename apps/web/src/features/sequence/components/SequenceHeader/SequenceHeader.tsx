@@ -4,7 +4,7 @@
 // - **El nom** és per a qui edita i no s'imprimeix; sense, «Seqüència _N_». Es
 //   canvia tocant-lo (el llapis).
 // - **L'estil**, a la dreta: el botó de la paleta, amb l'aspecte del control
-//   flotant de la casa i l'alçada d'un botó de confirmació (V3). Obre la
+//   flotant de la casa i la seva mida (`StyleButton`, V3). Obre la
 //   Galeria d'estils. Si algun pictograma té retocs, porta la **mateixa marca**
 //   que la targeta, i el nom accessible diu «Personalitzat» i l'estil de base
 //   (fonament 03, §6).
@@ -28,19 +28,13 @@ import {
 import { MdEdit, MdMoreHoriz, MdOutlinePalette, MdTune } from "react-icons/md";
 import { useIntl } from "react-intl";
 import { APP_TOUCH_TARGET_MIN } from "@/style/appShape";
-import { floatingControlSx } from "@/style/floatingControl";
 import { customizedMark } from "@features/sequence/components/PictEdit/PictEditModal.styled";
+import StyleButton from "@features/sequence/components/StyleButton/StyleButton";
 import StyleGallery from "@features/sequence/components/StyleGallery/StyleGallery";
 import RenameSequenceDialog from "@features/sequence/components/SequenceActions/RenameSequenceDialog";
 import useSequenceStyleInfo from "@features/sequence/components/SequenceActions/useSequenceStyleInfo";
 import SequenceActionsMenu from "@features/sequence/components/SequenceActions/SequenceActionsMenu";
 import messages from "./SequenceHeader.lang";
-
-/**
- * El botó d'estil fa l'alçada de la diana tàctil i l'amplada mínima d'un botó
- * de MUI: tan gran com un botó de confirmació (V3)
- */
-const STYLE_BUTTON_WIDTH = 64;
 
 interface SequenceHeaderProps {
   /** La clau de la seqüència oberta */
@@ -72,16 +66,17 @@ const SequenceHeader = ({
     minHeight: APP_TOUCH_TARGET_MIN,
   };
 
+  // La marca de la targeta, a la icona de la vella (la nova la porta
+  // `StyleButton`)
   const customizedBadge = customized && (
-    // La mateixa marca que la targeta: un sol símbol per a la mateixa cosa
     <Box
       aria-hidden
       data-testid="sequence-customized-mark"
       sx={{
         ...customizedMark,
         position: "absolute",
-        right: compact ? 2 : 4,
-        bottom: compact ? 2 : 4,
+        right: 4,
+        bottom: 4,
         width: 15,
         height: 15,
         fontSize: 9,
@@ -91,28 +86,23 @@ const SequenceHeader = ({
     </Box>
   );
 
-  const styleButton = (
+  // A la vista nova, el botó d'estil compartit, amb l'aspecte i la mida dels
+  // controls de la casa (V3); a la vella, la icona al costat del nom
+  const styleButton = compact ? (
+    <StyleButton
+      label={styleLabel}
+      onClick={() => setGalleryOpen(true)}
+      customized={customized}
+      data-testid="sequence-style"
+    />
+  ) : (
     <Tooltip title={styleLabel} enterTouchDelay={0}>
       <IconButton
         aria-label={styleLabel}
         aria-haspopup="dialog"
         data-testid="sequence-style"
         onClick={() => setGalleryOpen(true)}
-        sx={
-          compact
-            ? [
-                // El control flotant de la casa, tan gran com un botó (V3)
-                floatingControlSx(),
-                {
-                  position: "relative",
-                  flexShrink: 0,
-                  width: STYLE_BUTTON_WIDTH,
-                  height: APP_TOUCH_TARGET_MIN,
-                  fontSize: 26,
-                },
-              ]
-            : { ...touchTarget, position: "relative", flexShrink: 0 }
-        }
+        sx={{ ...touchTarget, position: "relative", flexShrink: 0 }}
       >
         <MdOutlinePalette aria-hidden />
         {customizedBadge}

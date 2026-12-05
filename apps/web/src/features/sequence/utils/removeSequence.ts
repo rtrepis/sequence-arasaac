@@ -1,5 +1,5 @@
 // Treure una seqüència qualsevol del document, no només l'última (pla dels
-// estils, D21: «Treu aquesta seqüència» treu l'oberta).
+// estils, D21: «Elimina la seqüència» treu l'oberta).
 //
 // Les seqüències es diuen per una clau numèrica que és també la posició de la
 // pestanya (0, 1, 2…), i la interfície compta que no hi ha forats. Per això,

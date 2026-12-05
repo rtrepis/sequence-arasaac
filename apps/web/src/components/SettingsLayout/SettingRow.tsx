@@ -23,13 +23,17 @@ import { APP_CONTROL_SIZE } from "@/style/appShape";
  * - `wrap` — un grup de botons que va en línia si hi cap al costat del títol i,
  *   si no, en dues files de dos (la disposició de la pàgina). Aleshores el
  *   títol s'alinea a dalt, amb la primera fila.
+ * - `fill` — un valor amb el seu botó (l'estil d'un bloc: el nom i la paleta):
+ *   sempre en línia, i el control ocupa tot l'espai que deixa el títol i s'hi
+ *   encongeix, perquè el text llarg es retalli amb «…».
  */
 export type SettingControlVariant =
   | "sized"
   | "wide"
   | "compact"
   | "block"
-  | "wrap";
+  | "wrap"
+  | "fill";
 
 interface SettingRowProps {
   /** Títol de l'ajust: a l'esquerra en tauleta/escriptori, a dalt en mòbil. */
@@ -67,6 +71,7 @@ const controlStyles: Record<SettingControlVariant, SxProps<Theme>> = {
     display: "flex",
     justifyContent: "flex-end",
   },
+  fill: { flex: 1, minWidth: 0 },
 };
 
 // Amb `wrap`, el títol va a dalt (amb els botons de la primera fila, si en
@@ -93,7 +98,7 @@ const SettingRow = ({
   const row = (
     <Box
       sx={
-        control === "compact"
+        control === "compact" || control === "fill"
           ? { ...settingRowInline, flexDirection: "row", alignItems: "center" }
           : control === "block"
             ? {

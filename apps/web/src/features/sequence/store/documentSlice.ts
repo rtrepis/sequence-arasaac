@@ -645,6 +645,40 @@ const documentSlice = createSlice({
       previousDocument.sequenceNames = names;
     },
 
+    // Copia una seqüència a una altra clau, que ja ha de ser-hi (una de nova,
+    // feta amb `addNewSequence`): els pictogrames, amb identificadors nous
+    // del fitxer v3, la vista i l'estil. El nom el posa qui duplica
+    sequenceCopied: {
+      reducer: (
+        previousDocument,
+        action: PayloadAction<{ from: number; to: number; pictIds: string[] }>,
+      ) => {
+        const { from, to, pictIds } = action.payload;
+        const source = previousDocument.content[from];
+        if (source === undefined) return;
+        previousDocument.content[to] = source.map((pictogram, index) => ({
+          // Una còpia sencera: el JSON llegeix a través de l'esborrany d'Immer
+          ...(JSON.parse(JSON.stringify(pictogram)) as PictSequence),
+          id: pictIds[index],
+        }));
+        const view = previousDocument.viewSettings[from];
+        if (view) previousDocument.viewSettings[to] = { ...view };
+        const styleId = previousDocument.sequenceStyleIds?.[from];
+        if (styleId !== undefined)
+          previousDocument.sequenceStyleIds = {
+            ...previousDocument.sequenceStyleIds,
+            [to]: styleId,
+          };
+      },
+      prepare: (payload: { from: number; to: number; count: number }) => ({
+        payload: {
+          from: payload.from,
+          to: payload.to,
+          pictIds: Array.from({ length: payload.count }, () => newSaacId("p")),
+        },
+      }),
+    },
+
     // Treu una seqüència qualsevol, no només l'última (D21): les de després
     // baixen una clau, i amb elles tot el que hi apunta
     removeSequence: (previousDocument, action: PayloadAction<number>) =>
@@ -1006,6 +1040,7 @@ export const {
   sequenceStyleChanged: sequenceStyleChangedActionCreator,
   sequenceRenamed: sequenceRenamedActionCreator,
   removeSequence: removeSequenceActionCreator,
+  sequenceCopied: sequenceCopiedActionCreator,
   removeCloudImage: removeCloudImageActionCreator,
   replaceCloudImage: replaceCloudImageActionCreator,
   setDocumentId: setDocumentIdActionCreator,

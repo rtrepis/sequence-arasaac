@@ -41,7 +41,7 @@
   "components.defaultSettings.tab.pictograms": "Il mio stile",
   "components.defaultSettings.tab.user": "Utente",
   "components.defaultSettings.tab.view": "Pagina e distribuzione",
-  "components.viewSettingsPanel.panelDescription": "La pagina e la distribuzione dei pittogrammi con cui iniziano i nuovi documenti.",
+  "components.viewSettingsPanel.panelDescription": "La pagina e la distribuzione dei pittogrammi con cui iniziano i nuovi documenti e le nuove pagine.",
   "components.viewSettingsPanel.sectionPageFormat": "Formato pagina",
   "components.viewSettingsPanel.sectionPictograms": "Distribuzione dei pittogrammi",
   "components.defaultSettings.tab.vocabulary": "Vocabolario personale",
@@ -962,7 +962,7 @@
   "features.sequence.header.customized": "Personalizzato",
   "features.sequence.header.customizedHelp": "Lo stile di base è «{name}». {count, plural, one {# pittogramma ha ritocchi propri.} other {# pittogrammi hanno ritocchi propri.}}",
   "features.sequence.header.nameField": "Nome della sequenza",
-  "features.sequence.header.remove": "Togli questa sequenza",
+  "features.sequence.header.remove": "Elimina la sequenza",
   "features.sequence.header.removed": "«{name}» è stata tolta.",
   "features.sequence.header.rename": "Rinomina",
   "features.sequence.header.renameHelp": "Il nome è per te: non si stampa. Se lo lasci vuoto, si chiamerà «Sequenza {number}».",
@@ -997,7 +997,7 @@
   "features.sequence.style.changed.blockStyle": "{common, select, true {Il blocco usa «{name}», in tutte le pagine.} other {Il blocco usa «{name}».}}",
   "features.sequence.style.changed.blockStyleSequence": "{common, select, true {Il blocco torna allo stile della sequenza («{name}»), in tutte le pagine.} other {Il blocco torna allo stile della sequenza («{name}»).}}",
   "features.freeLayout.levels.blockStyle": "Stile",
-  "features.freeLayout.levels.blockStyleChange": "Cambia…",
+  "features.freeLayout.levels.blockStyleChange": "Cambia lo stile di questo blocco",
   "features.freeLayout.levels.blockStyleBackToSequence": "Torna allo stile della sequenza",
   "features.freeLayout.levels.blockStyleReassigned": "Solo questo blocco ha questo stile. La sequenza usa «{name}».",
   "features.sequence.header.added": "È stata aggiunta una sequenza.",
@@ -1014,5 +1014,9 @@
   "components.tabsSequences.sequenceNumber": "Numero di sequenza",
   "view.editSequences.sequences.label": "Sequenze",
   "features.sequence.addSequence.limitReached": "Questo documento ha già {max} sequenze, il massimo. Per continuare, scaricalo e iniziane uno nuovo.",
-  "features.sequence.navList.titleCount": "Sequenze · {count} di {max}"
+  "features.sequence.navList.titleCount": "Sequenze · {count} di {max}",
+  "features.sequence.header.duplicate": "Duplica",
+  "features.sequence.header.onlyOne": "Un documento ha sempre almeno una sequenza: l'unica non si può eliminare.",
+  "features.sequence.addSequence.duplicated": "«{name}» duplicata.",
+  "features.sequence.addSequence.copyName": "{name} (copia)"
 }

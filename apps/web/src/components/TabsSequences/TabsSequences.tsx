@@ -89,7 +89,8 @@ const TabsSequences = ({
     return (
       <Box sx={{ width: "100%", minHeight: "50vh" }}>
         <SequenceHeader sequenceKey={value} compact />
-        <TabPanelSequence index={value} />
+        {/* La seqüència, al mig de l'espai */}
+        <TabPanelSequence index={value} centered />
       </Box>
     );
 

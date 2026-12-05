@@ -91,7 +91,9 @@ describe("BlockStyleRow", () => {
       <BlockStyleRow placement={placementOf(store, "pl_2")} name="Matí" />,
       { store },
     );
-    await userEvent.click(screen.getByRole("button", { name: "Change…" }));
+    await userEvent.click(
+      screen.getByRole("button", { name: "Change this block's style" }),
+    );
     const gallery = screen.getByRole("dialog", { name: /Style gallery/ });
     const [selected] = within(gallery).getAllByRole("button", {
       current: true,
@@ -116,8 +118,9 @@ describe("BlockStyleRow", () => {
     expect(screen.getByTestId("block-style-name")).toHaveTextContent(
       "Customized",
     );
+    // L'explicació, en text de lectura sota la fila
     expect(
-      screen.getByRole("button", { name: /The base style is “Sense vores”/ }),
+      screen.getByText(/The base style is “Sense vores”/),
     ).toBeInTheDocument();
   });
 });

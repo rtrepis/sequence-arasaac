@@ -11,7 +11,10 @@ import {
 import { documentStateFixture } from "@/test/fixtures/document";
 import { loadDocumentSaacActionCreator } from "@features/sequence/store/documentSlice";
 import AppNavigationDrawer from "@components/AppNavigationDrawer/AppNavigationDrawer";
-import useAddSequence, { MAX_SEQUENCES } from "./useAddSequence";
+import useAddSequence, {
+  MAX_SEQUENCES,
+  useDuplicateSequence,
+} from "./useAddSequence";
 
 const AddButton = (): React.ReactElement => {
   const addSequence = useAddSequence();
@@ -68,5 +71,45 @@ describe("useAddSequence", () => {
     expect(
       screen.getAllByText(`Sequences · 17 of ${MAX_SEQUENCES}`)[0],
     ).toBeInTheDocument();
+  });
+});
+
+const DuplicateButton = (): React.ReactElement => {
+  const duplicate = useDuplicateSequence();
+  return (
+    <button type="button" onClick={() => duplicate(0, "Matí")}>
+      duplicate
+    </button>
+  );
+};
+
+describe("useDuplicateSequence", () => {
+  it("afegeix una còpia al final, amb el nom de l'original, i l'obre", async () => {
+    const store = createAppStore();
+    const fixture = documentStateFixture();
+    store.dispatch(loadDocumentSaacActionCreator(fixture));
+    const original = store.getState().document.content[0];
+    const amount = amountOf(store);
+    renderWithProviders(<DuplicateButton />, { store });
+
+    await userEvent.click(screen.getByRole("button", { name: "duplicate" }));
+
+    const state = store.getState().document;
+    expect(amountOf(store)).toBe(amount + 1);
+    expect(state.activeSAAC).toBe(amount);
+    expect(state.sequenceNames?.[amount]).toBe("Matí (copy)");
+    const copy = state.content[amount];
+    expect(copy.map((pict) => pict.text)).toEqual(
+      original.map((pict) => pict.text),
+    );
+    // Identificadors nous: el fitxer no pot tenir dos pictogrames iguals
+    copy.forEach((pict, index) => expect(pict.id).not.toBe(original[index].id));
+  });
+
+  it("al màxim no en duplica cap", async () => {
+    const store = storeWith(MAX_SEQUENCES);
+    renderWithProviders(<DuplicateButton />, { store });
+    await userEvent.click(screen.getByRole("button", { name: "duplicate" }));
+    expect(amountOf(store)).toBe(MAX_SEQUENCES);
   });
 });
