@@ -92,7 +92,19 @@ Novetats en pinten un de propi, només per sobre. Pla: `docs/plans/PLA-vista-nov
   l'edició, el panell de baix i l'escenari de la vista al mòbil) hi comencen. Sense declarar, valen
   el de la vista vella. Els càlculs que surten de l'amplada de la finestra, com l'escala del full a
   la vista, li resten l'amplada del menú amb `useSidebarWidth()`.
-- **No s'imprimeix**: el menú fix, la franja i la pestanya porten `@media print { display: none }`,
+- **A la vista, el menú es plega a la tira d'icones** (a l'escriptori), perquè el full i la columna
+  d'ajustos tinguin l'espai; **en tornar a l'edició, es torna a obrir**. Només en canviar de pàgina:
+  dins de cada una, el que l'usuari plega o desplega es respecta (`AppShell`).
+- **La columna d'ajustos de la vista nova és el mirall del menú** (`ViewSettingsAside`, a partir de
+  tauleta): fixa a la dreta, per sota de la franja, amb la vora verda cap al full i la seva
+  pestanya (`SidebarTab` amb `side="end"`). A l'escriptori comença desplegada i aparta el contingut
+  (declara la seva amplada a `--app-aside-width`, `ASIDE_WIDTH_VARIABLE`, que llegeixen `AppShell`,
+  la barra de baix de la vista i el botó d'estat); a la tauleta va per sobre del full i comença
+  plegada. Les accions de la vista (girar, ajustar, Imprimir i el PDF; a la pantalla sencera, la
+  pantalla completa) són a la barra de baix (`ViewActionsBar`), germana de la de l'edició: la
+  mateixa alçada i la línia a la mateixa altura. Al mòbil, com sempre, el panell de baix. La vista
+  vella no canvia.
+- **No s'imprimeix**: el menú fix, la franja, la columna de la vista, la barra de baix i les pestanyes porten `@media print { display: none }`,
   i la impressió només pinta el full (`usePrintSheet`).
 
 ## Senyal de sessió (la rodona de l'usuari)

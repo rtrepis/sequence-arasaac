@@ -9,12 +9,14 @@
 import React, { useEffect, useState } from "react";
 import { Box, Container } from "@mui/material";
 import { FormattedMessage, useIntl } from "react-intl";
+import { useLocation } from "react-router-dom";
 import { FLOATING_BOTTOM_INSET } from "@/style/appShape";
 import { FLOATING_INSET_VARIABLE } from "@components/FloatingLayer";
 import AppNavigationDrawer from "@components/AppNavigationDrawer/AppNavigationDrawer";
 import SidebarTab from "@components/AppNavigationDrawer/SidebarTab";
 import drawerMessages from "@components/AppNavigationDrawer/AppNavigationDrawer.lang";
 import {
+  ASIDE_WIDTH_VARIABLE,
   SIDEBAR_TAB_WIDTH,
   SIDEBAR_WIDTH_FULL,
   SIDEBAR_WIDTH_MINI,
@@ -72,6 +74,20 @@ const AppShell = ({ children }: AppShellProps): React.ReactElement => {
     else setCollapsed((previous) => !previous);
   };
 
+  // En passar a la vista, el menú es plega a la tira d'icones i deixa l'espai
+  // al full i a la columna d'ajustos; en tornar a l'edició, es torna a obrir
+  // (`docs/plans/PLA-vista-nova.md`, fase 7). Només quan es canvia de pàgina:
+  // dins de cada una, el que l'usuari plega o desplega es respecta
+  const { pathname } = useLocation();
+  const isViewPage = pathname.includes("/view-sequence");
+  const isEditPage = pathname.includes("/create-sequence");
+  useEffect(() => {
+    if (isViewPage) setCollapsed(true);
+  }, [isViewPage]);
+  useEffect(() => {
+    if (isEditPage) setCollapsed(false);
+  }, [isEditPage]);
+
   // En passar a l'escriptori, el menú per sobre ja no té sentit
   useEffect(() => {
     if (device === "desktop") setOverlayOpen(false);
@@ -84,10 +100,13 @@ const AppShell = ({ children }: AppShellProps): React.ReactElement => {
         [SIDEBAR_WIDTH_VARIABLE]: `${sidebarWidth}px`,
         [TOP_HEIGHT_VARIABLE]: `${TOP_STRIP_HEIGHT}px`,
         [TOP_FIXED_VARIABLE]: `${TOP_STRIP_HEIGHT}px`,
-        // El contingut comença on acaben el menú i la franja. Al paper no hi són
+        // El contingut comença on acaben el menú i la franja, i acaba on comença
+        // la columna fixa de la dreta, si n'hi ha (la dels ajustos de la vista,
+        // que declara la seva amplada). Al paper no hi són
         pl: `var(${SIDEBAR_WIDTH_VARIABLE})`,
+        pr: `var(${ASIDE_WIDTH_VARIABLE}, 0px)`,
         pt: `${TOP_STRIP_HEIGHT}px`,
-        "@media print": { pl: 0, pt: 0 },
+        "@media print": { pl: 0, pr: 0, pt: 0 },
       }}
     >
       {/* Regió aria-live per anunciar canvis de ruta als lectors de pantalla */}

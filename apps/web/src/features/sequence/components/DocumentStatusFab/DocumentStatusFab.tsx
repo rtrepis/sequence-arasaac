@@ -32,6 +32,7 @@ import {
   getDocumentDurability,
   isWorkAtRisk,
 } from "@features/sequence/store/documentStatusSlice";
+import { ASIDE_WIDTH_VARIABLE } from "@components/AppNavigationDrawer/sidebarLayout";
 import { requestPersistentStorage } from "@features/sequence/storage/persistentStorage";
 import {
   APP_CONTROL_SIZE,
@@ -283,7 +284,8 @@ const DocumentStatusFab = (): ReactElement => {
           // `AppBottomSheet`), i no el segueix quan puja: a mig i a sencer el
           // panell el tapa, i es torna a veure quan baixa. Sense panell, zero
           bottom: `calc(${FLOATING_EDGE_GAP}px + ${floatingBaseCss})`,
-          right: FLOATING_EDGE_GAP,
+          // A la vista nova, a l'esquerra de la columna d'ajustos fixa
+          right: `calc(${FLOATING_EDGE_GAP}px + var(${ASIDE_WIDTH_VARIABLE}, 0px))`,
           // Columna alineada a la dreta i ancorada a baix: el que s'hi afegeix
           // creix cap amunt, de manera que la frase d'estat queda per sobre de
           // les accions sense haver de calcular-ne l'alçada

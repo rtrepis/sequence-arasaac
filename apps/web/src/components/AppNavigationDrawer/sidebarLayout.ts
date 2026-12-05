@@ -79,3 +79,12 @@ export const useSidebarDevice = (): SidebarDevice => {
 export const SidebarWidthContext = createContext(0);
 
 export const useSidebarWidth = (): number => useContext(SidebarWidthContext);
+
+/**
+ * Variable CSS amb l'amplada que ocupa la columna fixa de la dreta (la dels
+ * ajustos de la vista nova, `ViewSettingsAside`), o res si no n'hi ha o és
+ * plegada. La declara la columna mateixa a l'arrel del document, perquè viu
+ * dins del contingut i l'han de llegir `AppShell` (el marge dret del contingut)
+ * i les capes fixes (la barra de baix de la vista, el botó d'estat).
+ */
+export const ASIDE_WIDTH_VARIABLE = "--app-aside-width";

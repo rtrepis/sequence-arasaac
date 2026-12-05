@@ -143,6 +143,52 @@ test.describe("amb l'edició nova", () => {
       .toBe(0);
   });
 
+  test("a la vista, el menú es plega, la columna d'ajustos s'obre i les accions són a baix; a l'edició, el menú torna obert", async ({
+    page,
+  }) => {
+    await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
+    await expect(sidebar(page).getByText("SequenciAAC")).toBeVisible();
+
+    await sidebar(page).getByRole("button", { name: "Vista" }).click();
+    await expect(page).toHaveURL(/view-sequence/);
+    // El menú, a la tira d'icones; la columna d'ajustos, desplegada
+    await expect(sidebar(page).getByText("SequenciAAC")).toHaveCount(0);
+    await expect(page.getByTestId("view-settings-aside")).toBeVisible();
+    // Les sortides, a la barra de baix, i la seva línia quadra amb la del peu
+    // del menú
+    const bar = page.getByTestId("view-actions-bar");
+    await expect(bar.getByRole("button", { name: "Imprimir" })).toBeVisible();
+    await expect(
+      bar.getByRole("button", { name: "Descarregar PDF" }),
+    ).toBeVisible();
+    const footer = sidebar(page)
+      .getByRole("button", { name: "Configuracions" })
+      .locator("xpath=ancestor::ul[1]");
+    await expect
+      .poll(async () => {
+        const a = (await footer.boundingBox())!;
+        const b = (await bar.boundingBox())!;
+        return Math.round(a.y) - Math.round(b.y);
+      })
+      .toBe(0);
+
+    // La pestanya plega la columna, i la barra s'eixampla fins a la vora
+    await page
+      .getByRole("button", { name: "Amaga els ajustos de la vista" })
+      .click();
+    await expect(page.getByTestId("view-settings-aside")).toBeHidden();
+    await page
+      .getByRole("button", { name: "Mostra els ajustos de la vista" })
+      .click();
+    await expect(page.getByTestId("view-settings-aside")).toBeVisible();
+
+    await sidebar(page)
+      .getByRole("button", { name: "Edició", exact: true })
+      .click();
+    await expect(page).toHaveURL(/create-sequence/);
+    await expect(sidebar(page).getByText("SequenciAAC")).toBeVisible();
+  });
+
   test("tornar a l'edició d'abans, des del menú, torna el logotip", async ({
     page,
   }) => {

@@ -63,6 +63,10 @@ Patró únic per a tots els tabs del `SettingsDialog` (Usuari, Estil del documen
   (`AppBottomSheet`), que no es desplaça. Es parteixen en diverses línies abans que tallar un nom. Són
   necessàries perquè, amb un bloc seleccionat, Document i Pàgina es pleguen i la columna és llarga:
   sense molles, tornar al nivell de dalt era desplaçar-se a cegues.
+- **On viu la columna** — a la vista vella, al costat del full, amb la fila de botons de la vista a
+  dalt. A la vista nova (a partir de tauleta), a la columna fixa de la dreta (`ViewSettingsAside`),
+  sense fila de botons: les accions són a la barra de baix (`ViewActionsBar`). El contingut, els
+  nivells i les molles són els mateixos a totes dues. Vegeu «Menú lateral» a `navegacio.md`.
 - **L'etiqueta de la disposició** — un `Chip` `size="small"` `variant="outlined"` amb el text de
   `arrangementTag` («Simple», «Columnes · 3», «Files · 2», «Lliure» o el nom de la plantilla). Diu
   **com es reparteix la pàgina** sense haver d'obrir-ne la configuració. Surt a la capçalera de cada

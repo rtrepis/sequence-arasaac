@@ -18,6 +18,9 @@ exactament la d'abans. La vella se'n va amb B42.
 | V4 | L'estil dels menús (el del botó de la casa: cantonada, negreta, sense majúscules) val **per a totes dues vistes** |
 | V5 | Les seqüències que ja tenen l'estil del document **el conserven**; la galeria ja no l'ofereix per tornar-hi |
 | V6 | El límit de **20 seqüències és estricte**: arribat a 20, no se n'afegeix cap més |
+| V7 | A la vista, les accions principals van en una **barra de baix al mig**, com la de l'edició: Imprimir i el PDF amb text; girar el full i ajustar-lo, amb icona (2026-12-05) |
+| V8 | En passar d'Edició a Vista, el menú de l'esquerra **es plega a la tira d'icones** (a l'escriptori) i la columna d'ajustos de la dreta s'obre (2026-12-05) |
+| V9 | En tornar a Edició, el menú de l'esquerra **torna obert** (2026-12-05) |
 
 ## Fases
 
@@ -43,6 +46,15 @@ exactament la d'abans. La vella se'n va amb B42.
    (V5: si la seqüència el té, surt marcat com l'estil d'ara, i prou); «Color de la categoria»
    passa a dir-se «Clau Fitzgerald».
 
+7. **La columna de la vista** (V7–V9; només la vista nova, la vella no canvia). Els ajustos de la
+   vista van a una columna fixa a la dreta, el mirall del menú lateral (`ViewSettingsAside`): per
+   sota de la franja, el fons de la configuració, la vora verda cap al full i la seva pestanya
+   (`SidebarTab` amb `side="end"`). A l'escriptori aparta el full i comença desplegada; a la
+   tauleta va per sobre i comença plegada; al mòbil, el panell de baix de sempre. Les accions,
+   a la barra de baix (`ViewActionsBar`), amb la línia a l'altura de la del peu del menú. El
+   botó d'amagar la columna i la fila de botons de dalt de la columna de la vella no hi són.
+   `AppShell` plega el menú en arribar a la vista i l'obre en tornar a l'edició.
+
 ## Estat
 
 | Fase | Estat |
@@ -53,3 +65,4 @@ exactament la d'abans. La vella se'n va amb B42.
 | 4 | ✅ Fet (2026-12-05): `MAX_SEQUENCES` = 20, `useAddSequence`, compte des de 16. B45 resolta |
 | 5 | ✅ Fet (2026-12-05): `MuiMenu`, `MuiMenuItem` i `menuListSx` (els dos menús laterals); `APP_MENU_ITEM_RADIUS` |
 | 6 | ✅ Fet (2026-12-05): galeria sense «L'estil del document» per a una seqüència (ADR-006 esmenat, fonament 03); «Clau Fitzgerald» |
+| 7 | ✅ Fet (2026-12-05): `ViewSettingsAside`, `ViewActionsBar`, `ASIDE_WIDTH_VARIABLE`; el menú es plega a la vista i torna obert a l'edició. Les proves en tauleta de debò, pendents |
