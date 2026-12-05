@@ -5,7 +5,10 @@
 import React from "react";
 import { ButtonBase, Tooltip } from "@mui/material";
 import { MdChevronLeft, MdChevronRight } from "react-icons/md";
-import { APP_TOUCH_TARGET_MIN } from "@/style/appShape";
+import {
+  APP_CONTROL_BORDER_WIDTH,
+  APP_TOUCH_TARGET_MIN,
+} from "@/style/appShape";
 import { SIDEBAR_TAB_WIDTH, TOP_STRIP_HEIGHT } from "./sidebarLayout";
 
 /** Distància de la pestanya a la part de dalt del menú */
@@ -48,9 +51,10 @@ const SidebarTab = ({
         height: 48,
         bgcolor: "background.paper",
         color: "text.secondary",
-        border: 1,
+        // La pestanya és del menú: la mateixa vora verda
+        border: `${APP_CONTROL_BORDER_WIDTH}px solid`,
         borderLeft: 0,
-        borderColor: "divider",
+        borderColor: "primary.main",
         borderRadius: "0 12px 12px 0",
         fontSize: "1.25rem",
         // Opaca també amb el ratolí a sobre: sura damunt del contingut

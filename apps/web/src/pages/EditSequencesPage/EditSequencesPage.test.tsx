@@ -1,7 +1,7 @@
 // L'interruptor de la pantalla d'edició a l'escriptori (pla dels estils, pas
 // 10; D26 i Q4): es passa a la nova i es torna a la d'abans, i la tria es
-// recorda en aquest navegador. El botó de tornar a la d'abans és a la barra de
-// baix, al costat de la cerca. (jsdom no és un mòbil: és l'escriptori.)
+// recorda en aquest navegador. El botó de tornar a la d'abans és al menú
+// lateral de la vista nova. (jsdom no és un mòbil: és l'escriptori.)
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   renderWithProviders,
@@ -42,16 +42,28 @@ describe("EditSequencesPage a l'escriptori", () => {
     // Es recorda en tornar a obrir l'edició, també després de recarregar
     unmount();
     resetEditLayoutForTests();
-    renderWithProviders(<EditSequencesPage />);
+    renderWithProviders(
+      <LayoutShell>
+        <EditSequencesPage />
+      </LayoutShell>,
+    );
     expect(screen.getByTestId("edit-bottom-bar")).toBeInTheDocument();
 
-    // El botó de tornar és a la barra de baix, al costat de la cerca
-    await userEvent.click(
-      within(screen.getByTestId("edit-bottom-bar")).getByRole("button", {
+    // El botó de tornar és al menú lateral, i no a la barra de baix
+    expect(
+      within(screen.getByTestId("edit-bottom-bar")).queryByRole("button", {
         name: "Back to the previous editor",
       }),
+    ).not.toBeInTheDocument();
+    const nav = screen.getAllByRole("navigation", { name: "Menu" })[0];
+    await userEvent.click(
+      within(nav).getByRole("button", { name: "Back to the previous editor" }),
     );
-    expect(screen.getByRole("tablist")).toBeInTheDocument();
+    // La d'abans: la barra de dalt amb el logotip, i sense barra de baix
+    expect(
+      screen.getByRole("button", { name: "Main menu" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByTestId("edit-bottom-bar")).not.toBeInTheDocument();
     expect(localStorage.getItem("editLayout")).toBe("classic");
   });
 });

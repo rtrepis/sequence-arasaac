@@ -45,17 +45,7 @@ import { SIDEBAR_WIDTH_VARIABLE } from "@components/AppNavigationDrawer/sidebarL
 /** Com a molt, els pictogrames d'una seqüència (el límit del comptador d'abans) */
 const MAX_PICTOGRAMS = 60;
 
-interface EditBottomBarProps {
-  /**
-   * Un botó al final de la barra, al costat de la cerca. A l'escriptori hi va
-   * el de tornar a l'edició d'abans (`EditLayoutSwitch`); al mòbil, res
-   */
-  endAction?: React.ReactNode;
-}
-
-const EditBottomBar = ({
-  endAction,
-}: EditBottomBarProps): React.ReactElement => {
+const EditBottomBar = (): React.ReactElement => {
   const layerId = `edit-bottom-bar-${useId()}`;
   const barRef = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(0);
@@ -183,7 +173,6 @@ const EditBottomBar = ({
         <Box sx={{ flexGrow: 1, minWidth: 0 }}>
           <MagicSearch showHelperText={false} bottomBar />
         </Box>
-        {endAction && <Box sx={{ flexShrink: 0 }}>{endAction}</Box>}
       </Stack>
 
       {/* S'obre cap amunt: a sota no hi ha res */}

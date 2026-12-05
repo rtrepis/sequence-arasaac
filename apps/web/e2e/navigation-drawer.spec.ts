@@ -143,12 +143,11 @@ test.describe("amb l'edició nova", () => {
       .toBe(0);
   });
 
-  test("tornar a l'edició d'abans, des de la barra de baix, torna el logotip", async ({
+  test("tornar a l'edició d'abans, des del menú, torna el logotip", async ({
     page,
   }) => {
     await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-    await page
-      .getByTestId("edit-bottom-bar")
+    await sidebar(page)
       .getByRole("button", { name: "Torna a l'edició d'abans" })
       .click();
     await expect(

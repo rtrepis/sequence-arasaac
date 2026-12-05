@@ -50,12 +50,18 @@ import { startNewDocumentThunk } from "@features/sequence/store/documentSlice";
 import SequenceNavList from "@features/sequence/components/SequenceNavList/SequenceNavList";
 import sequenceListMessages from "@features/sequence/components/SequenceNavList/SequenceNavList.lang";
 import settingsMessages from "@features/user-settings/components/SettingsDialog/SettingsDialog.lang";
-import { APP_TOUCH_TARGET_MIN } from "@/style/appShape";
+import {
+  APP_CONTROL_BORDER_WIDTH,
+  APP_TOUCH_TARGET_MIN,
+} from "@/style/appShape";
 import { menuListSx } from "@/style/menuList";
 import {
   MAX_SEQUENCES,
   SEQUENCES_COUNT_FROM,
 } from "@features/sequence/hooks/useAddSequence";
+import { MdUndo } from "react-icons/md";
+import useEditLayout from "@features/sequence/hooks/useEditLayout";
+import editLayoutMessages from "@features/sequence/components/EditLayoutSwitch/EditLayoutSwitch.lang";
 import SidebarItem from "./SidebarItem";
 import SidebarTab from "./SidebarTab";
 import barMessages from "@components/BarNavigation/BarNavigation.lang";
@@ -79,6 +85,15 @@ import { logoutThunk } from "@features/backend/auth/store/authSlice";
 import { useFeedback } from "../../context/FeedbackContext";
 
 const selectDocumentStatus = (state: RootState) => state.documentStatus;
+
+/**
+ * La vora del menú que dona al contingut: el verd de la franja de dalt, amb el
+ * gruix de la vora dels controls de la casa
+ */
+const greenEdge = {
+  borderRight: `${APP_CONTROL_BORDER_WIDTH}px solid`,
+  borderRightColor: "primary.main",
+} as const;
 
 interface AppNavigationDrawerProps {
   /** El menú sencer per sobre del contingut (mòbil, o la tauleta desplegada) */
@@ -124,6 +139,9 @@ const AppNavigationDrawer = ({
   const sequenceAmount = useAppSelector(
     (state) => Object.keys(state.document.content).length,
   );
+
+  // L'interruptor de l'edició, que a la vista nova és al menú
+  const { canChoose: canChooseLayout, choose: chooseLayout } = useEditLayout();
 
   // Estat d'autenticació
   const { userEmail, isAdmin } = useAppSelector((state) => state.auth);
@@ -450,6 +468,22 @@ const AppNavigationDrawer = ({
       {/* A la tira d'icones, l'espai empeny la configuració a baix */}
       {collapsed && <Box sx={{ flexGrow: 1 }} />}
 
+      {/* Tornar a l'edició d'abans (B42): només a l'escriptori, on es pot
+          triar. Al mòbil la vista és sempre la nova */}
+      {canChooseLayout && (
+        <List dense={!collapsed} sx={{ flexShrink: 0 }}>
+          <SidebarItem
+            collapsed={collapsed}
+            icon={<MdUndo aria-hidden />}
+            label={intl.formatMessage(editLayoutMessages.backToClassic)}
+            onClick={() => {
+              onClose();
+              chooseLayout("classic");
+            }}
+          />
+        </List>
+      )}
+
       {/* A baix: la configuració i el compte, en un sol botó que obre el
           menú. Amb sessió, hi surt la rodona de l'usuari. La línia de dalt, a
           la mateixa alçada que la de la barra de baix de l'edició */}
@@ -539,6 +573,7 @@ const AppNavigationDrawer = ({
               height: `calc(100% - ${topOffset}px)`,
               // La pestanya surt per fora de la vora
               overflow: "visible",
+              ...greenEdge,
             },
           }}
         >
@@ -570,6 +605,7 @@ const AppNavigationDrawer = ({
             top: topOffset,
             height: `calc(100% - ${topOffset}px)`,
             overflow: "visible",
+            ...greenEdge,
           },
         }}
       >

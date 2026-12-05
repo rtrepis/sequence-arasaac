@@ -23,20 +23,14 @@ const EditSequencesPage = (): React.ReactElement => {
   };
   // La pantalla nova (pas 8 del pla dels estils): la capçalera de la
   // seqüència, la graella i la barra de baix. Al mòbil sempre; a l'escriptori,
-  // si l'usuari la tria, amb el botó per tornar a la d'abans (pas 10) a la
-  // barra de baix, al costat de la cerca
+  // si l'usuari la tria. El botó per tornar a la d'abans és al menú lateral
+  // (`AppNavigationDrawer`)
   if (isNew)
     return (
       <>
         <FeedbackProgress />
         <TabsSequences newLayout />
-        <EditBottomBar
-          endAction={
-            canChoose ? (
-              <EditLayoutSwitch current="new" onChoose={choose} />
-            ) : undefined
-          }
-        />
+        <EditBottomBar />
       </>
     );
 
