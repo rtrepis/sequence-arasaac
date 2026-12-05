@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import path from "path";
 import { fileURLToPath } from "url";
+import { openAppMenu } from "./appNavigation";
 
 // Fixa el que van resoldre A10 i B20 del backlog d'UX:
 //
@@ -32,7 +33,7 @@ test.beforeEach(async ({ page }) => {
 /** Carrega el fitxer d'exemple des del menú i espera que hi sigui. */
 const loadFixture = async (page: import("@playwright/test").Page) => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.setInputFiles('input[type="file"]', FIXTURE);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("tab", { name: "2" })).toBeVisible();

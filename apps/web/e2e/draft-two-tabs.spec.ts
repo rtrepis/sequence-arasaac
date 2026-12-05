@@ -1,6 +1,7 @@
 import { test, expect, Page, BrowserContext } from "@playwright/test";
 import path from "path";
 import { fileURLToPath } from "url";
+import { openAppMenu } from "./appNavigation";
 
 // Fixa el que va resoldre B19 del backlog d'UX: l'esborrany és un sol registre
 // per a tot el navegador i cada pestanya hi escrivia el seu document sense mirar
@@ -32,7 +33,7 @@ const openEditor = async (context: BrowserContext): Promise<Page> => {
 };
 
 const loadFixture = async (page: Page) => {
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.setInputFiles('input[type="file"]', FIXTURE);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("tab", { name: "2" })).toBeVisible();

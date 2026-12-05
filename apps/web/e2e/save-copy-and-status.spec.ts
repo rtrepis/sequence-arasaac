@@ -1,6 +1,7 @@
 import { test, expect, Page } from "@playwright/test";
 import path from "path";
 import { fileURLToPath } from "url";
+import { openAppMenu } from "./appNavigation";
 
 // Fixa les tres coses que van sortir en obrir el «Desa com a»:
 //
@@ -71,7 +72,7 @@ const mockBackend = async (page: Page): Promise<void> => {
 
 const loadFixture = async (page: Page): Promise<void> => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.setInputFiles('input[type="file"]', FIXTURE);
   // El calaix és modal: mentre és obert tapa els tabs de seqüències
   await page.keyboard.press("Escape");
@@ -79,7 +80,7 @@ const loadFixture = async (page: Page): Promise<void> => {
 };
 
 const logIn = async (page: Page): Promise<void> => {
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.getByRole("button", { name: "Inicia sessió" }).click();
   await page.locator('input[autocomplete="email"]').fill(EMAIL);
   await page
@@ -190,7 +191,7 @@ test("tancar la sessió tanca el document, i abans avisa si no té còpia", asyn
   await logIn(page);
   await page.getByRole("button", { name: "Afegeix una seqüència" }).click();
 
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.getByRole("button", { name: "Tanca sessió" }).click();
 
   const dialog = page.getByRole("dialog");
@@ -204,7 +205,7 @@ test("tancar la sessió tanca el document, i abans avisa si no té còpia", asyn
   await dialog.getByRole("button", { name: "Cancel·la" }).click();
   await expect(page.getByRole("tab", { name: "3" })).toBeVisible();
 
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.getByRole("button", { name: "Tanca sessió" }).click();
   await page
     .getByRole("dialog")

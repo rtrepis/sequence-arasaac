@@ -1,4 +1,5 @@
 import { test, expect, Page } from "@playwright/test";
+import { openAppMenu } from "./appNavigation";
 
 // Fixa el que va resoldre B17 del backlog d'UX: Render adorm el servei als 15
 // minuts i qui torna a la pestanya l'endemà pagava el desvetllament sencer al
@@ -61,7 +62,7 @@ const setVisibility = (page: Page, state: "hidden" | "visible") =>
   }, state);
 
 const logIn = async (page: Page) => {
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.getByRole("button", { name: "Inicia sessió" }).click();
   await page.locator('input[autocomplete="email"]').fill(EMAIL);
   await page

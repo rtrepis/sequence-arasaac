@@ -2,6 +2,7 @@ import { test, expect, devices, Page, Locator } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { goToView } from "./appNavigation";
 
 // La vista al mòbil (fase 4 de `docs/plans/fets/PLA-vista-mobil.md`): el full a la
 // pantalla i els ajustos al panell de baix. Els tres casos de §1 del pla, amb
@@ -60,7 +61,7 @@ const openInView = async (
     .first()
     .setInputFiles(path.join(FIXTURES, name));
   await expect(loadedNotice(page)).toBeVisible();
-  await page.locator('a[href$="view-sequence"]').first().click();
+  await goToView(page);
   if (waitNotice)
     await expect(loadedNotice(page)).toBeHidden({ timeout: 15000 });
   await expect(panel(page)).toBeVisible();

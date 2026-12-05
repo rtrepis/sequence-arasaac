@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { openAppMenu } from "./appNavigation";
 
 // Model de document `.saac` v3 (`docs/decisions/ADR-003-model-document-saac-v3.md`):
 // la descàrrega, els avisos en obrir, els diàlegs nous amb axe, i un flux
@@ -39,7 +40,7 @@ test.beforeEach(async ({ page }) => {
 
 const openFixture = async (page: Page, name: string): Promise<void> => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.keyboard.press("Escape");
   await page
     .locator('input[type="file"]')
@@ -61,7 +62,7 @@ const tabTo = async (
 };
 
 const saveDocument = async (page: Page) => {
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.getByRole("button", { name: "Descarrega" }).click();
   const dialog = page.getByRole("dialog", { name: "Desa i descarrega" });
   const download = page.waitForEvent("download");
@@ -87,7 +88,7 @@ test("desar dona un .saac en format v3", async ({ page }) => {
 
 test("el diàleg de desar explica què es guarda", async ({ page }) => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.getByRole("button", { name: "Descarrega" }).click();
   const dialog = page.getByRole("dialog", { name: "Desa i descarrega" });
   await expect(
@@ -143,7 +144,7 @@ test("un estil obert com a document pregunta què se'n fa", async ({ page }) => 
   // Primer un document, perquè l'estil s'hi pugui aplicar
   await openFixture(page, "01-una-pestanya.saac");
   await expect(page.getByText("Fitxer carregat correctament")).toBeVisible();
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.keyboard.press("Escape");
   await page
     .locator('input[type="file"]')

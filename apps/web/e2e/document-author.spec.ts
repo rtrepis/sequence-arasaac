@@ -2,6 +2,7 @@ import { test, expect, Page } from "@playwright/test";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { openAppMenu } from "./appNavigation";
 
 // B21: l'autor és del document. La pàgina de vista ensenya el del document
 // obert, el que s'hi escriu va al document (i al fitxer que es descarrega), i
@@ -17,7 +18,7 @@ test.beforeEach(async ({ page }) => {
 /** Obre `02-diverses-pestanyes.saac`, que porta l'autor «Aula de Suport». */
 const openFixture = async (page: Page): Promise<void> => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.keyboard.press("Escape");
   await page
     .locator('input[type="file"]')
@@ -42,7 +43,7 @@ const authorField = (page: Page) =>
   page.getByRole("textbox", { name: /autor/i }).first();
 
 const downloadedAuthor = async (page: Page): Promise<unknown> => {
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.getByRole("button", { name: "Descarrega" }).click();
   const dialog = page.getByRole("dialog", { name: "Desa i descarrega" });
   const download = page.waitForEvent("download");

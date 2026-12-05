@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { openAppMenu } from "./appNavigation";
 
 // Proves de regressió del format `.saac` amb les fixtures de
 // `test/fixtures/saac/` (vegeu-ne el README), i de l'estil del document
@@ -130,7 +131,7 @@ const openFixture = async (
     await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
   // El menú es tanca abans de triar el fitxer: tancar-lo després, amb Esc, pot
   // arribar quan ja hi ha un diàleg obert (el d'un fitxer d'estil) i tancar-lo
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.keyboard.press("Escape");
   await page
     .locator('input[type="file"]')
@@ -143,7 +144,7 @@ const expectLoaded = async (page: Page) =>
 
 /** Obre el panell «El meu estil» des de la configuració del menú. */
 const openStylePanel = async (page: Page) => {
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.getByRole("button", { name: "Configuració" }).click();
   await page.getByRole("tab", { name: "El meu estil" }).click();
 };
@@ -157,7 +158,7 @@ const downloadSaac = async (
   kind: "document" | "style",
 ): Promise<string> => {
   if (kind === "document") {
-    await page.getByRole("button", { name: "Menú principal" }).click();
+    await openAppMenu(page);
     await page.getByRole("button", { name: "Descarrega" }).click();
   } else {
     await openStylePanel(page);

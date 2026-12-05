@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { openAppMenu } from "./appNavigation";
 
 // Pictograma personalitzat (`docs/fonaments/03-model-contingut-estil.md`, §6):
 // la còpia fixa de la previsualització, el «Restableix» a la capçalera de
@@ -49,7 +50,7 @@ const marks = (page: Page) => page.getByTestId("customized-mark");
 
 const openDocument = async (page: Page) => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.keyboard.press("Escape");
   await page.locator('input[type="file"]').first().setInputFiles(FIXTURE);
   await expect(page.getByText("Fitxer carregat correctament")).toBeVisible();

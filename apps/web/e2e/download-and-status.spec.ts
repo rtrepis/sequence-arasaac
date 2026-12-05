@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import path from "path";
 import { fileURLToPath } from "url";
 import { FLOATING_EDGE_GAP } from "../src/style/appShape";
+import { openAppMenu } from "./appNavigation";
 
 // Fixa el que van resoldre C8 i C7 del backlog d'UX:
 //
@@ -36,12 +37,12 @@ test("«Desa el document» és l'única acció, i s'endú sempre l'estil", async
   page,
 }) => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.setInputFiles('input[type="file"]', FIXTURE);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("tab", { name: "2" })).toBeVisible();
 
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.getByRole("button", { name: "Descarrega" }).click();
   const dialog = page.getByRole("dialog");
   // Ni caselles ni «Desa l'estil»: desar només l'estil viu al panell d'estil
@@ -72,7 +73,7 @@ test("«Desa el document» és l'única acció, i s'endú sempre l'estil", async
 test("el snackbar no tapa el botó d'estat en mòbil", async ({ page }) => {
   await page.setViewportSize(MOBILE);
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.setInputFiles('input[type="file"]', FIXTURE);
   await page.keyboard.press("Escape");
 

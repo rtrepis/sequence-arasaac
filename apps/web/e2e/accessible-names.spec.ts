@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { openAppMenu } from "./appNavigation";
 
 // Fixa el que van resoldre B4, B5, B6, C5 i C12 del backlog d'UX: que cap
 // control quedi sense nom accessible i que cap nom torni a sortir en anglès en
@@ -33,7 +34,7 @@ test("els controls de seqüències es diuen en l'idioma de l'app", async ({
   // B4: els tabs i el drawer comparteixen un sol parell de missatges
   await expect(page.getByRole("tab", { name: "Edició" })).toBeVisible();
   await expect(page.getByRole("tab", { name: "Vista" })).toBeVisible();
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await expect(page.getByRole("button", { name: "Edició" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Vista" })).toBeVisible();
 });
@@ -65,7 +66,7 @@ test("els botons de restaurar del modal diuen cadascun el seu àmbit", async ({
   page,
 }) => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.getByRole("button", { name: "Configuració" }).click();
 
   await page.getByRole("tab", { name: "El meu estil" }).click();

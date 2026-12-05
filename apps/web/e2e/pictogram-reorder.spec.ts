@@ -1,6 +1,7 @@
 import { test, expect, devices, Page } from "@playwright/test";
 import path from "path";
 import { fileURLToPath } from "url";
+import { openAppMenu } from "./appNavigation";
 
 // L'ordre dels pictogrames es canvia arrossegant la targeta a la graella
 // d'edició, o amb «Mou abans» i «Mou després» del menú del pictograma.
@@ -29,7 +30,7 @@ const card = (page: Page, name: string) =>
  */
 const loadThreeCards = async (page: Page): Promise<void> => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.setInputFiles('input[type="file"]', FIXTURE);
   await page.keyboard.press("Escape");
   // Al mòbil no hi ha pestanyes (pla dels estils, pas 8): s'espera la targeta
