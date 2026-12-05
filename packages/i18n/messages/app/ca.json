@@ -3787,7 +3787,7 @@
     "description": "Nom d'un estil de l'app a la Galeria d'estils: el pictograma sol, amb el text a baix, sense cap marc. També s'escriu al document com a nom de l'estil"
   },
   "features.sequence.styleGallery.appStyle.categoryColor": {
-    "message": "Color de la categoria",
+    "message": "Clau Fitzgerald",
     "description": "Nom d'un estil de l'app a la Galeria d'estils: un marc gruixut del color de Fitzgerald de cada paraula. També s'escriu al document"
   },
   "features.sequence.styleGallery.appStyle.toCut": {

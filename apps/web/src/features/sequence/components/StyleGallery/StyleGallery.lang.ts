@@ -41,7 +41,7 @@ const messages = defineMessages({
   },
   categoryColor: {
     id: "features.sequence.styleGallery.appStyle.categoryColor",
-    defaultMessage: "Color de la categoria",
+    defaultMessage: "Clau Fitzgerald",
     description:
       "Nom d'un estil de l'app a la Galeria d'estils: un marc gruixut del color de Fitzgerald de cada paraula. També s'escriu al document",
   },

@@ -978,7 +978,7 @@
   "features.sequence.style.changed.sequenceStyleUnchangedBlocks": "{count, plural, one {# bloc a un autre style et n'a pas changé.} other {# blocs ont un autre style et n'ont pas changé.}}",
   "features.sequence.style.removeRetouches": "Retirer les retouches",
   "features.sequence.styleGallery.appStyle.noBorders": "Sans bordures",
-  "features.sequence.styleGallery.appStyle.categoryColor": "Couleur de la catégorie",
+  "features.sequence.styleGallery.appStyle.categoryColor": "Clé Fitzgerald",
   "features.sequence.styleGallery.appStyle.toCut": "À découper",
   "features.sequence.styleGallery.appStyle.numberedSteps": "Étapes numérotées",
   "features.sequence.editLayout.tryNew": "Essayer la nouvelle édition",

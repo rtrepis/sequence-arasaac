@@ -52,4 +52,4 @@ exactament la d'abans. La vella se'n va amb B42.
 | 3 | ✅ Fet (2026-12-05): `SequenceActionsMenu`, `RenameSequenceDialog`, `useSequenceStyleInfo`; botó d'estil flotant a la capçalera |
 | 4 | ✅ Fet (2026-12-05): `MAX_SEQUENCES` = 20, `useAddSequence`, compte des de 16. B45 resolta |
 | 5 | ✅ Fet (2026-12-05): `MuiMenu`, `MuiMenuItem` i `menuListSx` (els dos menús laterals); `APP_MENU_ITEM_RADIUS` |
-| 6 | Pendent |
+| 6 | ✅ Fet (2026-12-05): galeria sense «L'estil del document» per a una seqüència (ADR-006 esmenat, fonament 03); «Clau Fitzgerald» |

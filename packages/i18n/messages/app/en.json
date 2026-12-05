@@ -978,7 +978,7 @@
   "features.sequence.style.changed.sequenceStyleUnchangedBlocks": "{count, plural, one {# block has another style and hasn't changed.} other {# blocks have another style and haven't changed.}}",
   "features.sequence.style.removeRetouches": "Remove tweaks",
   "features.sequence.styleGallery.appStyle.noBorders": "No borders",
-  "features.sequence.styleGallery.appStyle.categoryColor": "Category color",
+  "features.sequence.styleGallery.appStyle.categoryColor": "Fitzgerald Key",
   "features.sequence.styleGallery.appStyle.toCut": "For cutting out",
   "features.sequence.styleGallery.appStyle.numberedSteps": "Numbered steps",
   "features.sequence.editLayout.tryNew": "Try the new editor",

@@ -98,6 +98,13 @@ describe("SequenceHeader", () => {
       styleName: "My style",
       retouched: 1,
     });
+
+    // Ja no s'hi pot tornar: la galeria no ofereix l'estil del document (V5)
+    await userEvent.click(screen.getByTestId("sequence-style"));
+    const again = screen.getByRole("dialog", { name: /Style gallery/ });
+    expect(
+      within(again).queryByText("The document style"),
+    ).not.toBeInTheDocument();
   });
 
   it("tria un estil de l'app (pas 9): es copia sencer, amb Atkinson Hyperlegible, i surt marcat", async () => {
@@ -118,7 +125,7 @@ describe("SequenceHeader", () => {
     // El nom accessible no compta la mostra, que és amagada al lector
     [
       "No borders",
-      "Category color",
+      "Fitzgerald Key",
       "For cutting out",
       "Numbered steps",
     ].forEach((name, index) =>
