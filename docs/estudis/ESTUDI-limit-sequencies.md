@@ -99,8 +99,9 @@ I un cinquè, que no depèn del nombre de seqüències sinó del navegador:
 On viu cada peça, si s'aprova:
 
 - Les dues xifres, en una constant compartida a `features/sequence` (com `MAX_PICTOGRAMS`), i no a
-  cada botó: avui hi ha tres llocs que afegeixen seqüències (el menú lateral, el «+» de la barra de
-  baix i «Afegeix una seqüència» de la vista).
+  cada botó. *(Corregit el 2026-12-05: en són dos, el «+» de la barra de baix i el botó de les
+  pestanyes de l'edició d'abans. El menú lateral ja no n'afegeix, i «Afegeix una seqüència» de la
+  vista no en crea cap: col·loca a la pàgina les que el document ja té.)*
 - La lògica, en un thunk o un hook únic (`useAddSequence`) que decideixi el nivell i digui el
   missatge, perquè els tres botons no en tinguin cadascun una còpia.
 - Els textos, a `packages/i18n` als cinc idiomes.

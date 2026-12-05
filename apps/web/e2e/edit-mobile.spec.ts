@@ -3,8 +3,9 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 // L'edició al mòbil (pla dels estils, pas 8; proves de §10.5): una seqüència
-// per pantalla, sense pestanyes. Les seqüències es trien al menú lateral, que
-// s'obre amb el logotip; el «⋯» és el de sempre, i la cerca és a baix i puja
+// per pantalla, sense pestanyes. Al mòbil la vista és sempre la nova
+// (`AppShell`): les seqüències es trien al menú lateral, que s'obre amb la
+// pestanya de la vora, i cadascuna hi té el seu «⋯»; la cerca és a baix i puja
 // amb el teclat (D22). Objectius tàctils de 44 px.
 
 const FIXTURE = path.join(
@@ -55,22 +56,39 @@ test("sense pestanyes ni comptador: la capçalera, la graella i la cerca a baix"
   expect(Math.round(box.y + box.height)).toBe(viewport.height);
 });
 
-test("les seqüències es trien al menú lateral, que s'obre amb el logotip", async ({
+/** Obre el menú lateral amb la pestanya de la vora de la pantalla */
+const openSidebar = async (page: Page) => {
+  await page.getByRole("button", { name: "Desplega el menú" }).click();
+  return page.getByRole("list", { name: "Seqüències del document" });
+};
+
+test("les seqüències es trien al menú lateral, que s'obre amb la pestanya", async ({
   page,
 }) => {
   await open(page);
-  await page.getByRole("button", { name: "Menú principal" }).click();
-  const list = page.getByRole("list", { name: "Seqüències del document" });
-  await expect(list.getByRole("button")).toHaveCount(3);
+  // Sense barra de dalt ni logotip
+  await expect(
+    page.getByRole("button", { name: "Menú principal" }),
+  ).toHaveCount(0);
+  const list = await openSidebar(page);
+  await expect(list.getByRole("listitem")).toHaveCount(3);
   await list.getByRole("button", { name: /^Nit/ }).click();
   await expect(heading(page)).toHaveText("Nit");
   // Triar-ne una tanca el menú
   await expect(list).toBeHidden();
 });
 
-test("el «⋯» és el de la seqüència oberta", async ({ page }) => {
+test("el «⋯» de cada seqüència és al menú lateral, i no a la capçalera", async ({
+  page,
+}) => {
   await open(page);
-  await page.getByRole("button", { name: /^Accions de «Matí»/ }).click();
+  await expect(
+    page.getByTestId("sequence-header").getByRole("button", {
+      name: /^Accions de/,
+    }),
+  ).toHaveCount(0);
+  const list = await openSidebar(page);
+  await list.getByRole("button", { name: /^Accions de «Matí»/ }).click();
   await expect(
     page.getByRole("menuitem", { name: "Treu aquesta seqüència" }),
   ).toBeVisible();
@@ -103,7 +121,7 @@ test("tots els controls de la capçalera fan 44 px com a mínim", async ({
 }) => {
   await open(page);
   const header = page.getByTestId("sequence-header");
-  for (const name of [/^Estil:/, /^Accions de/]) {
+  for (const name of [/^Estil:/, /Canvia el nom$/]) {
     const box = (await header.getByRole("button", { name }).boundingBox())!;
     expect(box.width).toBeGreaterThanOrEqual(44);
     expect(box.height).toBeGreaterThanOrEqual(44);

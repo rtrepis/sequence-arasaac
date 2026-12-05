@@ -78,13 +78,16 @@ test.describe("amb l'edició nova", () => {
   const sidebar = (page: Page) =>
     page.getByRole("navigation", { name: "Menú" }).first();
 
-  test("el menú lateral és obert, sense logotip, amb les seqüències del document", async ({
+  test("sense barra de dalt: el menú lateral és obert, amb el logotip i les seqüències", async ({
     page,
   }) => {
     await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
+    // Ni el logotip que obre el calaix ni Edició i Vista a dalt: són al menú
     await expect(
       page.getByRole("button", { name: "Menú principal" }),
     ).toHaveCount(0);
+    await expect(page.getByRole("tab", { name: "Vista" })).toHaveCount(0);
+    await expect(sidebar(page).getByText("SequenciAAC")).toBeVisible();
     await page
       .locator('input[type="file"]')
       .first()
@@ -94,17 +97,50 @@ test.describe("amb l'edició nova", () => {
     const list = sidebar(page).getByRole("list", {
       name: "Seqüències del document",
     });
-    await expect(list.getByRole("button")).toHaveCount(3);
+    await expect(list.getByRole("listitem")).toHaveCount(3);
     await list.getByRole("button", { name: /^Nit/ }).click();
     await expect(
       page.getByTestId("sequence-header").getByRole("heading"),
     ).toHaveText("Nit");
 
-    // «Afegeix una seqüència», dalt de tot, com «Nou xat»
-    await sidebar(page)
-      .getByRole("button", { name: "Afegeix una seqüència" })
+    // Afegir-ne és al «+» de la barra de baix, no al menú
+    await expect(
+      sidebar(page).getByRole("button", { name: "Afegeix una seqüència" }),
+    ).toHaveCount(0);
+    await page
+      .getByTestId("edit-bottom-bar")
+      .getByRole("button", { name: "Afegeix" })
       .click();
-    await expect(list.getByRole("button")).toHaveCount(4);
+    await page.getByRole("menuitem", { name: "Afegeix una seqüència" }).click();
+    await expect(list.getByRole("listitem")).toHaveCount(4);
+  });
+
+  test("la pestanya plega el menú a la tira d'icones i el torna a obrir", async ({
+    page,
+  }) => {
+    await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Plega el menú" }).click();
+    await expect(sidebar(page).getByText("SequenciAAC")).toHaveCount(0);
+    await page.getByRole("button", { name: "Desplega el menú" }).click();
+    await expect(sidebar(page).getByText("SequenciAAC")).toBeVisible();
+  });
+
+  test("les línies de sobre de la configuració i de la cerca quadren", async ({
+    page,
+  }) => {
+    await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
+    const settings = sidebar(page).getByRole("button", {
+      name: "Configuracions",
+    });
+    const footer = settings.locator("xpath=ancestor::ul[1]");
+    const bar = page.getByTestId("edit-bottom-bar");
+    await expect
+      .poll(async () => {
+        const a = (await footer.boundingBox())!;
+        const b = (await bar.boundingBox())!;
+        return Math.round(a.y) - Math.round(b.y);
+      })
+      .toBe(0);
   });
 
   test("tornar a l'edició d'abans, des de la barra de baix, torna el logotip", async ({

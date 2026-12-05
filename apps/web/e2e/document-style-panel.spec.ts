@@ -38,18 +38,25 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://**.arasaac.org/**", (route) => route.abort());
 });
 
+/** Al mòbil la vista és sempre la nova, sense barra ni logotip */
+const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1280) < 600;
+
 const openFile = async (page: Page, file: string) => {
-  await page.getByRole("button", { name: "Menú principal" }).click();
-  await page.keyboard.press("Escape");
+  // El calaix de la vista vella munta el selector de fitxers en obrir-se; el
+  // menú lateral de la nova ja el té
+  if (!isMobile(page)) {
+    await page.getByRole("button", { name: "Menú principal" }).click();
+    await page.keyboard.press("Escape");
+  }
   await page.locator('input[type="file"]').first().setInputFiles(file);
 };
 
 const openStylePanel = async (page: Page) => {
-  await page.getByRole("button", { name: "Menú principal" }).click();
   // Cada apartat de la configuració és una entrada del menú, que hi va directe.
-  // Al mòbil (sempre l'edició nova) és el menú lateral, i els apartats són al
-  // menú del seu botó de baix
-  if ((page.viewportSize()?.width ?? 1280) < 600) {
+  // Al mòbil és el menú lateral, que s'obre amb la pestanya, i els apartats són
+  // al menú del seu botó de baix
+  if (isMobile(page)) {
+    await page.getByRole("button", { name: "Desplega el menú" }).click();
     await page
       .getByRole("navigation", { name: "Menú" })
       .filter({ visible: true })
@@ -59,6 +66,7 @@ const openStylePanel = async (page: Page) => {
       .getByRole("menuitem", { name: "El meu estil", exact: true })
       .click();
   } else {
+    await page.getByRole("button", { name: "Menú principal" }).click();
     await page
       .getByRole("button", { name: "El meu estil", exact: true })
       .click();
