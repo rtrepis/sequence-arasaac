@@ -65,7 +65,9 @@ exactament la d'abans. La vella se'n va amb B42.
    l'aspecte del control flotant (`floatingControlSx`), com el botó d'estil i el d'estat.
    Una seqüència nova (o duplicada) ja no va a cap pàgina: només la primera hi és d'entrada
    (ADR-005, decisió 14 revisada). El diàleg d'edició d'un pictograma s'obre amb l'acordió
-   «Estil del pictograma» desplegat.
+   «Estil del pictograma» desplegat. Amb un bloc seleccionat a la vista, Supr o la tecla d'esborrar el treuen
+   de la pàgina, com «Treu-lo d'aquesta pàgina» del seu menú (es pot desfer); no quan s'escriu
+   en un camp ni amb un diàleg o un menú obert.
 
 ## Estat
 

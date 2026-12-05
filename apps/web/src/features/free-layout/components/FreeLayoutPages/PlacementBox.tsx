@@ -1,4 +1,4 @@
-import React, { useId, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import {
   Box,
   Divider,
@@ -169,6 +169,28 @@ const PlacementBox = ({
   const movable = selected && area !== undefined;
   const drag = useBlockDrag(placement.id, placement, area, scale);
   const shown = drag.live ?? placement;
+
+  // Amb el bloc seleccionat, Supr o la tecla d'esborrar el treuen de la pàgina,
+  // com «Treu-lo d'aquesta pàgina» del menú (es pot desfer, i l'avís ho diu).
+  // No quan s'escriu en un camp ni amb un diàleg obert
+  useEffect(() => {
+    if (!selected) return undefined;
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key !== "Delete" && event.key !== "Backspace") return;
+      if (event.defaultPrevented) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target?.closest(
+          "input, textarea, select, [contenteditable='true'], [role='dialog'], [role='menu']",
+        )
+      )
+        return;
+      event.preventDefault();
+      dispatch(removePlacementThunk(placement.id));
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [selected, dispatch, placement.id]);
 
   return (
     <Box
