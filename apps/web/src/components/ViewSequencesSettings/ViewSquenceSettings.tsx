@@ -766,9 +766,10 @@ const ViewSequencesSettingsContent = ({
   );
 
   /**
-   * Les accions de la barra de baix de la vista nova: girar el full i ajustar-lo
-   * amb icona (els ajustos de la mirada), i les sortides amb text, que són el
-   * que s'hi ve a fer. Amb la pantalla sencera, l'única sortida és la pantalla
+   * Les accions de la barra de baix de la vista nova: ajustar el full amb
+   * icona (un ajust de la mirada), i les sortides amb text, que són el que s'hi
+   * ve a fer. Girar el full és a la columna, al nivell «Document», com al mòbil
+   * (V11). Amb la pantalla sencera, l'única sortida és la pantalla
    * completa (vegeu `renderToolbar`).
    */
   // El paper d'abans de la pantalla sencera, per tornar-hi en apagar-la
@@ -803,16 +804,6 @@ const ViewSequencesSettingsContent = ({
       </Tooltip>
       {!isFullscreen && (
         <>
-          <Tooltip title={intl.formatMessage(messages.tooltipOrientation)}>
-            <StyledIconButton
-              aria-label={intl.formatMessage(messages.tooltipOrientation)}
-              color="inherit"
-              sx={{ fontSize: "1.75rem" }}
-              onClick={toggleOrientation}
-            >
-              <MdScreenRotation />
-            </StyledIconButton>
-          </Tooltip>
           <Tooltip
             title={intl.formatMessage(
               fit === "page"
@@ -1081,8 +1072,8 @@ const ViewSequencesSettingsContent = ({
           title={<FormattedMessage {...messages.sectionPageFormat} />}
         >
           {/* El paper, i a sota la pantalla sencera. La direcció i l'espai
-              entre seqüències són de cada pàgina. Al mòbil, girar el full
-              també és aquí (M4) */}
+              entre seqüències són de cada pàgina. Al mòbil (M4) i a la
+              columna de la vista nova (V11), girar el full també és aquí */}
           <GlobalViewControls
             viewSettings={{ ...viewSettings, orientation }}
             pageSize={pageSize}
@@ -1093,7 +1084,7 @@ const ViewSequencesSettingsContent = ({
             onDirectionChange={handleDirectionChange}
             onSequenceSpaceChange={handleSequenceSpaceChange}
             onOrientationChange={
-              !isWideScreen && !isFullscreen
+              (!isWideScreen || isNewWide) && !isFullscreen
                 ? (value) => {
                     if (value !== orientation) toggleOrientation();
                   }
@@ -1283,7 +1274,9 @@ const ViewSequencesSettingsContent = ({
             {/* Al mòbil la pàgina no es desplaça: el full ocupa l'espai entre
                 la barra de dalt (que s'amaga quan el panell puja) i el panell
                 de baix, i s'hi encongeix sencer (`docs/plans/fets/PLA-vista-mobil.md`).
-                Sense scroll de pàgina, no hi ha res a perdre (§1) */}
+                Sense scroll de pàgina, no hi ha res a perdre (§1). Amb
+                pàgines pròpies, s'hi desplacen per dins, cada una de l'alçada
+                de l'espai (V11) */}
             <GlobalStyles
               styles={{
                 "@media screen": {

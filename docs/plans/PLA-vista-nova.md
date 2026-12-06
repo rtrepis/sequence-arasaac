@@ -22,6 +22,7 @@ exactament la d'abans. La vella se'n va amb B42.
 | V8 | En passar d'Edició a Vista, el menú de l'esquerra **es plega a la tira d'icones** (a l'escriptori) i la columna d'ajustos de la dreta s'obre (2026-12-05) |
 | V9 | En tornar a Edició, el menú de l'esquerra **torna obert** (2026-12-05) |
 | V10 | Detalls abans de tancar (2026-12-05): el botó d'estil i el botó d'estat, de la mida dels controls de la casa; «⋯» de la seqüència amb **Duplica** i **Elimina** sempre; la seqüència, centrada a l'edició (d'amplada i d'alçada, a l'espai que queda sota la capçalera); la fila «Estil» del bloc, amb el nom retallat i la paleta al costat; l'entrada on s'és del menú, amb la vora dels toggles; la **pantalla sencera**, a la barra de baix de la vista; i el botó d'estat de la vista nova, **sense Descarrega ni Document nou** (ja són al menú) |
+| V11 | Navegació (2026-12-06): a l'escriptori, **girar el full** va a la columna, al nivell «Document», com al mòbil (no a la barra de baix). Al mòbil, **lliscar des de la vora** passa d'Edició a Vista (vora dreta cap a l'esquerra) i de Vista a Edició (vora esquerra cap a la dreta). A la vista del mòbil, les pàgines **es desplacen** una sota l'altra com a l'escriptori, cada una de l'alçada de la vista; lliscar i les fletxes de la vora queden per a la pantalla completa |
 
 ## Fases
 
@@ -69,6 +70,14 @@ exactament la d'abans. La vella se'n va amb B42.
    de la pàgina, com «Treu-lo d'aquesta pàgina» del seu menú (es pot desfer); no quan s'escriu
    en un camp ni amb un diàleg o un menú obert.
 
+9. **Navegació** (V11). `renderActions` ja no porta girar el full: `GlobalViewControls` el mostra
+   a la columna també a la vista nova. `useEdgeSwipeNavigation` (a `AppShell`, només al mòbil i
+   amb el menú tancat): el dit ha de començar a 32 px de la vora i lliscar-ne 60 cap a dins; no
+   dins d'un diàleg, un menú o un calaix. A `FreeLayoutPages`, `onePage` queda per a la pantalla
+   completa: al mòbil el contenidor de les pàgines es desplaça per dins (la pàgina de l'app no),
+   cada pàgina fa `flex: 0 0 100%`, es mesura la primera per encongir-hi el full, i la pàgina
+   activa la diu l'observador, com a l'escriptori.
+
 ## Estat
 
 | Fase | Estat |
@@ -81,3 +90,4 @@ exactament la d'abans. La vella se'n va amb B42.
 | 6 | ✅ Fet (2026-12-05): galeria sense «L'estil del document» per a una seqüència (ADR-006 esmenat, fonament 03); «Clau Fitzgerald» |
 | 7 | ✅ Fet (2026-12-05): `ViewSettingsAside`, `ViewActionsBar`, `ASIDE_WIDTH_VARIABLE`; el menú es plega a la vista i torna obert a l'edició. Les proves en tauleta de debò, pendents |
 | 8 | ✅ Fet (2026-12-05): `StyleButton`, `useDuplicateSequence`, `SettingRow` `fill`, pantalla sencera a `ViewActionsBar` |
+| 9 | ✅ Fet (2026-12-06): girar el full a la columna, `useEdgeSwipeNavigation`, pàgines desplaçables al mòbil |

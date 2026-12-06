@@ -4,6 +4,7 @@ import {
   screen,
   userEvent,
   waitFor,
+  within,
 } from "@/test/renderWithProviders";
 import ViewSequencesSettings from "./ViewSquenceSettings";
 import { resetEditLayoutForTests } from "@features/sequence/hooks/useEditLayout";
@@ -160,16 +161,23 @@ describe("la vista nova", () => {
     return renderView();
   };
 
-  it("les accions són a la barra de baix: imprimir i el PDF amb text", () => {
+  it("les accions són a la barra de baix: imprimir i el PDF amb text, i girar el full a la columna", () => {
     renderNewView();
     const bar = screen.getByTestId("view-actions-bar");
     expect(bar).toHaveTextContent("Print");
     expect(bar).toHaveTextContent("Download PDF");
     expect(
-      screen.getByRole("button", { name: "Page orientation" }),
-    ).toBeInTheDocument();
-    expect(
       screen.getByRole("button", { name: "Fit to width" }),
+    ).toBeInTheDocument();
+    // Girar el full és a la columna, al nivell «Document», com al mòbil (V11)
+    expect(
+      within(bar).queryByRole("button", { name: "Page orientation" }),
+    ).not.toBeInTheDocument();
+    expect(
+      within(screen.getByTestId("view-settings-aside")).getByRole("button", {
+        name: "Portrait page",
+        hidden: true,
+      }),
     ).toBeInTheDocument();
     // El botó d'amagar la columna de la vista vella ja no hi és: és la pestanya
     expect(

@@ -29,6 +29,7 @@ import {
 } from "@components/AppNavigationDrawer/sidebarLayout";
 import barMessages from "@components/BarNavigation/BarNavigation.lang";
 import useRouteAnnouncement from "@components/BarNavigation/useRouteAnnouncement";
+import useEdgeSwipeNavigation from "./useEdgeSwipeNavigation";
 
 /** Fora de la pantalla però llegible pels lectors de pantalla */
 const visuallyHidden = {
@@ -87,6 +88,10 @@ const AppShell = ({ children }: AppShellProps): React.ReactElement => {
   useEffect(() => {
     if (isEditPage) setCollapsed(false);
   }, [isEditPage]);
+
+  // Al mòbil, lliscar des de la vora passa d'Edició a Vista i tornar; amb
+  // el menú obert, no
+  useEdgeSwipeNavigation(device === "mobile" && !overlayOpen);
 
   // En passar a l'escriptori, el menú per sobre ja no té sentit
   useEffect(() => {
