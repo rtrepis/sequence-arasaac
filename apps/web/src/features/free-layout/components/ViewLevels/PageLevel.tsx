@@ -1,5 +1,5 @@
 import React from "react";
-import { Chip, MenuItem, Select, Slider } from "@mui/material";
+import { MenuItem, Select, Slider } from "@mui/material";
 import { MdCropPortrait, MdTableRows, MdViewColumn } from "react-icons/md";
 import { FormattedMessage, useIntl } from "react-intl";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
@@ -152,17 +152,7 @@ const PageLevel = ({
     >
       {/* Com treballa la pàgina, també a la pantalla sencera */}
       <SettingRow
-        title={
-          <>
-            <FormattedMessage {...messages.mode} />
-            <Chip
-              label={intl.formatMessage(messages.newTag)}
-              size="small"
-              color="primary"
-              sx={{ marginInlineStart: 1, verticalAlign: "middle" }}
-            />
-          </>
-        }
+        title={<FormattedMessage {...messages.mode} />}
         labelId={`${LABEL_ID}-mode`}
         helperId={`${LABEL_ID}-mode-helper`}
         helper={

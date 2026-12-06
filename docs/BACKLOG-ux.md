@@ -1573,6 +1573,11 @@ Inconsistència de forma o deute intern, sense un moment concret d'acció equivo
 - **Proposta**: un nom propi per a l'interruptor en cada idioma, que digui que el full pren la forma
   de la pantalla (per exemple, «Full de pantalla» / «Hoja de pantalla»), i actualitzar la notícia
   `full-screen-sheet`, que el cita.
+- **2026-12-06**: a la vista nova, l'interruptor i el botó són tots dos a la barra de baix, i el botó
+  ja porta el nom escrit, no només la icona. La notícia `full-screen-sheet` el cita pel nom, i en
+  quatre idiomes es llegeix «activa Pantalla completa… apareix el botó Pantalla completa»: la
+  troballa pesa més que abans. Quan es resolgui, cal tocar `news.full-screen-sheet.*` (content, pas
+  1, pas 3 i els alt).
 
 ### C20 — Errors d'axe als controls del formulari d'edició del pictograma 🔴 Oberta
 

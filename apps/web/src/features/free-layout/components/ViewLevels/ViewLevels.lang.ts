@@ -239,12 +239,6 @@ const messages = defineMessages({
     description:
       "Botó del repartiment d'una pàgina en blocs: els blocs no segueixen cap graella; un bloc nou va a l'espai buit més gran, sense moure els altres",
   },
-  newTag: {
-    id: "features.freeLayout.levels.newTag",
-    defaultMessage: "New",
-    description:
-      "Etiqueta al costat d'un ajust nou de la columna («Disposició»)",
-  },
   templates: {
     id: "features.freeLayout.levels.templates",
     defaultMessage: "Templates",

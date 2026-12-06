@@ -1,8 +1,9 @@
 # Pla: les notícies de Novetats de la release
 
-> **Estat**: **aprovat** (2026-11-19), amb les decisions de §8. Es fan **les set notícies** (N-1 a
-> N-7); les velles que ja no són certes **surten del carrusel i es queden a Novetats amb
-> una marca, «Superada»**. Queda oberta **D5** (l'etiqueta «Nou»).
+> **Estat**: ✅ **fet** (2026-12-06, el dia de la release). Es fan **les set notícies** (N-1 a
+> N-7), i **una vuitena, `new-layout`**, de l'edició i la vista noves amb la visita guiada; les velles
+> que ja no són certes **surten del carrusel i es queden a Novetats amb una marca, «Superada»**. D5
+> decidida (l'etiqueta «Nou» se'n va). **Fase 5 feta** (2026-12-06): vegeu §9.
 > **Fase 1 feta** (2026-11-19): sis notícies superades i set amb captures velles (§5). **Fases 2 i
 > 4 fetes** (2026-11-20): les set notícies hi són, amb captures als cinc idiomes. Cada fase
 > té una **porta**: no es passa a la següent fins que la decisió que la tanca és presa i apuntada a
@@ -87,10 +88,11 @@ paraules són les de la pantalla (l'etiqueta «Lliure», el menú «⋯», «Sen
 
 ### N-2 · El teu estil, a tot el document d'un cop · `my-style` · `nova` · **Alta**
 
-> **Aturada (2026-11-20)**: canvia amb `docs/plans/PLA-estils.md`. Un estil ja no s'aplica a una pàgina
-> ni a tot el document, sinó a un bloc des de la Galeria d'estils, i «Actualitza amb el meu estil»
-> desapareix. **El títol i els passos d'aquí sota ja no són certs**: es reescriuen al pas 9 d'aquell
-> pla.
+> **Reescrita (2026-12-06)** amb el pas 13 de `docs/plans/PLA-estils.md`: tres passos, (1) la Galeria
+> d'estils d'una seqüència (i la seqüència, per retallar), (2) El meu estil a les Configuracions i
+> (3) un sol bloc amb un altre estil a la vista. `documents-everywhere` hi passa a «Superada», amb
+> enllaç a `my-style`. **El títol i els passos d'aquí sota són els de la primera versió**, i ja no
+> són certs.
 
 **Què explica.** L'estil dels pictogrames es fa una vegada, a **El meu estil** de la configuració,
 i els documents nous el reben. Per portar-lo a un document que ja existeix: «Aplica el meu estil»,
@@ -268,7 +270,7 @@ textos de les 15 notícies, amb els noms dels botons de `ca.json`. Tres classes:
 | D2 | Les notícies velles que ja no són certes | **No es reescriuen**: surten del carrusel i es queden a Novetats com a registre de canvis, **amb una marca** que diu que són d'una versió anterior (§5, «La marca») |
 | D3 | Les captures de mòbil | **Marc de telèfon** (plantilla HTML) |
 | D4 | El document de demostració | **Una fixture**, compartida per N-1, N-2 i N-4 |
-| D5 | L'etiqueta «Nou» de la fila «Disposició» | ⏳ **Oberta** («ja veurem»). Es decideix a la fase 5 |
+| D5 | L'etiqueta «Nou» de la fila «Disposició» | **Se'n va** (2026-12-06), amb la notícia N-1, com deia D24 de `PLA-estils.md`. Fora de `PageLevel.tsx` i dels cinc catàlegs (`features.freeLayout.levels.newTag`) |
 | D6 | La data de les notícies | **La mateixa per a totes**, el dia de la release |
 | D7 | L'ordre i quan es publica | **Tot es publica amb la release**: les set notícies i la marca de les velles, alhora |
 | D8 | Com es diu la marca de les velles | **«Superada»** (2026-11-19). A la pàgina de la notícia, l'avís diu la data de la notícia (la que ja porta, `date`) i **enllaça a la notícia nova** que la substitueix |
@@ -366,7 +368,31 @@ i les captures per idioma.
 totes les claus; `/<idioma>/news/<slug>` i la targeta del carrusel es veuen bé en tots cinc; cap
 tecnicisme; els noms dels botons són els de la pantalla; `npm run typecheck` net.
 
-### Fase 5 — Tancar
+### Fase 5 — Tancar ✅ Feta (2026-12-06)
+
+**Fet**:
+
+- **La data** de les set, i de `new-layout`, és la del dia de la release: `2026-12-06` (D6).
+- **D5**: l'etiqueta «Nou» se'n va (§8).
+- **N-2** reescrita (§4), i `documents-everywhere`, superada.
+- **`new-layout`, nova**: l'edició i la vista noves, que des d'avui són les de per defecte a
+  l'escriptori (V12 de `docs/plans/PLA-vista-nova.md`), amb set apartats (el menú, les seqüències, la
+  capçalera, la barra de baix, la vista, el mòbil i la visita guiada) i el seu spec,
+  `e2e/screenshots/new-layout-focused.spec.ts`.
+- **Les sis restants, al dia amb la vista nova**: N-1 (les Configuracions, ara a baix del menú; el
+  menú del bloc, amb «Tria un estil…»), N-3 (les pàgines van una sota l'altra; lliscar de costat,
+  només a la pantalla completa), N-4 (l'interruptor i el botó, a la barra de baix), N-5 i N-6
+  («mentre edites», sense «la pestanya») i N-7 (el botó d'imprimir, a la barra de baix). Tots els
+  specs de la release fan `useNewView` (`demoDocument.ts`): el `storageState` de les proves fixa
+  l'edició d'abans. Captures regenerades als cinc idiomes.
+- De passada: l'interruptor «Pantalla sencera» de la barra de baix es deia com el seu rètol d'ajuda
+  (el `Tooltip` de MUI li posava `aria-label`); ara el rètol el descriu (`describeChild`), i el nom
+  és el que es veu.
+
+**Queda**: C30 (els noms de l'interruptor i del botó fora del català) continua oberta al backlog. A
+«Novetats pendents de publicar», N1 (les notícies de compte) continua ajornada.
+
+**Com era la fase**:
 
 - **D5**: decidir què es fa amb l'etiqueta «Nou», i apuntar-ho al pas 8 del pla del mode lliure.
 - **Tot es publica amb la release** (D7): les set notícies i les marques, amb la mateixa data (D6).
@@ -388,25 +414,9 @@ tecnicisme; els noms dels botons són els de la pantalla; `npm run typecheck` ne
 
 ## 11. Encàrrec per a la sessió següent
 
-**On som** (2026-11-20): fases 0 a 4 fetes. Les set notícies són a `newsItems.ts` amb la data
-provisional `2026-11-20`, i les sis velles porten la marca «Superada». Queda oberta D5 (l'etiqueta
-«Nou»).
-
-**Què**: **la fase 5** (§9), en aquest ordre:
-
-1. **D5 amb l'usuari**: què es fa amb l'etiqueta «Nou» de la fila «Disposició», i apuntar-ho al pas
-   8 de `docs/plans/fets/PLA-mode-lliure.md`.
-2. **La data** de les set notícies, la del dia de la release (D6): `date` a `newsItems.ts` (set
-   entrades, i el comentari que ho diu).
-3. Els altres plans: `docs/plans/fets/PLA-vista-mobil.md` §11 i `docs/plans/fets/PLA-mode-lliure.md` §13, les files de
-   les notícies a ✅; la línia a `NOTICIES-candidates-des-de-2.0.2.md` i
-   `INVENTARI-funcionalitats-des-de-2.0.2.md`.
-4. El backlog: a «Novetats pendents de publicar», el que s'ha deixat fora. **C30** (el nom de
-   l'interruptor de pantalla sencera fora del català) és nova i toca la notícia N-4.
-
-**On**: la feina d'aquest pla és a la branca `ccr-8761bdb3-cwk5f5`, que parteix de
-`ccr-f5fab69a-xv8xmg` (fases 5 i 6 de la vista al mòbil). Cal integrar-la a la de la release
-(`claude/release-before-new-plan-8x1xhp`) abans de publicar.
+**On som** (2026-12-06): **fet**. Les vuit notícies de la release són a `newsItems.ts` amb la data
+`2026-12-06`, i les set velles porten la marca «Superada». El pla es pot passar a `plans/fets/`
+quan la release sigui publicada.
 
 **Avisos de l'entorn del núvol** (après en aquesta feina):
 
@@ -419,6 +429,10 @@ provisional `2026-11-20`, i les sis velles porten la marca «Superada». Queda o
   reiniciar `npx vite` abans de buscar l'error.
 - **El paper per defecte surt de la regió del navegador**, i el Chromium de proves diu que és dels
   Estats Units (Carta). Un spec que ensenyi el paper ha de fer `test.use({ locale: "ca-ES" })`.
+- **Les captures de la release ensenyen la vista nova**: cada spec crida `useNewView(page)` abans
+  d'`openDemo`, perquè el `storageState` de `playwright.config.ts` fixa l'edició d'abans i dona la
+  visita guiada per vista. A la vista nova, l'edició i la vista són botons del menú: `gotoView` i
+  `gotoSection`.
 - Els specs nous comparteixen `e2e/screenshots/demoDocument.ts` (el document de demostració
   traduït, i `t()` per als textos dels catàlegs) i, per al mòbil, `phoneScreen` i `phoneShot` de
   `newsShot.ts`.

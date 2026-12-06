@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Locator } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -9,11 +9,19 @@ import {
   shot,
   waitNoSnackbar,
 } from "./newsShot";
-import { LOCALES, type Locale, gotoView, openDemo, t } from "./demoDocument";
+import {
+  LOCALES,
+  type Locale,
+  gotoView,
+  openDemo,
+  t,
+  useNewView,
+} from "./demoDocument";
 
 // Captures de la notícia «full-screen-sheet» (N-4 de `docs/plans/PLA-noticies.md`):
 // l'interruptor «Pantalla sencera», el full amb la forma de la pantalla i la
-// pantalla completa, que ara només hi és amb la pantalla sencera. Una tanda
+// pantalla completa, que ara només hi és amb la pantalla sencera. Tots dos, a
+// la barra de baix de la vista nova. Una tanda
 // per idioma, sobre el document de demostració (fixture 19).
 //
 // Executar amb el servidor de desenvolupament engegat:
@@ -26,6 +34,22 @@ test.use({ locale: "ca-ES", viewport: { width: 1280, height: 800 } });
 const out = (locale: Locale, name: string): string =>
   `${NEWS_DIR}/${locale}/${name}.png`;
 
+/** On ha d'anar el cursor, des del centre de `from`, per caure damunt de `to` */
+const offsetTo = async (
+  from: Locator,
+  to: Locator,
+  dx = 0,
+  dy = 0,
+): Promise<{ x: number; y: number }> => {
+  const a = await from.boundingBox();
+  const b = await to.boundingBox();
+  if (!a || !b) throw new Error("Element no trobat per al cursor");
+  return {
+    x: b.x + b.width / 2 + dx - (a.x + a.width / 2),
+    y: b.y + b.height / 2 + dy - (a.y + a.height / 2),
+  };
+};
+
 for (const locale of LOCALES) {
   test(`full-screen-sheet (${locale}): captures de la notícia`, async ({
     page,
@@ -37,6 +61,7 @@ for (const locale of LOCALES) {
       Object.defineProperty(Screen.prototype, "width", { get: () => 1920 });
       Object.defineProperty(Screen.prototype, "height", { get: () => 1080 });
     });
+    await useNewView(page);
     await mockArasaac(page);
     await serveGoogleFonts(page);
     await openDemo(page, locale);
@@ -48,22 +73,31 @@ for (const locale of LOCALES) {
       .click();
     await waitNoSnackbar(page);
 
-    // 1. L'interruptor, sota la mida de pàgina
-    const fullSheet = page.getByRole("checkbox", {
+    // 1. L'interruptor, a la barra de baix de la vista: la captura va
+    // centrada a la barra, i el cursor, damunt de l'interruptor
+    const bar = page.getByTestId("view-actions-bar");
+    const fullSheet = bar.getByRole("checkbox", {
       name: t(locale, "pages.viewSequence.fullScreen.label"),
     });
     await fullSheet.check();
     await waitNoSnackbar(page);
     await page.waitForTimeout(800);
-    await shot(page, fullSheet, out(locale, "interruptor"), {
-      size: { width: 700, height: 420 },
-      mouseOffset: { x: 6, y: 6 },
+    const onSwitch = await offsetTo(bar, fullSheet, 6, 6);
+    // L'ajuda de l'interruptor surt en aturar-s'hi el ratolí
+    await fullSheet.hover();
+    await page.waitForTimeout(1200);
+    await shot(page, bar, out(locale, "interruptor"), {
+      size: { width: 900, height: 300 },
+      mouseOffset: onSwitch,
     });
-    await shot(page, fullSheet, out(locale, "portada"), {
+    await shot(page, bar, out(locale, "portada"), {
       size: COVER,
       highlight: true,
-      mouseOffset: { x: 6, y: 6 },
+      mouseOffset: onSwitch,
     });
+    // El rètol d'ajuda de l'interruptor no ha de sortir a les captures que venen
+    await page.mouse.move(1, 1);
+    await page.waitForTimeout(400);
 
     // 2. El full pren la forma de la pantalla: la pàgina lliure, amb els blocs
     await page
@@ -75,15 +109,16 @@ for (const locale of LOCALES) {
       noCursor: true,
     });
 
-    // 3. La pantalla completa, amb el botó de dalt
+    // 3. La pantalla completa, amb el botó de la barra de baix. Comença per la
+    // pàgina que es mira: la primera
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(400);
-    const button = page.getByRole("button", {
+    const button = bar.getByRole("button", {
       name: t(locale, "pages.viewSequence.tooltip.fullscreen"),
     });
-    await shot(page, button, out(locale, "boto"), {
-      size: { width: 700, height: 300 },
-      mouseOffset: { x: 4, y: 6 },
+    await shot(page, bar, out(locale, "boto"), {
+      size: { width: 900, height: 300 },
+      mouseOffset: await offsetTo(bar, button, 4, 6),
     });
     await button.click();
     await expect

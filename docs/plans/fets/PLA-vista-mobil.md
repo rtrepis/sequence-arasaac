@@ -625,9 +625,9 @@ servidor de proves, i per tant cada pas es pot provar allà a mesura que s'acaba
 | La vista al mòbil: els casos difícils | ✅ Fet en emulació · ⏳ dispositius de debò (§9d) | Fase 5 d'aquest pla |
 | La pantalla sencera amb blocs (paper virtual, adaptar a una altra pantalla) | ✅ Fet (2026-11-18) | `docs/plans/fets/PLA-mode-lliure.md`, §13 |
 | L'estàndard sense la marca «Proposta» i la regla al `CLAUDE.md` | ✅ Fet (2026-11-19) | Fase 6 d'aquest pla |
-| **Notícia de les pàgines i la disposició** (simple, columnes, files, lliure) | ⏳ Per fer | `docs/plans/fets/PLA-mode-lliure.md`, §13, «Què queda obert»; en publicar-la, es treu l'etiqueta «Nou» de la fila «Disposició» (pas 8) |
-| **Notícia de la vista al mòbil** | ⏳ Per fer | Fase 6 d'aquest pla |
-| **Captures de la notícia de diverses seqüències** (`multiple-sequences`), que ensenyen una vista que ja no és així | ⏳ Per fer | `docs/plans/fets/PLA-mode-lliure.md`, §13 |
+| **Notícia de les pàgines i la disposició** (simple, columnes, files, lliure) | ✅ Feta (`pages-and-blocks`, 2026-12-06; l'etiqueta «Nou» ja no hi és) | `docs/plans/fets/PLA-mode-lliure.md`, §13, «Què queda obert»; en publicar-la, es treu l'etiqueta «Nou» de la fila «Disposició» (pas 8) |
+| **Notícia de la vista al mòbil** | ✅ Feta (`mobile-view`, 2026-12-06) | Fase 6 d'aquest pla |
+| **Captures de la notícia de diverses seqüències** (`multiple-sequences`), que ensenyen una vista que ja no és així | ✅ Superada, amb enllaç a `pages-and-blocks` (2026-12-06) | `docs/plans/fets/PLA-mode-lliure.md`, §13 |
 | Les tres notícies de compte (N1 del backlog) | Fora | Ajornades mentre els comptes siguin apagats |
 
 **Totes les notícies de la release són ara a `docs/plans/PLA-noticies.md`** (2026-11-19), amb la de la

@@ -10,7 +10,14 @@ import {
   shot,
   waitNoSnackbar,
 } from "./newsShot";
-import { LOCALES, type Locale, openDemo, t, word } from "./demoDocument";
+import {
+  LOCALES,
+  type Locale,
+  openDemo,
+  t,
+  word,
+  useNewView,
+} from "./demoDocument";
 
 // Captures de la notícia «text-fit» (N-6 de `docs/plans/PLA-noticies.md`): la marca
 // de la targeta quan el text no hi cap, les maneres de fer-l'hi cabre i la
@@ -46,6 +53,7 @@ const fill = (text: string, values: Record<string, string>): string =>
 for (const locale of LOCALES) {
   test(`text-fit (${locale}): captures de la notícia`, async ({ page }) => {
     fs.mkdirSync(path.join(IMG_DIR, NEWS_DIR, locale), { recursive: true });
+    await useNewView(page);
     await mockArasaac(page);
     await serveGoogleFonts(page);
     await openDemo(page, locale);
@@ -76,7 +84,10 @@ for (const locale of LOCALES) {
       }),
     });
     await expect(mark).toBeVisible();
-    const row = page.locator("button:has(.MuiCard-root)").first().locator("xpath=..");
+    const row = page
+      .locator("button:has(.MuiCard-root)")
+      .first()
+      .locator("xpath=..");
     await mark.hover();
     await page.waitForTimeout(800);
     // Centrada en la marca: així hi cap el rètol d'ajuda sencer

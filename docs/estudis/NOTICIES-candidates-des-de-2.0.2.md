@@ -3,6 +3,10 @@
 Tria editorial sobre l'inventari de `docs/estudis/INVENTARI-funcionalitats-des-de-2.0.2.md`.
 Diu **què es publica a Novetats, què no, i per què**; no escriu cap notícia.
 
+> **Des del 3 d'octubre**: les notícies de la release del 2026-12-06 (les pàgines, el meu estil, la
+> vista al mòbil, la pantalla sencera, l'edició i la vista noves…) no surten d'aquesta tria sinó de
+> `docs/plans/PLA-noticies.md`.
+
 ## El criteri
 
 Una entrada d'inventari passa a notícia si respon que sí a les tres preguntes:

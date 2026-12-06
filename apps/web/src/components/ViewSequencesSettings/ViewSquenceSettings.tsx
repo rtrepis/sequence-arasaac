@@ -781,8 +781,12 @@ const ViewSequencesSettingsContent = ({
     <>
       {/* La pantalla sencera: a la vista nova, aquí i no a la columna. Canvia
           què es fa amb el document (mirar-lo a la pantalla o imprimir-lo), i
-          per això va amb les sortides */}
-      <Tooltip title={intl.formatMessage(messages.fullScreenHelper)}>
+          per això va amb les sortides. L'ajuda en descriu l'interruptor
+          (`describeChild`): el nom és el de l'etiqueta que es veu */}
+      <Tooltip
+        describeChild
+        title={intl.formatMessage(messages.fullScreenHelper)}
+      >
         <FormControlLabel
           sx={{ mr: 1 }}
           control={

@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { carouselNews, NewsItem, newsItems } from "./newsItems";
 
-// Les notícies que la fase 1 de `docs/plans/PLA-noticies.md` va trobar superades
+// Les notícies que la fase 1 de `docs/plans/PLA-noticies.md` va trobar superades,
+// i la que la release del 2026-12-06 deixa enrere (l'estil va amb la seqüència)
 const SUPERSEDED = [
   "multiple-sequences",
   "view-improvements",
@@ -9,6 +10,7 @@ const SUPERSEDED = [
   "number-font",
   "new-languages",
   "user-preferences",
+  "documents-everywhere",
 ];
 
 const item = (slug: string, superseded?: NewsItem["superseded"]): NewsItem => ({

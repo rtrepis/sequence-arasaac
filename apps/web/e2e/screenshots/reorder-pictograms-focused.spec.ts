@@ -1,4 +1,10 @@
-import { test, expect, devices, type Locator, type Page } from "@playwright/test";
+import {
+  test,
+  expect,
+  devices,
+  type Locator,
+  type Page,
+} from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -11,7 +17,14 @@ import {
   serveGoogleFonts,
   shot,
 } from "./newsShot";
-import { LOCALES, type Locale, openDemo, t, word } from "./demoDocument";
+import {
+  LOCALES,
+  type Locale,
+  openDemo,
+  t,
+  word,
+  useNewView,
+} from "./demoDocument";
 
 // Captures de la notícia «reorder-pictograms» (N-5 de `docs/plans/PLA-noticies.md`):
 // canviar l'ordre dels pictogrames arrossegant-los a l'edició, amb el ratolí i
@@ -61,6 +74,7 @@ for (const locale of LOCALES) {
     page,
   }) => {
     fs.mkdirSync(path.join(IMG_DIR, NEWS_DIR, locale), { recursive: true });
+    await useNewView(page);
     await mockArasaac(page);
     await serveGoogleFonts(page);
     await openDemo(page, locale);
@@ -110,10 +124,15 @@ for (const locale of LOCALES) {
     });
     await expect(paste).toBeVisible();
     await page.waitForTimeout(400);
-    await shot(page, page.locator(".MuiPopover-paper"), out(locale, "enganxa"), {
-      size: STEP,
-      mouseOffset: { x: 150, y: -60 },
-    });
+    await shot(
+      page,
+      page.locator(".MuiPopover-paper"),
+      out(locale, "enganxa"),
+      {
+        size: STEP,
+        mouseOffset: { x: 150, y: -60 },
+      },
+    );
   });
 }
 
@@ -130,7 +149,10 @@ const clipAround = async (
   const h = Math.min(viewport.height, Math.max(height, box.height));
   return {
     x: Math.max(0, Math.min(box.x + box.width / 2 - w / 2, viewport.width - w)),
-    y: Math.max(0, Math.min(box.y + box.height / 2 - h / 2, viewport.height - h)),
+    y: Math.max(
+      0,
+      Math.min(box.y + box.height / 2 - h / 2, viewport.height - h),
+    ),
     width: w,
     height: h,
   };
@@ -145,9 +167,15 @@ test.describe("amb el dit", () => {
       page,
     }) => {
       fs.mkdirSync(path.join(IMG_DIR, NEWS_DIR, locale), { recursive: true });
+      await useNewView(page);
       await mockArasaac(page);
       await serveGoogleFonts(page);
       await openDemo(page, locale);
+      // El toc emulat deixa oberts els rètols d'ajuda, cosa que amb el dit de
+      // debò no passa: és soroll de l'entorn de proves
+      await page.addStyleTag({
+        content: ".MuiTooltip-popper { visibility: hidden !important; }",
+      });
       await closeNotice(page, locale);
       const cdp = await page.context().newCDPSession(page);
       const finger = (

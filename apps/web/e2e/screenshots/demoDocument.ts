@@ -164,8 +164,41 @@ export const openDemo = async (
   });
 };
 
+/**
+ * Les captures de la release ensenyen la vista nova, la de per defecte, sense
+ * la visita guiada al davant (el `storageState` de les proves fixa la d'abans
+ * i la dona per vista). Va abans d'`openDemo`.
+ */
+export const useNewView = async (page: Page): Promise<void> => {
+  await page.addInitScript(() => {
+    localStorage.setItem("editLayout", "new");
+    localStorage.setItem("guidedTourSeen", JSON.stringify(["edit", "view"]));
+  });
+};
+
+/**
+ * Va a l'edició o a la vista sense recarregar la pàgina, com ho fa el menú:
+ * a la vista nova l'entrada és un botó del menú lateral, que al mòbil és
+ * tancat. El router escolta `popstate`.
+ */
+export const gotoSection = async (
+  page: Page,
+  section: "create-sequence" | "view-sequence",
+): Promise<void> => {
+  await page.evaluate((target) => {
+    const path = window.location.pathname.replace(
+      /(create|view)-sequence$/,
+      target,
+    );
+    window.history.pushState({}, "", path);
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  }, section);
+};
+
 /** Va a la vista des de l'editor i espera el primer full. */
 export const gotoView = async (page: Page): Promise<void> => {
-  await page.locator('a[href$="view-sequence"]').first().click();
+  const link = page.locator('a[href$="view-sequence"]');
+  if ((await link.count()) > 0) await link.first().click();
+  else await gotoSection(page, "view-sequence");
   await expect(page.locator("#view-page-frame-0")).toBeVisible();
 };
