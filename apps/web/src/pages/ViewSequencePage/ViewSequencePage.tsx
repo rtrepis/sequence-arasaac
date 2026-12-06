@@ -6,6 +6,8 @@ import { ALIGN_H, ALIGN_V } from "../../shared/constants/alignmentMaps";
 import { selectSequenceCardDefaults } from "@features/sequence/style/styleSelectors";
 import SelectableSequence from "@features/free-layout/components/SelectableSequence";
 import ScreenShapeNotice from "@features/free-layout/components/ScreenShapeNotice";
+import useEditLayout from "@features/sequence/hooks/useEditLayout";
+import { NewViewTour } from "@features/guided-tour";
 
 /**
  * Pàgina de visualització de seqüències
@@ -18,6 +20,7 @@ const ViewSequencePage = (): React.ReactElement => {
   // qui el mira, i cada seqüència amb el seu si en té
   // (`docs/fonaments/03-model-contingut-estil.md`)
   const defaultsOf = useAppSelector(selectSequenceCardDefaults);
+  const { isNew } = useEditLayout();
 
   // La columna d'ajustos copia el format de pàgina a un estat local en muntar-se
   // i ja no el torna a mirar: muntar-la abans que la restauració de l'esborrany
@@ -31,6 +34,8 @@ const ViewSequencePage = (): React.ReactElement => {
           si s'adapta (PS2). Va abans de la vista, al flux, com els altres
           bàners: al mòbil, l'escenari del full comença a sota */}
       <ScreenShapeNotice />
+      {/* La visita guiada de la vista nova, la primera vegada */}
+      {isNew && <NewViewTour kind="view" />}
       {/* La columna copia la pàgina del document en muntar-se: un altre
           document (obert des del menú sense sortir d'aquí) la torna a muntar
           amb la seva */}

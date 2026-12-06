@@ -1,6 +1,6 @@
 // L'interruptor de la pantalla d'edició a l'escriptori (pla dels estils, pas
-// 10; D26 i Q4): es passa a la nova i es torna a la d'abans, i la tria es
-// recorda en aquest navegador. El botó de tornar a la d'abans és al menú
+// 10; D26 i Q4): la nova surt per defecte, es torna a la d'abans i se'n torna
+// a passar a la nova, i la tria es recorda en aquest navegador. El botó de tornar a la d'abans és al menú
 // lateral de la vista nova. (jsdom no és un mòbil: és l'escriptori.)
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
@@ -24,7 +24,15 @@ afterEach(() => {
 });
 
 describe("EditSequencesPage a l'escriptori", () => {
+  it("sense cap tria, surt l'edició nova", () => {
+    renderWithProviders(<EditSequencesPage />);
+    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+    expect(screen.getByTestId("edit-bottom-bar")).toBeInTheDocument();
+  });
+
   it("passa a l'edició nova i en torna, i ho recorda", async () => {
+    localStorage.setItem("editLayout", "classic");
+    resetEditLayoutForTests();
     const { unmount } = renderWithProviders(<EditSequencesPage />);
     // La d'abans, amb les pestanyes de seqüències
     expect(screen.getByRole("tablist")).toBeInTheDocument();
@@ -83,6 +91,8 @@ describe("la barra de l'app segons l'edició", () => {
   );
 
   it("amb l'edició d'abans, el logotip obre el calaix i no hi ha menú lateral", () => {
+    localStorage.setItem("editLayout", "classic");
+    resetEditLayoutForTests();
     renderWithProviders(page);
     expect(
       screen.getByRole("button", { name: "Main menu" }),
@@ -93,6 +103,8 @@ describe("la barra de l'app segons l'edició", () => {
   });
 
   it("en triar la nova, surt el menú lateral amb les seqüències", async () => {
+    localStorage.setItem("editLayout", "classic");
+    resetEditLayoutForTests();
     renderWithProviders(page);
     await userEvent.click(
       screen.getByRole("button", { name: "Try the new editor" }),

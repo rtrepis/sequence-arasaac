@@ -17,6 +17,7 @@ import {
   t,
   withUnplaced,
   word,
+  useNewView,
 } from "./demoDocument";
 
 // Captures de la notícia «pages-and-blocks» (N-1 de `docs/plans/PLA-noticies.md`):
@@ -61,7 +62,9 @@ const scrollToPage = async (page: Page, index: number): Promise<void> => {
 
 const pageMenu = (page: Page, locale: Locale, index: number): Locator =>
   page
-    .getByRole("button", { name: t(locale, "features.freeLayout.page.moreActions") })
+    .getByRole("button", {
+      name: t(locale, "features.freeLayout.page.moreActions"),
+    })
     .nth(index);
 
 /** Tria una disposició al menú «⋯» de la pàgina */
@@ -84,12 +87,15 @@ for (const locale of LOCALES) {
     page,
   }) => {
     fs.mkdirSync(path.join(IMG_DIR, NEWS_DIR, locale), { recursive: true });
+    await useNewView(page);
     await mockArasaac(page);
     await serveGoogleFonts(page);
     await openDemo(page, locale, withUnplaced);
     await gotoView(page);
     await page
-      .getByRole("button", { name: t(locale, "features.sequence.style.notice.close") })
+      .getByRole("button", {
+        name: t(locale, "features.sequence.style.notice.close"),
+      })
       .click();
     await page.waitForTimeout(400);
 
@@ -154,10 +160,11 @@ for (const locale of LOCALES) {
       })
       .click();
     // El selector del full (la columna també en té un, al nivell «Pàgina»)
-    const firstThen = page.locator(".MuiPopover-paper").getByText(
-      t(locale, "features.freeLayout.template.firstThen"),
-      { exact: true },
-    );
+    const firstThen = page
+      .locator(".MuiPopover-paper")
+      .getByText(t(locale, "features.freeLayout.template.firstThen"), {
+        exact: true,
+      });
     await expect(firstThen).toBeVisible();
     await firstThen.hover();
     await page.waitForTimeout(700);
@@ -209,9 +216,12 @@ for (const locale of LOCALES) {
       size: STEP,
       mouseOffset: await offsetTo(
         blockMenu,
-        blockMenu.getByText(t(locale, "features.freeLayout.placement.onEveryPage"), {
-          exact: true,
-        }),
+        blockMenu.getByText(
+          t(locale, "features.freeLayout.placement.onEveryPage"),
+          {
+            exact: true,
+          },
+        ),
         220,
       ),
     });
@@ -226,21 +236,18 @@ for (const locale of LOCALES) {
       noCursor: true,
     });
 
-    // 7. «Pàgina i distribució» a la configuració
-    // La barra de dalt s'amaga en baixar: es torna a dalt de tot
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(400);
-    // La roda dentada de la barra (en anglès i italià, el panell de la vista
-    // al mòbil té el mateix nom)
+    // 7. «Pàgina i distribució» a la configuració: les Configuracions, a baix
+    // del menú, obren un menú amb els panells
     await page
-      .locator("header")
       .getByRole("button", {
         name: t(locale, "components.defaultSettings.settings.title"),
         exact: true,
       })
       .click();
     await page
-      .getByRole("tab", { name: t(locale, "components.defaultSettings.tab.view") })
+      .getByRole("menuitem", {
+        name: t(locale, "components.defaultSettings.tab.view"),
+      })
       .click();
     const help = page.getByText(
       t(locale, "components.viewSettingsPanel.dispositionHelp"),

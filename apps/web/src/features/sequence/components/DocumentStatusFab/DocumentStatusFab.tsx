@@ -286,6 +286,7 @@ const DocumentStatusFab = (): ReactElement => {
   return (
     <>
       <Box
+        data-tour="document-status"
         sx={{
           position: "fixed",
           // Just per damunt del panell de baix plegat (el sòcol que declara

@@ -1,4 +1,10 @@
-import { test, expect, devices, type Locator, type Page } from "@playwright/test";
+import {
+  test,
+  expect,
+  devices,
+  type Locator,
+  type Page,
+} from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -17,11 +23,12 @@ import {
   openDemo,
   t,
   word,
+  useNewView,
 } from "./demoDocument";
 
 // Captures de la notícia «mobile-view» (N-3 de `docs/plans/PLA-noticies.md`): la
-// vista al mòbil, amb el full sencer, el panell «Ajustos», passar de pàgina i
-// la capa del mòbil girat. Són les primeres captures de mòbil: van dins del
+// vista al mòbil, amb el full sencer, el panell «Ajustos», les pàgines una
+// sota l'altra i la capa del mòbil girat. Són les primeres captures de mòbil: van dins del
 // marc de telèfon (D3). Una tanda per idioma, sobre el document de
 // demostració (fixture 19).
 //
@@ -60,6 +67,7 @@ for (const locale of LOCALES) {
     browser,
   }) => {
     fs.mkdirSync(path.join(IMG_DIR, NEWS_DIR, locale), { recursive: true });
+    await useNewView(page);
     await mockArasaac(page);
     await serveGoogleFonts(page);
     await openDemo(page, locale);
@@ -81,6 +89,18 @@ for (const locale of LOCALES) {
     const whole = await phoneScreen(page);
     await phoneShot(page, [whole], out(locale, "full"));
 
+    // (Per al pas 3) Les pàgines van una sota l'altra, i es baixa fins a la 2.
+    // Abans de tocar res, perquè el panell digui on ets
+    const scrollToPage = async (index: number): Promise<void> => {
+      await page
+        .locator(`#view-page-${index}`)
+        .evaluate((element) => element.scrollIntoView({ block: "start" }));
+      await page.waitForTimeout(900);
+    };
+    await scrollToPage(1);
+    const second = await phoneScreen(page);
+    await scrollToPage(0);
+
     // 2. Tocar un bloc n'obre els ajustos: el panell a mig
     // La primera pàgina és simple: cada seqüència es toca pel seu nom
     const block = page
@@ -94,33 +114,8 @@ for (const locale of LOCALES) {
     const half = await phoneScreen(page);
     await phoneShot(page, [half], out(locale, "ajustos"));
 
-    // 3. Passar de pàgina: la fletxa de la vora, i la pàgina 2
-    await page
-      .getByRole("button", {
-        name: t(locale, "pages.viewSequence.mobile.hideSettings"),
-      })
-      .press("Enter");
-    await expectSnap(page, locale, "collapsed");
-    const viewport = page.viewportSize();
-    const sheet = page
-      .getByTestId("view-sheet-area")
-      .locator("[id^=view-page-frame-]");
-    const sheetBox = await sheet.boundingBox();
-    if (!viewport || !sheetBox) throw new Error("Full no trobat");
-    await page.touchscreen.tap(
-      viewport.width - 8,
-      sheetBox.y + sheetBox.height - 8,
-    );
-    const next = page.getByRole("button", {
-      name: t(locale, "features.freeLayout.page.nextPage"),
-    });
-    await expect(next).toHaveAttribute("data-shown", "true");
-    await page.waitForTimeout(400);
-    const arrow = await phoneScreen(page);
-    await next.tap();
-    await page.waitForTimeout(900);
-    const second = await phoneScreen(page);
-    await phoneShot(page, [arrow, second], out(locale, "passar-pagina"));
+    // 3. Passar de pàgina: la primera i, baixant, la segona
+    await phoneShot(page, [whole, second], out(locale, "passar-pagina"));
 
     // Portada: el full, els ajustos i la pàgina següent
     await phoneShot(page, [whole, half, second], out(locale, "portada"), COVER);
@@ -137,7 +132,9 @@ for (const locale of LOCALES) {
     });
     await expect(
       turned.getByRole("status").filter({
-        hasText: t(locale, "pages.viewSequence.mobile.rotatePhone").split(":")[0],
+        hasText: t(locale, "pages.viewSequence.mobile.rotatePhone").split(
+          ":",
+        )[0],
       }),
     ).toBeVisible();
     await turned.waitForTimeout(600);

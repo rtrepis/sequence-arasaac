@@ -143,7 +143,7 @@ on viu el criteri complet i el motiu de cada decisió.
   MUI fora d'aquestes dues carpetes. `ConfirmDialog` és l'única confirmació de l'app;
   `AppTab`, l'única manera de declarar un tab amb icona i text. Al mòbil, els ajustos de la
   vista van a `AppBottomSheet`, l'únic panell de baix. No és modal, i cap funció no pot dependre
-  d'arribar a sencer.
+  d'arribar a sencer. La visita guiada és `GuidedTour`, i cap altra.
 - **S'agrupa per domini, mai per mecanisme**: un component viu a `features/<domini>/components/`
   si parla d'un domini i a `components/` només si no en sap de cap. Cap carpeta
   `Modals/`, `Dialogs/` ni `Forms/`. Imports sempre per alias, i les dependències en un

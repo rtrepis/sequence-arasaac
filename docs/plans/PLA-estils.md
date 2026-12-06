@@ -1493,6 +1493,12 @@ Menú del «+» (s'obre cap amunt):      Menú «⋯» de la seqüència:
 
 ## 20. Encàrrec per obrir la sessió següent (pas 13: la notícia N-2)
 
+> **✅ Pas 13 fet** (2026-12-06), amb la release: la notícia `my-style` reescrita (tres passos: la
+> Galeria d'estils d'una seqüència, El meu estil a les Configuracions i l'estil d'un sol bloc a la
+> vista), `documents-everywhere` superada, i l'edició nova en una notícia pròpia, `new-layout`
+> (`docs/plans/PLA-noticies.md`, fase 5). L'etiqueta «Nou» se'n va (D24). **Queda tancar el pla**:
+> B37 resolta, Q2 al backlog, el pla a `plans/fets/` i l'índex.
+
 > Branca: **`estils-seqüencia-i-edicio`**, com §11 (la PR a `master`, en acabar el pla).
 >
 > La tasca és el **pas 13 de §10.3** (D9): la notícia N-2 amb títol nou, passos i captures, segons

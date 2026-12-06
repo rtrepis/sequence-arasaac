@@ -73,6 +73,13 @@ const editTextImage = (name: string, step: number): NewsImage => ({
 });
 const editTextId = (key: string): string => `news.edit-text-on-card.${key}`;
 
+const NEW_LAYOUT = "/img/news/new-layout/{locale}";
+const newLayoutImage = (name: string, step: number): NewsImage => ({
+  src: `${NEW_LAYOUT}/${name}.png`,
+  altId: `news.new-layout.step${step}.alt`,
+});
+const newLayoutId = (key: string): string => `news.new-layout.${key}`;
+
 const PAGES = "/img/news/pages-and-blocks/{locale}";
 const pagesImage = (name: string, alt: string): NewsImage => ({
   src: `${PAGES}/${name}.png`,
@@ -123,6 +130,57 @@ const printImage = (name: string, step: number): NewsImage => ({
 const printId = (key: string): string => `news.print-matches-preview.${key}`;
 
 export const newsItems: NewsItem[] = [
+  {
+    // La vista nova, la de per defecte des d'aquesta release (V12 de
+    // `docs/plans/PLA-vista-nova.md`), i la visita guiada que l'ensenya
+    slug: "new-layout",
+    titleId: newLayoutId("title"),
+    summaryId: newLayoutId("summary"),
+    contentId: newLayoutId("content"),
+    coverImage: `${NEW_LAYOUT}/portada.png`,
+    images: [],
+    steps: [
+      {
+        titleId: newLayoutId("step1.title"),
+        descriptionId: newLayoutId("step1.description"),
+        image: newLayoutImage("edicio", 1),
+      },
+      {
+        titleId: newLayoutId("step2.title"),
+        descriptionId: newLayoutId("step2.description"),
+        image: newLayoutImage("sequencies", 2),
+      },
+      {
+        titleId: newLayoutId("step3.title"),
+        descriptionId: newLayoutId("step3.description"),
+        image: newLayoutImage("galeria", 3),
+      },
+      {
+        titleId: newLayoutId("step4.title"),
+        descriptionId: newLayoutId("step4.description"),
+        image: newLayoutImage("afegeix", 4),
+      },
+      {
+        titleId: newLayoutId("step5.title"),
+        descriptionId: newLayoutId("step5.description"),
+        image: newLayoutImage("vista", 5),
+      },
+      {
+        titleId: newLayoutId("step6.title"),
+        descriptionId: newLayoutId("step6.description"),
+        image: newLayoutImage("mobil", 6),
+      },
+      {
+        titleId: newLayoutId("step7.title"),
+        descriptionId: newLayoutId("step7.description"),
+        image: newLayoutImage("visita", 7),
+      },
+    ],
+    closingId: newLayoutId("closing"),
+    // El dia de la release (D6 de `docs/plans/PLA-noticies.md`)
+    date: "2026-12-06",
+    category: "nova",
+  },
   {
     slug: "pages-and-blocks",
     titleId: pagesId("title"),
@@ -177,8 +235,8 @@ export const newsItems: NewsItem[] = [
       })),
     },
     closingId: pagesId("closing"),
-    // El dia de la release (D6 de `docs/plans/PLA-noticies.md`): es fixa en publicar
-    date: "2026-11-20",
+    // El dia de la release (D6 de `docs/plans/PLA-noticies.md`)
+    date: "2026-12-06",
     category: "nova",
   },
   {
@@ -191,25 +249,21 @@ export const newsItems: NewsItem[] = [
     steps: [
       {
         descriptionId: myStyleId("step1.description"),
-        image: myStyleImage("configuracio", "step1"),
+        image: myStyleImage("galeria", "step1"),
+        moreImages: [myStyleImage("sequencia", "step1.after")],
       },
       {
         descriptionId: myStyleId("step2.description"),
-        image: myStyleImage("menu-pagina", "step2"),
+        image: myStyleImage("configuracio", "step2"),
       },
       {
         descriptionId: myStyleId("step3.description"),
-        image: myStyleImage("bloc-diferent", "step3"),
-      },
-      {
-        descriptionId: myStyleId("step4.description"),
-        image: myStyleImage("menu-actualitza", "step4"),
-        moreImages: [myStyleImage("actualitzat", "step4.updated")],
+        image: myStyleImage("bloc", "step3"),
       },
     ],
     closingId: myStyleId("closing"),
-    // El dia de la release (D6 de `docs/plans/PLA-noticies.md`): es fixa en publicar
-    date: "2026-11-20",
+    // El dia de la release (D6 de `docs/plans/PLA-noticies.md`)
+    date: "2026-12-06",
     category: "nova",
   },
   {
@@ -238,8 +292,8 @@ export const newsItems: NewsItem[] = [
       },
     ],
     closingId: mobileId("closing"),
-    // El dia de la release (D6 de `docs/plans/PLA-noticies.md`): es fixa en publicar
-    date: "2026-11-20",
+    // El dia de la release (D6 de `docs/plans/PLA-noticies.md`)
+    date: "2026-12-06",
     category: "nova",
   },
   {
@@ -265,8 +319,8 @@ export const newsItems: NewsItem[] = [
       },
     ],
     closingId: screenId("closing"),
-    // El dia de la release (D6 de `docs/plans/PLA-noticies.md`): es fixa en publicar
-    date: "2026-11-20",
+    // El dia de la release (D6 de `docs/plans/PLA-noticies.md`)
+    date: "2026-12-06",
     category: "millora",
   },
   {
@@ -291,8 +345,8 @@ export const newsItems: NewsItem[] = [
         image: reorderImage("enganxa", "step3"),
       },
     ],
-    // El dia de la release (D6 de `docs/plans/PLA-noticies.md`): es fixa en publicar
-    date: "2026-11-20",
+    // El dia de la release (D6 de `docs/plans/PLA-noticies.md`)
+    date: "2026-12-06",
     category: "nova",
   },
   {
@@ -316,8 +370,8 @@ export const newsItems: NewsItem[] = [
         image: textFitImage("cap", 3),
       },
     ],
-    // El dia de la release (D6 de `docs/plans/PLA-noticies.md`): es fixa en publicar
-    date: "2026-11-20",
+    // El dia de la release (D6 de `docs/plans/PLA-noticies.md`)
+    date: "2026-12-06",
     category: "millora",
   },
   {
@@ -341,8 +395,8 @@ export const newsItems: NewsItem[] = [
         image: printImage("llicencia", 3),
       },
     ],
-    // El dia de la release (D6 de `docs/plans/PLA-noticies.md`): es fixa en publicar
-    date: "2026-11-20",
+    // El dia de la release (D6 de `docs/plans/PLA-noticies.md`)
+    date: "2026-12-06",
     category: "correccio",
   },
   {
@@ -417,6 +471,9 @@ export const newsItems: NewsItem[] = [
     },
     closingId: documentsId("closing"),
     date: "2026-10-01",
+    // L'«estil general» i «aplicar-lo a qualsevol document» ja no hi són:
+    // l'estil va amb cada seqüència (`docs/plans/PLA-estils.md`)
+    superseded: { replacedBy: "my-style" },
     category: "nova",
   },
   {

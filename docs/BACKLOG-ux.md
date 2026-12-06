@@ -1522,6 +1522,9 @@ Inconsistència de forma o deute intern, sense un moment concret d'acció equivo
 - **2026-12-04**: l'edició nova té el menú lateral amb les seqüències (com les converses d'un xat),
   sense pestanyes, fletxes ni lliscament; el botó de tornar a la d'abans és a la barra de baix, al
   costat de la cerca. La d'abans es queda com era: logotip, calaix i pestanyes.
+- **2026-12-06 (release)**: la nova passa a ser la de **per defecte** a l'escriptori (V12 de
+  `docs/plans/PLA-vista-nova.md`). La d'abans continua a un clic, des del menú lateral. Les proves
+  e2e la fixen al `storageState` de `playwright.config.ts`: en retirar-la, cal treure'l.
 
 ### B46 — Passar d'Edició a Vista és lent, sobretot la primera vegada 🚧 En part resolta
 
@@ -1611,6 +1614,11 @@ Inconsistència de forma o deute intern, sense un moment concret d'acció equivo
 - **Proposta**: un nom propi per a l'interruptor en cada idioma, que digui que el full pren la forma
   de la pantalla (per exemple, «Full de pantalla» / «Hoja de pantalla»), i actualitzar la notícia
   `full-screen-sheet`, que el cita.
+- **2026-12-06**: a la vista nova, l'interruptor i el botó són tots dos a la barra de baix, i el botó
+  ja porta el nom escrit, no només la icona. La notícia `full-screen-sheet` el cita pel nom, i en
+  quatre idiomes es llegeix «activa Pantalla completa… apareix el botó Pantalla completa»: la
+  troballa pesa més que abans. Quan es resolgui, cal tocar `news.full-screen-sheet.*` (content, pas
+  1, pas 3 i els alt).
 
 ### C20 — Errors d'axe als controls del formulari d'edició del pictograma 🔴 Oberta
 

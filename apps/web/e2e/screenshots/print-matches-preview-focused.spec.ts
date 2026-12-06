@@ -10,7 +10,14 @@ import {
   shot,
   waitNoSnackbar,
 } from "./newsShot";
-import { LOCALES, type Locale, gotoView, openDemo, t } from "./demoDocument";
+import {
+  LOCALES,
+  type Locale,
+  gotoView,
+  openDemo,
+  t,
+  useNewView,
+} from "./demoDocument";
 
 // Captures de la notícia «print-matches-preview» (N-7 de
 // `docs/plans/PLA-noticies.md`): el full de la vista és el que s'imprimeix, el
@@ -43,6 +50,7 @@ for (const locale of LOCALES) {
     page,
   }) => {
     fs.mkdirSync(path.join(IMG_DIR, NEWS_DIR, locale), { recursive: true });
+    await useNewView(page);
     await mockArasaac(page);
     await serveGoogleFonts(page);
     await openDemo(page, locale);
@@ -55,7 +63,8 @@ for (const locale of LOCALES) {
     await waitNoSnackbar(page);
     await page.waitForTimeout(400);
 
-    // 1. El full, amb el botó d'imprimir: el que es veu és el que surt
+    // 1. El full, amb el botó d'imprimir de la barra de baix: el que es veu és
+    // el que surt. Tota la finestra, perquè hi càpiguen tots dos
     const print = page.getByRole("button", {
       name: t(locale, "pages.viewSequence.tooltip.print"),
     });
@@ -66,10 +75,11 @@ for (const locale of LOCALES) {
     await page.mouse.move(printBox.x + printBox.width / 2, printBox.y + 4);
     await page.waitForTimeout(800);
     await shot(page, sheet, out(locale, "full"), {
-      size: { width: 1280, height: 700 },
+      size: { width: 1280, height: 860 },
       mouseOffset: {
         x: printBox.x + printBox.width / 2 - (sheetBox.x + sheetBox.width / 2),
-        y: printBox.y + printBox.height / 2 - (sheetBox.y + sheetBox.height / 2),
+        y:
+          printBox.y + printBox.height / 2 - (sheetBox.y + sheetBox.height / 2),
       },
     });
     await shot(page, print, out(locale, "portada"), {

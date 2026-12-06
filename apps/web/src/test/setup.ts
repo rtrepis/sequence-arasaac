@@ -1,8 +1,14 @@
 import "@testing-library/jest-dom/vitest";
-import { afterEach } from "vitest";
+import { afterEach, beforeEach } from "vitest";
 import { cleanup } from "@testing-library/react";
 
 afterEach(() => cleanup());
+
+// La visita guiada de la vista nova surt sola la primera vegada i taparia la
+// pàgina a totes les proves: es dona per vista. Les seves proves la treuen
+beforeEach(() => {
+  localStorage.setItem("guidedTourSeen", JSON.stringify(["edit", "view"]));
+});
 
 // MUI consulta `matchMedia` a cada `useMediaQuery` (els breakpoints dels tabs,
 // el tema del sistema) i jsdom no la porta: sense això, qualsevol component amb

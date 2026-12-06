@@ -2,6 +2,9 @@
 
 Estat a **30 d'agost de 2026** (`master`, `apps/web` a la versió 3.0.0).
 
+> **Des del 3 d'octubre** no s'ha seguit aquest inventari: el que ha entrat a la release del
+> 2026-12-06 i se n'ha publicat a Novetats és a `docs/plans/PLA-noticies.md` (§3 i §4).
+
 ## Abast d'aquest document
 
 Compara el tag **`v2.0.2`** (2026-06-17) amb el `master` actual. Recull **què fa

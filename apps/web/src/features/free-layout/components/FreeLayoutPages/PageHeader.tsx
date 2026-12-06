@@ -106,6 +106,7 @@ const PageHeader = ({
       direction="row"
       alignItems="center"
       gap={1}
+      data-tour="page-header"
       sx={{ "@media print": { display: "none" } }}
     >
       <Typography

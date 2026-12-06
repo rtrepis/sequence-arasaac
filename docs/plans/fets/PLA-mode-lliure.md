@@ -1357,10 +1357,9 @@ Pendents de més abast:
   columna… té tots els controls amb nom»): busca «Esquerra» sense cap bloc seleccionat, i des del
   pas 4 l'alineació és al nivell «Bloc». Cal regenerar-les i adaptar la prova, en un entorn de
   referència.
-- **Captures de la notícia de diverses seqüències** (`e2e/screenshots/multiple-sequences*.spec.ts`):
-  la vista ha canviat molt (botons, capçaleres, columna, sense peu); cal adaptar-les i tornar-les a
-  executar.
-- **Una notícia** per al mode de pàgines (`docs/estandards/noticies.md`), quan es publiqui. Ara és
+- ✅ **Captures de la notícia de diverses seqüències** (`e2e/screenshots/multiple-sequences*.spec.ts`):
+  la notícia és superada, amb enllaç a `pages-and-blocks` (`docs/plans/PLA-noticies.md`, 2026-12-06).
+- ✅ **Una notícia** per al mode de pàgines (publicada el 2026-12-06, `pages-and-blocks`). Ara és
   N-1 (i N-2, «El meu estil») de `docs/plans/PLA-noticies.md`, que també recull les captures de
   `multiple-sequences` (§5).
 - **El núvol** encara no coneix les pàgines ni els estils amb nom (fase 5; els comptes estan apagats).
@@ -1480,8 +1479,8 @@ documentar una sola vegada, ja redissenyada:
   marca amb una caixa», C8), `SettingsLevels` i la línia de la cascada, `LevelCrumbs` (les molles,
   C7) i l'etiqueta de la disposició (el `Chip` de la capçalera de la pàgina i de la mostra de
   «Pàgina i distribució»). Decidir si passen tal com són o es retoquen.
-- **Treure l'etiqueta «Nou»** de la fila «Disposició», o decidir quan (proposta: quan es publiqui,
-  amb la notícia).
+- ✅ **Treure l'etiqueta «Nou»** de la fila «Disposició»: se'n va amb la notícia (2026-12-06, D5 de
+  `docs/plans/PLA-noticies.md`).
 - **Les pàgines simples no tenen menú de seqüència**: «Aplica el meu estil», «Restableix els
   pictogrames d'aquesta seqüència» i la resta només s'hi arriben des del menú de la pàgina o en
   blocs. Decidir-ho amb el disseny nou de la columna.

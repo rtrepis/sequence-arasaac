@@ -2579,7 +2579,7 @@
     "description": "Resum de la notícia «pages-and-blocks» a la targeta del carrusel"
   },
   "news.pages-and-blocks.content": {
-    "message": "<p>Fins ara, totes les seqüències d'un document anaven una darrere l'altra, i el full s'omplia sol. Si no toques res, continua sent així. Però ara un document pot tenir diverses pàgines, i cada pàgina tria com es reparteix: en columnes, en files o lliure, amb cada seqüència al lloc on la vulguis.</p><p>Així es pot fer, per exemple, una agenda amb el dia a dalt, un «Primer / Després» o tota la setmana en un sol full.</p>",
+    "message": "<p>Fins ara, totes les seqüències d'un document anaven una darrere l'altra, i el full s'omplia sol. Ara un document pot tenir diverses pàgines: a cada una hi poses les seqüències que vols, i tries com es reparteixen: en columnes, en files o lliure, amb cada seqüència al lloc on la vulguis.</p><p>Així es pot fer, per exemple, una agenda amb el dia a dalt, un «Primer / Després» o tota la setmana en un sol full.</p>",
     "description": "Introducció de la notícia «pages-and-blocks». Pot portar <p> i <b>"
   },
   "news.pages-and-blocks.step1.title": {
@@ -2611,7 +2611,7 @@
     "description": "Títol d'un apartat de la notícia «pages-and-blocks»"
   },
   "news.pages-and-blocks.step4.description": {
-    "message": "<p>En una pàgina lliure, clica o toca un bloc per seleccionar-lo. Arrossega'l per moure'l, o estira els quadrets de les vores per fer-lo més gran o més petit. Els blocs s'ajusten a la quadrícula de punts, i així queden ben alineats.</p><p>També es pot fer amb el teclat: les fletxes mouen el bloc seleccionat i, amb <b>Maj</b>, en canvien la mida.</p>",
+    "message": "<p>En una pàgina lliure, clica o toca un bloc per seleccionar-lo. Arrossega'l per moure'l, o estira els quadrets de les vores per fer-lo més gran o més petit. Els blocs s'ajusten a la quadrícula de punts, i així queden ben alineats.</p><p>També es pot fer amb el teclat: les fletxes mouen el bloc seleccionat i, amb <b>Maj</b>, en canvien la mida. <b>Supr</b> el treu de la pàgina.</p>",
     "description": "Text d'un apartat de la notícia «pages-and-blocks». Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
   },
   "news.pages-and-blocks.step5.title": {
@@ -2627,7 +2627,7 @@
     "description": "Títol d'un apartat de la notícia «pages-and-blocks»"
   },
   "news.pages-and-blocks.step6.description": {
-    "message": "<p>Al menú de la pàgina hi ha <b>Afegeix una pàgina</b>, <b>Duplica la pàgina</b> i les opcions per moure-la amunt o avall. Una mateixa seqüència pot sortir a més d'una pàgina.</p><p>Cada bloc té també el seu menú: <b>A totes les pàgines</b> el posa a totes, al mateix lloc, com una capçalera; <b>Copia a la pàgina</b> el porta a una altra.</p><p>Si una seqüència no és a cap pàgina, surt a la columna de la dreta, a <b>Sense col·locar</b>, amb un botó per posar-la a la pàgina que mires. Abans d'imprimir, l'app t'avisa si en queda alguna.</p>",
+    "message": "<p>Al menú de la pàgina hi ha <b>Afegeix una pàgina</b>, <b>Duplica la pàgina</b> i les opcions per moure-la amunt o avall. Una mateixa seqüència pot sortir a més d'una pàgina.</p><p>Cada bloc té també el seu menú: <b>A totes les pàgines</b> el posa a totes, al mateix lloc, com una capçalera; <b>Copia a la pàgina</b> el porta a una altra.</p><p>Una seqüència nova no va sola a cap pàgina (només la primera del document): surt a la columna de la dreta, a <b>Sense col·locar</b>, amb un botó per posar-la a la pàgina que mires. També la hi pots posar amb <b>Afegeix una seqüència</b>, a dalt de la pàgina. Mentre no és a cap pàgina, no s'imprimeix. Abans d'imprimir, l'app t'avisa si en queda alguna.</p>",
     "description": "Text d'un apartat de la notícia «pages-and-blocks». Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
   },
   "news.pages-and-blocks.step7.title": {
@@ -2635,7 +2635,7 @@
     "description": "Títol d'un apartat de la notícia «pages-and-blocks»"
   },
   "news.pages-and-blocks.step7.description": {
-    "message": "<p>Si vols que els documents nous comencin en columnes, en files o lliures, obre la configuració amb la roda dentada de dalt a la dreta i ves a <b>Pàgina i distribució</b>, a la fila <b>Disposició</b>. Els documents que ja tens no canvien.</p>",
+    "message": "<p>Si vols que els documents nous comencin en columnes, en files o lliures, obre <b>Configuracions</b>, a baix de tot del menú, i ves a <b>Pàgina i distribució</b>, a la fila <b>Disposició</b>. Els documents que ja tens no canvien.</p>",
     "description": "Text d'un apartat de la notícia «pages-and-blocks». Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
   },
   "news.pages-and-blocks.faq.title": {
@@ -2655,7 +2655,7 @@
     "description": "Pregunta freqüent de la notícia «pages-and-blocks»"
   },
   "news.pages-and-blocks.faq.a2": {
-    "message": "S'obren com sempre, en una sola pàgina simple. Només canvien si tu els canvies la disposició.",
+    "message": "S'obren com sempre, en una sola pàgina simple. Només canvien si tu els canvies la disposició. Si hi afegeixes una seqüència, la poses a la pàgina des de Sense col·locar.",
     "description": "Resposta a una pregunta freqüent de la notícia «pages-and-blocks»"
   },
   "news.pages-and-blocks.faq.q3": {
@@ -2699,7 +2699,7 @@
     "description": "Text alternatiu d'una captura de la notícia «pages-and-blocks»"
   },
   "news.pages-and-blocks.blockMenu.alt": {
-    "message": "El menú d'un bloc, obert: a totes les pàgines, aplicar el meu estil, copiar-lo a una altra pàgina o treure'l d'aquesta.",
+    "message": "El menú d'un bloc, obert: a totes les pàgines, triar-ne l'estil, restablir els pictogrames de la seqüència, copiar-lo a una altra pàgina o treure'l d'aquesta.",
     "description": "Text alternatiu d'una captura de la notícia «pages-and-blocks»"
   },
   "news.pages-and-blocks.unplaced.alt": {
@@ -2711,56 +2711,44 @@
     "description": "Text alternatiu d'una captura de la notícia «pages-and-blocks»"
   },
   "news.my-style.title": {
-    "message": "El teu estil, a tot el document d'un cop",
-    "description": "Títol de la notícia «my-style» (El meu estil i portar-lo als documents)"
+    "message": "Cada seqüència, amb el seu estil",
+    "description": "Títol de la notícia de l'estil de cada seqüència"
   },
   "news.my-style.summary": {
-    "message": "Fes l'estil dels pictogrames una sola vegada, a «El meu estil», i porta'l a qualsevol document amb un clic.",
-    "description": "Resum de la notícia «my-style» a la targeta del carrusel"
+    "message": "Tria com són les targetes de cada seqüència a la Galeria d'estils: quatre estils a punt, el teu o un de carregat d'un fitxer.",
+    "description": "Resum de la notícia (targeta del carrusel, una frase)"
   },
   "news.my-style.content": {
-    "message": "<p>La lletra, els marcs, la numeració, la posició del text: ara l'estil que t'agrada es fa una sola vegada, a la configuració, i els documents nous el reben. Per portar-lo a un document que ja tens, n'hi ha prou amb un clic.</p><p>És la continuació dels fitxers d'estil que vam estrenar a l'octubre: un fitxer .saacstyle es pot carregar com el teu estil, i d'allà passa als documents.</p>",
-    "description": "Introducció de la notícia «my-style». Pot portar <p> i <b>"
+    "message": "<p>Fins ara, totes les seqüències d'un document compartien l'estil. Ara cada una pot tenir el seu: una agenda numerada i, al costat, una tira per retallar. L'estil es tria a la <b>Galeria d'estils</b>, on cada un surt amb una mostra de com quedaran les targetes.</p>",
+    "description": "Introducció de la notícia. Text amb etiquetes <p> i <b>"
   },
   "news.my-style.step1.description": {
-    "message": "<p>Obre la configuració amb la roda dentada de dalt a la dreta i ves a <b>El meu estil</b>. Hi tries com són els pictogrames: la numeració, la posició del text, la lletra i els marcs. La mostra de l'esquerra t'ensenya com quedaran.</p><p>Des d'aquí també pots carregar un estil d'un fitxer o desar el teu per compartir-lo.</p>",
-    "description": "Descripció d'un pas de la notícia «my-style». Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
+    "message": "<p>A dalt de la seqüència, el botó de la paleta obre la <b>Galeria d'estils</b>. També hi arribes des del menú de tres punts de la seqüència, al menú de l'esquerra. Toca un estil i la seqüència el pren.</p><p>Hi ha quatre estils a punt (<b>Sense vores</b>, <b>Clau Fitzgerald</b>, <b>Per retallar</b> i <b>Passos numerats</b>), <b>El meu estil</b> i, si el document en porta, el seu propi estil. Amb <b>Carrega d'un fitxer…</b> hi portes un fitxer .saacstyle que t'hagin passat.</p>",
+    "description": "Pas 1. «Galeria d'estils», els noms dels quatre estils de l'app, «El meu estil» i «Carrega d'un fitxer…» són els de la pantalla"
   },
   "news.my-style.step1.alt": {
-    "message": "La configuració oberta a «El meu estil»: a l'esquerra, la mostra d'un pictograma; al mig, la numeració, la posició del text, la lletra i els marcs; a la dreta, carregar i desar l'estil en un fitxer.",
-    "description": "Text alternatiu d'una captura de la notícia «my-style»"
+    "message": "La Galeria d'estils de la seqüència «Matí»: l'estil del document, el meu estil, sense vores, clau Fitzgerald, per retallar i passos numerats, cadascun amb una mostra.",
+    "description": "Text alternatiu: la Galeria d'estils oberta"
   },
   "news.my-style.step2.description": {
-    "message": "<p>Per portar el teu estil a un document obert, ves a la <b>Vista</b> i obre el menú de tres punts d'una pàgina: <b>Aplica el meu estil</b> el posa a tots els blocs de la pàgina.</p>",
-    "description": "Descripció d'un pas de la notícia «my-style». Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
+    "message": "<p><b>El meu estil</b> és el teu: el fas a les <b>Configuracions</b> del menú, amb la numeració, la posició del text, la lletra i les vores, i la mostra t'ensenya com quedarà. Els documents nous el reben, i a la galeria el tens sempre a mà.</p><p>Des d'allà també el pots desar en un fitxer .saacstyle per compartir-lo.</p>",
+    "description": "Pas 2. «El meu estil» i «Configuracions» són noms de la pantalla"
   },
   "news.my-style.step2.alt": {
-    "message": "El menú de tres punts d'una pàgina, amb el cursor damunt de «Aplica el meu estil».",
-    "description": "Text alternatiu d'una captura de la notícia «my-style»"
+    "message": "Les Configuracions obertes a El meu estil: la mostra d'un pictograma i els ajustos de la numeració, el text, la lletra i les vores.",
+    "description": "Text alternatiu: les Configuracions obertes a El meu estil"
   },
   "news.my-style.step3.description": {
-    "message": "<p>També es pot aplicar a un sol bloc, des del menú del bloc. Aquí, la seqüència de dalt ja té el teu estil, sense numeració, i la de baix continua amb l'estil del document.</p>",
-    "description": "Descripció d'un pas de la notícia «my-style». Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
+    "message": "<p>A la <b>Vista</b>, un sol bloc pot tenir un altre estil sense canviar la seqüència: toca'l i, a la columna de la dreta, la fila <b>Estil</b> obre la mateixa galeria. Només canvia aquell bloc, i <b>Torna a l'estil de la seqüència</b> el desfà.</p><p>Així una seqüència pot sortir numerada en una pàgina i per retallar en una altra.</p>",
+    "description": "Pas 3. «Estil» i «Torna a l'estil de la seqüència» són noms de la columna de la vista"
   },
   "news.my-style.step3.alt": {
-    "message": "Una pàgina amb dues seqüències: la de dalt amb el meu estil, sense números, i la de baix amb l'estil del document, numerada.",
-    "description": "Text alternatiu d'una captura de la notícia «my-style»"
-  },
-  "news.my-style.step4.description": {
-    "message": "<p>Si després canvies el teu estil, els blocs no canvien sols. Al menú del bloc, <b>Actualitza amb el meu estil</b> el posa al dia, a ell i a tots els blocs que el fan servir. Si el vols tornar a l'estil del document, <b>Treu l'estil de bloc</b>.</p><p>A la segona imatge, el marc del teu estil ja és del color de la categoria de cada pictograma.</p>",
-    "description": "Descripció d'un pas de la notícia «my-style». Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
-  },
-  "news.my-style.step4.alt": {
-    "message": "El menú d'un bloc, amb el cursor damunt de «Actualitza amb el meu estil»; a sota hi ha «Treu l'estil de bloc».",
-    "description": "Text alternatiu d'una captura de la notícia «my-style»"
-  },
-  "news.my-style.step4.updated.alt": {
-    "message": "La mateixa pàgina després d'actualitzar: la seqüència de dalt té el marc exterior verd, del color de la categoria.",
-    "description": "Text alternatiu d'una captura de la notícia «my-style»"
+    "message": "Una pàgina lliure amb dues seqüències: «Matí», per retallar, i «Piscina», seleccionada, amb la clau Fitzgerald. A la columna de la dreta, la fila Estil diu «Clau Fitzgerald» i que només aquest bloc té aquest estil.",
+    "description": "Text alternatiu: un bloc amb un altre estil a la vista"
   },
   "news.my-style.closing": {
-    "message": "L'estil va sempre en una sola direcció: de la configuració cap al document. Per això la columna de la vista ja no té el botó per desar-hi les preferències: el que retoques en un document es queda en aquell document, i el teu estil només canvia quan tu el canvies a la configuració.",
-    "description": "Paràgraf de tancament de la notícia «my-style»"
+    "message": "Quan tries un estil, la seqüència se n'emporta una còpia: si després canvies El meu estil, les seqüències que ja el tenien es queden com eren. I els retocs que hagis fet en un sol pictograma es conserven.",
+    "description": "Paràgraf de tancament"
   },
   "news.mobile-view.title": {
     "message": "La vista, també al mòbil",
@@ -2791,11 +2779,11 @@
     "description": "Text alternatiu d'una captura de la notícia «mobile-view»"
   },
   "news.mobile-view.step3.description": {
-    "message": "<p>Si el document té més d'una pàgina, toca la vora dreta o esquerra del full i hi apareix una fletxa: tocant-la, passes a la pàgina següent o a l'anterior. A la pantalla completa, es passa de pàgina lliscant el dit.</p>",
+    "message": "<p>Si el document té més d'una pàgina, les pàgines van una sota l'altra: per passar a la següent, llisca el dit cap amunt. A dalt de cada pàgina en tens el nom, i el panell et diu en quina ets. A la pantalla completa, les pàgines surten una a una, i es passa de pàgina lliscant el dit cap a un costat.</p>",
     "description": "Descripció d'un pas de la notícia «mobile-view». Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
   },
   "news.mobile-view.step3.alt": {
-    "message": "Dos mòbils: al primer, la fletxa de la vora dreta del full; al segon, la pàgina 2 del document, amb dues seqüències en columnes.",
+    "message": "Dos mòbils: al primer, la pàgina 1 del document; al segon, més avall, la pàgina 2, amb dues seqüències en columnes, i el panell que diu «Pàgina 2 de 3».",
     "description": "Text alternatiu d'una captura de la notícia «mobile-view»"
   },
   "news.mobile-view.step4.description": {
@@ -2819,15 +2807,15 @@
     "description": "Resum de la notícia «full-screen-sheet» a la targeta del carrusel"
   },
   "news.full-screen-sheet.content": {
-    "message": "<p><b>Si buscaves el botó de pantalla completa</b>: ara surt quan encens <b>Pantalla sencera</b>, a la columna de la <b>Vista</b>, sota la mida de pàgina. Amb un paper (A4, Carta…), ja no hi és.</p><p>El motiu és que un full de paper no s'assembla a una pantalla: un A4 a pantalla completa deixava franges buides als costats i els pictogrames petits. Amb la pantalla sencera, el full pren la forma de la teva pantalla, i el document s'hi veu sencer i tan gran com es pot.</p>",
+    "message": "<p><b>Si buscaves el botó de pantalla completa</b>: ara surt quan encens <b>Pantalla sencera</b>, a la barra de baix de la <b>Vista</b>. Amb un paper (A4, Carta…), ja no hi és.</p><p>El motiu és que un full de paper no s'assembla a una pantalla: un A4 a pantalla completa deixava franges buides als costats i els pictogrames petits. Amb la pantalla sencera, el full pren la forma de la teva pantalla, i el document s'hi veu sencer i tan gran com es pot.</p>",
     "description": "Introducció de la notícia «full-screen-sheet». Pot portar <p> i <b>. Ha de dir al primer paràgraf on és ara el botó de pantalla completa"
   },
   "news.full-screen-sheet.step1.description": {
-    "message": "<p>A la columna de la <b>Vista</b>, al document, sota <b>Mida de pàgina</b>, encén <b>Pantalla sencera</b>. És per mostrar el document en una tauleta, un projector o una pissarra digital, no per imprimir-lo: amb la pantalla sencera, no s'imprimeix ni es desa en PDF.</p>",
+    "message": "<p>A la barra de baix de la <b>Vista</b>, encén <b>Pantalla sencera</b>. És per mostrar el document en una tauleta, un projector o una pissarra digital, no per imprimir-lo: amb la pantalla sencera, no s'imprimeix ni es desa en PDF.</p>",
     "description": "Descripció d'un pas de la notícia «full-screen-sheet». Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
   },
   "news.full-screen-sheet.step1.alt": {
-    "message": "La columna de la vista, amb l'interruptor «Pantalla sencera» encès sota la mida de pàgina, i l'ajuda que diu que és per mostrar el document, no per imprimir-lo.",
+    "message": "La barra de baix de la vista, amb l'interruptor «Pantalla sencera» encès, el botó «Pantalla completa» al costat i l'ajuda que diu que és per mostrar el document, no per imprimir-lo.",
     "description": "Text alternatiu d'una captura de la notícia «full-screen-sheet»"
   },
   "news.full-screen-sheet.step2.description": {
@@ -2839,11 +2827,11 @@
     "description": "Text alternatiu d'una captura de la notícia «full-screen-sheet»"
   },
   "news.full-screen-sheet.step3.description": {
-    "message": "<p>Amb la pantalla sencera encesa, a dalt de la columna apareix el botó de pantalla completa, el de les quatre fletxes. La pantalla completa ensenya les pàgines una a una: es passa de pàgina amb les fletxes de les vores o, a la tauleta, lliscant el dit.</p>",
+    "message": "<p>Amb la pantalla sencera encesa, a la barra de baix, al lloc dels botons d'imprimir i del PDF, hi apareix el botó <b>Pantalla completa</b>. La pantalla completa ensenya les pàgines una a una: es passa de pàgina amb les fletxes de les vores o, a la tauleta, lliscant el dit.</p>",
     "description": "Descripció d'un pas de la notícia «full-screen-sheet». Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
   },
   "news.full-screen-sheet.step3.alt": {
-    "message": "Dalt de la columna de la vista, el botó de pantalla completa, amb quatre fletxes, assenyalat pel cursor.",
+    "message": "La barra de baix de la vista, amb el botó «Pantalla completa», de quatre fletxes, assenyalat pel cursor.",
     "description": "Text alternatiu d'una captura de la notícia «full-screen-sheet»"
   },
   "news.full-screen-sheet.step3.screen.alt": {
@@ -2867,7 +2855,7 @@
     "description": "Introducció de la notícia «reorder-pictograms». Pot portar <p> i <b>"
   },
   "news.reorder-pictograms.step1.description": {
-    "message": "<p>A la pestanya <b>Edició</b>, agafa un pictograma amb el ratolí i arrossega'l fins al seu lloc nou. Els altres es fan a un costat, i la numeració es posa al dia sola.</p><p>Un clic, sense arrossegar, continua obrint la finestra d'edició del pictograma.</p>",
+    "message": "<p>Mentre edites, agafa un pictograma amb el ratolí i arrossega'l fins al seu lloc nou. Els altres es fan a un costat, i la numeració es posa al dia sola.</p><p>Un clic, sense arrossegar, continua obrint la finestra d'edició del pictograma.</p>",
     "description": "Descripció d'un pas de la notícia «reorder-pictograms». Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
   },
   "news.reorder-pictograms.step1.alt": {
@@ -2907,7 +2895,7 @@
     "description": "Introducció de la notícia «text-fit». Pot portar <p> i <b>"
   },
   "news.text-fit.step1.description": {
-    "message": "<p>Quan una paraula no hi cap, a la cantonada de la targeta hi surt una marca taronja. Només la veus a la pestanya <b>Edició</b>: no surt ni a la impressió ni al PDF.</p>",
+    "message": "<p>Quan una paraula no hi cap, a la cantonada de la targeta hi surt una marca taronja. Només la veus mentre edites: no surt ni a la impressió ni al PDF.</p>",
     "description": "Descripció d'un pas de la notícia «text-fit». Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
   },
   "news.text-fit.step1.alt": {
@@ -2915,7 +2903,7 @@
     "description": "Text alternatiu d'una captura de la notícia «text-fit»"
   },
   "news.text-fit.step2.description": {
-    "message": "<p>Clica la marca i l'app et proposa tres sortides:</p><ul><li><b>Redueix la lletra de tot el document</b> fins a la mida on la paraula hi cap.</li><li>Redueix-la <b>només d'aquest pictograma</b>, i la resta es queden com eren.</li><li><b>Edita el text</b>, per escriure'n un de més curt.</li></ul><p>Si ni amb la lletra més petita no hi cap, t'ho diu: llavors cal escurçar el text.</p>",
+    "message": "<p>Clica la marca i l'app et proposa tres sortides:</p><ul><li><b>Redueix la lletra de tot el document</b> fins a la mida on la paraula hi cap.</li><li>Redueix-la <b>només d'aquest pictograma</b>, i la resta es queden com eren.</li><li><b>Edita el text</b>, per escriure'n un de més curt.</li></ul><p>Si la seqüència té un estil propi, triat a la Galeria d'estils, la primera opció és <b>Redueix la lletra de tota la seqüència</b>.</p><p>Si ni amb la lletra més petita no hi cap, t'ho diu: llavors cal escurçar el text.</p>",
     "description": "Descripció d'un pas de la notícia «text-fit». Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
   },
   "news.text-fit.step2.alt": {
@@ -2947,7 +2935,7 @@
     "description": "Descripció d'un pas de la notícia «print-matches-preview». Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
   },
   "news.print-matches-preview.step1.alt": {
-    "message": "La vista amb el full d'una pàgina i el cursor damunt del botó d'imprimir, a dalt de la columna.",
+    "message": "La vista amb el full d'una pàgina i el cursor damunt del botó «Imprimir», a la barra de baix.",
     "description": "Text alternatiu d'una captura de la notícia «print-matches-preview»"
   },
   "news.print-matches-preview.step2.description": {
@@ -3570,10 +3558,6 @@
     "message": "Lliure: cada bloc on el poses",
     "description": "Botó del repartiment d'una pàgina en blocs: els blocs no segueixen cap graella; un bloc nou va a l'espai buit més gran, sense moure els altres"
   },
-  "features.freeLayout.levels.newTag": {
-    "message": "Nou",
-    "description": "Etiqueta al costat d'un ajust nou de la columna («Disposició»)"
-  },
   "features.freeLayout.levels.templates": {
     "message": "Plantilles",
     "description": "Títol de la graella de plantilles amb miniatura, sota el repartiment d'una pàgina en blocs"
@@ -3948,5 +3932,285 @@
   "features.sequence.addSequence.copyName": {
     "message": "{name} (còpia)",
     "description": "Nom de la seqüència que surt de duplicar-ne una. {name} és el nom de l'original"
+  },
+  "features.guidedTour.name": {
+    "message": "Visita guiada",
+    "description": "Nom accessible de la targeta de la visita guiada de la vista nova"
+  },
+  "features.guidedTour.menuEntry": {
+    "message": "Visita guiada",
+    "description": "Entrada del menú lateral que torna a fer la visita guiada de la pàgina on s'és (l'edició o la vista)"
+  },
+  "features.guidedTour.next": {
+    "message": "Següent",
+    "description": "Botó de la visita guiada: passa al pas següent"
+  },
+  "features.guidedTour.back": {
+    "message": "Anterior",
+    "description": "Botó de la visita guiada: torna al pas anterior"
+  },
+  "features.guidedTour.finish": {
+    "message": "Fet",
+    "description": "Botó de l'últim pas de la visita guiada: la tanca"
+  },
+  "features.guidedTour.skip": {
+    "message": "Salta la visita",
+    "description": "Botó de la visita guiada: la tanca sense acabar-la"
+  },
+  "features.guidedTour.progress": {
+    "message": "{current} de {total}",
+    "description": "Quin pas de la visita guiada és, sobre quants n'hi ha. {current} i {total} són números"
+  },
+  "features.guidedTour.edit.welcome.title": {
+    "message": "Què hi ha de nou",
+    "description": "Visita de l'edició, primer pas (al mig de la pantalla): títol"
+  },
+  "features.guidedTour.edit.welcome.body": {
+    "message": "Des de l'última versió, SequenciAAC ha canviat molt: una pantalla nova, un estil per a cada seqüència, pàgines a la teva manera i més. Et fem una volta per les novetats: la pots saltar quan vulguis.",
+    "description": "Visita de l'edició, primer pas: text"
+  },
+  "features.guidedTour.edit.menu.title": {
+    "message": "El menú",
+    "description": "Visita de l'edició: el pas del menú lateral, títol"
+  },
+  "features.guidedTour.edit.menu.body": {
+    "message": "Aquí tens l'Edició i la Vista, el document (nou, descarregar-lo o carregar-ne un) i, a baix, les Configuracions, on ara hi ha El meu estil: l'estil amb què neixen els documents nous. La pestanya de la vora plega el menú i el torna a obrir.",
+    "description": "Visita de l'edició: el pas del menú lateral (escriptori i tauleta). Edició, Vista i Configuracions són els noms de les entrades del menú"
+  },
+  "features.guidedTour.edit.menuTab.body": {
+    "message": "Toca aquesta pestanya per obrir el menú: hi ha l'Edició i la Vista, el document, les seqüències i les Configuracions, on ara hi ha El meu estil.",
+    "description": "Visita de l'edició, al mòbil: el pas de la pestanya que obre el menú lateral"
+  },
+  "features.guidedTour.edit.sequences.title": {
+    "message": "Les seqüències del document",
+    "description": "Visita de l'edició: el pas de la llista de seqüències del menú, títol"
+  },
+  "features.guidedTour.edit.sequences.body": {
+    "message": "Toca'n una per editar-la. El botó de tres punts de cada una li canvia l'estil o el nom, la duplica o l'elimina. Un document pot tenir fins a 20 seqüències.",
+    "description": "Visita de l'edició: el pas de la llista de seqüències del menú lateral"
+  },
+  "features.guidedTour.edit.name.title": {
+    "message": "El nom de la seqüència",
+    "description": "Visita de l'edició: el pas del nom de la seqüència, títol"
+  },
+  "features.guidedTour.edit.name.body": {
+    "message": "Toca'l per canviar-lo. És el nom que surt al menú, i t'ajuda a trobar cada seqüència.",
+    "description": "Visita de l'edició: el pas del nom de la seqüència, a dalt"
+  },
+  "features.guidedTour.edit.style.title": {
+    "message": "L'estil de la seqüència",
+    "description": "Visita de l'edició: el pas del botó d'estil (la paleta), títol"
+  },
+  "features.guidedTour.edit.style.body": {
+    "message": "La paleta obre la Galeria d'estils: ara cada seqüència pot tenir el seu. Hi ha quatre estils a punt, El meu estil i el del document, i en pots carregar un d'un fitxer.",
+    "description": "Visita de l'edició: el pas del botó d'estil. «Galeria d'estils» és el títol del diàleg que obre"
+  },
+  "features.guidedTour.edit.add.title": {
+    "message": "Afegir pictogrames",
+    "description": "Visita de l'edició: el pas de la barra de baix (la cerca i el botó +), títol"
+  },
+  "features.guidedTour.edit.add.body": {
+    "message": "Escriu una paraula o una frase sencera a la Cerca màgica i en sortiran els pictogrames. El botó + afegeix un pictograma buit o una seqüència nova, que a la Vista poses a la pàgina que vulguis.",
+    "description": "Visita de l'edició: el pas de la barra de baix. «Cerca màgica» és el nom del camp de cerca"
+  },
+  "features.guidedTour.edit.status.title": {
+    "message": "On és la teva feina",
+    "description": "Visita de l'edició: el pas del botó d'estat (on es desa la feina), títol"
+  },
+  "features.guidedTour.edit.status.body": {
+    "message": "Aquest botó et diu on es desa la feina i de quan és. Per guardar-la en un fitxer, al menú hi ha Descarrega.",
+    "description": "Visita de l'edició: el pas del botó d'estat. «Descarrega» és l'entrada del menú lateral"
+  },
+  "features.guidedTour.edit.swipe.title": {
+    "message": "Passa a la Vista lliscant",
+    "description": "Visita de l'edició, al mòbil: el pas de lliscar des de la vora, títol"
+  },
+  "features.guidedTour.edit.swipe.body": {
+    "message": "Llisca el dit des de la vora dreta de la pantalla cap a l'esquerra i aniràs a la Vista. Des de la Vista, llisca des de la vora esquerra per tornar a l'Edició.",
+    "description": "Visita de l'edició, al mòbil: com es passa d'Edició a Vista lliscant des de la vora"
+  },
+  "features.guidedTour.end.title": {
+    "message": "Ja ho tens",
+    "description": "Darrer pas de les visites guiades, títol"
+  },
+  "features.guidedTour.end.body": {
+    "message": "Aquesta visita la pots tornar a fer quan vulguis des del menú, a Visita guiada.",
+    "description": "Darrer pas de les visites guiades (al mòbil, i a la vista). «Visita guiada» és l'entrada del menú"
+  },
+  "features.guidedTour.end.bodyClassic.edit": {
+    "message": "Aquesta visita la pots tornar a fer quan vulguis des del menú, a Visita guiada. I si prefereixes l'edició d'abans, al menú hi ha Torna a l'edició d'abans.",
+    "description": "Darrer pas de la visita de l'edició a l'escriptori. «Visita guiada» i «Torna a l'edició d'abans» són entrades del menú"
+  },
+  "features.guidedTour.view.welcome.title": {
+    "message": "La Vista, amb pàgines",
+    "description": "Visita de la vista, primer pas (al mig de la pantalla): títol"
+  },
+  "features.guidedTour.view.welcome.body": {
+    "message": "Ara un document pot tenir diverses pàgines, i cada una reparteix les seqüències a la seva manera. Et fem una volta per les novetats de la Vista.",
+    "description": "Visita de la vista, primer pas: text"
+  },
+  "features.guidedTour.view.page.title": {
+    "message": "Cada pàgina",
+    "description": "Visita de la vista: el pas de la capçalera de la pàgina, títol"
+  },
+  "features.guidedTour.view.page.body": {
+    "message": "Cada pàgina tria com es reparteix: Simple, Columnes, Files o Lliure. A dalt hi ha el botó per afegir-hi seqüències o blocs, i el menú de tres punts, amb les plantilles (l'agenda, Primer / Després, la setmana…) i les accions per afegir, duplicar o moure pàgines.",
+    "description": "Visita de la vista: el pas de la capçalera de cada pàgina (la disposició, afegir i el menú de tres punts)"
+  },
+  "features.guidedTour.view.settings.title": {
+    "message": "Els ajustos",
+    "description": "Visita de la vista: el pas dels ajustos (la columna o el panell de baix), títol"
+  },
+  "features.guidedTour.view.settings.body": {
+    "message": "La columna de la dreta té els ajustos del document, de la pàgina i del bloc que toques al full. Les seqüències que no són a cap pàgina hi surten a Sense col·locar: no s'imprimeixen fins que les poses en una pàgina.",
+    "description": "Visita de la vista, a l'escriptori: el pas de la columna d'ajustos de la dreta"
+  },
+  "features.guidedTour.view.settingsMobile.body": {
+    "message": "Els ajustos són al panell de baix: toca un bloc del full i pujarà amb els seus ajustos. Les seqüències que no són a cap pàgina hi surten a Sense col·locar, i no s'imprimeixen fins que les poses en una pàgina.",
+    "description": "Visita de la vista, al mòbil: el pas del panell d'ajustos de baix"
+  },
+  "features.guidedTour.view.actions.title": {
+    "message": "Imprimir i desar en PDF",
+    "description": "Visita de la vista: el pas d'imprimir i desar en PDF, títol"
+  },
+  "features.guidedTour.view.actions.body": {
+    "message": "A la barra de baix hi ha Imprimir i Descarregar PDF: el full que veus és el que surt. L'interruptor Pantalla sencera dona al full la forma de la pantalla, per mostrar el document en una tauleta o un projector.",
+    "description": "Visita de la vista, a l'escriptori: el pas de la barra de baix. «Imprimir» i «Descarregar PDF» són els noms dels botons"
+  },
+  "features.guidedTour.view.actionsMobile.body": {
+    "message": "Aquests dos botons imprimeixen el document i el desen en PDF.",
+    "description": "Visita de la vista, al mòbil: el pas dels botons d'imprimir i del PDF, a dalt"
+  },
+  "features.guidedTour.view.swipe.title": {
+    "message": "Torna a l'Edició lliscant",
+    "description": "Visita de la vista, al mòbil: el pas de lliscar des de la vora, títol"
+  },
+  "features.guidedTour.view.swipe.body": {
+    "message": "Llisca el dit des de la vora esquerra de la pantalla cap a la dreta i tornaràs a l'Edició. Les pàgines del document es desplacen una sota l'altra.",
+    "description": "Visita de la vista, al mòbil: com es torna a l'Edició lliscant des de la vora"
+  },
+  "news.new-layout.title": {
+    "message": "L'Edició i la Vista, renovades",
+    "description": "Títol de la notícia de l'edició i la vista noves"
+  },
+  "news.new-layout.summary": {
+    "message": "Un menú a l'esquerra amb les teves seqüències, els botons a prop de la feina i una visita guiada que t'ho ensenya tot.",
+    "description": "Resum de la notícia (targeta del carrusel, una frase)"
+  },
+  "news.new-layout.content": {
+    "message": "<p>L'Edició i la Vista tenen una cara nova. El menú és a l'esquerra, amb les seqüències del document; el nom i l'estil de cada seqüència són a dalt; i el que fas més sovint, a baix, a prop del dit i del ratolí.</p><p>La primera vegada que l'obris, una <b>visita guiada</b> t'ensenyarà, pas a pas, on és cada cosa i què hi ha de nou: els estils de cada seqüència, les pàgines i els blocs, ordenar arrossegant i la pantalla sencera.</p>",
+    "description": "Introducció de la notícia. Text amb etiquetes <p> i <b>"
+  },
+  "news.new-layout.step1.title": {
+    "message": "El menú de l'esquerra",
+    "description": "Títol de l'apartat 1: el menú de l'esquerra"
+  },
+  "news.new-layout.step1.description": {
+    "message": "<p>Al menú tens <b>Edició</b> i <b>Vista</b>, el document (<b>Document nou</b>, <b>Descarrega</b> i <b>Carrega</b>) i, a baix, les <b>Configuracions</b>. La pestanya de la vora el plega a una tira d'icones i el torna a obrir.</p><p>Al mòbil, el menú s'obre amb la mateixa pestanya, a la vora esquerra de la pantalla.</p>",
+    "description": "Apartat 1. Edició, Vista, Document nou, Descarrega, Carrega i Configuracions són noms d'entrades del menú"
+  },
+  "news.new-layout.step1.alt": {
+    "message": "L'Edició: a l'esquerra, el menú amb el logotip, Edició i Vista, el document i les seqüències; al mig, la seqüència «Matí»; a baix, la cerca.",
+    "description": "Text alternatiu de la captura de l'edició"
+  },
+  "news.new-layout.step2.title": {
+    "message": "Les seqüències, al menú",
+    "description": "Títol de l'apartat 2: les seqüències al menú"
+  },
+  "news.new-layout.step2.description": {
+    "message": "<p>Les seqüències del document surten al menú, una sota l'altra. Toca'n una per editar-la. El botó de tres punts de cada una en canvia l'estil, i hi ha <b>Canvia el nom</b>, <b>Duplica</b> i <b>Elimina la seqüència</b>.</p><p>Un document pot tenir fins a 20 seqüències. Quan t'hi acostes, el menú et diu quantes en portes.</p>",
+    "description": "Apartat 2. «Canvia el nom», «Duplica» i «Elimina la seqüència» són noms del menú de tres punts"
+  },
+  "news.new-layout.step2.alt": {
+    "message": "El menú de tres punts de la seqüència «Matí», obert: l'estil, canviar el nom, duplicar-la i eliminar-la.",
+    "description": "Text alternatiu: el menú de tres punts d'una seqüència, obert"
+  },
+  "news.new-layout.step3.title": {
+    "message": "El nom i l'estil, a dalt",
+    "description": "Títol de l'apartat 3: el nom i l'estil, a dalt"
+  },
+  "news.new-layout.step3.description": {
+    "message": "<p>A dalt de la seqüència hi ha el seu nom: toca'l per canviar-lo. A la dreta, el botó de la paleta obre la <b>Galeria d'estils</b>, on tries com són les targetes d'aquesta seqüència.</p>",
+    "description": "Apartat 3. «Galeria d'estils» és el títol del diàleg que obre el botó de la paleta"
+  },
+  "news.new-layout.step3.alt": {
+    "message": "La Galeria d'estils oberta per a la seqüència «Matí», amb els estils per triar.",
+    "description": "Text alternatiu: la Galeria d'estils oberta"
+  },
+  "news.new-layout.step4.title": {
+    "message": "Afegir, a baix",
+    "description": "Títol de l'apartat 4: afegir, a baix"
+  },
+  "news.new-layout.step4.description": {
+    "message": "<p>La <b>Cerca màgica</b> és a baix: escriu-hi una paraula o una frase sencera. El botó <b>+</b> del costat afegeix un pictograma buit o una seqüència nova. La seqüència nova, a la <b>Vista</b>, la poses a la pàgina que vulguis.</p>",
+    "description": "Apartat 4. «Cerca màgica» és el nom del camp de cerca"
+  },
+  "news.new-layout.step4.alt": {
+    "message": "La barra de baix, amb el botó + obert: afegeix un pictograma o una seqüència, al costat de la Cerca màgica.",
+    "description": "Text alternatiu: la barra de baix amb el botó + obert"
+  },
+  "news.new-layout.step5.title": {
+    "message": "La Vista",
+    "description": "Títol de l'apartat 5: la Vista"
+  },
+  "news.new-layout.step5.description": {
+    "message": "<p>A la <b>Vista</b>, el menú es plega per deixar lloc al full, i els ajustos són a la columna de la dreta: els del document, els de la pàgina i els del bloc que toques. A baix hi ha <b>Imprimir</b> i <b>Descarregar PDF</b>.</p>",
+    "description": "Apartat 5. «Imprimir» i «Descarregar PDF» són els noms dels botons"
+  },
+  "news.new-layout.step5.alt": {
+    "message": "La Vista: el menú plegat a l'esquerra, el full al mig, la columna d'ajustos a la dreta i, a baix, els botons d'imprimir i de descarregar el PDF.",
+    "description": "Text alternatiu: la Vista sencera"
+  },
+  "news.new-layout.step6.title": {
+    "message": "Al mòbil",
+    "description": "Títol de l'apartat 6: al mòbil"
+  },
+  "news.new-layout.step6.description": {
+    "message": "<p>Al mòbil és la mateixa pantalla. Per passar de l'Edició a la Vista, llisca el dit des de la vora dreta cap a l'esquerra; per tornar, des de la vora esquerra cap a la dreta. A la Vista, les pàgines es desplacen una sota l'altra, i els ajustos són al panell de baix.</p>",
+    "description": "Apartat 6: com es fa servir al mòbil"
+  },
+  "news.new-layout.step6.alt": {
+    "message": "Dos mòbils: a l'esquerra l'Edició, amb el nom de la seqüència a dalt i la cerca a baix; a la dreta la Vista, amb el full i el panell d'ajustos a baix.",
+    "description": "Text alternatiu: dos mòbils, l'edició i la vista"
+  },
+  "news.new-layout.step7.title": {
+    "message": "La visita guiada",
+    "description": "Títol de l'apartat 7: la visita guiada"
+  },
+  "news.new-layout.step7.description": {
+    "message": "<p>La primera vegada que obres l'Edició i la Vista, una visita guiada t'ensenya, pas a pas, cada part de la pantalla i les novetats des de l'última versió. La pots saltar, i la pots tornar a fer quan vulguis des del menú, a <b>Visita guiada</b>.</p>",
+    "description": "Apartat 7. «Visita guiada» és el nom de l'entrada del menú"
+  },
+  "news.new-layout.step7.alt": {
+    "message": "La visita guiada al pas del menú: el menú il·luminat i, al costat, la targeta amb l'explicació i els botons per anar endavant i enrere.",
+    "description": "Text alternatiu: la visita guiada al pas del menú"
+  },
+  "news.new-layout.closing": {
+    "message": "Si prefereixes l'edició d'abans, a l'ordinador la tens al menú, a «Torna a l'edició d'abans». La tria es recorda en aquell navegador, i pots tornar a la nova quan vulguis.",
+    "description": "Paràgraf de tancament. «Torna a l'edició d'abans» és el nom d'una entrada del menú"
+  },
+  "news.my-style.step1.after.alt": {
+    "message": "La seqüència «Matí» amb l'estil «Per retallar»: cada targeta amb una vora negra i sense número.",
+    "description": "Text alternatiu: la seqüència amb l'estil «Per retallar»"
+  },
+  "features.guidedTour.edit.cards.title": {
+    "message": "Les targetes",
+    "description": "Visita de l'edició: el pas de les targetes de la seqüència, títol"
+  },
+  "features.guidedTour.edit.cards.body": {
+    "message": "Arrossega un pictograma per canviar-lo de lloc: els altres es fan a un costat. I si una paraula no hi cap, la targeta t'ho marca en taronja i et proposa com fer-la cabre.",
+    "description": "Visita de l'edició, a l'escriptori: el pas de les targetes (ordenar arrossegant i l'avís del text que no hi cap)"
+  },
+  "features.guidedTour.edit.cardsMobile.body": {
+    "message": "Mantén premut un pictograma i mou el dit per canviar-lo de lloc; si l'aixeques sense moure'l, s'obre el seu menú. I si una paraula no hi cap, la targeta t'ho marca en taronja.",
+    "description": "Visita de l'edició, al mòbil: el pas de les targetes (ordenar amb el dit i l'avís del text que no hi cap)"
+  },
+  "features.guidedTour.view.sheet.title": {
+    "message": "Els blocs del full",
+    "description": "Visita de la vista: el pas del full (els blocs), títol"
+  },
+  "features.guidedTour.view.sheet.body": {
+    "message": "Toca una seqüència o un bloc del full per veure'n els ajustos. A les pàgines lliures, el pots moure i canviar-ne la mida. Cada bloc pot tenir el seu estil, i la pàgina pot portar rètols de text.",
+    "description": "Visita de la vista: el pas del full, amb els blocs (seqüències i rètols)"
   }
 }
