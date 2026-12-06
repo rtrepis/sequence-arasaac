@@ -1521,6 +1521,9 @@ Inconsistència de forma o deute intern, sense un moment concret d'acció equivo
 - **2026-12-04**: l'edició nova té el menú lateral amb les seqüències (com les converses d'un xat),
   sense pestanyes, fletxes ni lliscament; el botó de tornar a la d'abans és a la barra de baix, al
   costat de la cerca. La d'abans es queda com era: logotip, calaix i pestanyes.
+- **2026-12-06 (release)**: la nova passa a ser la de **per defecte** a l'escriptori (V12 de
+  `docs/plans/PLA-vista-nova.md`). La d'abans continua a un clic, des del menú lateral. Les proves
+  e2e la fixen al `storageState` de `playwright.config.ts`: en retirar-la, cal treure'l.
 
 ### B45 — Avisar del límit de seqüències d'un document ✅ Resolta
 

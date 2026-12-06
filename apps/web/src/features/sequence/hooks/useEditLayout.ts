@@ -1,8 +1,9 @@
 // Quina pantalla d'edició es veu (pla dels estils, pas 10; D26 i Q4).
 //
-// Al mòbil, sempre la nova. A l'escriptori, la nova és una **vista de prova**
-// durant un temps: l'usuari hi passa i en torna amb l'interruptor de l'edició
-// (`EditLayoutSwitch`), i la tria es recorda **en aquest navegador**. És una
+// Al mòbil, sempre la nova. A l'escriptori, des de la release del desembre del
+// 2026, també la nova per defecte: qui vol la d'abans hi torna des del menú
+// lateral («Torna a l'edició d'abans»), i la tria es recorda **en aquest
+// navegador**. És una
 // preferència d'interfície: no entra mai al document, i no va al compte perquè
 // la vista d'abans es retirarà (B42) i la preferència amb ella.
 //
@@ -19,12 +20,14 @@ export type EditLayout = "new" | "classic";
 
 const EDIT_LAYOUT_KEY = "editLayout";
 
-/** La tria desada; sense tria (o sense accés al navegador), la d'abans */
+/** La tria desada; sense tria (o sense accés al navegador), la nova */
 const readStoredLayout = (): EditLayout => {
   try {
-    return localStorage.getItem(EDIT_LAYOUT_KEY) === "new" ? "new" : "classic";
+    return localStorage.getItem(EDIT_LAYOUT_KEY) === "classic"
+      ? "classic"
+      : "new";
   } catch {
-    return "classic";
+    return "new";
   }
 };
 

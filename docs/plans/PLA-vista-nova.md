@@ -23,6 +23,7 @@ exactament la d'abans. La vella se'n va amb B42.
 | V9 | En tornar a Edició, el menú de l'esquerra **torna obert** (2026-12-05) |
 | V10 | Detalls abans de tancar (2026-12-05): el botó d'estil i el botó d'estat, de la mida dels controls de la casa; «⋯» de la seqüència amb **Duplica** i **Elimina** sempre; la seqüència, centrada a l'edició (d'amplada i d'alçada, a l'espai que queda sota la capçalera); la fila «Estil» del bloc, amb el nom retallat i la paleta al costat; l'entrada on s'és del menú, amb la vora dels toggles; la **pantalla sencera**, a la barra de baix de la vista; i el botó d'estat de la vista nova, **sense Descarrega ni Document nou** (ja són al menú) |
 | V11 | Navegació (2026-12-06): a l'escriptori, **girar el full** va a la columna, al nivell «Document», com al mòbil (no a la barra de baix). Al mòbil, **lliscar des de la vora** passa d'Edició a Vista (vora dreta cap a l'esquerra) i de Vista a Edició (vora esquerra cap a la dreta). A la vista del mòbil, les pàgines **es desplacen** una sota l'altra com a l'escriptori, cada una de l'alçada de la vista; lliscar i les fletxes de la vora queden per a la pantalla completa |
+| V12 | Release (2026-12-06): a l'escriptori, **la nova surt per defecte**. Qui vol la d'abans hi torna des del menú («Torna a l'edició d'abans»), i la tria es recorda en aquest navegador. La vista nova s'explica amb una **visita guiada dins l'app** i una notícia |
 
 ## Fases
 
@@ -91,3 +92,4 @@ exactament la d'abans. La vella se'n va amb B42.
 | 7 | ✅ Fet (2026-12-05): `ViewSettingsAside`, `ViewActionsBar`, `ASIDE_WIDTH_VARIABLE`; el menú es plega a la vista i torna obert a l'edició. Les proves en tauleta de debò, pendents |
 | 8 | ✅ Fet (2026-12-05): `StyleButton`, `useDuplicateSequence`, `SettingRow` `fill`, pantalla sencera a `ViewActionsBar` |
 | 9 | ✅ Fet (2026-12-06): girar el full a la columna, `useEdgeSwipeNavigation`, pàgines desplaçables al mòbil |
+| V12 | ✅ Fet (2026-12-06): `useEditLayout` sense tria dona la nova. Les proves e2e escrites per a la d'abans la fixen al `storageState` de `playwright.config.ts` |

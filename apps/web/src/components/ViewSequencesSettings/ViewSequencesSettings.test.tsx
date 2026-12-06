@@ -35,10 +35,17 @@ const previewWidth = (container: HTMLElement): string =>
   getComputedStyle(container.querySelector(".preview-container") as HTMLElement)
     .width;
 
-afterEach(() => setWindowSize(0, 0));
+afterEach(() => {
+  setWindowSize(0, 0);
+  localStorage.removeItem("editLayout");
+  resetEditLayoutForTests();
+});
 
 describe("l'espai del full a la vista", () => {
+  // El botó d'amagar la columna és de la vista d'abans (la nova té la pestanya)
   it("la columna d'ajustos s'amaga i torna, i el botó diu com és", async () => {
+    localStorage.setItem("editLayout", "classic");
+    resetEditLayoutForTests();
     setWindowSize(1366, 768);
     renderView();
     const column = document.getElementById("view-settings-column");

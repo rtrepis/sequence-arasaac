@@ -11,6 +11,19 @@ export default defineConfig({
     video: "off",
     // Mode headless per defecte; usar --headed per veure el navegador
     headless: true,
+    // Des de la release del desembre del 2026, l'escriptori obre l'edició nova
+    // per defecte. Les proves es van escriure per a la d'abans, i la fixen
+    // aquí; les que proven la nova (i les captures de les notícies de la
+    // release) la demanen amb `localStorage.setItem("editLayout", "new")`
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: "http://localhost:5173",
+          localStorage: [{ name: "editLayout", value: "classic" }],
+        },
+      ],
+    },
   },
   projects: [
     {

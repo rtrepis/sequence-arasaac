@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import React from "react";
 import {
   renderWithProviders,
@@ -14,10 +14,23 @@ import { draftRestoreSettledActionCreator } from "@features/sequence/store/docum
 import ViewSequencePage from "@/pages/ViewSequencePage/ViewSequencePage";
 import { FeedbackSnackbar } from "@/context/FeedbackContext";
 import StyleUndoSnackbar from "@features/sequence/components/DocumentStyle/StyleUndoSnackbar";
+import { resetEditLayoutForTests } from "@features/sequence/hooks/useEditLayout";
 
 // La columna de la vista en tres nivells (R5, R8): Document, Pàgina N i el
 // bloc seleccionat al full. Amb un bloc, Document i Pàgina es pleguen (P1) i
 // el nivell «Bloc» canvia només aquell bloc (M1).
+//
+// Es proven amb la vista d'abans, on la columna és oberta d'entrada als tests
+// (amb la nova, a la mida de tauleta dels tests, comença plegada). Els nivells
+// són els mateixos a totes dues.
+beforeEach(() => {
+  localStorage.setItem("editLayout", "classic");
+  resetEditLayoutForTests();
+});
+afterEach(() => {
+  localStorage.removeItem("editLayout");
+  resetEditLayoutForTests();
+});
 
 const placement = (id: string, sequenceKey: number) => ({
   kind: "sequence" as const,
