@@ -1,6 +1,6 @@
 import { Backdrop, CircularProgress, Typography, Box } from "@mui/material";
 import { ReactElement } from "react";
-import { useFeedback } from "./FeedbackContext";
+import { useFeedbackState } from "./FeedbackContext";
 
 // Component Backdrop que consumeix el context de feedback per operacions bloquejants.
 //
@@ -8,7 +8,7 @@ import { useFeedback } from "./FeedbackContext";
 // aquí no es pot traduir res. El text sempre l'aporta qui obre el backdrop, que sí
 // que viu dins de l'arbre traduït.
 const FeedbackBackdrop = (): ReactElement => {
-  const { state } = useFeedback();
+  const state = useFeedbackState();
   const { open, message } = state.backdrop;
 
   return (

@@ -1,6 +1,6 @@
 import { Snackbar, Alert } from "@mui/material";
 import { ReactElement, SyntheticEvent } from "react";
-import { useFeedback } from "./FeedbackContext";
+import { useFeedback, useFeedbackState } from "./FeedbackContext";
 import {
   floatingNoticeSx,
   floatingSnackbarSx,
@@ -11,7 +11,8 @@ import {
 // final del contingut: dura tres segons, i fer saltar la pàgina cada vegada que
 // es desa alguna cosa seria pitjor que el que arregla.
 const FeedbackSnackbar = (): ReactElement => {
-  const { state, hideSnackbar } = useFeedback();
+  const { hideSnackbar } = useFeedback();
+  const state = useFeedbackState();
   const { open, message, severity, duration } = state.snackbar;
 
   const handleClose = (_event?: SyntheticEvent | Event, reason?: string) => {

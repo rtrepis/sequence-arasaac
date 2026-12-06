@@ -13,7 +13,7 @@
 //
 // La vista vella i el mòbil no la fan servir: la vella té la seva columna al
 // costat del full, i el mòbil, el panell de baix.
-import React, { useEffect } from "react";
+import React, { useLayoutEffect } from "react";
 import { Box } from "@mui/material";
 import { APP_CONTROL_BORDER_WIDTH } from "@/style/appShape";
 import SidebarTab from "@components/AppNavigationDrawer/SidebarTab";
@@ -62,7 +62,9 @@ const ViewSettingsAside = ({
 }: ViewSettingsAsideProps): React.ReactElement => {
   // Només aparta el contingut la columna fixa i desplegada
   const reserved = open && !overlay ? VIEW_ASIDE_WIDTH : 0;
-  useEffect(() => {
+  // Abans de pintar (i abans que la vista mesuri l'espai del full): amb un
+  // efecte normal, el full es mesurava sense la columna i es tornava a pintar
+  useLayoutEffect(() => {
     const root = document.documentElement.style;
     root.setProperty(ASIDE_WIDTH_VARIABLE, `${reserved}px`);
     return () => {
