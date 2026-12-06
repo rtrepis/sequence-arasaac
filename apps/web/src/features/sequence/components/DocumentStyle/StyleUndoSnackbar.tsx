@@ -21,7 +21,7 @@ import {
   floatingSnackbarSx,
 } from "@components/FloatingLayer";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
-import { useFeedback } from "@/context/FeedbackContext";
+import { useFeedback, useFeedbackState } from "@/context/FeedbackContext";
 import {
   selectCanUndoStyle,
   StyleChangeSource,
@@ -137,7 +137,8 @@ const StyleUndoSnackbar = ({
 }: StyleUndoSnackbarProps): React.ReactElement | null => {
   const intl = useIntl();
   const dispatch = useAppDispatch();
-  const { showSnackbar, state: feedback } = useFeedback();
+  const { showSnackbar } = useFeedback();
+  const feedback = useFeedbackState();
   const snackbar = useAppSelector((state) => state.style.undoSnackbar);
   const settingsDialogOpen = useAppSelector(
     (state) => state.style.settingsDialogOpen,

@@ -229,4 +229,19 @@ const PictogramCard = ({
   );
 };
 
-export default PictogramCard;
+// Les props són dades (cap funció), i totes estables menys `size`, que els
+// pares escriuen en línia: es compara pels seus dos valors. Sense memoritzar,
+// cada render de la vista tornava a pintar totes les targetes (unes trenta
+// peces cadascuna) encara que no n'hagués canviat res
+const sameProps = (
+  previous: PictogramCardProps,
+  next: PictogramCardProps,
+): boolean =>
+  previous.pictogram === next.pictogram &&
+  previous.view === next.view &&
+  previous.defaults === next.defaults &&
+  previous.variant === next.variant &&
+  previous.size?.pictSize === next.size?.pictSize &&
+  previous.size?.scale === next.size?.scale;
+
+export default React.memo(PictogramCard, sameProps);

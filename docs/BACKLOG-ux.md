@@ -77,6 +77,7 @@ l'entrada.
 | B38 | Blocs d'imatge a les pàgines | Idea sense decidir; abans, el pla dels estils (B37) | L |
 | B39 | Retocs d'estil d'un bloc a la columna: lletra, color del text i color de fons | Decidit fora d'aquesta release (D10–D11 de `docs/plans/PLA-estils.md`): un bloc té un sol estil, el de la seqüència o un de reassignat. Si torna, el fons s'imprimeix i toca l'estàndard de colors | M |
 | B41 | El text de la targeta no es pot posar en majúscules | Decidit fora d'aquesta release; demana un camp nou al `.saac` | M |
+| B46 | Muntar la vista encara costa: unes trenta peces de MUI per targeta | Ja no es pinta diverses vegades; el que queda és el cost d'una sola, i cal mesurar-lo en una tauleta de debò | M |
 | B42 | Retirar la pantalla d'edició d'abans a l'escriptori | Quan ho decideixi l'usuari (D34): fins aleshores conviuen amb l'interruptor | S |
 | B11b | Pujar una imatge: conversió en un worker | B11a ja és fet: queda mesurar-lo en una tauleta i decidir si encara es nota | M |
 | B22 | Les pestanyes no es coordinen | B19 ja evita la pèrdua; ara és només incomoditat | M |
@@ -1521,6 +1522,46 @@ Inconsistència de forma o deute intern, sense un moment concret d'acció equivo
 - **2026-12-04**: l'edició nova té el menú lateral amb les seqüències (com les converses d'un xat),
   sense pestanyes, fletxes ni lliscament; el botó de tornar a la d'abans és a la barra de baix, al
   costat de la cerca. La d'abans es queda com era: logotip, calaix i pestanyes.
+
+### B46 — Passar d'Edició a Vista és lent, sobretot la primera vegada 🚧 En part resolta
+
+*(Branca `ccr-92a4436d-t2d1lr`, 2026-12-06.)*
+
+- **Què**: el primer pas d'Edició a Vista es nota lent; els següents, una mica menys.
+- **Com es va mesurar**: build de producció, Chromium amb la CPU alentida 4× (una tauleta
+  modesta), el fixture `04-molts-pictogrames.saac` (170 targetes) i un comptador de commits de
+  React. El temps és fins que el fil principal queda lliure.
+- **Per què passava**: no era el codi de la vista (el chunk fa 100 kB), sinó que la vista es pintava
+  **diverses vegades sencera** en arribar-hi: ~17 commits, cinc o sis amb les 170 targetes (~5.000
+  components cada un):
+  1. `useWindowResize` començava a `[0, 0]`: el primer render era el del **mòbil**, i en mesurar la
+     finestra es desmuntava tot i es muntava la de l'escriptori.
+  2. `AppShell` plegava el menú en un efecte, **després** de muntar la vista: canviava l'amplada i
+     es tornava a pintar el full.
+  3. La columna d'ajustos (`ViewSettingsAside`) apartava el full en un efecte, i `useElementSize`
+     mesurava a la `ref`, abans que la columna hi fos: una amplada que durava un sol render. També
+     seguia l'alçada, que només fa servir el mòbil i que canvia amb l'escala del full mateix.
+  4. `FeedbackContext` donava un objecte nou a cada render: obrir o tancar **qualsevol** avís tornava
+     a pintar la vista sencera (`useDownloadPdf` n'és consumidor).
+  5. `sequenceKeys` (`ViewSquenceSettings`) era un array nou a cada canvi del magatzem, i l'efecte
+     d'`openLevels` corria també en muntar-se.
+  6. `PictogramCard` no estava memoritzada: cada render del pare tornava a pintar totes les targetes.
+  7. La primera vegada, a més, s'esperava la descàrrega del chunk de la vista.
+- **Fet**: (1) mida de la finestra des del primer render; (2) el plegat, durant el render del canvi
+  de pàgina; (3) la columna en `useLayoutEffect` i la primera mesura en un `useLayoutEffect` del
+  hook, amb `axis: "width"` per a la vista nova; (4) `useFeedback()` dona només les accions
+  (estables) i `useFeedbackState()` l'estat, per als cinc components que el pinten; (5)
+  `shallowEqual` i el canvi d'`openLevels` durant el render; (6) `React.memo` amb comparació de
+  `size` pels seus valors; (7) `App.tsx` baixa el chunk de la pàgina germana quan el navegador
+  està desocupat.
+- **Resultat** (vista nova, CPU 4×): el primer pas, de ~2,5 s a ~1,2 s; els següents, de ~1,6 s a
+  ~0,7 s. El fil principal ocupat, de ~1,6 s a ~0,5 s. Cap diferència de píxels a les captures.
+- **Què queda**: el cost de muntar cada targeta. Cada `PictogramCard` són unes trenta peces de MUI
+  amb `sx`, i Emotion serialitza l'estil de cadascuna (un terç del temps del muntatge). Si cal
+  més, la targeta es pot fer amb menys peces i estils estables (variables CSS en comptes de valors
+  calculats a l'`sx`). A la vista d'abans (`ViewSequencePage` sense pàgines) les targetes reben
+  `scale` com a prop, i un canvi d'escala les torna a pintar totes; a les pàgines (`AutoSheetFlow`,
+  `SequenceBlock`) van a escala 1 i les escala el full. Se'n va amb B42.
 
 ### B45 — Avisar del límit de seqüències d'un document ✅ Resolta
 

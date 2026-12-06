@@ -1,12 +1,12 @@
 import { LinearProgress, Paper, Fade } from "@mui/material";
 import { ReactElement } from "react";
 import { useIntl } from "react-intl";
-import { useFeedback } from "./FeedbackContext";
+import { useFeedbackState } from "./FeedbackContext";
 import messages from "./FeedbackContext.lang";
 
 // Component de barra de progrés que consumeix el context de feedback
 const FeedbackProgress = (): ReactElement => {
-  const { state } = useFeedback();
+  const state = useFeedbackState();
   const intl = useIntl();
   const { open, current, total, message } = state.progress;
 

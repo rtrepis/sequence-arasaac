@@ -2,6 +2,7 @@
 export {
   FeedbackProvider,
   useFeedback,
+  useFeedbackState,
   type SnackbarSeverity,
   type SnackbarOptions,
   type ProgressOptions,
