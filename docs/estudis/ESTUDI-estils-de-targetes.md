@@ -73,7 +73,7 @@ a 1, text negre, pell i cabell per defecte).
 | # | Nom (proposta) | Forma | Text | Número | Vora exterior | Vora interior | Lletra |
 |---|---|---|---|---|---|---|---|
 | 1 | **Sense vores** | F1 | A baix | No | Cap | Cap | Atkinson Hyperlegible (D31) |
-| 2 | **Color de la categoria** | F2 | A baix | No | Cap | Fitzgerald, gruix 6, radi 12 | Atkinson Hyperlegible (D31) |
+| 2 | **Clau Fitzgerald** (abans «Color de la categoria», reanomenat el 2026-12-05) | F2 | A baix | No | Cap | Fitzgerald, gruix 6, radi 12 | Atkinson Hyperlegible (D31) |
 | 3 | **Per retallar** | F3 | A baix | No | Tinta (negre), gruix 4, radi 4 | Cap | Atkinson Hyperlegible (D31) |
 | 4 | **Passos numerats** | F4 | A baix | Sí, a 1,4 | Gris, gruix 2, radi 12 | Cap | Atkinson Hyperlegible (D31) |
 | ~~5~~ | ~~**Lletra gran i clara**~~ (tret, D30) | F5 | A baix | No | Tinta (negre), gruix 3, radi 8 | Cap | Atkinson Hyperlegible a 1,3 (també el número) |

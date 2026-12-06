@@ -5,7 +5,14 @@
 // (`EditLayoutSwitch`), i la tria es recorda **en aquest navegador**. És una
 // preferència d'interfície: no entra mai al document, i no va al compte perquè
 // la vista d'abans es retirarà (B42) i la preferència amb ella.
-import { useState } from "react";
+//
+// La tria és **una de sola per a tota l'app**: no la llegeix només l'edició,
+// sinó també l'estructura de la pàgina (`LanguageLayout`): amb la nova,
+// `AppShell` i el menú lateral; amb la d'abans, `BarNavigation` i el calaix del
+// logotip. Per això viu en un magatzem del
+// mòdul i no en l'estat de cada component: si no, triar-la a l'edició no
+// canviaria el menú fins a recarregar.
+import { useSyncExternalStore } from "react";
 import { useMediaQuery, useTheme } from "@mui/material";
 
 export type EditLayout = "new" | "classic";
@@ -29,8 +36,33 @@ const storeLayout = (layout: EditLayout): void => {
   }
 };
 
+// El magatzem compartit: la tria i qui l'escolta
+let current: EditLayout | null = null;
+const listeners = new Set<() => void>();
+
+const getSnapshot = (): EditLayout => {
+  if (current === null) current = readStoredLayout();
+  return current;
+};
+
+const subscribe = (listener: () => void): (() => void) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
+
+const setLayout = (layout: EditLayout): void => {
+  current = layout;
+  storeLayout(layout);
+  listeners.forEach((listener) => listener());
+};
+
+/** Per als tests: torna a llegir la tria del navegador */
+export const resetEditLayoutForTests = (): void => {
+  current = null;
+};
+
 interface EditLayoutState {
-  /** Es pinta la pantalla nova (capçalera, graella i barra de baix) */
+  /** Es pinta la pantalla nova (capçalera, graella, barra de baix i menú lateral) */
   isNew: boolean;
   /** Es pot triar: a l'escriptori sí, al mòbil no (sempre la nova) */
   canChoose: boolean;
@@ -39,18 +71,15 @@ interface EditLayoutState {
 
 const useEditLayout = (): EditLayoutState => {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
-  const [preferred, setPreferred] = useState<EditLayout>(readStoredLayout);
-
-  const choose = (layout: EditLayout) => {
-    setPreferred(layout);
-    storeLayout(layout);
-  };
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"), {
+    noSsr: true,
+  });
+  const preferred = useSyncExternalStore(subscribe, getSnapshot);
 
   return {
     isNew: isMobile || preferred === "new",
     canChoose: !isMobile,
-    choose,
+    choose: setLayout,
   };
 };
 

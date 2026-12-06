@@ -1,6 +1,7 @@
-// La capçalera de la seqüència a l'edició (pla dels estils, pas 5): el nom,
-// l'estil o «Personalitzat» (només amb retocs, D13), el «⋯» amb la Galeria
-// d'estils, i treure la seqüència oberta (D21).
+// La capçalera de la seqüència a l'edició (pla dels estils, pas 5; pla de la
+// vista nova, fase 3): el nom, i el botó d'estil a la dreta, que obre la
+// Galeria d'estils i diu «Personalitzat» només amb retocs (D13). Les altres
+// accions són al «⋯» del menú lateral (`SequenceNavList`).
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -74,15 +75,10 @@ describe("SequenceHeader", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("tria el meu estil a la galeria des del «⋯», i el snackbar ho diu", async () => {
+  it("tria el meu estil a la galeria des del botó d'estil, i el snackbar ho diu", async () => {
     const store = storeWith20();
     renderWithProviders(<SequenceHeader sequenceKey={1} />, { store });
-    await userEvent.click(
-      screen.getByRole("button", { name: "Actions for “Sequence 2”" }),
-    );
-    await userEvent.click(
-      screen.getByRole("menuitem", { name: /Style: .* — Change…/ }),
-    );
+    await userEvent.click(screen.getByTestId("sequence-style"));
     const gallery = screen.getByRole("dialog", { name: /Style gallery/ });
     // La primera opció, marcada: la seqüència no en té de propi
     const options = within(gallery).getAllByRole("button", {
@@ -102,18 +98,20 @@ describe("SequenceHeader", () => {
       styleName: "My style",
       retouched: 1,
     });
+
+    // Ja no s'hi pot tornar: la galeria no ofereix l'estil del document (V5)
+    await userEvent.click(screen.getByTestId("sequence-style"));
+    const again = screen.getByRole("dialog", { name: /Style gallery/ });
+    expect(
+      within(again).queryByText("The document style"),
+    ).not.toBeInTheDocument();
   });
 
   it("tria un estil de l'app (pas 9): es copia sencer, amb Atkinson Hyperlegible, i surt marcat", async () => {
     const store = storeWith20();
     renderWithProviders(<SequenceHeader sequenceKey={1} />, { store });
     const openGallery = async () => {
-      await userEvent.click(
-        screen.getByRole("button", { name: "Actions for “Sequence 2”" }),
-      );
-      await userEvent.click(
-        screen.getByRole("menuitem", { name: /Style: .* — Change…/ }),
-      );
+      await userEvent.click(screen.getByTestId("sequence-style"));
       return screen.getByRole("dialog", { name: /Style gallery/ });
     };
 
@@ -127,7 +125,7 @@ describe("SequenceHeader", () => {
     // El nom accessible no compta la mostra, que és amagada al lector
     [
       "No borders",
-      "Category color",
+      "Fitzgerald Key",
       "For cutting out",
       "Numbered steps",
     ].forEach((name, index) =>
@@ -173,12 +171,7 @@ describe("SequenceHeader", () => {
   it("«Carrega d'un fitxer…» aplica l'estil i no el deixa a la galeria (D17)", async () => {
     const store = storeWith20();
     renderWithProviders(<SequenceHeader sequenceKey={1} />, { store });
-    await userEvent.click(
-      screen.getByRole("button", { name: "Actions for “Sequence 2”" }),
-    );
-    await userEvent.click(
-      screen.getByRole("menuitem", { name: /Style: .* — Change…/ }),
-    );
+    await userEvent.click(screen.getByTestId("sequence-style"));
     const style = {
       ...selectUserDefaultStyle(store.getState()),
     };
@@ -200,22 +193,22 @@ describe("SequenceHeader", () => {
     ).toBe("Del fitxer");
 
     // Tornant a obrir la galeria, només hi ha les opcions de sempre
-    await userEvent.click(
-      await screen.findByRole("button", { name: "Actions for “Sequence 2”" }),
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
     );
-    await userEvent.click(screen.getByRole("menuitem", { name: /— Change…/ }));
+    await userEvent.click(screen.getByTestId("sequence-style"));
     const gallery = screen.getByRole("dialog", { name: /Style gallery/ });
     expect(within(gallery).queryByText("Del fitxer")).not.toBeInTheDocument();
   });
 
-  it("«Treu aquesta seqüència» treu l'oberta, amb confirmació si té pictogrames", async () => {
+  it("a l'edició d'abans, el «⋯» treu l'oberta, amb confirmació si té pictogrames", async () => {
     const store = storeWith20();
     renderWithProviders(<SequenceHeader sequenceKey={1} />, { store });
     await userEvent.click(
       screen.getByRole("button", { name: "Actions for “Sequence 2”" }),
     );
     await userEvent.click(
-      screen.getByRole("menuitem", { name: "Remove this sequence" }),
+      screen.getByRole("menuitem", { name: "Delete sequence" }),
     );
     await userEvent.click(
       screen.getByRole("button", { name: "Remove sequence" }),
@@ -242,40 +235,15 @@ describe("SequenceHeader", () => {
     ).toBeInTheDocument();
   });
 
-  it("al mòbil, les fletxes i la llista «2 de 3» canvien de seqüència, i s'hi afegeix una seqüència", async () => {
+  it("a l'edició nova no té «⋯»: les accions són al menú lateral", () => {
     const store = storeWith20();
-    const { rerender } = renderWithProviders(
-      <SequenceHeader sequenceKey={0} compact />,
-      { store },
-    );
+    renderWithProviders(<SequenceHeader sequenceKey={1} compact />, {
+      store,
+    });
     expect(
-      screen.getByRole("button", { name: "Previous sequence" }),
-    ).toBeDisabled();
-    await userEvent.click(
-      screen.getByRole("button", { name: "Next sequence" }),
-    );
-    expect(store.getState().document.activeSAAC).toBe(1);
-
-    rerender(<SequenceHeader sequenceKey={1} compact />);
-    await userEvent.click(
-      screen.getByRole("button", { name: "Sequence 2 of 3. All sequences" }),
-    );
-    const list = screen.getByRole("menu");
-    expect(within(list).getAllByRole("menuitem")).toHaveLength(4);
-    await userEvent.click(
-      within(list).getByRole("menuitem", { name: /^3\. Nit/ }),
-    );
-    expect(store.getState().document.activeSAAC).toBe(2);
-
-    await userEvent.click(
-      await screen.findByRole("button", {
-        name: "Sequence 2 of 3. All sequences",
-      }),
-    );
-    await userEvent.click(
-      screen.getByRole("menuitem", { name: "Add sequence" }),
-    );
-    expect(Object.keys(store.getState().document.content)).toHaveLength(4);
-    expect(store.getState().document.activeSAAC).toBe(3);
+      screen.queryByRole("button", { name: /^Actions for/ }),
+    ).not.toBeInTheDocument();
+    for (const name of [/previous sequence/i, /next sequence/i, / of 3/])
+      expect(screen.queryByRole("button", { name })).not.toBeInTheDocument();
   });
 });

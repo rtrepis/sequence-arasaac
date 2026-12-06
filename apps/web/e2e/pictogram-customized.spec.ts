@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { openAppMenu } from "./appNavigation";
 
 // Pictograma personalitzat (`docs/fonaments/03-model-contingut-estil.md`, §6):
 // la còpia fixa de la previsualització, el «Restableix» a la capçalera de
@@ -49,7 +50,7 @@ const marks = (page: Page) => page.getByTestId("customized-mark");
 
 const openDocument = async (page: Page) => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.keyboard.press("Escape");
   await page.locator('input[type="file"]').first().setInputFiles(FIXTURE);
   await expect(page.getByText("Fitxer carregat correctament")).toBeVisible();
@@ -62,7 +63,9 @@ const openFirstWithSettings = async (page: Page) => {
   const settings = dialog.getByRole("button", {
     name: "Estil del pictograma",
   });
-  await settings.click();
+  // Comença obert; per si de cas, s'obre
+  if ((await settings.getAttribute("aria-expanded")) !== "true")
+    await settings.click();
   await expect(settings).toHaveAttribute("aria-expanded", "true");
   return { dialog, settings };
 };
@@ -348,13 +351,18 @@ test("axe: el formulari (configuració plegada i desplegada) i la graella", asyn
     new AxeBuilder({ page })
       .include('[data-testid="setting-accordion-header"]')
       .include('[data-testid="pict-edit-preview"]');
+  // L'acordió ja surt obert i la capçalera pot quedar sota el ratolí, que
+  // l'ombreja: es mira sense el ratolí a sobre
+  await page.mouse.move(0, 0);
   const collapsed = await changed().analyze();
   expect(collapsed.violations).toEqual([]);
 
   const settings = dialog.getByRole("button", {
     name: "Estil del pictograma",
   });
-  await settings.click();
+  // Comença obert; per si de cas, s'obre
+  if ((await settings.getAttribute("aria-expanded")) !== "true")
+    await settings.click();
   await expect(settings).toHaveAttribute("aria-expanded", "true");
   const expanded = await changed().analyze();
   expect(expanded.violations).toEqual([]);

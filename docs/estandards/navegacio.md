@@ -1,6 +1,6 @@
 # Navegació: tabs i senyal de sessió
 
-> **Quan llegir-lo:** abans de tocar `AppTabs/`, `TabsEditView`, els tabs del modal de configuracions, `BarNavigation` o `UserAvatar`.
+> **Quan llegir-lo:** abans de tocar `AppTabs/`, `TabsEditView`, els tabs del modal de configuracions, `BarNavigation`, el menú lateral (`AppNavigationDrawer`) o `UserAvatar`.
 
 ## Estàndard de tabs (icona + text)
 
@@ -34,7 +34,7 @@ Font única de veritat: `apps/web/src/components/AppTabs/`. Cobreix els tabs d'e
   i un infinitiu sol es llegeix com una acció pendent. **La regla s'aplica per idioma, no traduint
   mecànicament**: en anglès i en italià el terme estàndard del menú ja és «Edit» i «Modifica», i
   forçar-hi un nom seria pitjor.
-- **Marca curta en mòbil**: el `h1` de `BarNavigation` mostra `APP_SHORT_NAME` (**«SqAAC»**) per sota de `sm` i «SequenciAAC» a partir de `sm`, amb l'`aria-label` del `h1` sempre amb el nom sencer. **No fer servir «SAAC» sol com a nom curt**: és el terme genèric del sector (Sistemes Augmentatius i Alternatius de Comunicació) i es llegiria com a categoria, no com a marca; «SqAAC» conserva l'arrel del nom propi.
+- **Marca curta en mòbil**: el `h1` de `BarNavigation` mostra `APP_SHORT_NAME` (**«SqAAC»**) per sota de `sm` i «SequenciAAC» a partir de `sm`, amb l'`aria-label` del `h1` sempre amb el nom sencer. **No fer servir «SAAC» sol com a nom curt**: és el terme genèric del sector (Sistemes Augmentatius i Alternatius de Comunicació) i es llegiria com a categoria, no com a marca; «SqAAC» conserva l'arrel del nom propi. (És de la vista vella: al mòbil, la vista és sempre la nova, que no té barra.)
 
 ### Estat de migració
 
@@ -42,9 +42,77 @@ Font única de veritat: `apps/web/src/components/AppTabs/`. Cobreix els tabs d'e
   Les etiquetes surten de `@shared/messages/navigation.lang`, **compartides amb el drawer**: el
   mateix destí no es pot dir de dues maneres segons per on s'hi arriba (era B4 del backlog).
 - ✅ **`SettingsDialog`** — 4 tabs declarats a l'array `SETTINGS_TABS` (valor + icona + missatge); qui els pinta, dins d'un `Tabs` scrollable, és `AppFullScreenDialog`.
-- ➖ **`TabsSequences`** — fora d'aquest estàndard: els seus tabs són números de seqüència, sense icona ni text traduïble; té la seva pròpia branca `isMobile` (horitzontal scrollable).
+- ➖ **`TabsSequences`** — fora d'aquest estàndard. Amb l'**edició d'abans**, els seus tabs són
+  números de seqüència, sense icona ni text traduïble. Amb l'**edició nova** no en té: les
+  seqüències es trien al menú lateral (vegeu més avall).
 
 ---
+
+## Menú lateral
+
+Font única de veritat: `components/AppNavigationDrawer/` (el menú, `SidebarItem`, `SidebarTab` i
+`sidebarLayout.ts`). El pinta **una sola vegada** `AppShell`, l'estructura de la vista nova; les
+Novetats en pinten un de propi, només per sobre. Pla: `docs/plans/PLA-vista-nova.md`.
+
+- **Dues vistes, dues estructures** (`LayoutShell`, segons `useEditLayout().isNew`: la nova sempre
+  al mòbil, i a l'escriptori si l'usuari la tria). La **vella** és `BarNavigation`, sencera i sense
+  condicions: la barra verda amb el logotip, que obre el calaix d'abans
+  (`AppNavigationDrawerClassic`), Edició i Vista, i la configuració; i les seqüències en pestanyes.
+  La **nova** és `AppShell`: només la franja verda a dalt (`TOP_STRIP_HEIGHT`, la de la pàgina
+  d'inici), el menú lateral i el contingut. La tria és una de sola per a tota l'app i canvia
+  l'estructura a l'instant. La vella se'n va amb B42.
+- **Com el d'un xat, segons l'amplada** (`useSidebarDevice`): a l'**escriptori** (des de `lg`),
+  obert i fix al costat del contingut, i es pot plegar a la tira d'icones; a la **tauleta** (de
+  `sm` a `lg`), la tira d'icones, i la pestanya obre el menú sencer per sobre; al **mòbil** (per
+  sota de `sm`), tancat. S'obre i es tanca **sempre amb la pestanya** (`SidebarTab`), que surt de la
+  vora del menú; al mòbil, amb el menú tancat, és enganxada a la vora esquerra de la pantalla.
+- **Ordre**: dalt, el logotip i «SequenciAAC» (plegat, només el logotip; el nom de la pàgina, l'h1,
+  el porta `AppShell` per als lectors de pantalla); després els destins (Inici · Novetats · Edició ·
+  Vista), el document (Document nou · Descarrega · Carrega) i **les seqüències del document**
+  (`SequenceNavList`), com les converses, que és l'única part que es desplaça; a baix, un sol botó
+  amb la configuració i el compte, que obre un menú cap amunt. Amb sessió, el botó porta la rodona
+  de l'usuari i el correu. **No hi ha «Afegeix una seqüència»**: és al «+» de la barra de baix.
+- **Cada seqüència té el seu «⋯»** (`SequenceActionsMenu`): canvia l'estil, canvia el nom,
+  duplica-la (una còpia al final, «_nom_ (còpia)», amb el límit de 20: `useDuplicateSequence`),
+  restableix els pictogrames i elimina-la. «Elimina la seqüència» hi és sempre: amb una sola
+  seqüència, un avís diu que el document n'ha de tenir una com a mínim. La capçalera de l'edició nova ja no en té: només el nom i,
+  a la dreta, el botó d'estil. (L'edició d'abans, sense menú lateral, conserva el «⋯» a la
+  capçalera.)
+- **Les seqüències només es trien aquí.** Ni pestanyes, ni fletxes, ni lliscament. Triar-ne una
+  l'obre a l'edició (hi porta si s'és a la vista) i tanca el menú si era per sobre. L'oberta es
+  marca només a l'edició (`aria-current`). A partir de 16, el títol diu quantes n'hi ha del màxim de
+  20 (`MAX_SEQUENCES`, B45).
+- **La tira d'icones** porta el que es fa més sovint: Edició, Vista i, a baix, la configuració.
+  Les seqüències i «Torna a l'edició d'abans» només hi són amb el menú obert.
+  Cada icona té el nom al tooltip (a la dreta) i a l'`aria-label`.
+- **El peu del menú i la barra de baix de l'edició fan la mateixa alçada** (`BOTTOM_BAR_HEIGHT`),
+  perquè les dues línies de sobre quadrin.
+- **Les entrades tenen la forma dels desplegables** (`menuListSx`, també al calaix d'abans):
+  arrodonides i separades de la vora, com els `MenuItem` del tema. La seleccionada (on s'és) i la
+  que té el ratolí a sobre porten la marca dels toggles: la vora verda i l'ombra; la seleccionada,
+  també el tint.
+- **El contingut comença on acaben el menú i la franja.** `AppShell` declara l'amplada del menú a
+  `--app-sidebar-width` (`SIDEBAR_WIDTH_VARIABLE`) i el que ocupa la part de dalt a
+  `--app-top-height` i `--app-top-fixed`; les capes fixes de punta a punta (la barra de baix de
+  l'edició, el panell de baix i l'escenari de la vista al mòbil) hi comencen. Sense declarar, valen
+  el de la vista vella. Els càlculs que surten de l'amplada de la finestra, com l'escala del full a
+  la vista, li resten l'amplada del menú amb `useSidebarWidth()`.
+- **A la vista, el menú es plega a la tira d'icones** (a l'escriptori), perquè el full i la columna
+  d'ajustos tinguin l'espai; **en tornar a l'edició, es torna a obrir**. Només en canviar de pàgina:
+  dins de cada una, el que l'usuari plega o desplega es respecta (`AppShell`).
+- **La columna d'ajustos de la vista nova és el mirall del menú** (`ViewSettingsAside`, a partir de
+  tauleta): fixa a la dreta, per sota de la franja, amb la vora verda cap al full i la seva
+  pestanya (`SidebarTab` amb `side="end"`). A l'escriptori comença desplegada i aparta el contingut
+  (declara la seva amplada a `--app-aside-width`, `ASIDE_WIDTH_VARIABLE`, que llegeixen `AppShell`,
+  la barra de baix de la vista i el botó d'estat); a la tauleta va per sobre del full i comença
+  plegada. Les accions de la vista (l'interruptor de la pantalla sencera, girar, ajustar, Imprimir
+  i el PDF; a la pantalla sencera, la pantalla completa) són a la barra de baix (`ViewActionsBar`), germana de la de l'edició: la
+  mateixa alçada i la línia a la mateixa altura. Al mòbil, com sempre, el panell de baix. La vista
+  vella no canvia.
+- **El botó d'estat de la vista nova només diu on és la feina** (i, amb sessió, la desa al núvol):
+  Descarrega i Document nou són al menú lateral i no es repeteixen al botó.
+- **No s'imprimeix**: el menú fix, la franja, la columna de la vista, la barra de baix i les pestanyes porten `@media print { display: none }`,
+  i la impressió només pinta el full (`usePrintSheet`).
 
 ## Senyal de sessió (la rodona de l'usuari)
 

@@ -27,15 +27,12 @@ import { MdAdd, MdOutlineAddBox, MdOutlinePostAdd } from "react-icons/md";
 import { useIntl } from "react-intl";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import { useFeedback } from "@/context/FeedbackContext";
-import { APP_CORNER_RADIUS, APP_TOUCH_TARGET_MIN } from "@/style/appShape";
+import { APP_TOUCH_TARGET_MIN } from "@/style/appShape";
+import { floatingControlSx } from "@/style/floatingControl";
 import useNewPictogram from "@features/pictogram/hooks/useNewPictogram";
-import {
-  addPictogramActionCreator,
-  changeActiveSAACActionCreator,
-} from "@features/sequence/store/documentSlice";
-import { addNewSequenceThunk } from "@features/free-layout/store/freeLayoutThunks";
+import { addPictogramActionCreator } from "@features/sequence/store/documentSlice";
+import useAddSequence from "@features/sequence/hooks/useAddSequence";
 import tabsMessages from "@components/TabsSequences/TabsSequences.lang";
-import headerMessages from "@features/sequence/components/SequenceHeader/SequenceHeader.lang";
 import messages from "./EditBottomBar.lang";
 import MagicSearch from "@features/pictogram/components/MagicSearch";
 import {
@@ -44,6 +41,7 @@ import {
   setFloatingInset,
 } from "@components/FloatingLayer";
 import { useVisibleViewport } from "@components/AppBottomSheet/useVisibleViewport";
+import { SIDEBAR_WIDTH_VARIABLE } from "@components/AppNavigationDrawer/sidebarLayout";
 
 /** Com a molt, els pictogrames d'una seqüència (el límit del comptador d'abans) */
 const MAX_PICTOGRAMS = 60;
@@ -62,9 +60,6 @@ const EditBottomBar = (): React.ReactElement => {
   const [menuOpen, setMenuOpen] = useState(false);
   const { getPictogramEmptyWithDefaultSettings: pictogramEmpty } =
     useNewPictogram();
-  const amount = useAppSelector(
-    (state) => Object.keys(state.document.content).length,
-  );
   const pictogramCount = useAppSelector(
     (state) => state.document.content[state.document.activeSAAC]?.length ?? 0,
   );
@@ -85,15 +80,11 @@ const EditBottomBar = (): React.ReactElement => {
     });
   };
 
+  // Amb el límit de seqüències del document (`useAddSequence`)
+  const addNewSequence = useAddSequence();
   const addSequence = () => {
     setMenuOpen(false);
-    // Va a l'última pàgina, segons la seva disposició
-    dispatch(addNewSequenceThunk(amount));
-    dispatch(changeActiveSAACActionCreator(amount));
-    showSnackbar({
-      message: intl.formatMessage(headerMessages.added),
-      severity: "success",
-    });
+    addNewSequence();
   };
 
   const addLabel = intl.formatMessage(messages.add);
@@ -133,7 +124,9 @@ const EditBottomBar = (): React.ReactElement => {
       data-testid="edit-bottom-bar"
       sx={{
         position: "fixed",
-        left: 0,
+        // Comença on acaba el menú lateral (`AppShell`). La línia de dalt
+        // queda a l'alçada de la del peu del menú (`BOTTOM_BAR_HEIGHT`)
+        left: `var(${SIDEBAR_WIDTH_VARIABLE}, 0px)`,
         right: 0,
         bottom: `${viewport.bottom}px`,
         zIndex: (theme) => theme.zIndex.appBar - 1,
@@ -164,18 +157,19 @@ const EditBottomBar = (): React.ReactElement => {
             aria-controls={menuOpen ? menuId : undefined}
             aria-expanded={menuOpen ? "true" : undefined}
             onClick={() => setMenuOpen(true)}
-            sx={{
-              flexShrink: 0,
-              width: 48,
-              height: 48,
-              minWidth: APP_TOUCH_TARGET_MIN,
-              borderRadius: `${APP_CORNER_RADIUS}px`,
-              bgcolor: "primary.main",
-              color: "primary.contrastText",
-              "&:hover": { bgcolor: "primary.dark" },
-            }}
+            // El control flotant de la casa, com el botó d'estil i el d'estat
+            sx={[
+              floatingControlSx(),
+              {
+                flexShrink: 0,
+                width: 48,
+                height: 48,
+                minWidth: APP_TOUCH_TARGET_MIN,
+                fontSize: 28,
+              },
+            ]}
           >
-            <MdAdd aria-hidden size={28} />
+            <MdAdd aria-hidden />
           </IconButton>
         </Tooltip>
         <Box sx={{ flexGrow: 1, minWidth: 0 }}>

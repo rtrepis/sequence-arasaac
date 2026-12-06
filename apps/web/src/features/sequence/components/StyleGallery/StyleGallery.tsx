@@ -2,9 +2,11 @@
 // d'on es tria l'estil d'una seqüència (a l'edició) o el d'un bloc (a la
 // vista, on el **reassigna**: només canvia aquell bloc).
 //
-// - **La primera opció** treu l'estil propi: «L'estil del document» per a una
-//   seqüència, «L'estil de la seqüència» per a un bloc (el mateix que «Torna a
-//   l'estil de la seqüència»).
+// - **La primera opció** d'un bloc treu l'estil propi: «L'estil de la
+//   seqüència» (el mateix que «Torna a l'estil de la seqüència»). Una
+//   seqüència ja no pot tornar a «L'estil del document» (V5 de
+//   `docs/plans/PLA-vista-nova.md`): si encara el té, surt el primer i marcat,
+//   com l'estil d'ara, i prou.
 // - **El meu estil**, i els **estils de l'app** (pas 9, `appStyles.ts`).
 // - Totes en **una sola graella**, sense grups: només cal veure quin és el
 //   triat (la vora i la ✓) i quins hi ha.
@@ -245,22 +247,29 @@ const StyleGallery = ({
         ]
       : [];
 
+  // La base: per a un bloc, sempre («L'estil de la seqüència»); per a una
+  // seqüència, només si encara fa servir l'estil del document (V5)
+  const showBase = target.kind === "block" || current === undefined;
   const options: GalleryOption[] = [
     ...currentOutside,
-    {
-      key: "base",
-      name: intl.formatMessage(
-        target.kind === "block"
-          ? messages.sequenceStyle
-          : messages.documentStyle,
-      ),
-      // El nom de l'estil de la base, si en té («El meu estil»…)
-      ...(baseStyleName && { description: baseStyleName }),
-      style: baseStyle,
-      isBase: true,
-      selected: current === undefined,
-      canMakeMine: true,
-    },
+    ...(showBase
+      ? [
+          {
+            key: "base",
+            name: intl.formatMessage(
+              target.kind === "block"
+                ? messages.sequenceStyle
+                : messages.documentStyle,
+            ),
+            // El nom de l'estil de la base, si en té («El meu estil»…)
+            ...(baseStyleName && { description: baseStyleName }),
+            style: baseStyle,
+            isBase: true,
+            selected: current === undefined,
+            canMakeMine: true,
+          },
+        ]
+      : []),
     {
       key: "mine",
       name: myStyleName,
@@ -306,7 +315,8 @@ const StyleGallery = ({
   const handleChoose = (option: GalleryOption) => {
     // El d'ara ja és el que té: tornar-lo a copiar només en faria una còpia
     // sencera amb un altre nom
-    if (option.key === "current") onClose();
+    if (option.key === "current" || (option.isBase && option.selected))
+      onClose();
     else if (option.isBase) choose(baseStyleName ?? option.name);
     else choose(option.name, option.style);
   };

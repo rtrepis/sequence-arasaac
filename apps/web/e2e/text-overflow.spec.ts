@@ -1,6 +1,7 @@
 import { test, expect, Page } from "@playwright/test";
 import path from "path";
 import { fileURLToPath } from "url";
+import { openAppMenu } from "./appNavigation";
 
 // B28: una paraula que no hi cap es talla dins de la targeta. A la graella
 // d'edició, la targeta ho avisa amb una marca, i la marca ofereix reduir la
@@ -25,7 +26,7 @@ test.beforeEach(async ({ page }) => {
 /** Document de prova amb una paraula massa llarga al primer pictograma. */
 const loadWithLongWord = async (page: Page): Promise<void> => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.setInputFiles('input[type="file"]', FIXTURE);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("tab", { name: "2" })).toBeVisible();

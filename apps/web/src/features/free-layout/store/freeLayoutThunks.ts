@@ -652,19 +652,21 @@ export const syncNewDocumentPagesThunk =
 export const addNewSequenceThunk =
   (sequenceKey: number): AppThunk =>
   (dispatch, getState) => {
-    // La pàgina simple ja la té al final (el reductor)
+    // Una seqüència nova no va a cap pàgina: només la primera hi és d'entrada
+    // (ADR-005, decisió 14 revisada). Un document sense pàgines pròpies les
+    // pinta totes al full, així que primer es fan explícites, amb les
+    // seqüències que ja hi són: la nova en queda fora i es col·loca des de la
+    // vista («Les seqüències que no són a cap pàgina»)
+    const { pages, content } = getState().document;
+    if (!pages)
+      dispatch(
+        pagesChangedActionCreator(
+          explicitPages(
+            undefined,
+            Object.keys(content).map(Number),
+            newLayoutId,
+          ),
+        ),
+      );
     dispatch(addNewSequenceActionCreator(sequenceKey));
-    const pages = getState().document.pages;
-    const last = pages ? pages.sheets.length - 1 : -1;
-    if (!pages || pages.sheets[last]?.mode !== "template") return;
-    const direction = selectPageLayout(getState()).direction ?? "row";
-    dispatch(
-      changeFreeLayout((layout, area) =>
-        addSequencesToSheet(layout, last, [sequenceKey], {
-          area,
-          direction,
-          newId: newLayoutId,
-        }),
-      ),
-    );
   };

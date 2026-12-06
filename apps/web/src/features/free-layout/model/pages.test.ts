@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DocumentPages, SequencePlacement } from "@/types/document";
 import {
-  addNewSequenceToPages,
   dispositionOf,
   explicitPages,
   initialPagesFor,
@@ -101,30 +100,6 @@ describe("«Automàtica» i «Lliure» per a tot el document", () => {
     });
     expect(pages.sheets).toHaveLength(2);
     expect(hasTemplatePages(pages)).toBe(true);
-  });
-});
-
-describe("una seqüència nova", () => {
-  it("va al final de l'última pàgina si és automàtica", () => {
-    const pages: DocumentPages = {
-      sheets: [{ id: "sh_1", mode: "auto", placements: [placement("a", 0)] }],
-      common: [],
-    };
-    const result = addNewSequenceToPages(pages, 1, () => "pl_nou");
-    expect(result.sheets[0].placements).toEqual([
-      placement("a", 0),
-      placement("pl_nou", 1),
-    ]);
-    // Sense tocar les pàgines que rep
-    expect(pages.sheets[0].placements).toHaveLength(1);
-  });
-
-  it("queda sense col·locar si l'última pàgina té caixes", () => {
-    const pages: DocumentPages = {
-      sheets: [{ id: "sh_1", mode: "template", placements: [] }],
-      common: [],
-    };
-    expect(addNewSequenceToPages(pages, 1, () => "pl_nou")).toBe(pages);
   });
 });
 

@@ -243,9 +243,14 @@ const FreeLayoutPages = ({
   // mira: així s'hi pot passar de pàgina lliscant (N1)
   const fullscreenId = useFullscreenElementId();
   const inFullscreen = fullscreenId === PAGES_FULLSCREEN_ID;
-  // Al mòbil i a la pantalla completa, una pàgina cada vegada
-  const onePage = isNarrow || inFullscreen;
-  // Al mòbil la pàgina que es mira la tria qui llisca, no l'observador
+  // A la pantalla completa, una pàgina cada vegada, i s'hi passa lliscant. Al
+  // mòbil, com a l'escriptori, les pàgines es desplacen una sota l'altra
+  // (`docs/plans/PLA-vista-nova.md`, V11), cada una de l'alçada de la vista
+  const onePage = inFullscreen;
+  // Al mòbil i a la pantalla completa, el toc fora dels blocs el rep l'espai
+  // del full (D2, N4)
+  const tapArea = isNarrow || inFullscreen;
+  // La pàgina que es mira, fora de la pantalla completa, la diu l'observador
   useMostVisiblePage(sections, pageIds, onVisible, !onePage);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const openOnTap = useOpenOnTap();
@@ -404,8 +409,8 @@ const FreeLayoutPages = ({
     });
   };
 
-  // Al mòbil: passar a la pàgina anterior o la següent. La selecció d'un
-  // bloc fixa la pàgina activa, i per això es treu
+  // A la pantalla completa: passar a la pàgina anterior o la següent. La
+  // selecció d'un bloc fixa la pàgina activa, i per això es treu
   const goToPage = (index: number) => {
     if (index < 0 || index >= sheetCount) return;
     clear();
@@ -447,13 +452,13 @@ const FreeLayoutPages = ({
   };
 
   // Un toc a l'espai del full, al mòbil o a la pantalla completa, fora dels
-  // blocs (que aturen el seu): a la vora, la fletxa; si no, el nivell
-  // «Pàgina» (D2), amb la mateixa regla que els blocs (N5)
+  // blocs (que aturen el seu): a la pantalla completa, a la vora, la fletxa;
+  // si no, el nivell «Pàgina» (D2), amb la mateixa regla que els blocs (N5)
   const handleSheetTap = (
     event: React.MouseEvent<HTMLElement>,
     sheetIndex: number,
   ) => {
-    if (!onePage) return;
+    if (!tapArea) return;
     const target = event.target as Element;
     const interactive = target.closest?.(INTERACTIVE);
     if (interactive && event.currentTarget.contains(interactive)) return;
@@ -464,7 +469,7 @@ const FreeLayoutPages = ({
         : event.clientX > width * (1 - EDGE_FRACTION)
           ? "next"
           : null;
-    if (side && sheetCount > 1) {
+    if (onePage && side && sheetCount > 1) {
       revealArrow(side);
       return;
     }
@@ -483,8 +488,10 @@ const FreeLayoutPages = ({
       sx={{
         minWidth: 0,
         position: "relative",
-        // Al mòbil, l'alçada que li dona la vista: el full s'hi encongeix
+        // Al mòbil, l'alçada que li dona la vista, i les pàgines s'hi
+        // desplacen per dins: la pàgina de l'app no es mou mai
         ...(isNarrow && { flex: 1, minHeight: 0 }),
+        ...(isNarrow && !inFullscreen && { overflowY: "auto" }),
         "&:fullscreen": {
           justifyContent: "center",
           alignItems: "center",
@@ -514,8 +521,8 @@ const FreeLayoutPages = ({
         const sheetScale = isFullscreen
           ? fullscreenScale(pageDimensions)
           : scale;
-        // Al mòbil, una pàgina cada vegada: les altres hi són (s'imprimeixen
-        // totes), però amagades; es passa d'una a l'altra lliscant
+        // A la pantalla completa, una pàgina cada vegada: les altres hi són,
+        // però amagades; es passa d'una a l'altra lliscant
         const hidden = onePage && !active;
         const selectedHere =
           selection?.kind === "block" && selection.sheetIndex === sheetIndex;
@@ -530,8 +537,12 @@ const FreeLayoutPages = ({
             gap={1}
             sx={{
               display: hidden ? "none" : undefined,
-              // Al mòbil, la pàgina que es mira omple l'espai de la vista
-              ...(isNarrow && { flex: 1, minHeight: 0 }),
+              // Al mòbil, cada pàgina fa l'alçada de la vista, i el full s'hi
+              // encongeix sencer (E1); a la pantalla completa, la que es mira
+              ...(isNarrow &&
+                (inFullscreen
+                  ? { flex: 1, minHeight: 0 }
+                  : { flex: "0 0 100%", minHeight: 0 })),
             }}
             aria-current={active ? "true" : undefined}
             aria-label={intl.formatMessage(messages.pageLabel, {
@@ -556,13 +567,16 @@ const FreeLayoutPages = ({
                 full té per cabre-hi, i on el toc fora dels blocs va a la vora
                 o a la pàgina. A l'escriptori no hi és */}
             <Box
+              // Totes les pàgines fan el mateix: es mesura la primera
               ref={
-                isNarrow && active && !inFullscreen ? sheetAreaRef : undefined
+                isNarrow && sheetIndex === 0 && !inFullscreen
+                  ? sheetAreaRef
+                  : undefined
               }
-              data-testid={onePage && active ? "view-sheet-area" : undefined}
+              data-testid={tapArea && active ? "view-sheet-area" : undefined}
               onClick={(event) => handleSheetTap(event, sheetIndex)}
               sx={
-                onePage
+                tapArea
                   ? {
                       flex: 1,
                       minHeight: 0,
@@ -571,8 +585,8 @@ const FreeLayoutPages = ({
                       justifyContent: "center",
                       // El doble toc obre els ajustos (D1): el navegador no
                       // hi ha de fer zoom (el Safari de l'iPhone en fa, encara
-                      // que la pàgina sigui per a mòbil). Lliscar per passar
-                      // de pàgina i pessigar per ampliar continuen
+                      // que la pàgina sigui per a mòbil). Desplaçar-se,
+                      // lliscar i pessigar per ampliar continuen
                       touchAction: "manipulation",
                     }
                   : { display: "contents" }
@@ -585,7 +599,7 @@ const FreeLayoutPages = ({
               <Box
                 id={pageFrameId(sheetIndex)}
                 // Al mòbil, el toc fora dels blocs el rep l'espai del full
-                onClick={onePage ? undefined : clear}
+                onClick={tapArea ? undefined : clear}
                 sx={{
                   width: isFullscreen
                     ? pageDimensions.width * sheetScale
@@ -746,7 +760,7 @@ const FreeLayoutPages = ({
         );
       })}
 
-      {/* Les fletxes de la vora, al mòbil i a la pantalla completa (N4) */}
+      {/* Les fletxes de la vora, a la pantalla completa (N4) */}
       {onePage && sheetCount > 1 && (
         <Box sx={{ display: "contents", "@media print": { display: "none" } }}>
           <EdgePageArrows

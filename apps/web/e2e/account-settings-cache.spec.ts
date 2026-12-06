@@ -1,4 +1,5 @@
 import { test, expect, Page } from "@playwright/test";
+import { openAppMenu } from "./appNavigation";
 
 // Fixa el que va resoldre B18 del backlog d'UX: amb compte, l'app es pintava amb
 // la configuració que hi havia al navegador *abans* d'entrar-hi i esperava la
@@ -96,7 +97,7 @@ const mockBackend = async (page: Page) => {
 };
 
 const logIn = async (page: Page) => {
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.getByRole("button", { name: "Inicia sessió" }).click();
   await page.locator('input[autocomplete="email"]').fill(EMAIL);
   await page
@@ -139,7 +140,7 @@ test("tancar sessió recupera la configuració d'abans i no deixa la del compte"
     .poll(() => page.evaluate(() => localStorage.getItem("accountUi")))
     .not.toBeNull();
 
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.getByRole("button", { name: "Tanca sessió" }).click();
 
   await expect(page).toHaveURL(/\/ca\/create-sequence/);

@@ -1,6 +1,7 @@
 import React from "react";
 import { Navigate, Outlet, useParams } from "react-router-dom";
-import BarNavigation from "@/components/BarNavigation/BarNavigation";
+// La vista nova o la vella, segons l'edició triada (B42)
+import LayoutShell from "@components/AppShell/LayoutShell";
 import EmailVerificationBanner from "@features/backend/auth/components/EmailVerificationBanner";
 import BackendWakeUpNotice from "@features/backend/api/BackendWakeUpNotice";
 import DocumentDraftSync from "@features/sequence/components/DocumentDraftSync";
@@ -29,7 +30,7 @@ const LanguageLayout = ({ localeBrowser }: { localeBrowser: string }) => {
       <NewDocumentPagesSync />
       {/* I amb una còpia del meu estil, que no segueix mai (D1) */}
       <NewDocumentStyleSync />
-      <BarNavigation>
+      <LayoutShell>
         {/* L'avís de verificació va aquí i no dins de cada pàgina: així apareix
             tant a l'editor com al visualitzador sense duplicar-lo */}
         <EmailVerificationBanner />
@@ -47,7 +48,7 @@ const LanguageLayout = ({ localeBrowser }: { localeBrowser: string }) => {
             dues coses passen per sota, sense que l'usuari hagi demanat res, i
             han de poder aparèixer tant a l'editor com al visualitzador */}
         <SessionExpiredNotice />
-      </BarNavigation>
+      </LayoutShell>
       {/* Fora del Container: és una capa flotant, no contingut de la pàgina, i
           ha de quedar al racó de la finestra i no al del contenidor centrat */}
       <DocumentStatusFab />

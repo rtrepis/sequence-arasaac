@@ -11,7 +11,7 @@ describe("Give a component barNavigation", () => {
       render(
         <BarNavigation title="edit">
           <Typography defaultValue={"lala"} />
-        </BarNavigation>
+        </BarNavigation>,
       );
 
       const title = screen.getByRole("heading", { name: titleApp });

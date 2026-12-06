@@ -1,6 +1,7 @@
 import { test, expect, devices, Page } from "@playwright/test";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { goToView } from "./appNavigation";
 
 // La pantalla sencera amb blocs (`docs/plans/fets/PLA-mode-lliure.md`, §13): el full és
 // la pantalla on es va encendre, un paper virtual on els blocs funcionen com
@@ -37,7 +38,7 @@ const openInView = async (page: Page, name: string): Promise<void> => {
     .first()
     .setInputFiles(path.join(FIXTURES, name));
   await expect(page.getByText("Fitxer carregat correctament")).toBeVisible();
-  await page.locator('a[href$="view-sequence"]').first().click();
+  await goToView(page);
   await expect(page.locator("#view-page-frame-0")).toBeVisible();
 };
 

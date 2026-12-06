@@ -1,6 +1,7 @@
 import { test, expect, Page } from "@playwright/test";
 import path from "path";
 import { fileURLToPath } from "url";
+import { openAppMenu } from "./appNavigation";
 
 // Fixa el que van resoldre B7 i C14 del backlog d'UX: `features/sequence` no té
 // cap `undo`, així que el que protegeix la feina és **on** viu cada acció
@@ -27,7 +28,7 @@ test.beforeEach(async ({ page }) => {
 /** Carrega el document de prova: dues seqüències, la segona amb dos pictogrames. */
 const loadFixture = async (page: Page): Promise<void> => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.setInputFiles('input[type="file"]', FIXTURE);
   // El drawer és modal: mentre és obert tapa els tabs de seqüències
   await page.keyboard.press("Escape");
@@ -35,12 +36,12 @@ const loadFixture = async (page: Page): Promise<void> => {
 };
 
 /**
- * «Treu aquesta seqüència», del menú «⋯» de la seqüència oberta (pla dels
+ * «Elimina la seqüència», del menú «⋯» de la seqüència oberta (pla dels
  * estils, D21): treu l'oberta, no l'última.
  */
 const removeOpenSequence = async (page: Page): Promise<void> => {
   await page.getByRole("button", { name: /^Accions de «/ }).click();
-  await page.getByRole("menuitem", { name: "Treu aquesta seqüència" }).click();
+  await page.getByRole("menuitem", { name: "Elimina la seqüència" }).click();
 };
 
 test("una seqüència buida s'esborra sense preguntar res", async ({ page }) => {

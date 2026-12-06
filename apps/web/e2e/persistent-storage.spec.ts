@@ -1,6 +1,7 @@
 import { test, expect, Page } from "@playwright/test";
 import path from "path";
 import { fileURLToPath } from "url";
+import { openAppMenu } from "./appNavigation";
 
 // Fixa el que va resoldre C16 del backlog d'UX: l'esborrany vivia en
 // emmagatzematge que el navegador pot desallotjar i ningú li havia demanat mai
@@ -56,7 +57,7 @@ test.beforeEach(async ({ page }) => {
 
 const loadFixture = async (page: Page) => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Menú principal" }).click();
+  await openAppMenu(page);
   await page.setInputFiles('input[type="file"]', FIXTURE);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("tab", { name: "2" })).toBeVisible();

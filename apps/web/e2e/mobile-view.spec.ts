@@ -2,6 +2,7 @@ import { test, expect, devices, Page, Locator } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { goToView } from "./appNavigation";
 
 // La vista al mòbil (fase 4 de `docs/plans/fets/PLA-vista-mobil.md`): el full a la
 // pantalla i els ajustos al panell de baix. Els tres casos de §1 del pla, amb
@@ -60,7 +61,7 @@ const openInView = async (
     .first()
     .setInputFiles(path.join(FIXTURES, name));
   await expect(loadedNotice(page)).toBeVisible();
-  await page.locator('a[href$="view-sequence"]').first().click();
+  await goToView(page);
   if (waitNotice)
     await expect(loadedNotice(page)).toBeHidden({ timeout: 15000 });
   await expect(panel(page)).toBeVisible();
@@ -299,7 +300,7 @@ const runSuite = (): void => {
     await expect(levelHeader).toBeInViewport();
   });
 
-  test("les sortides, a dalt, s'amaguen amb la barra quan el panell puja", async ({
+  test("les sortides, a dalt, s'amaguen quan el panell puja", async ({
     page,
   }) => {
     await openInView(page, FREE_PORTRAIT);
@@ -323,45 +324,42 @@ const runSuite = (): void => {
       page.getByTestId("app-bottom-sheet-header").getByText("Pàgina 1 de 2"),
     ).toBeVisible();
 
-    const bar = page.locator("header.MuiAppBar-root");
-    await expect(bar).toBeInViewport();
+    // La vista nova no té barra de dalt, només la franja verda, que no
+    // s'amaga (`docs/plans/PLA-vista-nova.md`)
+    await expect(page.locator("header.MuiAppBar-root")).toHaveCount(0);
     await page
       .getByRole("button", { name: "Mostra els ajustos" })
       .press("Enter");
     await expectSnap(page, "half");
-    await expect(bar).not.toBeInViewport();
     await expect(print).toBeHidden();
     await page
       .getByRole("button", { name: "Amaga els ajustos" })
       .press("Enter");
     await expectSnap(page, "collapsed");
-    await expect(bar).toBeInViewport();
     await expect(print).toBeVisible();
   });
 
-  test("tocar la vora fa sortir la fletxa, que passa de pàgina", async ({
+  test("les pàgines es desplacen per dins, com a l'escriptori (V11)", async ({
     page,
   }) => {
     await openInView(page, FREE_PORTRAIT);
-    const viewport = page.viewportSize();
-    if (!viewport) throw new Error("sense viewport");
-    const next = page.getByRole("button", { name: "Pàgina següent" });
-    await expect(next).toHaveAttribute("data-shown", "false");
+    // Cada pàgina fa l'alçada de la vista: la segona és a sota, fora
+    await expect(page.locator("#view-page-0")).toBeInViewport();
+    await expect(page.locator("#view-page-1")).not.toBeInViewport();
+    // Les fletxes de la vora són de la pantalla completa
+    await expect(page.locator("[data-edge-arrow]")).toHaveCount(0);
 
-    // La vora dreta, a l'alçada del full però fora dels blocs
-    const box = await boxOf(sheet(page));
-    await page.touchscreen.tap(viewport.width - 8, box.y + box.height - 8);
-    await expect(next).toHaveAttribute("data-shown", "true");
-    await expectSnap(page, "collapsed");
-
-    await next.tap();
+    // La roda (o el dit) desplaça les pàgines, i no la pàgina de l'app
+    const box = await boxOf(page.locator("#view-pages"));
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.wheel(0, box.height);
+    await expect(page.locator("#view-page-1")).toBeInViewport({ ratio: 0.6 });
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    // La que es veu és la que segueix el panell
     await expect(
       page.getByTestId("app-bottom-sheet-header").getByText("Pàgina 2 de 2"),
     ).toBeVisible();
-    // Als 2 segons, desapareix
-    await expect(
-      page.getByRole("button", { name: "Pàgina anterior" }),
-    ).toHaveAttribute("data-shown", "false", { timeout: 4000 });
+    await expectSnap(page, "collapsed");
   });
 
   test("a la pantalla completa es passa de pàgina lliscant (N1)", async ({
@@ -552,18 +550,11 @@ const runSuite = (): void => {
     page,
   }) => {
     await openInView(page, FREE_PORTRAIT);
-    const viewport = page.viewportSize();
-    if (!viewport) throw new Error("sense viewport");
-    // Amb el panell a mig i la fletxa de la vora a la vista
+    // Amb el panell a mig
     await page
       .getByRole("button", { name: "Mostra els ajustos" })
       .press("Enter");
     await expectSnap(page, "half");
-    const box = await boxOf(sheet(page));
-    await page.touchscreen.tap(viewport.width - 8, box.y + box.height - 8);
-    await expect(
-      page.getByRole("button", { name: "Pàgina següent" }),
-    ).toHaveAttribute("data-shown", "true");
 
     // El PDF captura els fulls (`.preview-content`): cap d'aquestes coses no
     // hi és a dins. Les marques d'edició dels blocs (el menú «⋯») sí, però
@@ -597,8 +588,8 @@ const runSuite = (): void => {
     expect(await leaked("#print-root")).toEqual([]);
     await expect(panel(page)).toBeHidden();
     await expect(page.getByRole("button", { name: "Imprimir" })).toBeHidden();
-    await expect(page.locator("[data-edge-arrow]")).toHaveCount(1);
-    await expect(page.locator("[data-edge-arrow]")).toBeHidden();
+    // Les fletxes de la vora només hi són a la pantalla completa
+    await expect(page.locator("[data-edge-arrow]")).toHaveCount(0);
     await expect(
       page.getByRole("button", { name: "Torna al full" }),
     ).toHaveCount(0);
@@ -611,6 +602,28 @@ test.describe("al telèfon (Pixel 7)", () => {
   const { defaultBrowserType: _browser, ...pixel } = devices["Pixel 7"];
   test.use(pixel);
   runSuite();
+
+  test("lliscar des de la vora passa de la vista a l'edició i tornar (V11)", async ({
+    page,
+  }) => {
+    await openInView(page, SIMPLE);
+    const viewport = page.viewportSize();
+    if (!viewport) throw new Error("sense viewport");
+    const drag = await finger(page);
+    const y = viewport.height / 2;
+
+    // Lliscar per dins de la pantalla no canvia de pàgina: només des de la vora
+    await drag({ x: 80, y }, { x: 300, y });
+    await expect(page).toHaveURL(/\/view-sequence/);
+
+    // A la vista, des de la vora esquerra cap a la dreta: a l'edició
+    await drag({ x: 4, y }, { x: 220, y });
+    await expect(page).toHaveURL(/\/create-sequence/);
+
+    // A l'edició, des de la vora dreta cap a l'esquerra: a la vista
+    await drag({ x: viewport.width - 4, y }, { x: viewport.width - 220, y });
+    await expect(page).toHaveURL(/\/view-sequence/);
+  });
 });
 
 test.describe("a la tauleta en vertical (iPad Mini)", () => {

@@ -10,9 +10,9 @@ const messages = defineMessages({
   },
   blockStyleChange: {
     id: "features.freeLayout.levels.blockStyleChange",
-    defaultMessage: "Change…",
+    defaultMessage: "Change this block's style",
     description:
-      "Botó de la fila «Estil» del nivell «Bloc»: obre la Galeria d'estils per a aquest bloc",
+      "Tooltip i nom accessible del botó de la paleta de la fila «Estil» del nivell «Bloc»: obre la Galeria d'estils per a aquest bloc",
   },
   blockStyleBackToSequence: {
     id: "features.freeLayout.levels.blockStyleBackToSequence",

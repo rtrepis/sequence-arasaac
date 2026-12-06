@@ -84,7 +84,7 @@ const App = (): ReactElement => {
           element={<Navigate to={`../${appLang}/create-sequence`} replace />}
         />
 
-        {/* App (editor/visualitzador) amb BarNavigation */}
+        {/* App (editor/visualitzador) amb BarNavigation o AppShell */}
         <Route
           path=":locale"
           element={<LanguageLayout localeBrowser={appLang} />}

@@ -39,6 +39,7 @@ import {
   pickBottomSheetSnap,
 } from "./bottomSheetSnap";
 import { useVisibleViewport } from "./useVisibleViewport";
+import { SIDEBAR_WIDTH_VARIABLE } from "@components/AppNavigationDrawer/sidebarLayout";
 
 /**
  * Píxels que el dit s'ha de moure abans que tocar la capçalera es converteixi
@@ -370,7 +371,8 @@ const AppBottomSheet = ({
           sx={(theme) => ({
             position: "fixed",
             top: viewport.top,
-            left: 0,
+            // Comença on acaba el menú lateral, si n'hi ha
+            left: `var(${SIDEBAR_WIDTH_VARIABLE}, 0px)`,
             right: 0,
             height: BOTTOM_SHEET_TOP_GAP,
             zIndex: theme.zIndex.mobileStepper,
@@ -394,7 +396,7 @@ const AppBottomSheet = ({
         data-snap={snap}
         sx={(theme) => ({
           position: "fixed",
-          left: 0,
+          left: `var(${SIDEBAR_WIDTH_VARIABLE}, 0px)`,
           right: 0,
           // Damunt del teclat virtual quan el navegador no encongeix la
           // finestra (Safari d'iOS)

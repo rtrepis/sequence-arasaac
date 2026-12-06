@@ -98,6 +98,10 @@ fase 3 va fer veure que no n'hi ha prou:
     buit d'una plantilla o l'espai buit més gran). Fins al pas 7b, a una pàgina amb plantilla
     quedava sense col·locar; amb la disposició per defecte (decisió 25), un document que comença en
     columnes hauria deixat totes les seqüències noves fora del full.
+    **Revisada el 2026-12-05** (decisió de l'usuari): una seqüència nova **no va a cap pàgina**;
+    només la primera hi és d'entrada. Es col·loca des de la vista («Les seqüències que no són a
+    cap pàgina»). Un document sense pàgines pròpies les pintaria totes, així que en afegir-n'hi una
+    les pàgines es fan explícites amb les seqüències que ja hi eren (`addNewSequenceThunk`).
 15. **El model és fet de funcions pures** a `apps/web/src/features/free-layout/model/`, sense marc
     d'accions ni gestor de teclat propis.
 
@@ -302,3 +306,4 @@ fase 3 va fer veure que no n'hi ha prou:
 - **2026-11-14** (pas 7b): la disposició per defecte a les preferències, les pàgines noves amb
   aquesta disposició i les seqüències noves col·locades a l'última pàgina (decisions 25 i 14).
 - **2026-11-14** (pas 7c): a les pàgines lliures, el bloc s'adapta a la seqüència (decisió 26).
+- **2026-12-05**: una seqüència nova ja no va a cap pàgina (decisió 14 revisada).

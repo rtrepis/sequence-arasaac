@@ -25,6 +25,7 @@ Patró únic per a tots els tabs del `SettingsDialog` (Usuari, Estil del documen
   - `"wide"` — grups de toggles: amplada segons contingut (`flexShrink: 0`, mai comprimit contra el títol); apila en mòbil.
   - `"compact"` — `Switch`, `InputColor`: **sempre en línia**, també en mòbil — apilar-los només malgastaria alçada, mai els falta amplada.
   - `"block"` — una **graella d'opcions** (les miniatures del selector de plantilles, `TemplatePicker`): **sempre apilada**, títol a dalt i control a tota l'amplada. Al costat del títol no hi cabria més d'una opció per fila. No és per a un control sol: un select o un slider continuen sent `"sized"`.
+  - `"fill"` — un valor amb el seu botó, sempre en línia: el control ocupa l'espai que deixa el títol i s'hi encongeix, perquè un text llarg es retalli amb «…». El fa servir la fila «Estil» del nivell «Bloc» de la vista (el nom de l'estil i la paleta, `StyleButton`).
   - `"wrap"` — un grup de botons que va **en línia si hi cap** al costat del títol i, si no, **en dues files** (la disposició de la pàgina, `DispositionToggle`, que agrupa els quatre botons en dues parelles que no es parteixen). Es pot encongir fins a dos botons d'amplada. El títol s'alinea **a dalt**, centrat amb la primera fila de botons. Al panell de configuració hi cap en línia; a la columna de la vista (350 px) va en dues files; en mòbil, apilat com els altres.
 
   Amb `helper?` (i `helperId?`, per a l'`aria-describedby` del control), la fila porta una línia
@@ -63,6 +64,10 @@ Patró únic per a tots els tabs del `SettingsDialog` (Usuari, Estil del documen
   (`AppBottomSheet`), que no es desplaça. Es parteixen en diverses línies abans que tallar un nom. Són
   necessàries perquè, amb un bloc seleccionat, Document i Pàgina es pleguen i la columna és llarga:
   sense molles, tornar al nivell de dalt era desplaçar-se a cegues.
+- **On viu la columna** — a la vista vella, al costat del full, amb la fila de botons de la vista a
+  dalt. A la vista nova (a partir de tauleta), a la columna fixa de la dreta (`ViewSettingsAside`),
+  sense fila de botons: les accions són a la barra de baix (`ViewActionsBar`). El contingut, els
+  nivells i les molles són els mateixos a totes dues. Vegeu «Menú lateral» a `navegacio.md`.
 - **L'etiqueta de la disposició** — un `Chip` `size="small"` `variant="outlined"` amb el text de
   `arrangementTag` («Simple», «Columnes · 3», «Files · 2», «Lliure» o el nom de la plantilla). Diu
   **com es reparteix la pàgina** sense haver d'obrir-ne la configuració. Surt a la capçalera de cada

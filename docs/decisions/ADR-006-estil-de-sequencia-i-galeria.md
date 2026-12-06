@@ -47,6 +47,10 @@ L'usuari ho va reformular el 2026-11-21: «els estils aniran amb les seqüèncie
    seqüència»), El meu estil i els estils fixos de l'app (amb «Sense vores»). Des de la galeria es
    pot **carregar un estil d'un fitxer** (s'aplica, no s'hi queda), **desar** qualsevol estil en un
    `.saacstyle` i fer-ne **el meu estil**.
+   *Esmena (2026-12-05, `docs/plans/PLA-vista-nova.md`, V5): per a una seqüència, la galeria ja no
+   ofereix «L'estil del document». La seqüència que encara el té el conserva, i surt el primer i
+   marcat, com l'estil d'ara; un cop en tria un altre, no hi pot tornar. Per a un bloc, «L'estil de
+   la seqüència» continua sent la primera opció.*
 7. **«Personalitzat» també a la seqüència i al bloc**: si algun pictograma té retocs, en lloc del
    nom de l'estil surt «Personalitzat», amb la mateixa marca que la targeta i una ajuda. Un bloc
    reassignat porta una marca pròpia.

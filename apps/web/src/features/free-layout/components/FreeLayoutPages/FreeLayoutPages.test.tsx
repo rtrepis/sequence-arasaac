@@ -105,6 +105,27 @@ describe("FreeLayoutPages", () => {
     expect(block).toHaveAttribute("aria-pressed", "false");
   });
 
+  it("amb un bloc seleccionat, Supr el treu de la pàgina", async () => {
+    renderPages();
+    const [block] = screen.getAllByRole("button", { name: /^Sequence 2,/ });
+
+    await userEvent.click(block);
+    await userEvent.keyboard("{Delete}");
+
+    // Només el de la primera pàgina: el de la segona hi continua
+    expect(
+      screen.getAllByRole("button", { name: /^Sequence 2,/ }),
+    ).toHaveLength(1);
+  });
+
+  it("sense cap bloc seleccionat, Supr no treu res", async () => {
+    renderPages();
+    await userEvent.keyboard("{Delete}");
+    expect(
+      screen.getAllByRole("button", { name: /^Sequence 2,/ }),
+    ).toHaveLength(2);
+  });
+
   it("amb el teclat, Enter selecciona; el clic fora de cap bloc treu la selecció", async () => {
     renderPages();
     const [, block] = screen.getAllByRole("button", { name: /^Sequence 2,/ });

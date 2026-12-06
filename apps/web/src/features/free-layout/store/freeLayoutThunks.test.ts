@@ -230,20 +230,21 @@ describe("pàgines i seqüències", () => {
     expect(selectCanUndoStyle(store.getState())).toBe(true);
   });
 
-  it("una seqüència nova va a l'última pàgina si és automàtica; si no, enlloc", () => {
+  it("una seqüència nova no va a cap pàgina, sigui automàtica o amb blocs", () => {
     const store = freeStore(2);
     store.dispatch(addNewSequenceActionCreator(2));
     expect(whereIs(layoutOf(store), 2)).toEqual({ common: false, sheets: [] });
 
     store.dispatch(setSheetModeThunk(0, "auto"));
     store.dispatch(addNewSequenceActionCreator(3));
-    expect(whereIs(layoutOf(store), 3)).toEqual({ common: false, sheets: [0] });
+    expect(whereIs(layoutOf(store), 3)).toEqual({ common: false, sheets: [] });
   });
 
-  it("un document sense pàgines continua sense, encara que tingui seqüències noves", () => {
+  it("en un document sense pàgines, les d'ara es fan explícites i la nova en queda fora", () => {
     const store = createAppStore({ document: documentWith(1) });
-    store.dispatch(addNewSequenceActionCreator(1));
-    expect(store.getState().document.pages).toBeUndefined();
+    store.dispatch(addNewSequenceThunk(1));
+    expect(whereIs(layoutOf(store), 0)).toEqual({ common: false, sheets: [0] });
+    expect(whereIs(layoutOf(store), 1)).toEqual({ common: false, sheets: [] });
   });
 
   it("esborrar l'última seqüència n'esborra els blocs", () => {
@@ -359,13 +360,13 @@ describe("la disposició de les preferències (pas 7b)", () => {
     });
   });
 
-  it("una seqüència nova va a l'última pàgina en columnes: una columna més", () => {
+  it("una seqüència nova no va a la pàgina en columnes: la pàgina no canvia", () => {
     const store = blankStore("columns");
     store.dispatch(syncNewDocumentPagesThunk());
     store.dispatch(addNewSequenceThunk(1));
     const [sheet] = layoutOf(store).sheets;
-    expect(sheet.template).toBe("columns-2");
-    expect(sheet.placements.map(keyOf)).toEqual([0, 1]);
+    expect(sheet.template).toBe("columns-1");
+    expect(sheet.placements.map(keyOf)).toEqual([0]);
   });
 });
 

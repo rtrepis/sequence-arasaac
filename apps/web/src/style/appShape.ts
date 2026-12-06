@@ -25,6 +25,17 @@ export const APP_CORNER_RADIUS = 20;
  */
 export const APP_FIELD_RADIUS = 12;
 
+/**
+ * Radi d'una entrada de menú (els desplegables i els menús laterals): la
+ * cantonada de la casa menys el marge que la separa de la vora del menú, perquè
+ * les dues corbes siguin paral·leles. És el «toc personal» dels menús
+ * (`docs/plans/PLA-vista-nova.md`, V4).
+ */
+export const APP_MENU_ITEM_RADIUS = 14;
+
+/** Marge de cada entrada de menú amb la vora del menú, en px */
+export const APP_MENU_ITEM_INSET = 6;
+
 /** Gruix de la vora dels controls de la casa (toggles, botó flotant). */
 export const APP_CONTROL_BORDER_WIDTH = 1.75;
 

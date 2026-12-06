@@ -38,16 +38,39 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://**.arasaac.org/**", (route) => route.abort());
 });
 
+/** Al mòbil la vista és sempre la nova, sense barra ni logotip */
+const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1280) < 600;
+
 const openFile = async (page: Page, file: string) => {
-  await page.getByRole("button", { name: "Menú principal" }).click();
-  await page.keyboard.press("Escape");
+  // El calaix de la vista vella munta el selector de fitxers en obrir-se; el
+  // menú lateral de la nova ja el té
+  if (!isMobile(page)) {
+    await page.getByRole("button", { name: "Menú principal" }).click();
+    await page.keyboard.press("Escape");
+  }
   await page.locator('input[type="file"]').first().setInputFiles(file);
 };
 
 const openStylePanel = async (page: Page) => {
-  await page.getByRole("button", { name: "Menú principal" }).click();
-  // Cada apartat de la configuració és una entrada del menú, que hi va directe
-  await page.getByRole("button", { name: "El meu estil", exact: true }).click();
+  // Cada apartat de la configuració és una entrada del menú, que hi va directe.
+  // Al mòbil és el menú lateral, que s'obre amb la pestanya, i els apartats són
+  // al menú del seu botó de baix
+  if (isMobile(page)) {
+    await page.getByRole("button", { name: "Desplega el menú" }).click();
+    await page
+      .getByRole("navigation", { name: "Menú" })
+      .filter({ visible: true })
+      .getByRole("button", { name: "Configuracions" })
+      .click();
+    await page
+      .getByRole("menuitem", { name: "El meu estil", exact: true })
+      .click();
+  } else {
+    await page.getByRole("button", { name: "Menú principal" }).click();
+    await page
+      .getByRole("button", { name: "El meu estil", exact: true })
+      .click();
+  }
   await expect(page.getByRole("tab", { name: "El meu estil" })).toHaveAttribute(
     "aria-selected",
     "true",
@@ -90,9 +113,13 @@ test("mòbil: menú «⋯» amb el teclat, i el focus hi torna", async ({ page }
   await openStylePanel(page);
 
   const more = page.getByRole("button", { name: "Accions del meu estil" });
-  const box = (await more.boundingBox())!;
-  expect(box.width).toBeGreaterThanOrEqual(44);
-  expect(box.height).toBeGreaterThanOrEqual(44);
+  // El diàleg entra amb una animació: es mesura quan ha acabat
+  await expect
+    .poll(async () => (await more.boundingBox())!.width)
+    .toBeGreaterThanOrEqual(44);
+  await expect
+    .poll(async () => (await more.boundingBox())!.height)
+    .toBeGreaterThanOrEqual(44);
   await expect(more).toHaveAttribute("aria-haspopup", "menu");
 
   // Obrir amb Enter: el focus va al primer element, i les fletxes hi passen
