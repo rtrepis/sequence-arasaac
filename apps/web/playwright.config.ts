@@ -14,13 +14,18 @@ export default defineConfig({
     // Des de la release del desembre del 2026, l'escriptori obre l'edició nova
     // per defecte. Les proves es van escriure per a la d'abans, i la fixen
     // aquí; les que proven la nova (i les captures de les notícies de la
-    // release) la demanen amb `localStorage.setItem("editLayout", "new")`
+    // release) la demanen amb `localStorage.setItem("editLayout", "new")`.
+    // La visita guiada de la vista nova, que surt sola la primera vegada, es
+    // dona per vista: només la proven les seves proves
     storageState: {
       cookies: [],
       origins: [
         {
           origin: "http://localhost:5173",
-          localStorage: [{ name: "editLayout", value: "classic" }],
+          localStorage: [
+            { name: "editLayout", value: "classic" },
+            { name: "guidedTourSeen", value: '["edit","view"]' },
+          ],
         },
       ],
     },

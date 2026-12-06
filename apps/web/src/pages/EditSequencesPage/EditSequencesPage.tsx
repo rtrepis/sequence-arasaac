@@ -10,6 +10,7 @@ import { messages } from "./EditSequencesPage.lang";
 import EditBottomBar from "@features/sequence/components/EditBottomBar/EditBottomBar";
 import EditLayoutSwitch from "@features/sequence/components/EditLayoutSwitch/EditLayoutSwitch";
 import useEditLayout from "@features/sequence/hooks/useEditLayout";
+import { NewViewTour } from "@features/guided-tour";
 
 const EditSequencesPage = (): React.ReactElement => {
   const [info, setInfo] = useState(false);
@@ -31,6 +32,8 @@ const EditSequencesPage = (): React.ReactElement => {
         <FeedbackProgress />
         <TabsSequences newLayout />
         <EditBottomBar />
+        {/* La visita guiada de la vista nova, la primera vegada */}
+        <NewViewTour kind="edit" />
       </>
     );
 

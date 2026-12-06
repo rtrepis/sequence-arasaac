@@ -1325,7 +1325,12 @@ const ViewSequencesSettingsContent = ({
               >
                 <NotPrint>
                   {/* Aire a sobre: sota la barra verda no hi ha de quedar enganxada */}
-                  <Stack direction="row" justifyContent="end" sx={{ pt: 1.5 }}>
+                  <Stack
+                    direction="row"
+                    justifyContent="end"
+                    data-tour="view-mobile-actions"
+                    sx={{ pt: 1.5 }}
+                  >
                     {renderToolbar(false, false)}
                   </Stack>
                 </NotPrint>

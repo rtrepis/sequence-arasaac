@@ -121,6 +121,7 @@ const SequenceHeader = ({
         <Box sx={{ flexGrow: compact ? 1 : 0, minWidth: 0 }}>
           <Tooltip title={renameLabel}>
             <ButtonBase
+              data-tour="sequence-name"
               onClick={() => setRenaming(true)}
               aria-label={`${name}. ${renameLabel}`}
               sx={{

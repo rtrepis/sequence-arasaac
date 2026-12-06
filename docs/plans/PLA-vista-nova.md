@@ -92,4 +92,4 @@ exactament la d'abans. La vella se'n va amb B42.
 | 7 | ✅ Fet (2026-12-05): `ViewSettingsAside`, `ViewActionsBar`, `ASIDE_WIDTH_VARIABLE`; el menú es plega a la vista i torna obert a l'edició. Les proves en tauleta de debò, pendents |
 | 8 | ✅ Fet (2026-12-05): `StyleButton`, `useDuplicateSequence`, `SettingRow` `fill`, pantalla sencera a `ViewActionsBar` |
 | 9 | ✅ Fet (2026-12-06): girar el full a la columna, `useEdgeSwipeNavigation`, pàgines desplaçables al mòbil |
-| V12 | ✅ Fet (2026-12-06): `useEditLayout` sense tria dona la nova. Les proves e2e escrites per a la d'abans la fixen al `storageState` de `playwright.config.ts` |
+| V12 | ✅ Fet (2026-12-06): `useEditLayout` sense tria dona la nova. Les proves e2e escrites per a la d'abans la fixen al `storageState` de `playwright.config.ts`. La visita guiada: `GuidedTour` (genèric) i `NewViewTour` (`features/guided-tour/`), una per a l'edició i una per a la vista, sola la primera vegada i des del menú («Visita guiada»); vegeu «Visita guiada» a `docs/estandards/capes-flotants.md` |

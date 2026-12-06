@@ -59,9 +59,10 @@ import {
   MAX_SEQUENCES,
   SEQUENCES_COUNT_FROM,
 } from "@features/sequence/hooks/useAddSequence";
-import { MdUndo } from "react-icons/md";
+import { MdOutlineTour, MdUndo } from "react-icons/md";
 import useEditLayout from "@features/sequence/hooks/useEditLayout";
 import editLayoutMessages from "@features/sequence/components/EditLayoutSwitch/EditLayoutSwitch.lang";
+import { guidedTourMessages, requestTour } from "@features/guided-tour";
 import SidebarItem from "./SidebarItem";
 import SidebarTab from "./SidebarTab";
 import barMessages from "@components/BarNavigation/BarNavigation.lang";
@@ -345,6 +346,7 @@ const AppNavigationDrawer = ({
       }}
       role="navigation"
       aria-label={intl.formatMessage(messages.sidebar)}
+      data-tour="menu"
     >
       {/* Dalt: el logotip i el nom de l'app; a la tira d'icones, el logotip
           sol. El nom de la pàgina (h1) el porta `AppShell` */}
@@ -456,7 +458,10 @@ const AppNavigationDrawer = ({
                 })
               : intl.formatMessage(sequenceListMessages.title)}
           </Typography>
-          <Box sx={{ flexGrow: 1, minHeight: 0, overflowY: "auto" }}>
+          <Box
+            data-tour="sequences"
+            sx={{ flexGrow: 1, minHeight: 0, overflowY: "auto" }}
+          >
             <SequenceNavList
               onSelected={handleSequenceSelected}
               showActive={isEditPage}
@@ -468,20 +473,34 @@ const AppNavigationDrawer = ({
       {/* A la tira d'icones, l'espai empeny la configuració a baix */}
       {collapsed && <Box sx={{ flexGrow: 1 }} />}
 
-      {/* Tornar a l'edició d'abans (B42): només a l'escriptori, on es pot
-          triar, i amb el menú obert, com les seqüències: a la tira d'icones
-          no hi és. Al mòbil la vista és sempre la nova */}
-      {canChooseLayout && !collapsed && (
+      {/* La visita guiada de la pàgina on s'és (l'edició o la vista) i
+          tornar a l'edició d'abans (B42), amb el menú obert, com les
+          seqüències: a la tira d'icones no hi són. Tornar a la d'abans, només a
+          l'escriptori, on es pot triar: al mòbil la vista és sempre la nova */}
+      {!collapsed && (isEditPage || isViewPage || canChooseLayout) && (
         <List dense sx={{ flexShrink: 0 }}>
-          <SidebarItem
-            collapsed={false}
-            icon={<MdUndo aria-hidden />}
-            label={intl.formatMessage(editLayoutMessages.backToClassic)}
-            onClick={() => {
-              onClose();
-              chooseLayout("classic");
-            }}
-          />
+          {(isEditPage || isViewPage) && (
+            <SidebarItem
+              collapsed={false}
+              icon={<MdOutlineTour aria-hidden />}
+              label={intl.formatMessage(guidedTourMessages.menuEntry)}
+              onClick={() => {
+                onClose();
+                requestTour(isViewPage ? "view" : "edit");
+              }}
+            />
+          )}
+          {canChooseLayout && (
+            <SidebarItem
+              collapsed={false}
+              icon={<MdUndo aria-hidden />}
+              label={intl.formatMessage(editLayoutMessages.backToClassic)}
+              onClick={() => {
+                onClose();
+                chooseLayout("classic");
+              }}
+            />
+          )}
         </List>
       )}
 

@@ -172,3 +172,11 @@ export const rotateVeil: Record<
  * competir amb els pictogrames. Fixos en tots dos temes: són damunt del full.
  */
 export const sheetGridDot = translucent(sheetGuide, 0.35);
+
+/**
+ * La visita guiada (`GuidedTour`, `docs/estandards/capes-flotants.md`): el vel
+ * que enfosqueix tot el que no és el pas, perquè la mirada vagi al tros
+ * il·luminat. El fons de l'escriptori del tema fosc al 55 %, igual en tots dos
+ * temes: el que hi ha a sota s'ha de continuar reconeixent, però apagat.
+ */
+export const tourScrim = translucent(appBackgrounds.dark.default, 0.55);

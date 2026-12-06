@@ -176,6 +176,31 @@ Tot el que sura per damunt de la pàgina. Font única de veritat:
   del full): a la disposició lliure, el doble toc obre els ajustos. Lliscar i
   pessigar continuen funcionant.
 
+## Visita guiada
+
+> Ve de V12 de `docs/plans/PLA-vista-nova.md` (2026-12-06): la vista nova passa a ser la de per
+> defecte, i qui hi arriba des de la d'abans ha de trobar on és cada cosa.
+
+- **`GuidedTour` és l'única visita guiada**: el quart component canònic de capes flotants
+  (`components/GuidedTour/`). No sap res de cap pàgina: rep els passos ja traduïts i, per a cada
+  un, els selectors del que ha d'il·luminar. Quins passos té cada pàgina ho diu qui la munta
+  (`features/guided-tour/`, `NewViewTour`).
+- **Les àncores són `data-tour="…"`** (o un `data-testid` que ja hi era), mai una classe de MUI ni
+  un text: el text canvia amb l'idioma i la classe amb la versió.
+- **Un pas sense on anar no surt.** Si el tros que il·lumina no es veu (al mòbil, el menú tancat;
+  a la tauleta, la tira d'icones), el pas se salta, i el recompte («2 de 6») es fa en obrir la
+  visita, perquè no salti a mig camí. Un pas sense selectors va al mig de la pantalla.
+- **És modal**: un vel (`tourScrim` de `palette.ts`) enfosqueix tot el que no és el pas, el focus
+  queda a la targeta i va al botó principal de cada pas. Esc o «Salta la visita» la tanquen, i a
+  l'últim pas només hi ha «Fet». La targeta porta la forma de la casa (`APP_CORNER_RADIUS`) i els
+  botons de peu dels diàlegs (`StyledButton`, `inherit` i el principal ple).
+- **Surt sola una vegada** per pàgina i navegador, quan no hi ha cap diàleg obert, i **es torna a
+  fer des del menú** («Visita guiada»). Haver-la vista es recorda al navegador (`guidedTourSeen`):
+  és de la pantalla, no del document ni de les preferències.
+- **Les proves la donen per vista**: `src/test/setup.ts` i el `storageState` de
+  `playwright.config.ts`. Només les seves proves la treuen.
+- **No arriba mai al paper.**
+
 ## El paper
 
 - **Al paper hi van els fulls, i res més.** No s'amaga el que sobra: es pinta
@@ -264,6 +289,7 @@ Tot el que sura per damunt de la pàgina. Font única de veritat:
   seva creu escrites a dins. Ara la forma viu a `AppFullScreenDialog` i el
   diàleg de configuració només hi posa els tabs i els panells. **Ja no hi ha cap
   excepció: zero `Dialog` de MUI fora dels dos components canònics.**
+- ✅ **Visita guiada** — `GuidedTour` i `NewViewTour` (2026-12-06).
 - ✅ **Vista al mòbil** — `AppBottomSheet`, la capa del mòbil girat
   (`RotatePhoneOverlay`) i la fletxa de la vora (`EdgePageArrows`). Fet a les
   fases 3 a 5 de `docs/plans/fets/PLA-vista-mobil.md` i tancat a la fase 6 (2026-11-19).

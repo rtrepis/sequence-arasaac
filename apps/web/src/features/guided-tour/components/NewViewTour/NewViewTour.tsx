@@ -1,0 +1,207 @@
+// La visita guiada de la vista nova (V12 de `docs/plans/PLA-vista-nova.md`):
+// una per a l'edició i una per a la vista. Surt sola la primera vegada que
+// aquest navegador obre cada pàgina amb la vista nova, i es torna a fer des de
+// l'entrada «Visita guiada» del menú lateral. La forma és de `GuidedTour`;
+// aquí hi ha només quins passos té cada pàgina i on s'enganxen.
+import React, { useEffect, useMemo, useState } from "react";
+import { useIntl, type IntlShape } from "react-intl";
+import { GuidedTour, type GuidedTourStep } from "@components/GuidedTour";
+import { useSidebarDevice } from "@components/AppNavigationDrawer/sidebarLayout";
+import {
+  clearTourRequest,
+  hasSeenTour,
+  markTourSeen,
+  useTourRequest,
+  type TourKind,
+} from "@features/guided-tour/hooks/tourStore";
+import messages from "./NewViewTour.lang";
+
+/** El temps que es deixa a la pàgina per pintar-se abans d'obrir la visita */
+const AUTO_START_DELAY = 900;
+
+const editSteps = (intl: IntlShape, mobile: boolean): GuidedTourStep[] => {
+  const text = (id: keyof typeof messages): string =>
+    intl.formatMessage(messages[id]);
+  return [
+    {
+      id: "welcome",
+      title: text("editWelcomeTitle"),
+      body: text("editWelcomeBody"),
+    },
+    mobile
+      ? {
+          id: "menuTab",
+          targets: ['[data-testid="sidebar-tab"]'],
+          title: text("editMenuTitle"),
+          body: text("editMenuTabBody"),
+        }
+      : {
+          id: "menu",
+          targets: ['[data-tour="menu"]'],
+          title: text("editMenuTitle"),
+          body: text("editMenuBody"),
+        },
+    {
+      id: "sequences",
+      targets: ['[data-tour="sequences"]'],
+      title: text("editSequencesTitle"),
+      body: text("editSequencesBody"),
+    },
+    {
+      id: "name",
+      targets: ['[data-tour="sequence-name"]'],
+      title: text("editNameTitle"),
+      body: text("editNameBody"),
+    },
+    {
+      id: "style",
+      targets: ['[data-testid="sequence-style"]'],
+      title: text("editStyleTitle"),
+      body: text("editStyleBody"),
+    },
+    {
+      id: "add",
+      targets: ['[data-testid="edit-bottom-bar"]'],
+      title: text("editAddTitle"),
+      body: text("editAddBody"),
+    },
+    {
+      id: "status",
+      targets: ['[data-tour="document-status"]'],
+      title: text("editStatusTitle"),
+      body: text("editStatusBody"),
+    },
+    ...(mobile
+      ? [
+          {
+            id: "swipe",
+            title: text("editSwipeTitle"),
+            body: text("editSwipeBody"),
+          },
+        ]
+      : []),
+    {
+      id: "end",
+      title: text("endTitle"),
+      // A l'escriptori es pot tornar a l'edició d'abans; al mòbil, no
+      body: mobile ? text("endBody") : text("endBodyClassicEdit"),
+    },
+  ];
+};
+
+const viewSteps = (intl: IntlShape, mobile: boolean): GuidedTourStep[] => {
+  const text = (id: keyof typeof messages): string =>
+    intl.formatMessage(messages[id]);
+  return [
+    {
+      id: "welcome",
+      title: text("viewWelcomeTitle"),
+      body: text("viewWelcomeBody"),
+    },
+    {
+      id: "page",
+      targets: ['[data-tour="page-header"]'],
+      title: text("viewPageTitle"),
+      body: text("viewPageBody"),
+    },
+    mobile
+      ? {
+          id: "settings",
+          targets: ["[data-snap]"],
+          title: text("viewSettingsTitle"),
+          body: text("viewSettingsMobileBody"),
+        }
+      : {
+          id: "settings",
+          targets: ['[data-testid="view-settings-aside"]'],
+          title: text("viewSettingsTitle"),
+          body: text("viewSettingsBody"),
+        },
+    mobile
+      ? {
+          id: "actions",
+          targets: ['[data-tour="view-mobile-actions"]'],
+          title: text("viewActionsTitle"),
+          body: text("viewActionsMobileBody"),
+        }
+      : {
+          id: "actions",
+          targets: ['[data-testid="view-actions-bar"]'],
+          title: text("viewActionsTitle"),
+          body: text("viewActionsBody"),
+        },
+    ...(mobile
+      ? [
+          {
+            id: "swipe",
+            title: text("viewSwipeTitle"),
+            body: text("viewSwipeBody"),
+          },
+        ]
+      : []),
+    { id: "end", title: text("endTitle"), body: text("endBody") },
+  ];
+};
+
+/** Hi ha un diàleg obert: la visita espera que es tanqui */
+const isDialogOpen = (): boolean =>
+  document.querySelector('[role="dialog"], [role="alertdialog"]') !== null;
+
+interface NewViewTourProps {
+  kind: TourKind;
+}
+
+const NewViewTour = ({ kind }: NewViewTourProps): React.ReactElement => {
+  const intl = useIntl();
+  const device = useSidebarDevice();
+  const mobile = device === "mobile";
+  const requested = useTourRequest();
+  const [open, setOpen] = useState(false);
+
+  // La primera vegada, sola, quan la pàgina ja s'ha pintat i no hi ha cap
+  // diàleg obert (el de recuperar la feina, per exemple)
+  useEffect(() => {
+    if (hasSeenTour(kind)) return;
+    const timer = window.setInterval(() => {
+      if (isDialogOpen()) return;
+      window.clearInterval(timer);
+      setOpen(true);
+    }, AUTO_START_DELAY);
+    return () => window.clearInterval(timer);
+  }, [kind]);
+
+  // Des del menú
+  useEffect(() => {
+    if (requested !== kind) return;
+    clearTourRequest();
+    setOpen(true);
+  }, [requested, kind]);
+
+  const steps = useMemo(
+    () => (kind === "edit" ? editSteps(intl, mobile) : viewSteps(intl, mobile)),
+    [kind, intl, mobile],
+  );
+
+  return (
+    <GuidedTour
+      open={open}
+      steps={steps}
+      labels={{
+        name: intl.formatMessage(messages.name),
+        next: intl.formatMessage(messages.next),
+        back: intl.formatMessage(messages.back),
+        finish: intl.formatMessage(messages.finish),
+        skip: intl.formatMessage(messages.skip),
+        progress: (current, total) =>
+          intl.formatMessage(messages.progress, { current, total }),
+      }}
+      onClose={() => {
+        // Saltada o acabada, ja s'ha vist: no torna a sortir sola
+        markTourSeen(kind);
+        setOpen(false);
+      }}
+    />
+  );
+};
+
+export default NewViewTour;
