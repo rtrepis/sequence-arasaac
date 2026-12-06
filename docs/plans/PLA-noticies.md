@@ -31,10 +31,13 @@ pesen igual: una notícia vella que no és certa fa pensar que l'app està trenc
 - **Fora d'aquest pla**: les tres notícies de compte (N1 del backlog, ajornades mentre els comptes
   siguin apagats) i la de llegibilitat (N3, prioritat baixa pel cost de la captura d'«abans»).
 
-## 3. Què ha canviat des del 3 d'octubre
+## 3. Què ha canviat des de l'última release publicada
 
-Recorregut del registre de commits (2026-10-03 → 2026-11-19), amb el criteri de les tres preguntes
-de `NOTICIES-candidates` (ho veu l'usuari? cap en una captura? explicar-ho genera confiança?).
+**La base és el tag `v2.4.2`** (2026-10-04), l'última versió publicada a producció: les notícies i
+la visita guiada expliquen tot el que hi ha entrat després (decidit per l'usuari el 2026-12-06).
+Recorregut del registre de commits (`git log v2.4.2..`), amb el criteri de les tres preguntes de
+`NOTICIES-candidates` (ho veu l'usuari? cap en una captura? explicar-ho genera confiança?). La
+primera taula va fins al 2026-11-19; la segona, fins a la release.
 
 | Què | Quan | Notícia? | On va |
 |---|---|---|---|
@@ -54,6 +57,20 @@ de `NOTICIES-candidates` (ho veu l'usuari? cap en una captura? explicar-ho gener
 | **Menú lateral**: «Configuració» és una entrada per apartat; «Document nou» | 11-18 | No: corregeix `logo-menu` | §5 |
 | L'idioma el mana l'adreça; les fonts servides des de l'app; l'autor és del document i arriba al fitxer | 10-10 | No (no es veu, o no genera confiança) | — |
 | Traduccions en un paquet, catàlegs d'errors i de correus, refactors, proves | 10-04 | No (intern) | — |
+
+Del 2026-11-20 a la release (2026-12-06):
+
+| Què | Quan | Notícia? | On va |
+|---|---|---|---|
+| **L'estil va amb la seqüència**: la Galeria d'estils, els quatre estils de l'app, El meu estil, el nom de cada seqüència, l'estil d'un sol bloc | 11-21 → 12-05 | **Sí** | N-2 (reescrita) |
+| **L'edició i la vista noves**, per defecte: el menú lateral amb les seqüències i el «⋯», el nom i la paleta a dalt, la barra de baix, la columna de la vista a la dreta amb les accions a baix, lliscar des de la vora entre Edició i Vista al mòbil, «Torna a l'edició d'abans» | 11-22 → 12-06 | **Sí** | `new-layout` |
+| **La visita guiada** de les novetats, a l'edició i a la vista | 12-06 | Dins de `new-layout` | `new-layout` |
+| **Fins a 20 seqüències** per document (B45) | 12-05 | Dins de `new-layout` | `new-layout`, pas 2 |
+| **Una seqüència nova no va a cap pàgina** (només la primera): surt a «Sense col·locar» i no s'imprimeix fins que s'hi posa | 12-05 | **Sí**: canvia el que passava a la 2.4.2, on tot s'imprimia | N-1 (pas 6 i pregunta 2), `new-layout` (pas 4) i la visita |
+| **Supr** treu de la pàgina el bloc seleccionat | 12-05 | De passada | N-1, pas 4 |
+| **Redueix la lletra de tota la seqüència**, quan la seqüència té estil propi (B43) | 11-22 | De passada | N-6, pas 2 |
+| La pantalla completa, només amb la pantalla sencera, i tots dos a la barra de baix | 11-18, 12-05 | Ja hi era | N-4 (al dia) |
+| Girar el full a la columna, molles fixes, menús amb la forma de la casa | 12-05 | No (es veu sol) | — |
 
 ## 4. Les notícies noves (proposta)
 
@@ -388,6 +405,12 @@ tecnicisme; els noms dels botons són els de la pantalla; `npm run typecheck` ne
 - De passada: l'interruptor «Pantalla sencera» de la barra de baix es deia com el seu rètol d'ajuda
   (el `Tooltip` de MUI li posava `aria-label`); ara el rètol el descriu (`describeChild`), i el nom
   és el que es veu.
+
+- **Notícies i visita, des de la v2.4.2** (2026-12-06, a demanda de l'usuari): §3 refet amb la base
+  del tag, i la segona taula. Les notícies diuen el que encara no deien (la seqüència nova sense
+  pàgina, Supr, B43), i la visita guiada passa d'ensenyar la pantalla nova a ensenyar **les
+  novetats**: dos passos nous (les targetes: ordenar arrossegant i l'avís del text; i els blocs del
+  full) i textos que parlen dels estils, les pàgines, «Sense col·locar» i la pantalla sencera.
 
 **Queda**: C30 (els noms de l'interruptor i del botó fora del català) continua oberta al backlog. A
 «Novetats pendents de publicar», N1 (les notícies de compte) continua ajornada.

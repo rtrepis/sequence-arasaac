@@ -181,6 +181,10 @@ Tot el que sura per damunt de la pàgina. Font única de veritat:
 > Ve de V12 de `docs/plans/PLA-vista-nova.md` (2026-12-06): la vista nova passa a ser la de per
 > defecte, i qui hi arriba des de la d'abans ha de trobar on és cada cosa.
 
+- **Què ensenya**: les novetats des de l'última versió publicada (la que diu el tag de producció,
+  avui `v2.4.2`), no només on és cada cosa. Quan surti una release amb novetats que es vegin, la
+  visita es revisa amb les notícies (`docs/plans/PLA-noticies.md`, §3).
+
 - **`GuidedTour` és l'única visita guiada**: el quart component canònic de capes flotants
   (`components/GuidedTour/`). No sap res de cap pàgina: rep els passos ja traduïts i, per a cada
   un, els selectors del que ha d'il·luminar. Quins passos té cada pàgina ho diu qui la munta

@@ -1,5 +1,7 @@
 // La visita guiada de la vista nova (V12 de `docs/plans/PLA-vista-nova.md`):
-// una per a l'edició i una per a la vista. Surt sola la primera vegada que
+// una per a l'edició i una per a la vista. Ensenya les novetats des de l'última
+// versió publicada (la v2.4.2): la pantalla nova, els estils, les pàgines i els
+// blocs, ordenar arrossegant i la pantalla sencera. Surt sola la primera vegada que
 // aquest navegador obre cada pàgina amb la vista nova, i es torna a fer des de
 // l'entrada «Visita guiada» del menú lateral. La forma és de `GuidedTour`;
 // aquí hi ha només quins passos té cada pàgina i on s'enganxen.
@@ -60,6 +62,13 @@ const editSteps = (intl: IntlShape, mobile: boolean): GuidedTourStep[] => {
       body: text("editStyleBody"),
     },
     {
+      // La primera targeta de la seqüència: sense pictogrames, el pas no surt
+      id: "cards",
+      targets: ['[data-testid="card-pictogram"]'],
+      title: text("editCardsTitle"),
+      body: mobile ? text("editCardsMobileBody") : text("editCardsBody"),
+    },
+    {
       id: "add",
       targets: ['[data-testid="edit-bottom-bar"]'],
       title: text("editAddTitle"),
@@ -103,6 +112,13 @@ const viewSteps = (intl: IntlShape, mobile: boolean): GuidedTourStep[] => {
       targets: ['[data-tour="page-header"]'],
       title: text("viewPageTitle"),
       body: text("viewPageBody"),
+    },
+    {
+      // El full de la primera pàgina, amb els seus blocs
+      id: "sheet",
+      targets: ['[id^="view-page-frame-"]'],
+      title: text("viewSheetTitle"),
+      body: text("viewSheetBody"),
     },
     mobile
       ? {
