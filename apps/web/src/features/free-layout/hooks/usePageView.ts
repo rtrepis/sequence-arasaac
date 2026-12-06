@@ -112,32 +112,60 @@ export interface ElementSize {
 /**
  * La mida d'un element, en px: segueix els canvis de mida. Retorna la `ref`
  * (de funció, perquè l'element pot canviar) i la mida, zero fins que es mesura.
+ *
+ * Amb `axis: "width"` només se'n segueix l'amplada (l'alçada queda a zero):
+ * per a qui només en fa servir l'amplada, perquè els canvis d'alçada del
+ * contingut (el full, que creix amb l'escala) no tornin a pintar res.
  */
-export const useElementSize = (): [
+export const useElementSize = ({
+  axis = "both",
+}: { axis?: "both" | "width" } = {}): [
   (node: HTMLElement | null) => void,
   ElementSize,
 ] => {
   const [size, setSize] = useState<ElementSize>({ width: 0, height: 0 });
   const observer = React.useRef<ResizeObserver | null>(null);
   const observed = React.useRef<HTMLElement | null>(null);
+  // Un element nou que encara no s'ha mesurat
+  const unmeasured = React.useRef(false);
 
-  // Observa un element: el mesura ara i cada cop que canvia de mida
-  const observe = React.useCallback((node: HTMLElement) => {
-    observer.current?.disconnect();
-    observer.current = null;
-    const update = () => {
-      const rect = node.getBoundingClientRect();
-      setSize((current) =>
-        current.width === rect.width && current.height === rect.height
-          ? current
-          : { width: rect.width, height: rect.height },
-      );
-    };
-    update();
-    if (typeof ResizeObserver === "undefined") return;
-    observer.current = new ResizeObserver(update);
-    observer.current.observe(node);
-  }, []);
+  // Mesura l'element observat; si no ha canviat, React no torna a pintar res
+  const measure = React.useCallback(() => {
+    const node = observed.current;
+    if (!node) return;
+    const rect = node.getBoundingClientRect();
+    const height = axis === "width" ? 0 : rect.height;
+    setSize((current) =>
+      current.width === rect.width && current.height === height
+        ? current
+        : { width: rect.width, height },
+    );
+  }, [axis]);
+
+  // Observa un element: cada cop que canvia de mida es torna a mesurar
+  const observe = React.useCallback(
+    (node: HTMLElement) => {
+      observer.current?.disconnect();
+      observer.current = null;
+      if (typeof ResizeObserver === "undefined") return;
+      observer.current = new ResizeObserver(measure);
+      observer.current.observe(node);
+    },
+    [measure],
+  );
+
+  // La primera mesura d'un element es fa aquí i no a la `ref`: els efectes de
+  // disseny de qui fa servir el hook van després dels dels seus fills, i un
+  // fill pot canviar l'espai abans de pintar (la columna de la vista n'aparta
+  // el full). Mesurar a la `ref` donava una mida que durava un sol render, i
+  // tot el full es pintava dues vegades. Només la primera: les altres les porta
+  // l'observador, fora del render, perquè una mida que va i ve (la barra de
+  // desplaçament que apareix i desapareix) no encadeni renders sense fi
+  useLayoutEffect(() => {
+    if (!unmeasured.current) return;
+    unmeasured.current = false;
+    measure();
+  });
 
   // En muntar-se (també la segona vegada del `StrictMode`, que desmunta i
   // torna a muntar els efectes) es torna a observar el que ja hi havia
@@ -156,6 +184,7 @@ export const useElementSize = (): [
     (node: HTMLElement | null) => {
       if (!node || node === observed.current) return;
       observed.current = node;
+      unmeasured.current = true;
       observe(node);
     },
     [observe],

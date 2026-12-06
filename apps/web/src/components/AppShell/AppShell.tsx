@@ -82,12 +82,16 @@ const AppShell = ({ children }: AppShellProps): React.ReactElement => {
   const { pathname } = useLocation();
   const isViewPage = pathname.includes("/view-sequence");
   const isEditPage = pathname.includes("/create-sequence");
-  useEffect(() => {
-    if (isViewPage) setCollapsed(true);
-  }, [isViewPage]);
-  useEffect(() => {
-    if (isEditPage) setCollapsed(false);
-  }, [isEditPage]);
+  // Es decideix durant el render, en canviar de pàgina, i no en un efecte: amb
+  // l'efecte, la vista es muntava amb el menú obert, el plegava després i
+  // tornava a pintar tot el full a una altra escala
+  const page = isViewPage ? "view" : isEditPage ? "edit" : "other";
+  const [previousPage, setPreviousPage] = useState<string | null>(null);
+  if (page !== previousPage) {
+    setPreviousPage(page);
+    if (page === "view") setCollapsed(true);
+    if (page === "edit") setCollapsed(false);
+  }
 
   // Al mòbil, lliscar des de la vora passa d'Edició a Vista i tornar; amb
   // el menú obert, no

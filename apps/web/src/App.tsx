@@ -1,18 +1,22 @@
-import { Navigate, Route, Routes, useParams } from "react-router-dom";
+import {
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useParams,
+} from "react-router-dom";
 import "./App.css";
-import { ReactElement, lazy, Suspense } from "react";
+import { ReactElement, lazy, Suspense, useEffect } from "react";
 import LanguageLayout from "./pages/LanguagesLayout/LanguagesLayaut";
 import WelcomeLayout from "./pages/WelcomePage/WelcomeLayout";
 import AuthStandaloneLayout from "./pages/AuthStandaloneLayout/AuthStandaloneLayout";
 import { Box, CircularProgress } from "@mui/material";
 
 // Pàgines carregades de forma diferida (code splitting per ruta)
-const EditSequencesPage = lazy(
-  () => import("./pages/EditSequencesPage/EditSequencesPage"),
-);
-const ViewSequencePage = lazy(
-  () => import("./pages/ViewSequencePage/ViewSequencePage"),
-);
+const loadEditPage = () => import("./pages/EditSequencesPage/EditSequencesPage");
+const loadViewPage = () => import("./pages/ViewSequencePage/ViewSequencePage");
+const EditSequencesPage = lazy(loadEditPage);
+const ViewSequencePage = lazy(loadViewPage);
 const NewsLayout = lazy(() => import("./pages/NewsLayout/NewsLayout"));
 const ChangelogPage = lazy(() => import("./pages/ChangelogPage/ChangelogPage"));
 const NewsDetailPage = lazy(
@@ -43,6 +47,31 @@ const PageLoadingFallback = (): ReactElement => (
   </Box>
 );
 
+/**
+ * Des de l'edició, el codi de la vista (i a l'inrevés) es baixa quan el
+ * navegador no té res més a fer: sense això, el primer pas d'una pàgina a
+ * l'altra esperava la descàrrega i mostrava la roda de càrrega. Una sola
+ * vegada: el navegador ja el té, i `import()` no el torna a demanar.
+ */
+const usePrefetchSiblingPage = (): void => {
+  const { pathname } = useLocation();
+  const onEdit = pathname.endsWith("/create-sequence");
+  const onView = pathname.endsWith("/view-sequence");
+  useEffect(() => {
+    if (!onEdit && !onView) return undefined;
+    const load = (): void => {
+      // Si falla (sense xarxa), ja es tornarà a provar en navegar-hi
+      (onEdit ? loadViewPage() : loadEditPage()).catch(() => undefined);
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(load, { timeout: 3000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(load, 1500);
+    return () => window.clearTimeout(id);
+  }, [onEdit, onView]);
+};
+
 // Redirigeix /news/:slug → /${appLang}/news/:slug (compatibilitat URLs antigues)
 const RedirectNews = ({ appLang }: { appLang: string }): ReactElement => {
   const { slug } = useParams<{ slug: string }>();
@@ -51,6 +80,7 @@ const RedirectNews = ({ appLang }: { appLang: string }): ReactElement => {
 
 const App = (): ReactElement => {
   usePageTracking();
+  usePrefetchSiblingPage();
   const {
     lang: { app: appLang },
   } = useAppSelector((state) => state.ui);

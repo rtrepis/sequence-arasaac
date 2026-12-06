@@ -13,12 +13,12 @@ import {
 import { useIntl } from "react-intl";
 import messages from "./BackendWakeUpNotice.lang";
 import { useIsBackendWakingUp } from "./useBackendWakeUp";
-import { useFeedback } from "../../../context/FeedbackContext/FeedbackContext";
+import { useFeedbackState } from "../../../context/FeedbackContext/FeedbackContext";
 
 const BackendWakeUpNotice = (): ReactElement | null => {
   const intl = useIntl();
   const isWakingUp = useIsBackendWakingUp();
-  const { state } = useFeedback();
+  const state = useFeedbackState();
   // Abans de la sortida per `null`: un hook no pot quedar darrere d'un return
   const insetRef = useFloatingInset("backend-wake-up");
 

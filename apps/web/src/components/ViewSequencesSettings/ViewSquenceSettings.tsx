@@ -26,6 +26,7 @@ import StyledButton from "@/style/StyledButton";
 import StyledIconButton from "@/style/StyledIconButton";
 import useWindowResize from "@shared/hooks/useWindowResize";
 import React from "react";
+import { shallowEqual } from "react-redux";
 import { trackEvent } from "@shared/hooks/usePageTracking";
 import { usePageFormat } from "@features/print/hooks/usePageFormat";
 import {
@@ -239,8 +240,11 @@ const ViewSequencesSettingsContent = ({
   // `.saac`, o la de l'estil del document a les seqüències que no en tenen
   const sequenceViewSettings = useAppSelector(selectResolvedSequenceViews);
   const documentStyle = useAppSelector(selectDocumentStyle);
-  const sequenceKeys = useAppSelector((state) =>
-    Object.keys(state.document.content).map(Number),
+  // Amb `shallowEqual`: la llista es fa nova cada cop, i sense comparar-la
+  // qualsevol canvi del magatzem tornava a pintar tota la vista
+  const sequenceKeys = useAppSelector(
+    (state) => Object.keys(state.document.content).map(Number),
+    shallowEqual,
   );
 
   // Aquí hi havia un efecte que, en muntar-se la columna, posava les
@@ -270,11 +274,13 @@ const ViewSequencesSettingsContent = ({
     levelsFor(currentSelection !== "", selectionFromPage),
   );
   // Només quan canvia la selecció: el que l'usuari plega a mà es respecta
-  const fromPageRef = useRef(selectionFromPage);
-  fromPageRef.current = selectionFromPage;
-  useEffect(() => {
-    setOpenLevels(levelsFor(currentSelection !== "", fromPageRef.current));
-  }, [currentSelection]);
+  // Es fa durant el render i no en un efecte: l'efecte corria també en
+  // muntar-se, i tornava a pintar tota la vista sense canviar res
+  const [levelsSelection, setLevelsSelection] = useState(currentSelection);
+  if (levelsSelection !== currentSelection) {
+    setLevelsSelection(currentSelection);
+    setOpenLevels(levelsFor(currentSelection !== "", selectionFromPage));
+  }
   const theme = useTheme();
   // Al mòbil, els ajustos van al panell de baix, i la seva alçada és estat
   // d'aquesta pantalla (no va a Redux ni enlloc)
@@ -383,7 +389,7 @@ const ViewSequencesSettingsContent = ({
   // A la vista nova, l'amplada del contenidor del full. Amb una `ref` de
   // funció: el contenidor pot aparèixer després del muntatge (en passar de la
   // vista vella a la nova, o en eixamplar la finestra)
-  const [newLayoutRef, newLayoutSize] = useElementSize();
+  const [newLayoutRef, newLayoutSize] = useElementSize({ axis: "width" });
   const columnWidth = useElementWidth(columnRef);
   const previewSpace =
     layoutWidth > 0 && columnWidth > 0

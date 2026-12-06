@@ -3,6 +3,7 @@ import {
   useContext,
   useState,
   useCallback,
+  useMemo,
   ReactNode,
   ReactElement,
 } from "react";
@@ -48,9 +49,10 @@ interface FeedbackState {
   };
 }
 
-// Interfície del context
+// Les accions del context. Van separades de l'estat: les fan servir una
+// trentena de components (la pàgina de vista sencera, entre ells) i, si l'estat
+// anés amb elles, obrir o tancar un avís els tornaria a pintar tots
 interface FeedbackContextValue {
-  state: FeedbackState;
   showSnackbar: (options: SnackbarOptions) => void;
   hideSnackbar: () => void;
   showProgress: (options: ProgressOptions) => void;
@@ -80,9 +82,12 @@ const initialState: FeedbackState = {
   },
 };
 
-// Crear el context
+// Crear els contextos: les accions (estables) i l'estat (canvia a cada avís)
 const FeedbackContext = createContext<FeedbackContextValue | undefined>(
-  undefined
+  undefined,
+);
+const FeedbackStateContext = createContext<FeedbackState | undefined>(
+  undefined,
 );
 
 // Props del Provider
@@ -175,25 +180,51 @@ export const FeedbackProvider = ({
     }));
   }, []);
 
-  const value: FeedbackContextValue = {
-    state,
-    showSnackbar,
-    hideSnackbar,
-    showProgress,
-    updateProgress,
-    hideProgress,
-    showBackdrop,
-    hideBackdrop,
-  };
+  // Totes les accions són `useCallback` sense dependències: l'objecte no
+  // canvia mai, i els qui només criden accions no es tornen a pintar
+  const value = useMemo<FeedbackContextValue>(
+    () => ({
+      showSnackbar,
+      hideSnackbar,
+      showProgress,
+      updateProgress,
+      hideProgress,
+      showBackdrop,
+      hideBackdrop,
+    }),
+    [
+      showSnackbar,
+      hideSnackbar,
+      showProgress,
+      updateProgress,
+      hideProgress,
+      showBackdrop,
+      hideBackdrop,
+    ],
+  );
 
   return (
     <FeedbackContext.Provider value={value}>
-      {children}
+      <FeedbackStateContext.Provider value={state}>
+        {children}
+      </FeedbackStateContext.Provider>
     </FeedbackContext.Provider>
   );
 };
 
-// Hook per usar el context
+/**
+ * L'estat de l'avís, el progrés i el backdrop: només per als qui els pinten o
+ * hi reaccionen. Qui el llegeix es torna a pintar a cada avís.
+ */
+export const useFeedbackState = (): FeedbackState => {
+  const context = useContext(FeedbackStateContext);
+  if (context === undefined) {
+    throw new Error("useFeedbackState ha de ser usat dins de FeedbackProvider");
+  }
+  return context;
+};
+
+// Hook per usar les accions del context
 export const useFeedback = (): FeedbackContextValue => {
   const context = useContext(FeedbackContext);
   if (context === undefined) {
