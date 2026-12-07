@@ -59,7 +59,7 @@ l'entrada.
 
 | Id | Què | Per què ara | Esforç | Decisió prèvia |
 |---|---|---|---|---|
-| P2 | La vista al mòbil en dispositius de debò | La release no surt sense la vista al mòbil, i l'emulació no ho pot dir tot | S | Presa: F5a (2026-12-07), el botó no surt on no funciona. Queden F5b–F5f |
+| P2 | La vista al mòbil en dispositius de debò | La release no surt sense la vista al mòbil, i l'emulació no ho pot dir tot | S | Presa: F5a (2026-12-07), ni el botó ni la pantalla sencera surten on no funciona. Queden F5b–F5f |
 | B37 | Els estils: pictogrames que copien l'estil (E1) i accions que acaben igual a la pantalla | E1 grava retocs falsos al `.saac`; la galeria d'estils és abans de la release i no ha d'heretar el desordre | L | Preses (D1–D24); pla d'execució a `docs/plans/PLA-estils.md` §10. Queda D23 (l'escriptori) |
 
 ### Després
@@ -140,15 +140,16 @@ blocs», un pla que es proposava a §13 i no es va arribar a escriure.)*
 
 - **Què**: que l'app es pugui afegir a la pantalla d'inici del mòbil i de la tauleta i s'obri sense
   les barres del navegador. Avui és l'única manera de tenir pantalla completa de debò a l'iPhone,
-  on el botó «Pantalla completa» no surt perquè el Safari no ho permet (P2, F5a).
+  on ni el botó «Pantalla completa» ni l'interruptor «Pantalla sencera» no surten perquè el Safari no
+  ho permet (P2, F5a).
 - **Per què s'ajorna**: a l'iOS, l'app instal·lada té l'emmagatzematge **separat** del Safari:
   l'esborrany (IndexedDB) i la configuració (`localStorage`) que l'usuari té al navegador no hi
   serien, i se la trobaria buida. Amb els comptes encesos, el document i la configuració al núvol
   ho resolen. Es planteja quan es tornin a encendre.
 - **Cal decidir-ho abans d'implementar-ho**: el `manifest` (nom, icones, `display: standalone`,
   `apple-mobile-web-app-capable`), si cal un *service worker* (per instal·lar-la a Android, i què
-  passa sense connexió), com es diu a l'usuari que la pot instal·lar, i si el botó de pantalla
-  completa torna a sortir a l'app instal·lada. Abans de res, mirar
+  passa sense connexió), com es diu a l'usuari que la pot instal·lar, i si el botó i l'interruptor
+  tornen a sortir a l'app instal·lada. Abans de res, mirar
   `docs/estudis/ESTUDI-limits-serveis-gratuits.md` (Vercel) i l'esborrany de
   `docs/estandards/estat-i-persistencia.md`.
 
@@ -2172,12 +2173,15 @@ l'ha de desencallar.
   el botó només hi és amb la pantalla sencera encesa, però el cas continua sent el mateix.
 - **2026-12-07, F5a provada i decidida**: a l'iPhone, el botó «Pantalla completa» no feia res i
   no deia res (el Safari de l'iPhone només posa vídeos a pantalla completa). La pantalla completa
-  no és el propòsit de l'app, i l'usuari decideix **amagar el botó** allà on el navegador no la té:
+  no és el propòsit de l'app, i l'usuari decideix **amagar-la** allà on el navegador no la té, i
+  amb ella **l'interruptor «Pantalla sencera»**, que només té sentit per anar-hi:
   `isFullscreenSupported` (`features/print/hooks/useFullScreen.ts`) mira `document.fullscreenEnabled`,
-  i `ViewSquenceSettings` no posa cap dels dos botons. L'interruptor «Pantalla sencera» hi
-  continua: el full pren la forma de la pantalla igualment. Prova e2e a `mobile-view.spec.ts`
-  («sense pantalla completa al navegador»). La pantalla completa de debò a l'iPhone, com a app
-  instal·lada, va a **B47**, ajornada fins que es tornin a encendre els comptes. Queden F5b–F5f.
+  i ni `ViewSquenceSettings` (el botó, la barra de baix i la columna) ni `ViewSettingsPanel` (la
+  Configuració) no els posen. Excepció: si el document ja ve amb la pantalla sencera, l'interruptor
+  hi és per poder-la apagar i tornar al paper; un cop apagada, desapareix. Proves e2e a
+  `mobile-view.spec.ts` («sense pantalla completa al navegador»). La pantalla completa de debò a
+  l'iPhone, com a app instal·lada, va a **B47**, ajornada fins que es tornin a encendre els comptes.
+  Queden F5b–F5f.
 - **Desencalla**: tenir els dispositius a mà amb el servidor de proves desplegat.
 
 ## Novetats pendents de publicar

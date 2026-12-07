@@ -30,6 +30,16 @@ const LOCAL_IMAGE = fs.readFileSync(
 const FREE_PORTRAIT = "16-mode-lliure.saac";
 /** La pàgina única de sempre, amb diverses seqüències. */
 const SIMPLE = "02-diverses-pestanyes.saac";
+/** Un document desat amb la pantalla sencera encesa. */
+const SCREEN_SHAPED = "18-pantalla-sencera.saac";
+
+/** Un navegador sense pantalla completa: el Safari de l'iPhone només hi posa vídeos. */
+const withoutFullscreen = (page: Page) =>
+  page.addInitScript(() => {
+    Object.defineProperty(Document.prototype, "fullscreenEnabled", {
+      get: () => false,
+    });
+  });
 
 test.beforeEach(async ({ page }) => {
   await page.route("https://fonts.googleapis.com/**", (route) =>
@@ -385,33 +395,49 @@ const runSuite = (): void => {
     await expect(panel(page)).toHaveAttribute("data-snap", "collapsed");
   });
 
-  test("sense pantalla completa al navegador (l'iPhone), el botó no hi és (P2, F5a)", async ({
+  test("sense pantalla completa al navegador (l'iPhone), ni el botó ni la pantalla sencera hi són (P2, F5a)", async ({
     page,
   }) => {
-    // El Safari de l'iPhone només posa vídeos a pantalla completa
-    await page.addInitScript(() => {
-      Object.defineProperty(Document.prototype, "fullscreenEnabled", {
-        get: () => false,
-      });
-    });
+    await withoutFullscreen(page);
     await openInView(page, FREE_PORTRAIT);
     await page
       .getByRole("button", { name: "Mostra els ajustos" })
       .press("Enter");
     await expectSnap(page, "half");
-    // La pantalla sencera sí que hi és: el full pren la forma de la pantalla
-    const sencera = page.getByRole("checkbox", { name: "Pantalla sencera" });
-    await sencera.check();
-    await expect(sencera).toBeChecked();
-    await page
-      .getByRole("button", { name: "Amaga els ajustos" })
-      .press("Enter");
-    await expectSnap(page, "collapsed");
-    // Les sortides del paper ja no hi són, i el botó que les substitueix tampoc
-    await expect(page.getByRole("button", { name: "Imprimir" })).toHaveCount(0);
+    // La mida de pàgina hi és, però l'interruptor de sota no
+    await expect(
+      page.getByRole("combobox", { name: "Mida de pàgina" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("checkbox", { name: "Pantalla sencera" }),
+    ).toHaveCount(0);
     await expect(
       page.getByRole("button", { name: "Pantalla completa" }),
     ).toHaveCount(0);
+  });
+
+  test("sense pantalla completa al navegador, un document amb la pantalla sencera la pot apagar (P2, F5a)", async ({
+    page,
+  }) => {
+    await withoutFullscreen(page);
+    await openInView(page, SCREEN_SHAPED);
+    // El botó no hi és, encara que el full tingui la forma de la pantalla
+    await expect(
+      page.getByRole("button", { name: "Pantalla completa" }),
+    ).toHaveCount(0);
+    await page
+      .getByRole("button", { name: "Mostra els ajustos" })
+      .press("Enter");
+    await expectSnap(page, "half");
+    // L'interruptor sí: és l'única manera de tornar al paper i imprimir
+    const sencera = page.getByRole("checkbox", { name: "Pantalla sencera" });
+    await expect(sencera).toBeChecked();
+    await sencera.uncheck();
+    // Un cop apagada, ja no es pot tornar a encendre
+    await expect(sencera).toHaveCount(0);
+    await expect(
+      page.getByRole("combobox", { name: "Mida de pàgina" }),
+    ).not.toHaveAttribute("aria-disabled", "true");
   });
 
   test("pantalla sencera: sota la mida de pàgina, i el full és la pantalla apaïsada", async ({

@@ -429,8 +429,12 @@ const ViewSequencesSettingsContent = ({
   const printDimensions = usePrintDimensions(pageFormat);
 
   // Si el navegador pot fer la pantalla completa: al Safari de l'iPhone no
-  // pot, i allà el botó no surt (P2 de `docs/BACKLOG-ux.md`, F5a)
+  // pot, i allà ni el botó ni l'interruptor de la pantalla sencera surten
+  // (P2 de `docs/BACKLOG-ux.md`, F5a). L'interruptor sí que hi és si el
+  // document ja ve amb la pantalla sencera: és l'única manera de tornar al
+  // paper per imprimir-lo
   const canFullscreen = useMemo(() => isFullscreenSupported(), []);
+  const showFullscreenSwitch = canFullscreen || isFullscreen;
 
   // Gestió de fullscreen
   const {
@@ -797,29 +801,31 @@ const ViewSequencesSettingsContent = ({
           què es fa amb el document (mirar-lo a la pantalla o imprimir-lo), i
           per això va amb les sortides. L'ajuda en descriu l'interruptor
           (`describeChild`): el nom és el de l'etiqueta que es veu */}
-      <Tooltip
-        describeChild
-        title={intl.formatMessage(messages.fullScreenHelper)}
-      >
-        <FormControlLabel
-          sx={{ mr: 1 }}
-          control={
-            <Switch
-              id={fullscreenSwitchId}
-              checked={isFullscreen}
-              onChange={(_, checked) =>
-                setPageSize(
-                  checked
-                    ? "FULLSCREEN"
-                    : (lastPaperRef.current ??
-                        regionalPaperSize(navigator.languages ?? [])),
-                )
-              }
-            />
-          }
-          label={intl.formatMessage(messages.fullScreen)}
-        />
-      </Tooltip>
+      {showFullscreenSwitch && (
+        <Tooltip
+          describeChild
+          title={intl.formatMessage(messages.fullScreenHelper)}
+        >
+          <FormControlLabel
+            sx={{ mr: 1 }}
+            control={
+              <Switch
+                id={fullscreenSwitchId}
+                checked={isFullscreen}
+                onChange={(_, checked) =>
+                  setPageSize(
+                    checked
+                      ? "FULLSCREEN"
+                      : (lastPaperRef.current ??
+                          regionalPaperSize(navigator.languages ?? [])),
+                  )
+                }
+              />
+            }
+            label={intl.formatMessage(messages.fullScreen)}
+          />
+        </Tooltip>
+      )}
       {!isFullscreen && (
         <>
           <Tooltip
@@ -1097,7 +1103,7 @@ const ViewSequencesSettingsContent = ({
             pageSize={pageSize}
             sequenceCount={1}
             showDirection={false}
-            showFullscreen={!isNewWide}
+            showFullscreen={!isNewWide && showFullscreenSwitch}
             onPageSizeChange={setPageSize}
             onDirectionChange={handleDirectionChange}
             onSequenceSpaceChange={handleSequenceSpaceChange}
