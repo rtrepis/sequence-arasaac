@@ -2807,11 +2807,11 @@
     "description": "Resum de la notícia «full-screen-sheet» a la targeta del carrusel"
   },
   "news.full-screen-sheet.content": {
-    "message": "<p><b>Si buscaves el botó de pantalla completa</b>: ara surt quan encens <b>Pantalla sencera</b>, a la barra de baix de la <b>Vista</b>. Amb un paper (A4, Carta…), ja no hi és.</p><p>El motiu és que un full de paper no s'assembla a una pantalla: un A4 a pantalla completa deixava franges buides als costats i els pictogrames petits. Amb la pantalla sencera, el full pren la forma de la teva pantalla, i el document s'hi veu sencer i tan gran com es pot.</p>",
+    "message": "<p><b>Si buscaves el botó de pantalla completa</b>: ara surt quan encens <b>Pantalla sencera</b>, a la barra de baix de la <b>Vista</b>, si el teu navegador ho permet. Amb un paper (A4, Carta…), ja no hi és.</p><p>El motiu és que un full de paper no s'assembla a una pantalla: un A4 a pantalla completa deixava franges buides als costats i els pictogrames petits. Amb la pantalla sencera, el full pren la forma de la teva pantalla, i el document s'hi veu sencer i tan gran com es pot.</p>",
     "description": "Introducció de la notícia «full-screen-sheet». Pot portar <p> i <b>. Ha de dir al primer paràgraf on és ara el botó de pantalla completa"
   },
   "news.full-screen-sheet.step1.description": {
-    "message": "<p>A la barra de baix de la <b>Vista</b>, encén <b>Pantalla sencera</b>. És per mostrar el document en una tauleta, un projector o una pissarra digital, no per imprimir-lo: amb la pantalla sencera, no s'imprimeix ni es desa en PDF.</p>",
+    "message": "<p>A la barra de baix de la <b>Vista</b>, encén <b>Pantalla sencera</b>. És per mostrar el document en una tauleta, un projector o una pissarra digital, no per imprimir-lo: amb la pantalla sencera, no s'imprimeix ni es desa en PDF.</p><p>Si el teu navegador no permet la pantalla completa (el de l'iPhone, per exemple), l'interruptor no hi surt.</p>",
     "description": "Descripció d'un pas de la notícia «full-screen-sheet». Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
   },
   "news.full-screen-sheet.step1.alt": {
