@@ -432,7 +432,9 @@ const runSuite = (): void => {
     // L'interruptor sí: és l'única manera de tornar al paper i imprimir
     const sencera = page.getByRole("checkbox", { name: "Pantalla sencera" });
     await expect(sencera).toBeChecked();
-    await sencera.uncheck();
+    // `click` i no `uncheck`: un cop apagat, l'interruptor desapareix i no hi
+    // ha cap casella on comprovar que s'ha desmarcat
+    await sencera.click();
     // Un cop apagada, ja no es pot tornar a encendre
     await expect(sencera).toHaveCount(0);
     await expect(
