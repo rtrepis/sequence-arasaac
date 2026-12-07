@@ -39,7 +39,10 @@ import {
   PaperSize,
   regionalPaperSize,
 } from "@features/print/utils/pageFormat";
-import { useFullscreen } from "@features/print/hooks/useFullScreen";
+import {
+  isFullscreenSupported,
+  useFullscreen,
+} from "@features/print/hooks/useFullScreen";
 import { useViewManager } from "@features/print/hooks/useViewManager";
 import { useAppSelector, useAppDispatch } from "@/app/hooks";
 import {
@@ -425,6 +428,10 @@ const ViewSequencesSettingsContent = ({
   // Dimensions d'impressió
   const printDimensions = usePrintDimensions(pageFormat);
 
+  // Si el navegador pot fer la pantalla completa: al Safari de l'iPhone no
+  // pot, i allà el botó no surt (P2 de `docs/BACKLOG-ux.md`, F5a)
+  const canFullscreen = useMemo(() => isFullscreenSupported(), []);
+
   // Gestió de fullscreen
   const {
     isFullscreen: isInFullscreen,
@@ -693,7 +700,8 @@ const ViewSequencesSettingsContent = ({
           </Tooltip>
         </>
       ) : (
-        !isInFullscreen && (
+        !isInFullscreen &&
+        canFullscreen && (
           <Tooltip title={intl.formatMessage(messages.tooltipFullscreen)}>
             <StyledIconButton
               aria-label={intl.formatMessage(messages.tooltipFullscreen)}
@@ -864,7 +872,7 @@ const ViewSequencesSettingsContent = ({
           </StyledButton>
         </>
       )}
-      {isFullscreen && !isInFullscreen && (
+      {isFullscreen && !isInFullscreen && canFullscreen && (
         <StyledButton
           variant="contained"
           size="large"

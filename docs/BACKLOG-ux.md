@@ -59,7 +59,7 @@ l'entrada.
 
 | Id | Què | Per què ara | Esforç | Decisió prèvia |
 |---|---|---|---|---|
-| P2 | La vista al mòbil en dispositius de debò | La release no surt sense la vista al mòbil, i l'emulació no ho pot dir tot | S | Sí: F5a, si la pantalla completa no funciona a l'iPhone |
+| P2 | La vista al mòbil en dispositius de debò | La release no surt sense la vista al mòbil, i l'emulació no ho pot dir tot | S | Presa: F5a (2026-12-07), el botó no surt on no funciona. Queden F5b–F5f |
 | B37 | Els estils: pictogrames que copien l'estil (E1) i accions que acaben igual a la pantalla | E1 grava retocs falsos al `.saac`; la galeria d'estils és abans de la release i no ha d'heretar el desordre | L | Preses (D1–D24); pla d'execució a `docs/plans/PLA-estils.md` §10. Queda D23 (l'escriptori) |
 
 ### Després
@@ -98,6 +98,7 @@ l'entrada.
 | C26 | 12 codis d'error de l'API no tenen text | Tornar a encendre els comptes |
 | B29 | La previsualització del vocabulari personal sobresurt del requadre | Tornar a encendre els comptes: el vocabulari personal només hi és amb compte (`ACCOUNTS_ENABLED` a `SettingsDialog`). La solució continua sent una línia (`ScaleToFit`) |
 | B44 | La marca «personalitzat» no diu que el retoc és del vocabulari personal (D5) | Tornar a encendre els comptes: el vocabulari personal només hi és amb compte |
+| B47 | Instal·lar l'app a la pantalla d'inici (PWA): pantalla completa de debò a l'iPhone | Tornar a encendre els comptes: a l'iOS, l'app instal·lada no veu el que hi ha al Safari, i sense compte l'usuari la trobaria buida |
 
 ---
 
@@ -132,6 +133,24 @@ blocs», un pla que es proposava a §13 i no es va arribar a escriure.)*
   caixa.
 - **Després del pla dels estils** (B37): la part d'estil dels blocs (lletra, color, fons) ha anat
   allà (`docs/plans/PLA-estils.md`, §8.5).
+
+### B47 — Instal·lar l'app a la pantalla d'inici (PWA) 💡 Idea (ajornada)
+
+*(Ve de F5a de P2, 2026-12-07.)*
+
+- **Què**: que l'app es pugui afegir a la pantalla d'inici del mòbil i de la tauleta i s'obri sense
+  les barres del navegador. Avui és l'única manera de tenir pantalla completa de debò a l'iPhone,
+  on el botó «Pantalla completa» no surt perquè el Safari no ho permet (P2, F5a).
+- **Per què s'ajorna**: a l'iOS, l'app instal·lada té l'emmagatzematge **separat** del Safari:
+  l'esborrany (IndexedDB) i la configuració (`localStorage`) que l'usuari té al navegador no hi
+  serien, i se la trobaria buida. Amb els comptes encesos, el document i la configuració al núvol
+  ho resolen. Es planteja quan es tornin a encendre.
+- **Cal decidir-ho abans d'implementar-ho**: el `manifest` (nom, icones, `display: standalone`,
+  `apple-mobile-web-app-capable`), si cal un *service worker* (per instal·lar-la a Android, i què
+  passa sense connexió), com es diu a l'usuari que la pot instal·lar, i si el botó de pantalla
+  completa torna a sortir a l'app instal·lada. Abans de res, mirar
+  `docs/estudis/ESTUDI-limits-serveis-gratuits.md` (Vercel) i l'esborrany de
+  `docs/estandards/estat-i-persistencia.md`.
 
 ### B31 — Aplicar canvis d'estil per seqüència ✅ Resolta (com a estils de bloc, R7)
 
@@ -2151,6 +2170,14 @@ l'ha de desencallar.
   acció acaba amb un missatge». Cal triar entre una pantalla completa simulada (una capa fixa que
   ocupi tota la finestra, amb prova) o no mostrar el botó allà on no funciona. Des del 2026-11-19
   el botó només hi és amb la pantalla sencera encesa, però el cas continua sent el mateix.
+- **2026-12-07, F5a provada i decidida**: a l'iPhone, el botó «Pantalla completa» no feia res i
+  no deia res (el Safari de l'iPhone només posa vídeos a pantalla completa). La pantalla completa
+  no és el propòsit de l'app, i l'usuari decideix **amagar el botó** allà on el navegador no la té:
+  `isFullscreenSupported` (`features/print/hooks/useFullScreen.ts`) mira `document.fullscreenEnabled`,
+  i `ViewSquenceSettings` no posa cap dels dos botons. L'interruptor «Pantalla sencera» hi
+  continua: el full pren la forma de la pantalla igualment. Prova e2e a `mobile-view.spec.ts`
+  («sense pantalla completa al navegador»). La pantalla completa de debò a l'iPhone, com a app
+  instal·lada, va a **B47**, ajornada fins que es tornin a encendre els comptes. Queden F5b–F5f.
 - **Desencalla**: tenir els dispositius a mà amb el servidor de proves desplegat.
 
 ## Novetats pendents de publicar
