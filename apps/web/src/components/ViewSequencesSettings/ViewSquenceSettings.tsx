@@ -423,7 +423,7 @@ const ViewSequencesSettingsContent = ({
   const printDimensions = usePrintDimensions(pageFormat);
 
   // Si el navegador pot fer la pantalla completa: al Safari de l'iPhone no
-  // pot, i allà ni el botó «Presentar» ni la mida «Pantalla» surten (P2 de
+  // pot, i allà ni el botó «Presenta» ni la mida «Pantalla» surten (P2 de
   // `docs/BACKLOG-ux.md`, F5a). La mida sí que hi és si el document ja la
   // porta, perquè es vegi quina és i es pugui tornar a un paper
   const canFullscreen = useMemo(() => isFullscreenSupported(), []);
@@ -779,7 +779,7 @@ const ViewSequencesSettingsContent = ({
    * Les accions de la barra de baix de la vista nova: ajustar el full amb
    * icona (un ajust de la mirada), i les sortides amb text, que són el que s'hi
    * ve a fer. Girar el full és a la columna, al nivell «Document», com al mòbil
-   * (V11). Amb la mida «Pantalla», l'única sortida és «Presentar» (vegeu
+   * (V11). Amb la mida «Pantalla», l'única sortida és «Presenta» (vegeu
    * `renderToolbar`).
    */
   const renderActions = (): React.ReactElement => (

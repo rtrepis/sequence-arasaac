@@ -271,7 +271,7 @@ export const gotoEditor = async (
   amount: number,
 ): Promise<void> => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
-  const add = page.getByRole("button", { name: "Afegir pictograma buit" });
+  const add = page.getByRole("button", { name: "Afegeix un pictograma buit" });
   await add.waitFor({ state: "visible", timeout: 30000 });
   for (let index = 0; index < amount; index++) await add.click();
 };

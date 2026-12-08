@@ -131,7 +131,7 @@ const messages = defineMessages({
   },
   pictograms: {
     id: "features.freeLayout.levels.pictograms",
-    defaultMessage: "Pictogram arrangement",
+    defaultMessage: "Disposició dels pictogrames",
     description:
       "Secció del nivell «Pàgina» de la columna de la vista: la mida, l'espai i l'alineació dels pictogrames dels blocs de la pàgina",
   },

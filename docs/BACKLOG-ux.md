@@ -68,7 +68,6 @@ l'entrada.
 |---|---|---|---|---|
 | C1 | Botons que només diuen què fan amb el hover | En tauleta no hi ha hover, i la tauleta és el dispositiu habitual en AAC | M | Sí: on es fa lloc a les etiquetes visibles |
 | C28 | Girar el mòbil tanca el diàleg d'edició | Es pot perdre el que s'estava editant, i girar el mòbil és habitual | S | No |
-| C31 | Noms que confonen: esborrar o treure, full o pàgina, disposició o distribució, restableix o restaura, i la forma dels botons | Com més textos i notícies hi ha, més costa canviar-los | M | Sí: cada terme, abans de tocar els catàlegs |
 
 ### Més endavant
 
@@ -1620,7 +1619,7 @@ Inconsistència de forma o deute intern, sense un moment concret d'acció equivo
 - **Què el desencalla**: tornar a encendre els comptes. Cal saber, en pintar la marca, si el retoc
   és el del vocabulari (comparar-lo amb el perfil de la paraula).
 
-### C31 — Noms que confonen a la interfície 🔴 Oberta
+### C31 — Noms que confonen a la interfície ✅ Resolta
 
 *(Revisió de nomenclatura del 2026-12-07, en resoldre C30. Comparada amb Termcat, la guia d'estil
 de Microsoft i el que fan el PowerPoint, el Keynote i el Google Slides.)*
@@ -1657,6 +1656,36 @@ de Microsoft i el que fan el PowerPoint, el Keynote i el Google Slides.)*
      release: la visita guiada i les notícies el fan servir molt.
 - **«Personalitzat»** (dos sentits) és B44, ajornada amb els comptes.
 
+- **✅ 2026-12-08, resolta** (branca `ccr-2e76012f-9bqxxa`): l'usuari va triar aplicar les propostes
+  1–5 tal com eren. El 6 («Vista») no es toca, com ja deia l'entrada.
+  1. **Elimina** quan la cosa desapareix (la seqüència, també a la confirmació i al snackbar; la
+     pàgina; la imatge del núvol; el document; l'últim pictograma) i **Treu** quan només surt d'un
+     lloc (d'aquesta pàgina, la imatge pujada del pictograma, els retocs). «Esborra» ja no surt a cap
+     text de l'app (els avisos de l'esborrany diuen «eliminar» o «sobreescriure»). El mateix en
+     castellà (Eliminar / Quitar) i en anglès (*Delete* / *Remove*). Els botons «+» i «−» de la cerca,
+     que deien «Inserir / Treure pictograma», en realitat mostren més o menys resultats, i ara ho diuen.
+  2. **Pàgina** a la interfície i a la visita guiada: «Torna a la pàgina», «Mostra la pàgina
+     sencera», «Els blocs de la pàgina», «S'ha adaptat la pàgina…». Les notícies conserven «full» a
+     la prosa (expliquen el paper); només s'hi han canviat els noms de botons i panells que citen.
+  3. **Disposició**: «Pàgina i disposició», «Disposició dels pictogrames», «Restableix la pàgina i la
+     disposició»; en anglès, *Layout* a tot arreu. «Format de pàgina» es queda: és el paper i
+     l'orientació, no la disposició.
+  4. **Restableix** (*Reset*, *Restablecer*, *Réinitialiser*) a tots dos botons de la configuració.
+  5. **Català en imperatiu** («Imprimeix», «Descarrega el PDF», «Presenta», «Aplica a tots»,
+     «Edita», «Tanca», «Cerca»…); **castellà en infinitiu**, que és la forma majoritària que ja
+     tenia i la de les guies de Microsoft i Google per al castellà («Guardar», «Restablecer»,
+     «Cambiar el nombre»…). Els textos que donen una instrucció dins d'una frase («Elige al menos una
+     secuencia.») continuen en imperatiu. **Anglès** en *sentence case* («Page size», «Apply to
+     all», «Custom text», «Magic search»…) i ortografia americana a tot el catàleg (*color*,
+     *license*, *customized*, *gray*…). «Fitzgerald Key» es queda en majúscules: és un nom propi.
+     Francès i italià no tenien barreja de formes i només han canviat pels punts 1–4.
+  - Han canviat també els `defaultMessage` dels `.lang.ts`, les descripcions de `ca.json` que
+    citaven els noms vells, les proves (unitàries i e2e), `docs/estandards/configuracions.md`,
+    `navegacio.md` i el fonament 03.
+  - **Queda fora**: `settings.skins.*` en castellà diu «Negre», «Mulat» i «Blanc» (és català), i
+    els textos del panell d'administració són escrits al codi, sense catàleg («Esborra l'error del
+    registre»).
+
 ### C30 — «Pantalla sencera» i «Pantalla completa» es diuen igual fora del català ✅ Resolta
 
 *(Trobada en escriure la notícia `full-screen-sheet`, 2026-11-20.)*
@@ -1683,8 +1712,8 @@ de Microsoft i el que fan el PowerPoint, el Keynote i el Google Slides.)*
   el botó de pantalla completa es diu **«Presentar»**. És el que fan les eines de presentacions: la
   forma de la diapositiva és una mida (el PowerPoint en diu «Pantalla panoràmica (16:9)»), i
   ensenyar-les una a una és «Presenta». «Pantalla completa» és el nom del mecanisme del navegador,
-  no el de la funció. En infinitiu, com «Imprimir» i «Descarregar PDF», del mateix lloc (si C31
-  passa els botons a l'imperatiu, aniran tots tres junts). Als cinc idiomes: Pantalla / Pantalla /
+  no el de la funció. En infinitiu, com «Imprimir» i «Descarregar PDF», del mateix lloc (C31 els
+  ha passat tots tres a l'imperatiu: «Imprimeix», «Descarrega el PDF» i «Presenta»). Als cinc idiomes: Pantalla / Pantalla /
   Screen / Écran / Schermo i Presentar / Presentar / Present / Présenter / Presenta.
   - **El model no canvia**: el document continua desant `size: "FULLSCREEN"` i `screen` en píxels
     CSS (el paper virtual del 2026-11-18, ADR-005), i no cal tocar el `.saac`. Només canvia la

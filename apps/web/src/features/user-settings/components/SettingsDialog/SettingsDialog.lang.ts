@@ -14,7 +14,7 @@ const messages = defineMessages({
   },
   close: {
     id: "components.defaultSettings.close",
-    defaultMessage: "close",
+    defaultMessage: "Tanca",
     description: "close Settings Default ",
   },
   pictGuide: {
@@ -35,7 +35,7 @@ const messages = defineMessages({
   },
   tabView: {
     id: "components.defaultSettings.tab.view",
-    defaultMessage: "Pàgina i distribució",
+    defaultMessage: "Pàgina i disposició",
     description:
       "Tab de les preferències amb què comencen els documents nous: la pàgina i la distribució dels pictogrames",
   },

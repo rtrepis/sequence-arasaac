@@ -13,12 +13,12 @@ const messages = defineMessages({
   },
   editLabel: {
     id: "features.wordProfile.list.editLabel",
-    defaultMessage: "Edit {word}",
+    defaultMessage: "Edita {word}",
     description: "Etiqueta accessible del botó que obre una paraula per editar-la",
   },
   deleteLabel: {
     id: "features.wordProfile.list.deleteLabel",
-    defaultMessage: "Delete {word}",
+    defaultMessage: "Elimina {word}",
     description: "Etiqueta accessible del botó que esborra una paraula",
   },
   editingBadge: {

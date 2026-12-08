@@ -109,12 +109,12 @@ const messages = defineMessages({
   },
   documentDeleted: {
     id: "features.backend.documents.documentDeleted",
-    defaultMessage: "Document esborrat del núvol",
+    defaultMessage: "Document eliminat del núvol",
     description: "Confirmació en esborrar un document del núvol",
   },
   deleteError: {
     id: "features.backend.documents.deleteError",
-    defaultMessage: "No s'ha pogut esborrar el document. Torna-ho a provar.",
+    defaultMessage: "No s'ha pogut eliminar el document. Torna-ho a provar.",
     description: "Error en esborrar un document del núvol",
   },
   untitled: {

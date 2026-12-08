@@ -103,7 +103,7 @@ export const sheetWarning = "#e65100";
 export const sheetGuide = "#616161";
 
 /**
- * Les tres seqüències de la mostra del panell «Pàgina i distribució» (pas
+ * Les tres seqüències de la mostra del panell «Pàgina i disposició» (pas
  * 7c): tres colors clars ben diferents perquè es vegi on va cadascuna, amb el
  * número de cada pictograma en `printColors.text` (més de 10:1 amb tots tres).
  * Són damunt del full, que no s'adapta al tema: fixos en tots dos. No són

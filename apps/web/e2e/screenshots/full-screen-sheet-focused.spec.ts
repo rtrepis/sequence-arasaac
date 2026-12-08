@@ -20,7 +20,7 @@ import {
 
 // Captures de la notícia «full-screen-sheet» (N-4 de `docs/plans/PLA-noticies.md`):
 // la mida de pàgina «Pantalla», a la columna de la vista nova, el full amb la
-// forma de la pantalla i el botó «Presentar» de la barra de baix, que només hi
+// forma de la pantalla i el botó «Presenta» de la barra de baix, que només hi
 // és amb aquesta mida (C30). Una tanda per idioma, sobre el document de
 // demostració (fixture 19).
 //
@@ -125,7 +125,7 @@ for (const locale of LOCALES) {
       noCursor: true,
     });
 
-    // 3. «Presentar», el botó de la barra de baix, i la pantalla completa.
+    // 3. «Presenta», el botó de la barra de baix, i la pantalla completa.
     // Comença per la pàgina que es mira: la primera
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(400);

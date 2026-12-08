@@ -90,7 +90,7 @@ const customizeFirst = async (page: Page) => {
   await expect(
     header(page).getByRole("button", { name: "Restableix" }),
   ).toBeVisible();
-  await dialog.getByRole("button", { name: "Tancar" }).click();
+  await dialog.getByRole("button", { name: "Tanca" }).click();
   await expect(dialog).toBeHidden();
 };
 
@@ -285,7 +285,7 @@ test("la marca no surt a la vista, la pantalla completa ni el PDF", async ({
   // La pantalla completa pinta el mateix full, més gran
   await page.getByRole("combobox").filter({ hasText: /A4|A3/ }).first().click();
   await page.getByRole("option", { name: "Pantalla", exact: true }).click();
-  await page.getByRole("button", { name: "Presentar" }).click();
+  await page.getByRole("button", { name: "Presenta" }).click();
   await expect(marks(page)).toHaveCount(0);
 });
 

@@ -80,23 +80,23 @@ const messages = defineMessages({
   },
   removed: {
     id: "features.sequence.header.removed",
-    defaultMessage: "S'ha tret «{name}».",
+    defaultMessage: "S'ha eliminat «{name}».",
     description: "Confirmació després de treure una seqüència del document",
   },
   confirmRemoveTitle: {
     id: "features.sequence.header.confirmRemoveTitle",
-    defaultMessage: "Vols treure «{name}»?",
+    defaultMessage: "Vols eliminar «{name}»?",
     description: "Títol de la confirmació de treure una seqüència",
   },
   confirmRemoveBody: {
     id: "features.sequence.header.confirmRemoveBody",
     defaultMessage:
-      "Té {count, plural, one {# pictograma} other {# pictogrames}}. Si treus la seqüència, se'ls endú tots i no es pot desfer.",
+      "Té {count, plural, one {# pictograma} other {# pictogrames}}. Si elimines la seqüència, se'ls endú tots i no es pot desfer.",
     description: "Cos de la confirmació: què es perd en treure la seqüència",
   },
   confirmRemove: {
     id: "features.sequence.header.confirmRemove",
-    defaultMessage: "Treu la seqüència",
+    defaultMessage: "Elimina la seqüència",
     description: "Botó que confirma treure una seqüència",
   },
   duplicate: {

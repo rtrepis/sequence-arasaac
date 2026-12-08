@@ -38,7 +38,7 @@ describe("Give a component Setting Item", () => {
 
   describe("When rendered", () => {
     test("Then should show 'apply all' button", () => {
-      const expectButtons = ["Apply All"];
+      const expectButtons = ["Apply to all"];
 
       render(
         <SettingCard setting="skin" state={"aztec"} setState={mockDispatch} />

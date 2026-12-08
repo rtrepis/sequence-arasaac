@@ -3,7 +3,7 @@ import { defineMessages } from "react-intl";
 const messages = defineMessages({
   field: {
     id: "components.magicSearch.label",
-    defaultMessage: "Magic Search",
+    defaultMessage: "Magic search",
     description: "label text field",
   },
   helperText: {

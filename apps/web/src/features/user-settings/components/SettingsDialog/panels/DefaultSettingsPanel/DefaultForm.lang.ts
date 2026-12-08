@@ -32,7 +32,7 @@ const messages = defineMessages({
   },
   reset: {
     id: "components.defaultSettings.reset",
-    defaultMessage: "Restore pictograms",
+    defaultMessage: "Restableix els pictogrames",
     description:
       "Botó per restablir els valors de fàbrica de la configuració de pictogrames",
   },

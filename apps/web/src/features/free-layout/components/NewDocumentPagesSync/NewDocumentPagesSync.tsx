@@ -14,7 +14,7 @@ const selectDraftRestoreSettled = (state: RootState): boolean =>
 
 /**
  * Un document nou i buit comença amb la disposició de les preferències
- * («Pàgina i distribució»), i la segueix en viu mentre és buit, com la pàgina
+ * («Pàgina i disposició»), i la segueix en viu mentre és buit, com la pàgina
  * i l'estil (fonament 03, §7): si les preferències del compte arriben tard,
  * o l'usuari les canvia, el document buit se les emporta. Espera que s'hagi
  * restaurat l'esborrany, que porta la seva disposició.

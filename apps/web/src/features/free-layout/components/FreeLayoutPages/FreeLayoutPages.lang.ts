@@ -74,7 +74,7 @@ const messages = defineMessages({
   },
   deletePage: {
     id: "features.freeLayout.page.delete",
-    defaultMessage: "Delete page",
+    defaultMessage: "Elimina la pàgina",
     description:
       "Acció del menú d'una pàgina: n'esborra la pàgina, no les seqüències, i es pot desfer",
   },

@@ -78,12 +78,12 @@ const messages = defineMessages({
     id: "pages.viewSequence.fullScreen.label",
     defaultMessage: "Screen",
     description:
-      "Mida de pàgina, al desplegable amb els papers (A4, Carta…): la pantalla. El full pren la forma d'aquesta pantalla, apaïsada, per presentar el document i no per imprimir-lo. Ha de ser una sola paraula, diferent de la del botó «Presentar» (C30 del backlog)",
+      "Mida de pàgina, al desplegable amb els papers (A4, Carta…): la pantalla. El full pren la forma d'aquesta pantalla, apaïsada, per presentar el document i no per imprimir-lo. Ha de ser una sola paraula, diferent de la del botó «Presenta» (C30 del backlog)",
   },
   fullScreenHelper: {
     id: "pages.viewSequence.fullScreen.helper",
     defaultMessage:
-      "For presenting the document, not for printing it: the sheet takes the shape of this screen",
+      "Per presentar el document, no per imprimir-lo: la pàgina pren la forma d'aquesta pantalla",
     description:
       "Ajuda de la mida de pàgina quan s'hi tria «Pantalla»: diu per a què serveix (presentar el document) i què canvia (el full pren la forma d'aquesta pantalla, apaïsada, i no hi ha ni imprimir ni PDF)",
   },
@@ -109,19 +109,19 @@ const messages = defineMessages({
   },
   tooltipPrint: {
     id: "pages.viewSequence.tooltip.print",
-    defaultMessage: "Print",
+    defaultMessage: "Imprimeix",
     description: "Tooltip del botó d'imprimir",
   },
   tooltipDownloadPdf: {
     id: "pages.viewSequence.tooltip.downloadPdf",
-    defaultMessage: "Download PDF",
+    defaultMessage: "Descarrega el PDF",
     description: "Tooltip del botó de descàrrega de PDF",
   },
   tooltipFullscreen: {
     id: "pages.viewSequence.tooltip.fullscreen",
-    defaultMessage: "Present",
+    defaultMessage: "Presenta",
     description:
-      "Botó de la barra de la vista que mostra el document a pantalla completa, les pàgines una a una, com el «Presenta» de les eines de presentacions. Només hi és amb la mida «Pantalla». En infinitiu, com «Imprimir» i «Descarregar PDF», que són al mateix lloc",
+      "Botó de la barra de la vista que mostra el document a pantalla completa, les pàgines una a una, com el «Presenta» de les eines de presentacions. Només hi és amb la mida «Pantalla». En infinitiu, com «Imprimeix» i «Descarrega el PDF», que són al mateix lloc",
   },
   tooltipHideSettings: {
     id: "pages.viewSequence.tooltip.hideSettings",
@@ -143,7 +143,7 @@ const messages = defineMessages({
   },
   tooltipFitPage: {
     id: "pages.viewSequence.tooltip.fitPage",
-    defaultMessage: "Show the whole page",
+    defaultMessage: "Mostra la pàgina sencera",
     description:
       "Tooltip i nom accessible del botó que torna a encabir el full sencer a la pantalla, sense haver de baixar",
   },
@@ -221,7 +221,7 @@ const messages = defineMessages({
   },
   mobileBackToSheet: {
     id: "pages.viewSequence.mobile.backToSheet",
-    defaultMessage: "Back to the sheet",
+    defaultMessage: "Torna a la pàgina",
     description:
       "Al mòbil, franja de dalt quan el panell d'ajustos ocupa gairebé tota la pantalla: el torna a mitja pantalla",
   },

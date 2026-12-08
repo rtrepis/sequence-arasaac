@@ -11,7 +11,7 @@ export const settingCardOptions: SettingsCardOptionsLang = {
     }),
     languagesSearch: defineMessage({
       id: "setting.lang.search.title",
-      defaultMessage: "Search",
+      defaultMessage: "Cerca",
       description: "Title setting",
     }),
   },

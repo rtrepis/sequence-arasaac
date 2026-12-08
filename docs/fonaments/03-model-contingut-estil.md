@@ -46,7 +46,7 @@ al codi nou i als documents.
 | **Galeria d'estils** | El lloc d'on es trien els estils: per a un bloc, l'estil de damunt («L'estil de la seqüència»); el meu estil i els estils de l'app. Una seqüència ja no pot tornar a «L'estil del document» (2026-12-05): si encara el té, surt marcat com l'estil d'ara. Triar-ne un en **copia** els valors al document. **MAI** «tema» ni «plantilla». |
 | **Personalitzat** | Que té **retocs** propis. Un pictograma és personalitzat si té `style`. Una seqüència o un bloc ho són si algun dels seus pictogrames ho és, i aleshores la interfície ensenya «Personalitzat» en lloc del nom de l'estil (§6). |
 | **Fitxer d'estil** | El meu estil desat en un fitxer per dur-lo a un altre dispositiu o passar-lo a algú: el fitxer `.saacstyle`. |
-| **El meu estil** | L'estil dels pictogrames de l'usuari: el reben els documents nous (en una còpia) i és a la Galeria d'estils. La distribució amb què comencen els documents nous és a part, al panell «Pàgina i distribució». És una preferència de l'app. Abans es deia «estil per defecte», i al codi encara ho és (`ui.defaultSettings`, `selectUserDefaultStyle`). Amb comptes, n'hi haurà un catàleg (R10, B33). |
+| **El meu estil** | L'estil dels pictogrames de l'usuari: el reben els documents nous (en una còpia) i és a la Galeria d'estils. La disposició amb què comencen els documents nous és a part, al panell «Pàgina i disposició». És una preferència de l'app. Abans es deia «estil per defecte», i al codi encara ho és (`ui.defaultSettings`, `selectUserDefaultStyle`). Amb comptes, n'hi haurà un catàleg (R10, B33). |
 | **Preferències de l'app** | El que és de la persona o del dispositiu: idioma, tema clar o fosc, el meu estil, pàgina per defecte. |
 
 - **MAI** «seqüència» per dir el fitxer sencer.
@@ -103,7 +103,7 @@ al codi nou i als documents.
 - **MAI** el zoom, el contrast o el moviment reduït són ajustos de l'app: els decideixen el
   navegador i el sistema, i l'app els respecta.
 - **SEMPRE** els estils van en **una sola direcció**: es fan a la configuració («El meu estil» i
-  «Pàgina i distribució») o vénen de l'app o d'un fitxer, i es porten al document des de la
+  «Pàgina i disposició») o vénen de l'app o d'un fitxer, i es porten al document des de la
   **Galeria d'estils** (l'estil d'una seqüència, a l'edició; el d'un bloc, a la vista). **MAI** hi ha
   una acció que porti res del document cap a les preferències (R10, 2026-11-12). «Fes-lo el meu
   estil», a la galeria, porta un estil **de la galeria**, no del document. Abans n'hi havia tres («Desa com a estil per defecte», «Desa com a
@@ -224,7 +224,7 @@ El color de Fitzgerald té dues parts, i cadascuna és d'un lloc diferent:
 | **Canviar un pictograma** | Formulari del pictograma | Canvia **només** el `style` d'aquell pictograma, i **només** les propietats tocades. |
 | **Restableix** un pictograma | Formulari del pictograma (capçalera de «Estil del pictograma» o «Més accions»); menú contextual de la graella («Restableix l'estil») | Esborra el seu `style`. La categoria, que és contingut, es queda. Dins del formulari és una edició més i es desa en tancar-lo; des del menú contextual s'aplica al document al moment. |
 | **Restableix els pictogrames d'aquesta seqüència** | Menú «⋯» de la seqüència a l'edició i menú «⋯» d'un bloc de seqüència a la vista (B35) | Com «Restableix» a tots els pictogrames de la seqüència: se n'esborren els retocs i la categoria es queda. Els retocs són de la seqüència, així que canvien **tots els blocs on surt**, i el missatge ho diu. |
-| **Canviar el meu estil** i la distribució per defecte | Configuració, panell «El meu estil» (l'estil) i panell «Pàgina i distribució» (la pàgina i la distribució dels pictogrames amb què comencen els documents nous) | Canvia la preferència. Es desa en tancar la configuració. **No toca cap document**, tampoc el que s'està fent (§7). |
+| **Canviar el meu estil** i la disposició per defecte | Configuració, panell «El meu estil» (l'estil) i panell «Pàgina i disposició» (la pàgina i la disposició dels pictogrames amb què comencen els documents nous) | Canvia la preferència. Es desa en tancar la configuració. **No toca cap document**, tampoc el que s'està fent (§7). |
 | **Carrega un estil des d'un fitxer** | Panell «El meu estil» | L'estil del fitxer (un `.saacstyle`, o el d'un `.saac`) passa a ser el meu estil. Obrir un `.saacstyle` des del menú pregunta si es fa el meu estil. Cap dels dos camins toca el document obert. |
 | **Desa el meu estil en un fitxer** | Panell «El meu estil» | Desa el meu estil en un `.saacstyle`. |
 | **Redueix la lletra de tot el document** | Avís «el text no hi cap» de la graella (§6), si la seqüència no té estil propi | Com canviar l'estil del document, només amb la mida de la lletra: totes les targetes continuen amb la mateixa mida. Els retocs es conserven. |
@@ -349,7 +349,7 @@ mida que s'havia triat. Ho avisa, i qui prepara el document tria.
   compte arriben tard, el document nou se les emporta igualment. En desar-lo, s'hi **escriu**, i a
   partir d'aleshores és seva.
 - **La disposició** (pas 7b): la primera pàgina d'un document nou neix amb la de les preferències
-  («Pàgina i distribució»: simple, columnes, files o lliure), i la segueix en viu **mentre el
+  («Pàgina i disposició»: simple, columnes, files o lliure), i la segueix en viu **mentre el
   document és buit** (una sola seqüència, sense pictogrames ni estils de bloc, i sense pàgina
   pròpia). Amb feina, ja no canvia mai sola. Les pàgines que s'hi afegeixen («Afegeix una pàgina»)
   també neixen amb la disposició de les preferències, a qualsevol document. Donar la disposició a

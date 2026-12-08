@@ -16,14 +16,14 @@ const messages = defineMessages({
   bodyStorageFull: {
     id: "components.defaultSettings.saveError.bodyStorageFull",
     defaultMessage:
-      "Aquest navegador s'ha quedat sense espai. Les paraules del teu vocabulari amb imatge pròpia són el que més ocupa: esborra'n alguna que ja no facis servir, o crea un compte per desar-ho tot en línia.",
+      "Aquest navegador s'ha quedat sense espai. Les paraules del teu vocabulari amb imatge pròpia són el que més ocupa: elimina'n alguna que ja no facis servir, o crea un compte per desar-ho tot en línia.",
     description:
       "Explicació quan l'emmagatzematge del navegador està ple (QuotaExceededError)",
   },
   bodyQuota: {
     id: "components.defaultSettings.saveError.bodyQuota",
     defaultMessage:
-      "El teu compte s'ha quedat sense espai per a imatges, i per això la configuració no s'ha desat. A Configuració › Usuari veuràs què ocupa cada imatge del vocabulari i en podràs esborrar alguna.",
+      "El teu compte s'ha quedat sense espai per a imatges, i per això la configuració no s'ha desat. A Configuració › Usuari veuràs què ocupa cada imatge del vocabulari i en podràs eliminar alguna.",
     description: "Explicació quan el desat topa amb la quota del compte",
   },
   bodyImageTooLarge: {

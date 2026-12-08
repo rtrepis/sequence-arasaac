@@ -42,7 +42,7 @@ const LABELS: Record<
     suggestion: "casa",
   },
   en: {
-    addEmpty: "Add pictogram empty",
+    addEmpty: "Add an empty pictogram",
     statusFab: /Where your work is saved/,
     moreActions: "More actions",
     mainMenu: "Main menu",

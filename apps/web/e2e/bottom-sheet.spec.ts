@@ -173,7 +173,7 @@ const runSuite = (): void => {
     await expectSnap(page, "full");
     expect(Math.abs((await sheetTop(page)) - TOP_GAP)).toBeLessThan(2);
 
-    const strip = page.getByRole("button", { name: "Torna al full" });
+    const strip = page.getByRole("button", { name: "Torna a la pàgina" });
     const stripBox = await strip.boundingBox();
     expect(stripBox?.y).toBe(0);
     expect(stripBox?.height).toBe(TOP_GAP);

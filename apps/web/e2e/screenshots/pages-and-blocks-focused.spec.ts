@@ -236,7 +236,7 @@ for (const locale of LOCALES) {
       noCursor: true,
     });
 
-    // 7. «Pàgina i distribució» a la configuració: les Configuracions, a baix
+    // 7. «Pàgina i disposició» a la configuració: les Configuracions, a baix
     // del menú, obren un menú amb els panells
     await page
       .getByRole("button", {

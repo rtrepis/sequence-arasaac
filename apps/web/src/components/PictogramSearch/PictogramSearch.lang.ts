@@ -3,7 +3,7 @@ import { defineMessages } from "react-intl";
 const messages = defineMessages({
   search: {
     id: "components.pictogramSearch.label",
-    defaultMessage: "Search",
+    defaultMessage: "Cerca",
     description: "search pictograms",
   },
   helperText: {
@@ -28,12 +28,12 @@ const messages = defineMessages({
   },
   plus: {
     id: "components.pictogramSearch.plus",
-    defaultMessage: "Plus pictograms",
+    defaultMessage: "Mostra més pictogrames",
     description: "Plus pictograms",
   },
   minus: {
     id: "components.pictogramSearch.minus",
-    defaultMessage: "Minus pictograms",
+    defaultMessage: "Mostra'n menys",
     description: "Minus pictograms",
   },
 });

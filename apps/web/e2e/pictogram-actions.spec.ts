@@ -10,7 +10,7 @@ import { test, expect, type Page } from "@playwright/test";
 // cap altra porta. La que hi ha ara és el menú del diàleg, i és la que es prova
 // aquí — el clic dret hi entra només per comprovar que ja no tapa la targeta.
 
-const ADD_PICTOGRAM = "Afegir pictograma buit";
+const ADD_PICTOGRAM = "Afegeix un pictograma buit";
 const MORE_ACTIONS = "Més accions";
 const PASTE = "Enganxa (substitueix)";
 const DUPLICATE = "Duplica a continuació";
@@ -112,7 +112,7 @@ test("enganxar des del diàleg no queda desfet pel desat del formulari", async (
   await typePictogramText(page, "hola");
   await page
     .getByRole("dialog")
-    .getByRole("button", { name: "Tancar" })
+    .getByRole("button", { name: "Tanca" })
     .click();
   await expect(cards(page).nth(0)).toHaveText("hola");
 

@@ -28,7 +28,7 @@ interface AppDialogProps {
   /**
    * Contingut del distintiu que contextualitza el títol —el número del
    * pictograma que s'edita—, que es pinta a la rodona verda de l'estàndard.
-   * S'anuncia com a part del nom del diàleg: «Editar Pictograma 4».
+   * S'anuncia com a part del nom del diàleg: «Edita el pictograma 4».
    */
   badge?: ReactNode;
   /**
@@ -102,7 +102,7 @@ const AppDialog = ({
       fullScreen={fullScreenOnMobile && isMobile}
       maxWidth={maxWidth}
       // El distintiu forma part del nom: sense ell, el lector de pantalla diu
-      // «Editar Pictograma» i qui l'escolta no sap quin dels vuit està editant
+      // «Edita el pictograma» i qui l'escolta no sap quin dels vuit està editant
       aria-labelledby={badge === undefined ? titleId : `${titleId} ${badgeId}`}
       aria-describedby={describedById}
       TransitionProps={transitionProps}

@@ -211,7 +211,7 @@ describe("SequenceHeader", () => {
       screen.getByRole("menuitem", { name: "Delete sequence" }),
     );
     await userEvent.click(
-      screen.getByRole("button", { name: "Remove sequence" }),
+      screen.getByRole("button", { name: "Delete sequence" }),
     );
     expect(store.getState().document.sequenceNames).toEqual({
       0: "Matí",

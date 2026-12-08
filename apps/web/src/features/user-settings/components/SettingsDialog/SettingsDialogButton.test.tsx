@@ -54,7 +54,7 @@ describe("SettingsDialogButton", () => {
     const trigger = screen.getByRole("button", { name: "Settings" });
     await userEvent.click(trigger);
 
-    await userEvent.click(screen.getByRole("button", { name: "close" }));
+    await userEvent.click(screen.getByRole("button", { name: "Close" }));
 
     await waitFor(() => expect(trigger).toHaveFocus());
   });

@@ -61,7 +61,7 @@ const messages = defineMessages({
   noSelection: {
     id: "pages.viewSequence.levels.noSelection",
     defaultMessage:
-      "Click {unit, select, sequences {a sequence} other {a block}} on the page to see its settings.",
+      "Clica {unit, select, sequences {una seqüència} other {un bloc}} de la pàgina per veure'n els ajustos.",
     description: "Sota «Cap seqüència / bloc seleccionat»: com s'hi arriba",
   },
   landscapeShort: {

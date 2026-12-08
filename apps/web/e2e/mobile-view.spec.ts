@@ -178,7 +178,7 @@ const chooseSize = async (page: Page, name: string): Promise<void> => {
 /**
  * A pantalla completa. Només s'hi va amb la mida «Pantalla», que és per
  * presentar el document: es tria al panell i es fa servir el botó
- * «Presentar» de dalt, que amb un paper no hi és.
+ * «Presenta» de dalt, que amb un paper no hi és.
  */
 const goFullscreen = async (page: Page): Promise<void> => {
   await page.getByRole("button", { name: "Mostra els ajustos" }).press("Enter");
@@ -186,7 +186,7 @@ const goFullscreen = async (page: Page): Promise<void> => {
   await chooseSize(page, "Pantalla");
   await page.getByRole("button", { name: "Amaga els ajustos" }).press("Enter");
   await expectSnap(page, "collapsed");
-  await page.getByRole("button", { name: "Presentar" }).tap();
+  await page.getByRole("button", { name: "Presenta" }).tap();
 };
 
 /** L'element que hi ha de debò en un punt de la pantalla (el que rep el dit). */
@@ -257,7 +257,7 @@ const runSuite = (): void => {
       { x: headerBox.x + 40, y: 20 },
     );
     await expectSnap(page, "full");
-    await page.getByRole("button", { name: "Torna al full" }).tap();
+    await page.getByRole("button", { name: "Torna a la pàgina" }).tap();
     await expectSnap(page, "half");
     await expect(sheet(page)).toBeInViewport();
   });
@@ -320,10 +320,10 @@ const runSuite = (): void => {
     page,
   }) => {
     await openInView(page, FREE_PORTRAIT);
-    const print = page.getByRole("button", { name: "Imprimir" });
+    const print = page.getByRole("button", { name: "Imprimeix" });
     await expect(print).toBeVisible();
-    // Amb un paper, «Presentar» no hi és: és de la mida «Pantalla»
-    await expect(page.getByRole("button", { name: "Presentar" })).toHaveCount(
+    // Amb un paper, «Presenta» no hi és: és de la mida «Pantalla»
+    await expect(page.getByRole("button", { name: "Presenta" })).toHaveCount(
       0,
     );
     // A dalt de tot, per damunt de la capçalera de la pàgina
@@ -401,7 +401,7 @@ const runSuite = (): void => {
     await expect(panel(page)).toHaveAttribute("data-snap", "collapsed");
   });
 
-  test("sense pantalla completa al navegador (l'iPhone), ni «Presentar» ni la mida «Pantalla» hi són (P2, F5a)", async ({
+  test("sense pantalla completa al navegador (l'iPhone), ni «Presenta» ni la mida «Pantalla» hi són (P2, F5a)", async ({
     page,
   }) => {
     await withoutFullscreen(page);
@@ -419,7 +419,7 @@ const runSuite = (): void => {
       page.getByRole("option", { name: "Pantalla", exact: true }),
     ).toHaveCount(0);
     await page.keyboard.press("Escape");
-    await expect(page.getByRole("button", { name: "Presentar" })).toHaveCount(
+    await expect(page.getByRole("button", { name: "Presenta" })).toHaveCount(
       0,
     );
   });
@@ -430,7 +430,7 @@ const runSuite = (): void => {
     await withoutFullscreen(page);
     await openInView(page, SCREEN_SHAPED);
     // El botó no hi és, encara que el full tingui la forma de la pantalla
-    await expect(page.getByRole("button", { name: "Presentar" })).toHaveCount(
+    await expect(page.getByRole("button", { name: "Presenta" })).toHaveCount(
       0,
     );
     await page
@@ -516,7 +516,7 @@ const runSuite = (): void => {
     await expect(notice).toBeVisible();
 
     // L'avís, per sota de la franja; i la franja, a l'abast del dit
-    const strip = page.getByRole("button", { name: "Torna al full" });
+    const strip = page.getByRole("button", { name: "Torna a la pàgina" });
     const stripBox = await boxOf(strip);
     expect((await boxOf(notice)).y).toBeGreaterThanOrEqual(
       stripBox.y + stripBox.height,
@@ -526,7 +526,7 @@ const runSuite = (): void => {
       stripBox.x + stripBox.width / 2,
       stripBox.y + stripBox.height / 2,
     );
-    expect(hit.label).toBe("Torna al full");
+    expect(hit.label).toBe("Torna a la pàgina");
 
     await strip.tap();
     await expectSnap(page, "half");
@@ -652,11 +652,11 @@ const runSuite = (): void => {
     await expect(page.locator("#print-root")).toBeVisible();
     expect(await leaked("#print-root")).toEqual([]);
     await expect(panel(page)).toBeHidden();
-    await expect(page.getByRole("button", { name: "Imprimir" })).toBeHidden();
+    await expect(page.getByRole("button", { name: "Imprimeix" })).toBeHidden();
     // Les fletxes de la vora només hi són a la pantalla completa
     await expect(page.locator("[data-edge-arrow]")).toHaveCount(0);
     await expect(
-      page.getByRole("button", { name: "Torna al full" }),
+      page.getByRole("button", { name: "Torna a la pàgina" }),
     ).toHaveCount(0);
   });
 };

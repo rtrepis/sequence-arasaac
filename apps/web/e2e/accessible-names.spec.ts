@@ -71,13 +71,13 @@ test("els botons de restaurar del modal diuen cadascun el seu àmbit", async ({
 
   await page.getByRole("tab", { name: "El meu estil" }).click();
   await expect(
-    page.getByRole("button", { name: "Restaura els pictogrames" }),
+    page.getByRole("button", { name: "Restableix els pictogrames" }),
   ).toBeVisible();
 
-  await page.getByRole("tab", { name: "Pàgina i distribució" }).click();
+  await page.getByRole("tab", { name: "Pàgina i disposició" }).click();
   await expect(
     page.getByRole("button", {
-      name: "Restaura la pàgina i la distribució",
+      name: "Restableix la pàgina i la disposició",
     }),
   ).toBeVisible();
   await expect(page.getByRole("button", { name: "Esquerra" })).toBeVisible();

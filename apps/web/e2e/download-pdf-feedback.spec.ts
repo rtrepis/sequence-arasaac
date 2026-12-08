@@ -8,7 +8,7 @@ import { test, expect, type Page } from "@playwright/test";
 // Es prova sobre una seqüència buida a propòsit: el que s'hi mira és el feedback,
 // no el contingut del full, i així no cal cap dada d'ARASAAC.
 
-const PDF_BUTTON = "Descarregar PDF";
+const PDF_BUTTON = "Descarrega el PDF";
 const GENERATING_TEXT = "S'està generant el PDF…";
 const DOWNLOADED_TEXT = "PDF descarregat";
 

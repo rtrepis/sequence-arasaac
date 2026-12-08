@@ -174,12 +174,12 @@ const messages = defineMessages({
   },
   viewSheetTitle: {
     id: "features.guidedTour.view.sheet.title",
-    defaultMessage: "Els blocs del full",
+    defaultMessage: "Els blocs de la pàgina",
     description: "Visita de la vista: el pas del full (els blocs), títol",
   },
   viewSheetBody: {
     id: "features.guidedTour.view.sheet.body",
-    defaultMessage: "Toca una seqüència o un bloc del full per veure'n els ajustos. A les pàgines lliures, el pots moure i canviar-ne la mida. Cada bloc pot tenir el seu estil, i la pàgina pot portar rètols de text.",
+    defaultMessage: "Toca una seqüència o un bloc de la pàgina per veure'n els ajustos. A les pàgines lliures, el pots moure i canviar-ne la mida. Cada bloc pot tenir el seu estil, i la pàgina pot portar rètols de text.",
     description: "Visita de la vista: el pas del full, amb els blocs (seqüències i rètols)",
   },
   viewSettingsTitle: {
@@ -189,12 +189,12 @@ const messages = defineMessages({
   },
   viewSettingsBody: {
     id: "features.guidedTour.view.settings.body",
-    defaultMessage: "La columna de la dreta té els ajustos del document, de la pàgina i del bloc que toques al full. Les seqüències que no són a cap pàgina hi surten a Sense col·locar: no s'imprimeixen fins que les poses en una pàgina.",
+    defaultMessage: "La columna de la dreta té els ajustos del document, de la pàgina i del bloc que toques a la pàgina. Les seqüències que no són a cap pàgina hi surten a Sense col·locar: no s'imprimeixen fins que les poses en una pàgina.",
     description: "Visita de la vista, a l'escriptori: el pas de la columna d'ajustos de la dreta",
   },
   viewSettingsMobileBody: {
     id: "features.guidedTour.view.settingsMobile.body",
-    defaultMessage: "Els ajustos són al panell de baix: toca un bloc del full i pujarà amb els seus ajustos. Les seqüències que no són a cap pàgina hi surten a Sense col·locar, i no s'imprimeixen fins que les poses en una pàgina.",
+    defaultMessage: "Els ajustos són al panell de baix: toca un bloc de la pàgina i pujarà amb els seus ajustos. Les seqüències que no són a cap pàgina hi surten a Sense col·locar, i no s'imprimeixen fins que les poses en una pàgina.",
     description: "Visita de la vista, al mòbil: el pas del panell d'ajustos de baix",
   },
   viewActionsTitle: {
@@ -204,8 +204,8 @@ const messages = defineMessages({
   },
   viewActionsBody: {
     id: "features.guidedTour.view.actions.body",
-    defaultMessage: "A la barra de baix hi ha Imprimir i Descarregar PDF: el full que veus és el que surt. Amb la mida de pàgina Pantalla, el full pren la forma de la pantalla, i el botó Presentar el mostra en una tauleta o un projector.",
-    description: "Visita de la vista, a l'escriptori: el pas de la barra de baix. «Imprimir», «Descarregar PDF» i «Presentar» són els noms dels botons, i «Pantalla», el de la mida de pàgina",
+    defaultMessage: "A la barra de baix hi ha Imprimeix i Descarrega el PDF: la pàgina que veus és la que surt. Amb la mida de pàgina Pantalla, la pàgina pren la forma de la pantalla, i el botó Presenta la mostra en una tauleta o un projector.",
+    description: "Visita de la vista, a l'escriptori: el pas de la barra de baix. «Imprimeix», «Descarrega el PDF» i «Presenta» són els noms dels botons, i «Pantalla», el de la mida de pàgina",
   },
   viewActionsMobileBody: {
     id: "features.guidedTour.view.actionsMobile.body",

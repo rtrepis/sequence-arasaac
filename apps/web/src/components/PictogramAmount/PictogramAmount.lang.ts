@@ -8,13 +8,13 @@ const messages = defineMessages({
   },
   add: {
     id: "components.pictogramAmount.add.label",
-    defaultMessage: "Add pictogram empty",
+    defaultMessage: "Afegeix un pictograma buit",
     description: "Add a pictogram to the amounts",
   },
 
   subtract: {
     id: "components.pictogramAmount.Subtract.label",
-    defaultMessage: "Subtract pictogram empty",
+    defaultMessage: "Elimina l'últim pictograma",
     description: "Subtract a pictogram from the amounts",
   },
   helperText: {
@@ -25,7 +25,7 @@ const messages = defineMessages({
   },
   info: {
     id: "components.pictogramAmount.info",
-    defaultMessage: "View more info",
+    defaultMessage: "Mostra més informació",
     description: "Toggle view or not more info",
   },
 });
