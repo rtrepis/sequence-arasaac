@@ -32,7 +32,7 @@ const ApplyAll = ({ onClick, sx }: ApplyAllProps): React.ReactElement => {
     >
       <FormattedMessage
         id={"components.settingCard.applyAll.label"}
-        defaultMessage={"Apply All"}
+        defaultMessage={"Aplica a tots"}
         description={"apply to all pictograms"}
       />
     </StyledButton>

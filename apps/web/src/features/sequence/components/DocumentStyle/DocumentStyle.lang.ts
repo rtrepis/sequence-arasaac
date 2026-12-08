@@ -79,7 +79,7 @@ const messages = defineMessages({
   },
   changedAdaptScreen: {
     id: "features.sequence.style.changed.adaptScreen",
-    defaultMessage: "S'ha adaptat el full a aquesta pantalla.",
+    defaultMessage: "S'ha adaptat la pàgina a aquesta pantalla.",
     description:
       "Snackbar amb «Desfés» en adaptar un document de pantalla sencera a la pantalla d'ara, d'una altra forma: el full canvia de forma i els blocs s'hi recol·loquen",
   },
@@ -99,7 +99,7 @@ const messages = defineMessages({
   changedLayoutRemoveSheet: {
     id: "features.sequence.style.changed.layoutRemoveSheet",
     defaultMessage:
-      "S'ha esborrat la pàgina. Les seqüències continuen al document.",
+      "S'ha eliminat la pàgina. Les seqüències continuen al document.",
     description: "Snackbar amb «Desfés» en esborrar una pàgina del mode lliure",
   },
   changedLayoutRemovePlacement: {

@@ -69,7 +69,7 @@
     "message": "Inici"
   },
   "components.barNavigation.edit.title": {
-    "message": "Editar",
+    "message": "Edita",
     "description": "Title Page"
   },
   "components.barNavigation.mainNavigation": {
@@ -111,7 +111,7 @@
     "description": "license"
   },
   "components.defaultSettings.close": {
-    "message": "tancar",
+    "message": "Tanca",
     "description": "close Settings Default"
   },
   "components.defaultSettings.pictGuide": {
@@ -151,24 +151,24 @@
     "description": "Tab d'ajustos d'usuari (idioma, compte...)"
   },
   "components.defaultSettings.tab.view": {
-    "message": "Pàgina i distribució",
-    "description": "Tab de les preferències amb què comencen els documents nous: la pàgina (paper, orientació, disposició) i la distribució dels pictogrames (mida, espai i alineació)"
+    "message": "Pàgina i disposició",
+    "description": "Tab de les preferències amb què comencen els documents nous: la pàgina (paper, orientació, disposició) i la disposició dels pictogrames (mida, espai i alineació)"
   },
   "components.defaultSettings.tab.vocabulary": {
     "message": "Vocabulari personal",
     "description": "Tab de vocabulari personal (paraules personalitzades)"
   },
   "components.viewSettingsPanel.panelDescription": {
-    "message": "La pàgina i la distribució dels pictogrames amb què comencen els documents nous i les pàgines noves.",
-    "description": "Text explicatiu del panell «Pàgina i distribució» de la configuració: aquests valors només els agafen els documents nous i les pàgines que s'hi afegeixen; un document obert no en rep res més"
+    "message": "La pàgina i la disposició dels pictogrames amb què comencen els documents nous i les pàgines noves.",
+    "description": "Text explicatiu del panell «Pàgina i disposició» de la configuració: aquests valors només els agafen els documents nous i les pàgines que s'hi afegeixen; un document obert no en rep res més"
   },
   "components.viewSettingsPanel.sectionPageFormat": {
     "message": "Format de pàgina",
     "description": "Títol de la secció de format de pàgina al panell de vista"
   },
   "components.viewSettingsPanel.sectionPictograms": {
-    "message": "Distribució dels pictogrames",
-    "description": "Títol de la secció de la distribució dels pictogrames (mida, espai i alineació) al panell «Pàgina i distribució»"
+    "message": "Disposició dels pictogrames",
+    "description": "Títol de la secció de la disposició dels pictogrames (mida, espai i alineació) al panell «Pàgina i disposició»"
   },
   "components.defaultSettings.userPanel.interfaceLanguage": {
     "message": "Interfície",
@@ -204,7 +204,7 @@
     "message": "p.ex. Òscar, Marta..."
   },
   "components.defaultSettings.vocabularyPanel.addButton": {
-    "message": "Afegir"
+    "message": "Afegeix"
   },
   "components.defaultSettings.vocabularyPanel.previewLabel": {
     "message": "Previsualització"
@@ -213,7 +213,7 @@
     "message": "Aquesta paraula ja existeix i s'actualitzarà."
   },
   "components.defaultSettings.vocabularyPanel.updateButton": {
-    "message": "Actualitzar"
+    "message": "Actualitza"
   },
   "components.defaultSettings.vocabularyPanel.loginRequired": {
     "message": "Cal iniciar sessió per usar el vocabulari personal."
@@ -222,13 +222,13 @@
     "message": "Has arribat al límit de {max} paraules del pla gratuït."
   },
   "components.defaultSettings.vocabularyPanel.cancelButton": {
-    "message": "Cancel·lar"
+    "message": "Cancel·la"
   },
   "components.defaultSettings.vocabularyPanel.formHintNew": {
-    "message": "Escriu la paraula, tria el seu pictograma i prem Afegir per desar-la al teu vocabulari."
+    "message": "Escriu la paraula, tria el seu pictograma i prem Afegeix per desar-la al teu vocabulari."
   },
   "components.defaultSettings.vocabularyPanel.formHintEditing": {
-    "message": "Estàs editant «{word}». Canvia el que calgui i prem Actualitzar."
+    "message": "Estàs editant «{word}». Canvia el que calgui i prem Actualitza."
   },
   "components.defaultSettings.vocabularyPanel.nameCollision": {
     "message": "«{word}» ja existeix. Tria una altra paraula o edita-la des de la llista."
@@ -253,10 +253,10 @@
     "message": "Encara no hi ha paraules. Fes servir el formulari per afegir-ne la primera."
   },
   "features.wordProfile.list.editLabel": {
-    "message": "Editar {word}"
+    "message": "Edita {word}"
   },
   "features.wordProfile.list.deleteLabel": {
-    "message": "Eliminar {word}"
+    "message": "Elimina {word}"
   },
   "features.wordProfile.list.editingBadge": {
     "message": "Editant"
@@ -271,22 +271,22 @@
     "message": "Selector d'idioma"
   },
   "components.headerControls.openMenu": {
-    "message": "Obrir menú de compte i idioma"
+    "message": "Obre el menú de compte i idioma"
   },
   "components.logoMenu.download": {
-    "message": "Descarregar"
+    "message": "Descarrega"
   },
   "components.logoMenu.editView": {
-    "message": "Editar"
+    "message": "Edita"
   },
   "components.logoMenu.load": {
-    "message": "Carregar"
+    "message": "Carrega"
   },
   "components.logoMenu.menuAriaLabel": {
     "message": "Menú principal"
   },
   "components.logoMenu.previewView": {
-    "message": "Previsualitzar"
+    "message": "Previsualitza"
   },
   "components.logoMenu.settings": {
     "message": "Configuració"
@@ -314,17 +314,17 @@
     "message": "Novetats"
   },
   "components.newsNavBar.openMenu": {
-    "message": "Obrir menú de navegació"
+    "message": "Obre el menú de navegació"
   },
   "components.newsNavBar.skipToContent": {
     "message": "Salta al contingut principal"
   },
   "components.pictEdit.close": {
-    "message": "Tancar",
+    "message": "Tanca",
     "description": "Close modal, edit pictogram"
   },
   "components.pictEdit.delete": {
-    "message": "Eliminar",
+    "message": "Elimina",
     "description": "Delete modal, edit pictogram"
   },
   "components.pictEdit.dragStart": {
@@ -344,7 +344,7 @@
     "description": "Lector de pantalla: s'ha deixat anar el pictograma fora de lloc i no s'ha mogut"
   },
   "components.pictEdit.modal.label": {
-    "message": "Editar Pictograma",
+    "message": "Edita el pictograma",
     "description": "Title modal"
   },
   "components.pictEdit.moreActions": {
@@ -360,11 +360,11 @@
     "description": "Amount Pictogram"
   },
   "components.pictogramAmount.Subtract.label": {
-    "message": "Treure pictograma",
+    "message": "Elimina l'últim pictograma",
     "description": "Subtract a pictogram from the amounts"
   },
   "components.pictogramAmount.add.label": {
-    "message": "Afegir pictograma buit",
+    "message": "Afegeix un pictograma buit",
     "description": "Add a pictogram to the amounts"
   },
   "components.pictogramAmount.helperText": {
@@ -372,7 +372,7 @@
     "description": "Helper text amount pictograms"
   },
   "components.pictogramAmount.info": {
-    "message": "Veure més informació",
+    "message": "Mostra més informació",
     "description": "Toggle view or not more info"
   },
   "components.pictogramCard.pictogram": {
@@ -392,11 +392,11 @@
     "description": "helper text"
   },
   "components.pictogramSearch.label": {
-    "message": "Cercar",
+    "message": "Cerca",
     "description": "search pictograms"
   },
   "components.pictogramSearch.minus": {
-    "message": "Treure pictograma",
+    "message": "Mostra'n menys",
     "description": "Minus pictograms"
   },
   "components.pictogramSearch.pictogram": {
@@ -404,7 +404,7 @@
     "description": "Pictogram"
   },
   "components.pictogramSearch.plus": {
-    "message": "Inserir pictograma",
+    "message": "Mostra més pictogrames",
     "description": "Plus pictograms"
   },
   "components.uploadImageButton.upload": {
@@ -452,7 +452,7 @@
     "description": "Setting title"
   },
   "components.settingCard.applyAll.label": {
-    "message": "Aplicar tots",
+    "message": "Aplica a tots",
     "description": "apply to all pictograms"
   },
   "components.settingCard.color.title": {
@@ -537,11 +537,11 @@
     "message": "Cercant pictogrames..."
   },
   "features.backend.auth.close": {
-    "message": "Tancar",
+    "message": "Tanca",
     "description": "Botó per tancar el modal d'autenticació"
   },
   "features.backend.auth.deleteDocument": {
-    "message": "Eliminar",
+    "message": "Elimina",
     "description": "Botó per eliminar un document del backend"
   },
   "features.backend.auth.documentLoaded": {
@@ -745,7 +745,7 @@
     "description": "Alt text imatge pas 2"
   },
   "news.new-languages.step2.description": {
-    "message": "A la pestanya Usuari, la fila «Interfície» té els cinc idiomes a la vista —ca, en, es, fr i it—: toca el que vulguis i tota l'aplicació hi canvia. A sota, «Cercar» tria en quin idioma es busquen els pictogrames, que pot ser un altre.",
+    "message": "A la pestanya Usuari, la fila «Interfície» té els cinc idiomes a la vista —ca, en, es, fr i it—: toca el que vulguis i tota l'aplicació hi canvia. A sota, «Cerca» tria en quin idioma es busquen els pictogrames, que pot ser un altre.",
     "description": "Descripció pas 2"
   },
   "news.new-languages.step3.alt": {
@@ -976,10 +976,10 @@
   },
   "pages.viewSequence.fullScreen.label": {
     "message": "Pantalla",
-    "description": "Mida de pàgina, al desplegable amb els papers (A4, Carta…): la pantalla. El full pren la forma d'aquesta pantalla, apaïsada, per presentar el document i no per imprimir-lo. Ha de ser una sola paraula, diferent de la del botó «Presentar» (C30 del backlog)"
+    "description": "Mida de pàgina, al desplegable amb els papers (A4, Carta…): la pantalla. El full pren la forma d'aquesta pantalla, apaïsada, per presentar el document i no per imprimir-lo. Ha de ser una sola paraula, diferent de la del botó «Presenta» (C30 del backlog)"
   },
   "pages.viewSequence.fullScreen.helper": {
-    "message": "Per presentar el document, no per imprimir-lo: el full pren la forma d'aquesta pantalla",
+    "message": "Per presentar el document, no per imprimir-lo: la pàgina pren la forma d'aquesta pantalla",
     "description": "Ajuda de la mida de pàgina quan s'hi tria «Pantalla»: diu per a què serveix (presentar el document) i què canvia (el full pren la forma d'aquesta pantalla, apaïsada, i no hi ha ni imprimir ni PDF)"
   },
   "pages.viewSequence.pageSize.label": {
@@ -1006,7 +1006,7 @@
     "description": "Label form"
   },
   "pages.viewSequence.tooltip.alignCenter": {
-    "message": "Alinear al centre"
+    "message": "Alinea al centre"
   },
   "pages.viewSequence.tooltip.alignLeft": {
     "message": "Esquerra"
@@ -1031,12 +1031,12 @@
     "description": "Tooltip i nom accessible del botó que apila els pictogrames en files"
   },
   "pages.viewSequence.tooltip.downloadPdf": {
-    "message": "Descarregar PDF",
+    "message": "Descarrega el PDF",
     "description": "Tooltip del botó de descàrrega de PDF"
   },
   "pages.viewSequence.tooltip.fullscreen": {
-    "message": "Presentar",
-    "description": "Botó de la barra de la vista que mostra el document a pantalla completa, les pàgines una a una, com el «Presenta» de les eines de presentacions. Només hi és amb la mida «Pantalla». En infinitiu, com «Imprimir» i «Descarregar PDF», que són al mateix lloc"
+    "message": "Presenta",
+    "description": "Botó de la barra de la vista que mostra el document a pantalla completa, les pàgines una a una, com el «Presenta» de les eines de presentacions. Només hi és amb la mida «Pantalla». En imperatiu, com «Imprimeix» i «Descarrega el PDF», que són al mateix lloc (C31)"
   },
   "pages.viewSequence.tooltip.hideSettings": {
     "message": "Amaga els ajustos de la vista",
@@ -1051,14 +1051,14 @@
     "description": "Tooltip i nom accessible del botó que amplia el full a l'amplada de la pantalla; la resta es veu baixant"
   },
   "pages.viewSequence.tooltip.fitPage": {
-    "message": "Mostra el full sencer",
+    "message": "Mostra la pàgina sencera",
     "description": "Tooltip i nom accessible del botó que torna a encabir el full sencer a la pantalla, sense haver de baixar"
   },
   "pages.viewSequence.tooltip.orientation": {
     "message": "Orientació de pàgina"
   },
   "pages.viewSequence.tooltip.print": {
-    "message": "Imprimir"
+    "message": "Imprimeix"
   },
   "setting.font-family.title": {
     "message": "Família",
@@ -1189,7 +1189,7 @@
     "description": "Type setting"
   },
   "setting.lang.search.title": {
-    "message": "Cercar",
+    "message": "Cerca",
     "description": "Title setting"
   },
   "setting.lang.sk.label": {
@@ -1253,28 +1253,28 @@
     "description": "Type of setting text position"
   },
   "settings.skins.asian": {
-    "message": "Asiàtic",
-    "description": "Type of setting skin"
+    "message": "Clara mitjana",
+    "description": "Nom accessible d'un dels cinc tons de pell dels pictogrames (el segon més clar). Va pel to, no per l'ètnia, com els tons de pell dels emojis d'Unicode: la clau (`asian`) és la d'ARASAAC i no es mostra"
   },
   "settings.skins.aztec": {
-    "message": "Asteca",
-    "description": "Type of setting skin"
+    "message": "Mitjana",
+    "description": "Nom accessible d'un dels cinc tons de pell dels pictogrames (el del mig). Va pel to, no per l'ètnia, com els tons de pell dels emojis d'Unicode: la clau (`aztec`) és la d'ARASAAC i no es mostra"
   },
   "settings.skins.black": {
-    "message": "Negre",
-    "description": "Type of setting skin"
+    "message": "Fosca",
+    "description": "Nom accessible d'un dels cinc tons de pell dels pictogrames (el més fosc). Va pel to, no per l'ètnia, com els tons de pell dels emojis d'Unicode: la clau (`black`) és la d'ARASAAC i no es mostra"
   },
   "settings.skins.label": {
     "message": "Pell",
     "description": "Setting skin label"
   },
   "settings.skins.mulatto": {
-    "message": "Mulat",
-    "description": "Type of setting skin"
+    "message": "Fosca mitjana",
+    "description": "Nom accessible d'un dels cinc tons de pell dels pictogrames (el segon més fosc). Va pel to, no per l'ètnia, com els tons de pell dels emojis d'Unicode: la clau (`mulatto`) és la d'ARASAAC i no es mostra"
   },
   "settings.skins.white": {
-    "message": "Blanc",
-    "description": "Type of setting skin"
+    "message": "Clara",
+    "description": "Nom accessible d'un dels cinc tons de pell dels pictogrames (el més clar). Va pel to, no per l'ètnia, com els tons de pell dels emojis d'Unicode: la clau (`white`) és la d'ARASAAC i no es mostra"
   },
   "settings.textPosition.bottom": {
     "message": "Sota",
@@ -1332,15 +1332,15 @@
     "message": "Baix"
   },
   "components.viewSettingsPanel.reset": {
-    "message": "Restaura la pàgina i la distribució",
-    "description": "Botó del panell «Pàgina i distribució»: torna la pàgina i la distribució dels pictogrames dels documents nous als valors de fàbrica"
+    "message": "Restableix la pàgina i la disposició",
+    "description": "Botó del panell «Pàgina i disposició»: torna la pàgina i la disposició dels pictogrames dels documents nous als valors de fàbrica"
   },
   "components.viewSettingsPanel.tooltipReset": {
-    "message": "Torna la pàgina i la distribució dels pictogrames dels documents nous als valors de fàbrica",
-    "description": "Tooltip del botó «Restaura la pàgina i la distribució» del panell «Pàgina i distribució»: diu a quins valors torna"
+    "message": "Torna la pàgina i la disposició dels pictogrames dels documents nous als valors de fàbrica",
+    "description": "Tooltip del botó «Restableix la pàgina i la disposició» del panell «Pàgina i disposició»: diu a quins valors torna"
   },
   "components.defaultSettings.reset": {
-    "message": "Restaura els pictogrames"
+    "message": "Restableix els pictogrames"
   },
   "components.defaultSettings.tooltipReset": {
     "message": "Torna la configuració de pictogrames als valors de fàbrica"
@@ -1437,7 +1437,7 @@
     "message": "Torna-ho a provar"
   },
   "components.defaultSettings.saveError.bodyStorageFull": {
-    "message": "Aquest navegador s'ha quedat sense espai. Les paraules del teu vocabulari amb imatge pròpia són el que més ocupa: esborra'n alguna que ja no facis servir, o crea un compte per desar-ho tot en línia."
+    "message": "Aquest navegador s'ha quedat sense espai. Les paraules del teu vocabulari amb imatge pròpia són el que més ocupa: elimina'n alguna que ja no facis servir, o crea un compte per desar-ho tot en línia."
   },
   "components.defaultSettings.saveError.understood": {
     "message": "Entesos"
@@ -1693,11 +1693,11 @@
     "description": "Estat quan l'escriptura de l'esborrany falla"
   },
   "features.sequence.status.hintLocal": {
-    "message": "Es queda en aquest navegador i el pot esborrar sol. Descarrega-ho o desa-ho al núvol.",
+    "message": "Es queda en aquest navegador i el pot eliminar sol. Descarrega-ho o desa-ho al núvol.",
     "description": "Explicació de què vol dir tenir la feina només a l'esborrany"
   },
   "features.sequence.status.hintLocalNoCloud": {
-    "message": "Es queda en aquest navegador i el pot esborrar sol. Descarrega-ho.",
+    "message": "Es queda en aquest navegador i el pot eliminar sol. Descarrega-ho.",
     "description": "Explicació de l'esborrany amb les funcions de compte apagades"
   },
   "features.sequence.status.hintStaleCloud": {
@@ -1709,7 +1709,7 @@
     "description": "Explicació de l'estat de canvis posteriors a la còpia en fitxer"
   },
   "features.sequence.draft.conflictError": {
-    "message": "Una altra pestanya té feina més nova. Aquesta ha deixat de desar sola per no esborrar-la: descarrega el que hi tens si el vols conservar.",
+    "message": "Una altra pestanya té feina més nova. Aquesta ha deixat de desar sola per no sobreescriure-la: descarrega el que hi tens si el vols conservar.",
     "description": "Avís quan una altra pestanya ha desat l'esborrany més tard que aquesta"
   },
   "features.sequence.status.conflict": {
@@ -1833,12 +1833,12 @@
     "description": "Confirmació en carregar un document amb nom"
   },
   "features.backend.documents.documentDeleted": {
-    "message": "Document esborrat del núvol",
-    "description": "Confirmació en esborrar un document del núvol"
+    "message": "Document eliminat del núvol",
+    "description": "Confirmació en eliminar un document del núvol"
   },
   "features.backend.documents.deleteError": {
-    "message": "No s'ha pogut esborrar el document. Torna-ho a provar.",
-    "description": "Error en esborrar un document del núvol"
+    "message": "No s'ha pogut eliminar el document. Torna-ho a provar.",
+    "description": "Error en eliminar un document del núvol"
   },
   "features.backend.documents.untitled": {
     "message": "Sense nom",
@@ -1941,26 +1941,26 @@
     "message": "A la paraula «{word}»"
   },
   "features.backend.userSettings.usage.deleteImage": {
-    "message": "Esborra la imatge"
+    "message": "Elimina la imatge"
   },
   "features.backend.userSettings.usage.deleteTitle": {
-    "message": "Esborres la imatge?"
+    "message": "Elimines la imatge?"
   },
   "features.backend.userSettings.usage.deleteBodyDocument": {
     "message": "El pictograma es quedarà sense imatge al document desat al núvol, i recuperaràs {size}. La imatge no es pot recuperar.",
-    "description": "Què es perd en esborrar la imatge d'un document"
+    "description": "Què es perd en eliminar la imatge d'un document"
   },
   "features.backend.userSettings.usage.deleteBodyWord": {
     "message": "La paraula es quedarà amb el seu pictograma d'ARASAAC, i recuperaràs {size}. La imatge no es pot recuperar."
   },
   "features.backend.userSettings.usage.deleteConfirm": {
-    "message": "Esborra la imatge"
+    "message": "Elimina la imatge"
   },
   "features.backend.userSettings.usage.deleted": {
-    "message": "Imatge esborrada. Has recuperat {size}."
+    "message": "Imatge eliminada. Has recuperat {size}."
   },
   "features.backend.userSettings.usage.deleteError": {
-    "message": "No s'ha pogut esborrar la imatge. (Codi: {code})"
+    "message": "No s'ha pogut eliminar la imatge. (Codi: {code})"
   },
   "features.backend.userSettings.usage.resizeImage": {
     "message": "Canvia la mida de la imatge",
@@ -1987,7 +1987,7 @@
     "description": "Què passa amb la mida triada al diàleg de canvi de mida"
   },
   "features.backend.userSettings.usage.resizeNone": {
-    "message": "Aquesta imatge ja és a la mida més petita: reduir-la més la faria borrosa impresa. Si necessites espai, esborra-la.",
+    "message": "Aquesta imatge ja és a la mida més petita: reduir-la més la faria borrosa impresa. Si necessites espai, elimina-la.",
     "description": "La imatge no es pot reduir més"
   },
   "features.backend.userSettings.usage.resizeConfirm": {
@@ -2090,7 +2090,7 @@
     "message": "Cancel·la"
   },
   "components.defaultSettings.saveError.bodyQuota": {
-    "message": "El teu compte s'ha quedat sense espai per a imatges, i per això la configuració no s'ha desat. A Configuració › Usuari veuràs què ocupa cada imatge del vocabulari i en podràs esborrar alguna."
+    "message": "El teu compte s'ha quedat sense espai per a imatges, i per això la configuració no s'ha desat. A Configuració › Usuari veuràs què ocupa cada imatge del vocabulari i en podràs eliminar alguna."
   },
   "components.defaultSettings.saveError.bodyImageTooLarge": {
     "message": "Alguna imatge del vocabulari pesa massa per desar-la al núvol. Torna-la a posar amb una qualitat més baixa: la tries a Configuració › Usuari › Qualitat de les imatges."
@@ -2236,23 +2236,23 @@
     "description": "Descripció del pas 2 de «pdf-quality»"
   },
   "news.safe-delete.title": {
-    "message": "Ningú esborra una seqüència sense avisar",
+    "message": "Ningú elimina una seqüència sense avisar",
     "description": "Títol de la notícia «safe-delete»"
   },
   "news.safe-delete.summary": {
-    "message": "Esborrar una seqüència ara pregunta, i diu quants pictogrames se'n van.",
+    "message": "Eliminar una seqüència ara pregunta, i diu quants pictogrames se'n van.",
     "description": "Resum de la notícia «safe-delete» al carrusel"
   },
   "news.safe-delete.content": {
-    "message": "L'aplicació no té desfer, així que esborrar una seqüència sencera era la manera més fàcil de perdre feina: se n'anava amb tots els seus pictogrames i no preguntava res. Ara pregunta, i diu la xifra. Si la seqüència és buida no pregunta: no cal demanar permís per llençar caselles en blanc. I al menú del pictograma, «Elimina» ha sortit del mig i ha anat a l'últim lloc, sol.",
+    "message": "L'aplicació no té desfer, així que eliminar una seqüència sencera era la manera més fàcil de perdre feina: se n'anava amb tots els seus pictogrames i no preguntava res. Ara pregunta, i diu la xifra. Si la seqüència és buida no pregunta: no cal demanar permís per llençar caselles en blanc. I al menú del pictograma, «Elimina» ha sortit del mig i ha anat a l'últim lloc, sol.",
     "description": "Cos de la notícia «safe-delete»"
   },
   "news.safe-delete.step1.alt": {
-    "message": "Diàleg de confirmació que diu quants pictogrames s'esborraran",
+    "message": "Diàleg de confirmació que diu quants pictogrames s'eliminaran",
     "description": "Text alternatiu de la imatge del pas 1 de «safe-delete»"
   },
   "news.safe-delete.step1.description": {
-    "message": "En esborrar una seqüència amb contingut, l'aplicació pregunta abans i diu quants pictogrames perdràs. Qui decideix sovint no està mirant el que perdrà.",
+    "message": "En eliminar una seqüència amb contingut, l'aplicació pregunta abans i diu quants pictogrames perdràs. Qui decideix sovint no està mirant el que perdrà.",
     "description": "Descripció del pas 1 de «safe-delete»"
   },
   "news.safe-delete.step2.alt": {
@@ -2428,7 +2428,7 @@
     "description": "Títol d'un apartat de la notícia del nou model de document"
   },
   "news.documents-everywhere.step3.description": {
-    "message": "<p>Cada document té un <b>estil general</b>, que és el que tenen totes les targetes. Si canvies alguna cosa en un sol pictograma, només es guarda aquell canvi, i la resta segueix l'estil general.</p><p>Un exemple: el document fa servir vores blaves, i marques en vermell la vora del pictograma «esmorzar» perquè destaqui. Si després canvies la lletra de tot el document, «esmorzar» també canvia de lletra, però manté la vora vermella.</p><p>Perquè sempre sàpigues què passa:</p><ul><li>En editar un pictograma amb canvis propis, al costat de <b>Estil del pictograma</b> hi apareix el botó <b>Restableix</b>, perquè torni a seguir l'estil general.</li><li>A la graella, els pictogrames personalitzats porten una <b>marca petita</b> a la cantonada. Només la veus tu mentre edites: no surt mai ni a la impressió, ni al PDF, ni en pantalla completa.</li><li>També pots restablir-los des del menú del pictograma, amb <b>Restableix l'estil</b>.</li><li><b>Aplicar tots</b> posa el mateix estil a totes les targetes i treu els canvis propis.</li><li>Si t'equivoques, <b>Desfés</b> ho torna a deixar com estava.</li></ul>",
+    "message": "<p>Cada document té un <b>estil general</b>, que és el que tenen totes les targetes. Si canvies alguna cosa en un sol pictograma, només es guarda aquell canvi, i la resta segueix l'estil general.</p><p>Un exemple: el document fa servir vores blaves, i marques en vermell la vora del pictograma «esmorzar» perquè destaqui. Si després canvies la lletra de tot el document, «esmorzar» també canvia de lletra, però manté la vora vermella.</p><p>Perquè sempre sàpigues què passa:</p><ul><li>En editar un pictograma amb canvis propis, al costat de <b>Estil del pictograma</b> hi apareix el botó <b>Restableix</b>, perquè torni a seguir l'estil general.</li><li>A la graella, els pictogrames personalitzats porten una <b>marca petita</b> a la cantonada. Només la veus tu mentre edites: no surt mai ni a la impressió, ni al PDF, ni en pantalla completa.</li><li>També pots restablir-los des del menú del pictograma, amb <b>Restableix l'estil</b>.</li><li><b>Aplica a tots</b> posa el mateix estil a totes les targetes i treu els canvis propis.</li><li>Si t'equivoques, <b>Desfés</b> ho torna a deixar com estava.</li></ul>",
     "description": "Text d'un apartat de la notícia del nou model de document. Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
   },
   "news.documents-everywhere.step4.title": {
@@ -2636,7 +2636,7 @@
     "description": "Títol d'un apartat de la notícia «pages-and-blocks»"
   },
   "news.pages-and-blocks.step7.description": {
-    "message": "<p>Si vols que els documents nous comencin en columnes, en files o lliures, obre <b>Configuracions</b>, a baix de tot del menú, i ves a <b>Pàgina i distribució</b>, a la fila <b>Disposició</b>. Els documents que ja tens no canvien.</p>",
+    "message": "<p>Si vols que els documents nous comencin en columnes, en files o lliures, obre <b>Configuracions</b>, a baix de tot del menú, i ves a <b>Pàgina i disposició</b>, a la fila <b>Disposició</b>. Els documents que ja tens no canvien.</p>",
     "description": "Text d'un apartat de la notícia «pages-and-blocks». Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
   },
   "news.pages-and-blocks.faq.title": {
@@ -2708,7 +2708,7 @@
     "description": "Text alternatiu d'una captura de la notícia «pages-and-blocks»"
   },
   "news.pages-and-blocks.settings.alt": {
-    "message": "La configuració, a l'apartat de la pàgina i la distribució: la fila Disposició, amb què comencen els documents nous, al costat d'una mostra.",
+    "message": "La configuració, a l'apartat de la pàgina i la disposició: la fila Disposició, amb què comencen els documents nous, al costat d'una mostra.",
     "description": "Text alternatiu d'una captura de la notícia «pages-and-blocks»"
   },
   "news.my-style.title": {
@@ -2801,15 +2801,15 @@
   },
   "news.full-screen-sheet.title": {
     "message": "Per presentar: el full amb la forma de la pantalla",
-    "description": "Títol de la notícia «full-screen-sheet» (la mida de pàgina «Pantalla» i el botó «Presentar»)"
+    "description": "Títol de la notícia «full-screen-sheet» (la mida de pàgina «Pantalla» i el botó «Presenta»)"
   },
   "news.full-screen-sheet.summary": {
-    "message": "Per presentar el document en una tauleta o un projector: tria la mida Pantalla i el full pren la forma de la pantalla. El botó de pantalla completa ara es diu Presentar.",
+    "message": "Per presentar el document en una tauleta o un projector: tria la mida Pantalla i el full pren la forma de la pantalla. El botó de pantalla completa ara es diu Presenta.",
     "description": "Resum de la notícia «full-screen-sheet» a la targeta del carrusel"
   },
   "news.full-screen-sheet.content": {
-    "message": "<p><b>Si buscaves el botó de pantalla completa</b>: ara es diu <b>Presentar</b> i surt a la barra de baix de la <b>Vista</b> quan tries la mida de pàgina <b>Pantalla</b>, si el teu navegador ho permet. Amb un paper (A4, Carta…), no hi és.</p><p>El motiu és que un full de paper no s'assembla a una pantalla: un A4 a pantalla completa deixava franges buides als costats i els pictogrames petits. Amb la mida Pantalla, el full pren la forma de la teva pantalla, i el document s'hi veu sencer i tan gran com es pot.</p>",
-    "description": "Introducció de la notícia «full-screen-sheet». Pot portar <p> i <b>. Ha de dir al primer paràgraf on és ara el botó de pantalla completa i que es diu «Presentar»"
+    "message": "<p><b>Si buscaves el botó de pantalla completa</b>: ara es diu <b>Presenta</b> i surt a la barra de baix de la <b>Vista</b> quan tries la mida de pàgina <b>Pantalla</b>, si el teu navegador ho permet. Amb un paper (A4, Carta…), no hi és.</p><p>El motiu és que un full de paper no s'assembla a una pantalla: un A4 a pantalla completa deixava franges buides als costats i els pictogrames petits. Amb la mida Pantalla, el full pren la forma de la teva pantalla, i el document s'hi veu sencer i tan gran com es pot.</p>",
+    "description": "Introducció de la notícia «full-screen-sheet». Pot portar <p> i <b>. Ha de dir al primer paràgraf on és ara el botó de pantalla completa i que es diu «Presenta»"
   },
   "news.full-screen-sheet.step1.description": {
     "message": "<p>A la columna de la <b>Vista</b>, a <b>Mida de pàgina</b>, tria <b>Pantalla</b>, al costat dels papers. És per presentar el document en una tauleta, un projector o una pissarra digital, no per imprimir-lo: amb la mida Pantalla, no s'imprimeix ni es desa en PDF.</p><p>Si el teu navegador no permet la pantalla completa (el de l'iPhone, per exemple), la mida Pantalla no hi surt.</p>",
@@ -2828,11 +2828,11 @@
     "description": "Text alternatiu d'una captura de la notícia «full-screen-sheet»"
   },
   "news.full-screen-sheet.step3.description": {
-    "message": "<p>Amb la mida Pantalla, a la barra de baix, al lloc dels botons d'imprimir i del PDF, hi apareix el botó <b>Presentar</b>. Ensenya les pàgines una a una, a pantalla completa: es passa de pàgina amb les fletxes de les vores o, a la tauleta, lliscant el dit.</p>",
+    "message": "<p>Amb la mida Pantalla, a la barra de baix, al lloc dels botons d'imprimir i del PDF, hi apareix el botó <b>Presenta</b>. Ensenya les pàgines una a una, a pantalla completa: es passa de pàgina amb les fletxes de les vores o, a la tauleta, lliscant el dit.</p>",
     "description": "Descripció d'un pas de la notícia «full-screen-sheet». Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
   },
   "news.full-screen-sheet.step3.alt": {
-    "message": "La barra de baix de la vista, amb el botó «Presentar», de quatre fletxes, assenyalat pel cursor.",
+    "message": "La barra de baix de la vista, amb el botó «Presenta», de quatre fletxes, assenyalat pel cursor.",
     "description": "Text alternatiu d'una captura de la notícia «full-screen-sheet»"
   },
   "news.full-screen-sheet.step3.screen.alt": {
@@ -2936,7 +2936,7 @@
     "description": "Descripció d'un pas de la notícia «print-matches-preview». Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
   },
   "news.print-matches-preview.step1.alt": {
-    "message": "La vista amb el full d'una pàgina i el cursor damunt del botó «Imprimir», a la barra de baix.",
+    "message": "La vista amb el full d'una pàgina i el cursor damunt del botó «Imprimeix», a la barra de baix.",
     "description": "Text alternatiu d'una captura de la notícia «print-matches-preview»"
   },
   "news.print-matches-preview.step2.description": {
@@ -3253,7 +3253,7 @@
   },
   "features.freeLayout.page.moreActions": {
     "message": "Més accions de la pàgina",
-    "description": "Nom accessible i tooltip del botó de més accions d'una pàgina (duplicar, moure, esborrar)"
+    "description": "Nom accessible i tooltip del botó de més accions d'una pàgina (duplicar, moure, eliminar)"
   },
   "features.freeLayout.page.duplicate": {
     "message": "Duplica la pàgina",
@@ -3268,8 +3268,8 @@
     "description": "Acció del menú d'una pàgina: la passa darrere de la següent"
   },
   "features.freeLayout.page.delete": {
-    "message": "Esborra la pàgina",
-    "description": "Acció del menú d'una pàgina: n'esborra la pàgina, no les seqüències, i es pot desfer"
+    "message": "Elimina la pàgina",
+    "description": "Acció del menú d'una pàgina: n'elimina la pàgina, no les seqüències, i es pot desfer"
   },
   "features.freeLayout.page.add": {
     "message": "Afegeix una pàgina",
@@ -3348,8 +3348,8 @@
     "description": "Snackbar amb «Desfés» en afegir seqüències a una pàgina del mode lliure, que es torna a repartir"
   },
   "features.sequence.style.changed.layoutRemoveSheet": {
-    "message": "S'ha esborrat la pàgina. Les seqüències continuen al document.",
-    "description": "Snackbar amb «Desfés» en esborrar una pàgina del mode lliure"
+    "message": "S'ha eliminat la pàgina. Les seqüències continuen al document.",
+    "description": "Snackbar amb «Desfés» en eliminar una pàgina del mode lliure"
   },
   "features.sequence.style.changed.layoutRemovePlacement": {
     "message": "S'ha tret de la pàgina. La seqüència continua al document.",
@@ -3408,7 +3408,7 @@
     "description": "Al mòbil, botó de la capçalera del panell de baix obert: el plega i el full torna a ocupar la pantalla"
   },
   "pages.viewSequence.mobile.backToSheet": {
-    "message": "Torna al full",
+    "message": "Torna a la pàgina",
     "description": "Al mòbil, franja de dalt quan el panell d'ajustos ocupa gairebé tota la pantalla: el torna a mitja pantalla"
   },
   "pages.viewSequence.mobile.rotatePhone": {
@@ -3428,7 +3428,7 @@
     "description": "Sota el títol «Pàgina N de M» de la columna de la vista. Amb una sola pàgina, no cal dir quina"
   },
   "pages.viewSequence.levels.noSelection": {
-    "message": "Clica {unit, select, sequences {una seqüència} other {un bloc}} del full per veure'n els ajustos.",
+    "message": "Clica {unit, select, sequences {una seqüència} other {un bloc}} de la pàgina per veure'n els ajustos.",
     "description": "Sota «Cap seqüència / bloc seleccionat»: com s'hi arriba"
   },
   "pages.viewSequence.levels.landscapeShort": {
@@ -3524,8 +3524,8 @@
     "description": "Nom del tercer nivell quan no hi ha res seleccionat: seqüència (pàgina simple) o bloc (pàgina en blocs)"
   },
   "features.freeLayout.levels.pictograms": {
-    "message": "Distribució dels pictogrames",
-    "description": "Secció del nivell «Pàgina» de la columna de la vista: la distribució dels pictogrames (mida, espai i alineació) dels blocs de la pàgina"
+    "message": "Disposició dels pictogrames",
+    "description": "Secció del nivell «Pàgina» de la columna de la vista: la disposició dels pictogrames (mida, espai i alineació) dels blocs de la pàgina"
   },
   "features.freeLayout.levels.uniform": {
     "message": "La mateixa a {unit, select, sequences {totes les seqüències} other {tots els blocs}}",
@@ -3653,11 +3653,11 @@
   },
   "components.viewSettingsPanel.dispositionHelp": {
     "message": "Com comença la primera pàgina d'un document nou, i les pàgines que s'hi afegeixen.",
-    "description": "Ajuda sota la fila «Disposició» del panell «Pàgina i distribució»: és la disposició (simple, columnes, files o lliure) de la primera pàgina dels documents nous i de les pàgines que s'hi afegeixen"
+    "description": "Ajuda sota la fila «Disposició» del panell «Pàgina i disposició»: és la disposició (simple, columnes, files o lliure) de la primera pàgina dels documents nous i de les pàgines que s'hi afegeixen"
   },
   "components.viewSettingsPanel.previewSequences": {
     "message": "Seqüències de la mostra",
-    "description": "Nom accessible del grup de caselles, sota la mostra del panell «Pàgina i distribució», que mostren o amaguen cadascuna de les tres seqüències de la mostra (no es desa)"
+    "description": "Nom accessible del grup de caselles, sota la mostra del panell «Pàgina i disposició», que mostren o amaguen cadascuna de les tres seqüències de la mostra (no es desa)"
   },
   "features.freeLayout.resetSequencePictograms": {
     "message": "Restableix els pictogrames d'aquesta seqüència",
@@ -3668,11 +3668,11 @@
     "description": "Snackbar amb «Desfés» després de «Restableix els pictogrames d'aquesta seqüència» del menú «⋯» d'un bloc: se'n treuen els retocs, i canvien tots els blocs on surt la seqüència"
   },
   "features.sequence.style.changed.adaptScreen": {
-    "message": "S'ha adaptat el full a aquesta pantalla.",
+    "message": "S'ha adaptat la pàgina a aquesta pantalla.",
     "description": "Snackbar amb «Desfés» en adaptar un document de pantalla sencera a la pantalla d'ara, d'una altra forma: el full canvia de forma i els blocs s'hi recol·loquen"
   },
   "features.freeLayout.screenShape.notice": {
-    "message": "Aquest document es va fer per a una pantalla d'una altra forma. El full es veu sencer, amb vores.",
+    "message": "Aquest document es va fer per a una pantalla d'una altra forma. La pàgina es veu sencera, amb vores.",
     "description": "Bàner de la vista: el document és de pantalla sencera i es va fer en una pantalla d'una altra forma (proporció) que la d'ara. El full es veu sencer i encongit, amb vores als costats o a dalt i a baix"
   },
   "features.freeLayout.screenShape.adapt": {
@@ -3684,15 +3684,15 @@
     "description": "Primera acció del menú «⋯» de la seqüència: diu l'estil i obre la Galeria d'estils"
   },
   "features.sequence.header.confirmRemove": {
-    "message": "Treu la seqüència",
+    "message": "Elimina la seqüència",
     "description": "Botó que confirma treure una seqüència"
   },
   "features.sequence.header.confirmRemoveBody": {
-    "message": "Té {count, plural, one {# pictograma} other {# pictogrames}}. Si treus la seqüència, se'ls endú tots i no es pot desfer.",
+    "message": "Té {count, plural, one {# pictograma} other {# pictogrames}}. Si elimines la seqüència, se'ls endú tots i no es pot desfer.",
     "description": "Cos de la confirmació: què es perd en treure la seqüència"
   },
   "features.sequence.header.confirmRemoveTitle": {
-    "message": "Vols treure «{name}»?",
+    "message": "Vols eliminar «{name}»?",
     "description": "Títol de la confirmació de treure una seqüència"
   },
   "features.sequence.header.customized": {
@@ -3712,7 +3712,7 @@
     "description": "Acció del menú «⋯» d'una seqüència: l'elimina del document"
   },
   "features.sequence.header.removed": {
-    "message": "S'ha tret «{name}».",
+    "message": "S'ha eliminat «{name}».",
     "description": "Confirmació després de treure una seqüència del document"
   },
   "features.sequence.header.rename": {
@@ -4063,11 +4063,11 @@
     "description": "Visita de la vista: el pas dels ajustos (la columna o el panell de baix), títol"
   },
   "features.guidedTour.view.settings.body": {
-    "message": "La columna de la dreta té els ajustos del document, de la pàgina i del bloc que toques al full. Les seqüències que no són a cap pàgina hi surten a Sense col·locar: no s'imprimeixen fins que les poses en una pàgina.",
+    "message": "La columna de la dreta té els ajustos del document, de la pàgina i del bloc que toques a la pàgina. Les seqüències que no són a cap pàgina hi surten a Sense col·locar: no s'imprimeixen fins que les poses en una pàgina.",
     "description": "Visita de la vista, a l'escriptori: el pas de la columna d'ajustos de la dreta"
   },
   "features.guidedTour.view.settingsMobile.body": {
-    "message": "Els ajustos són al panell de baix: toca un bloc del full i pujarà amb els seus ajustos. Les seqüències que no són a cap pàgina hi surten a Sense col·locar, i no s'imprimeixen fins que les poses en una pàgina.",
+    "message": "Els ajustos són al panell de baix: toca un bloc de la pàgina i pujarà amb els seus ajustos. Les seqüències que no són a cap pàgina hi surten a Sense col·locar, i no s'imprimeixen fins que les poses en una pàgina.",
     "description": "Visita de la vista, al mòbil: el pas del panell d'ajustos de baix"
   },
   "features.guidedTour.view.actions.title": {
@@ -4075,8 +4075,8 @@
     "description": "Visita de la vista: el pas d'imprimir i desar en PDF, títol"
   },
   "features.guidedTour.view.actions.body": {
-    "message": "A la barra de baix hi ha Imprimir i Descarregar PDF: el full que veus és el que surt. Amb la mida de pàgina Pantalla, el full pren la forma de la pantalla, i el botó Presentar el mostra en una tauleta o un projector.",
-    "description": "Visita de la vista, a l'escriptori: el pas de la barra de baix. «Imprimir», «Descarregar PDF» i «Presentar» són els noms dels botons, i «Pantalla», el de la mida de pàgina"
+    "message": "A la barra de baix hi ha Imprimeix i Descarrega el PDF: la pàgina que veus és la que surt. Amb la mida de pàgina Pantalla, la pàgina pren la forma de la pantalla, i el botó Presenta la mostra en una tauleta o un projector.",
+    "description": "Visita de la vista, a l'escriptori: el pas de la barra de baix. «Imprimeix», «Descarrega el PDF» i «Presenta» són els noms dels botons, i «Pantalla», el de la mida de pàgina"
   },
   "features.guidedTour.view.actionsMobile.body": {
     "message": "Aquests dos botons imprimeixen el document i el desen en PDF.",
@@ -4155,8 +4155,8 @@
     "description": "Títol de l'apartat 5: la Vista"
   },
   "news.new-layout.step5.description": {
-    "message": "<p>A la <b>Vista</b>, el menú es plega per deixar lloc al full, i els ajustos són a la columna de la dreta: els del document, els de la pàgina i els del bloc que toques. A baix hi ha <b>Imprimir</b> i <b>Descarregar PDF</b>.</p>",
-    "description": "Apartat 5. «Imprimir» i «Descarregar PDF» són els noms dels botons"
+    "message": "<p>A la <b>Vista</b>, el menú es plega per deixar lloc al full, i els ajustos són a la columna de la dreta: els del document, els de la pàgina i els del bloc que toques. A baix hi ha <b>Imprimeix</b> i <b>Descarrega el PDF</b>.</p>",
+    "description": "Apartat 5. «Imprimeix» i «Descarrega el PDF» són els noms dels botons"
   },
   "news.new-layout.step5.alt": {
     "message": "La Vista: el menú plegat a l'esquerra, el full al mig, la columna d'ajustos a la dreta i, a baix, els botons d'imprimir i de descarregar el PDF.",
@@ -4207,11 +4207,11 @@
     "description": "Visita de l'edició, al mòbil: el pas de les targetes (ordenar amb el dit i l'avís del text que no hi cap)"
   },
   "features.guidedTour.view.sheet.title": {
-    "message": "Els blocs del full",
+    "message": "Els blocs de la pàgina",
     "description": "Visita de la vista: el pas del full (els blocs), títol"
   },
   "features.guidedTour.view.sheet.body": {
-    "message": "Toca una seqüència o un bloc del full per veure'n els ajustos. A les pàgines lliures, el pots moure i canviar-ne la mida. Cada bloc pot tenir el seu estil, i la pàgina pot portar rètols de text.",
+    "message": "Toca una seqüència o un bloc de la pàgina per veure'n els ajustos. A les pàgines lliures, el pots moure i canviar-ne la mida. Cada bloc pot tenir el seu estil, i la pàgina pot portar rètols de text.",
     "description": "Visita de la vista: el pas del full, amb els blocs (seqüències i rètols)"
   }
 }

@@ -37,7 +37,7 @@ const messages = defineMessages({
   },
   close: {
     id: "features.backend.auth.close",
-    defaultMessage: "Tancar",
+    defaultMessage: "Tanca",
     description: "Botó per tancar el modal d'autenticació",
   },
   showPassword: {
@@ -83,7 +83,7 @@ const messages = defineMessages({
   },
   deleteDocument: {
     id: "features.backend.auth.deleteDocument",
-    defaultMessage: "Eliminar",
+    defaultMessage: "Elimina",
     description: "Botó per eliminar un document del backend",
   },
   loadAction: {

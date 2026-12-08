@@ -84,7 +84,7 @@ const messages = defineMessages({
   },
   modal: {
     id: "components.pictEdit.modal.label",
-    defaultMessage: "Edit Pictogram",
+    defaultMessage: "Edita el pictograma",
     description: "Title modal",
   },
   moreActions: {
@@ -95,12 +95,12 @@ const messages = defineMessages({
   },
   close: {
     id: "components.pictEdit.close",
-    defaultMessage: "Close",
+    defaultMessage: "Tanca",
     description: "Close modal, edit pictogram",
   },
   delete: {
     id: "components.pictEdit.delete",
-    defaultMessage: "Delete",
+    defaultMessage: "Elimina",
     description: "Delete modal, edit pictogram",
   },
   dragStart: {

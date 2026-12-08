@@ -74,8 +74,8 @@ test.describe("a l'escriptori", () => {
     // I es continua treballant en blocs: la fila «Disposició» hi és
     await expect(page.getByText("Disposició").first()).toBeVisible();
 
-    // «Presentar» ensenya les pàgines una a una, a pantalla completa
-    await page.getByRole("button", { name: "Presentar" }).click();
+    // «Presenta» ensenya les pàgines una a una, a pantalla completa
+    await page.getByRole("button", { name: "Presenta" }).click();
     await expect
       .poll(() => page.evaluate(() => document.fullscreenElement?.id ?? ""))
       .toBe("view-pages");
@@ -98,7 +98,7 @@ test.describe("a l'escriptori", () => {
     await expect(adapt).toBeHidden();
     await expect.poll(() => sheetRatio(page)).toBeCloseTo(4 / 3, 1);
     await expect(
-      page.getByText("S'ha adaptat el full a aquesta pantalla."),
+      page.getByText("S'ha adaptat la pàgina a aquesta pantalla."),
     ).toBeVisible();
 
     // Desfés: torna el full d'abans, i la pregunta
@@ -122,8 +122,8 @@ test.describe("a l'escriptori", () => {
   }) => {
     await withScreen(page, 1280, 720);
     await openInView(page, SCREEN);
-    await expect(page.getByRole("button", { name: "Presentar" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Imprimir" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Presenta" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Imprimeix" })).toHaveCount(0);
     await expect(page.getByRole("button", { name: /PDF/ })).toHaveCount(0);
   });
 });

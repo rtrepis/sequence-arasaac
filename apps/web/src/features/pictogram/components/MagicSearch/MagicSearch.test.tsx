@@ -11,7 +11,7 @@ describe("Give a component MagicSearch", () => {
   describe("When user typing 'Hello word'", () => {
     test("Then should called dispatch every each word", async () => {
       jest.useFakeTimers();
-      const expectInput = "Magic Search";
+      const expectInput = "Magic search";
       const expectButton = "To search";
       const userTyped = "Hello, word";
 

@@ -24,7 +24,7 @@ const messages = defineMessages({
   },
   edit: {
     id: "components.barNavigation.edit.title",
-    defaultMessage: "Edit",
+    defaultMessage: "Edita",
     description: "Title Page",
   },
 });

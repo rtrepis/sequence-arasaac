@@ -234,7 +234,7 @@ test("flux amb teclat: obrir un fitxer antic, canviar un pictograma, Restableix 
   await expect(dialog.getByText("Estil restablert")).toBeVisible();
 
   // Tancar el diàleg desa el pictograma
-  const close = dialog.getByRole("button", { name: "Tancar" });
+  const close = dialog.getByRole("button", { name: "Tanca" });
   await tabTo(page, close);
   await page.keyboard.press("Enter");
   await expect(dialog).toBeHidden();

@@ -581,7 +581,7 @@ export const setSheetFreeThunk =
 
 /**
  * La disposició amb què comencen els documents nous i les pàgines noves, de
- * les preferències («Pàgina i distribució»). Sense valor, simple.
+ * les preferències («Pàgina i disposició»). Sense valor, simple.
  */
 export const selectDefaultDisposition = (state: RootState): PageDisposition =>
   state.ui.viewSettings.disposition ?? "auto";

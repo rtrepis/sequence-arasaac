@@ -64,7 +64,7 @@ test("una seqüència amb pictogrames confirma, i diu quants en perd", async ({
 
   await removeOpenSequence(page);
   const dialog = page.getByRole("dialog");
-  await expect(dialog).toContainText("Vols treure «Seqüència 2»?");
+  await expect(dialog).toContainText("Vols eliminar «Seqüència 2»?");
   // El cos diu la xifra concreta, no un avís genèric
   await expect(dialog).toContainText("2 pictogrames");
 
@@ -73,7 +73,7 @@ test("una seqüència amb pictogrames confirma, i diu quants en perd", async ({
   await expect(page.getByRole("tab", { name: "2" })).toBeVisible();
 
   await removeOpenSequence(page);
-  await page.getByRole("button", { name: "Treu la seqüència" }).click();
+  await page.getByRole("button", { name: "Elimina la seqüència" }).click();
   await expect(page.getByRole("tab", { name: "2" })).toHaveCount(0);
 });
 

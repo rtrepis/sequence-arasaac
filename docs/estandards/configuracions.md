@@ -73,7 +73,7 @@ Patró únic per a tots els tabs del `SettingsDialog` (Usuari, Estil del documen
   **com es reparteix la pàgina** sense haver d'obrir-ne la configuració. Surt a la capçalera de cada
   pàgina de la vista (`PageHeader`, amb un tooltip, `arrangementHint`, que diu què farà afegir-hi un
   bloc, i `tabIndex={0}` perquè el tooltip s'hi arribi amb el teclat) i a la mostra del panell
-  «Pàgina i distribució» (`ViewSettingsPreview`, a dalt a la dreta), **amb el mateix text** a tots
+  «Pàgina i disposició» (`ViewSettingsPreview`, a dalt a la dreta), **amb el mateix text** a tots
   dos llocs: l'usuari ha de reconèixer a la mostra el que després veurà al full. És informació, no un
   control: no es clica. No té color (`outlined`): el verd és per a l'acció i el número de la pàgina
   activa ja porta el punt verd.
@@ -170,7 +170,7 @@ L'estàndard és **un de sol** per a totes les amplades: no hi ha components mò
 
 ## Estat de migració
 
-- ✅ **Pàgina i distribució** (`ViewSettingsPanel`; abans «Vista», pas 7) — la pàgina (paper, orientació i **disposició**: Simple · Columnes · Files · Lliure, amb `DispositionToggle`, la mateixa peça que la columna de la vista, en línia, i en **dues files de dos** —Simple i Lliure a dalt, Files i Columnes a sota— on no hi cap (la columna de la vista; `control="wrap"`); la direcció i l'espai entre seqüències només hi surten en simple) i la distribució dels pictogrames amb què comencen els documents nous, com les altres pestanyes de preferències. Per defecte (pas 7c): simple, mida 0,90, espai entre pictogrames 1,5, espai entre seqüències 7 i tot centrat. **La mostra** són tres seqüències de colors (4, 5 i 6 pictogrames, numerats) amb l'etiqueta de la disposició a dalt a la dreta, la mateixa de la capçalera de la pàgina; en blocs, els fa el mateix model que les pàgines de debò, amb el requadre de cada bloc. Sota la mostra (`previewAside`), una casella per seqüència la mostra o l'amaga; és de la mostra i no es desa; totes les files via `SettingRow`; els botons, via `SettingsActions`.
+- ✅ **Pàgina i disposició** (`ViewSettingsPanel`; abans «Vista», pas 7) — la pàgina (paper, orientació i **disposició**: Simple · Columnes · Files · Lliure, amb `DispositionToggle`, la mateixa peça que la columna de la vista, en línia, i en **dues files de dos** —Simple i Lliure a dalt, Files i Columnes a sota— on no hi cap (la columna de la vista; `control="wrap"`); la direcció i l'espai entre seqüències només hi surten en simple) i la disposició dels pictogrames amb què comencen els documents nous, com les altres pestanyes de preferències. Per defecte (pas 7c): simple, mida 0,90, espai entre pictogrames 1,5, espai entre seqüències 7 i tot centrat. **La mostra** són tres seqüències de colors (4, 5 i 6 pictogrames, numerats) amb l'etiqueta de la disposició a dalt a la dreta, la mateixa de la capçalera de la pàgina; en blocs, els fa el mateix model que les pàgines de debò, amb el requadre de cada bloc. Sota la mostra (`previewAside`), una casella per seqüència la mostra o l'amaga; és de la mostra i no es desa; totes les files via `SettingRow`; els botons, via `SettingsActions`.
 - ✅ **Usuari** (`UserSettingsPanel`) — `SettingsPanelLayout` **sense mostra** (la columna esquerra
   queda reservada i buida, perquè els ajustos caiguin on cauen als altres tabs) + `SectionTitle` +
   `SettingRow`: idiomes, tema, **Imatges**

@@ -4,7 +4,7 @@ const messages = defineMessages({
   notice: {
     id: "features.freeLayout.screenShape.notice",
     defaultMessage:
-      "This document was made for a screen with a different shape. The sheet is shown whole, with margins.",
+      "Aquest document es va fer per a una pantalla d'una altra forma. La pàgina es veu sencera, amb vores.",
     description:
       "Bàner de la vista: el document és de pantalla sencera i es va fer en una pantalla d'una altra forma (proporció) que la d'ara. El full es veu sencer i encongit, amb vores als costats o a dalt i a baix",
   },

@@ -40,7 +40,7 @@ describe("PictEditModal", () => {
     renderCard(sequence);
 
     expect(
-      screen.getByRole("button", { name: `${cardName(0)}, customised` }),
+      screen.getByRole("button", { name: `${cardName(0)}, customized` }),
     ).toBeInTheDocument();
   });
 
@@ -50,7 +50,7 @@ describe("PictEditModal", () => {
     await userEvent.click(screen.getByRole("button", { name: cardName(0) }));
 
     expect(
-      screen.getByRole("heading", { name: "Edit Pictogram" }),
+      screen.getByRole("heading", { name: "Edit pictogram" }),
     ).toBeInTheDocument();
   });
 
@@ -62,7 +62,7 @@ describe("PictEditModal", () => {
 
     await waitFor(() =>
       expect(
-        screen.queryByRole("heading", { name: "Edit Pictogram" }),
+        screen.queryByRole("heading", { name: "Edit pictogram" }),
       ).not.toBeInTheDocument(),
     );
   });

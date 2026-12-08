@@ -81,12 +81,12 @@ const messages = defineMessages({
   },
   deleteImage: {
     id: "features.backend.userSettings.usage.deleteImage",
-    defaultMessage: "Esborra la imatge",
+    defaultMessage: "Elimina la imatge",
     description: "Botó per esborrar una imatge del compte",
   },
   deleteTitle: {
     id: "features.backend.userSettings.usage.deleteTitle",
-    defaultMessage: "Esborres la imatge?",
+    defaultMessage: "Elimines la imatge?",
     description: "Títol de la confirmació d'esborrar una imatge",
   },
   deleteBodyDocument: {
@@ -103,17 +103,17 @@ const messages = defineMessages({
   },
   deleteConfirm: {
     id: "features.backend.userSettings.usage.deleteConfirm",
-    defaultMessage: "Esborra la imatge",
+    defaultMessage: "Elimina la imatge",
     description: "Botó que confirma l'esborrat de la imatge",
   },
   deleted: {
     id: "features.backend.userSettings.usage.deleted",
-    defaultMessage: "Imatge esborrada. Has recuperat {size}.",
+    defaultMessage: "Imatge eliminada. Has recuperat {size}.",
     description: "Confirmació d'esborrat amb l'espai recuperat",
   },
   deleteError: {
     id: "features.backend.userSettings.usage.deleteError",
-    defaultMessage: "No s'ha pogut esborrar la imatge. (Codi: {code})",
+    defaultMessage: "No s'ha pogut eliminar la imatge. (Codi: {code})",
     description: "Error en esborrar una imatge",
   },
   centimeters: {
@@ -163,7 +163,7 @@ const messages = defineMessages({
   resizeNone: {
     id: "features.backend.userSettings.usage.resizeNone",
     defaultMessage:
-      "Aquesta imatge ja és a la mida més petita: reduir-la més la faria borrosa impresa. Si necessites espai, esborra-la.",
+      "Aquesta imatge ja és a la mida més petita: reduir-la més la faria borrosa impresa. Si necessites espai, elimina-la.",
     description: "La imatge no es pot reduir més",
   },
   resizeConfirm: {

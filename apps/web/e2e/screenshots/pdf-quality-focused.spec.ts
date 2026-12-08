@@ -42,7 +42,7 @@ test("pdf-quality: captures de la previsualització i del missatge de generació
   // Pas 2: el missatge mentre es genera. La descàrrega es descarta: aquí
   // només interessa el que l'usuari veu durant l'espera.
   page.on("download", (download) => void download.cancel());
-  await page.getByRole("button", { name: "Descarregar PDF" }).click();
+  await page.getByRole("button", { name: "Descarrega el PDF" }).click();
   await page
     .getByText("S'està generant el PDF…")
     .waitFor({ state: "visible", timeout: 20000 });

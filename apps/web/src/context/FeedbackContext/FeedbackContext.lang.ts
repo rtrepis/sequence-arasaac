@@ -2,7 +2,7 @@ import { defineMessages } from "react-intl";
 
 // Missatges de feedback per a les diferents accions de l'aplicació
 const messages = defineMessages({
-  // Magic Search
+  // Magic search
   searchLoading: {
     id: "context.feedback.search.loading",
     defaultMessage: "Searching pictograms...",

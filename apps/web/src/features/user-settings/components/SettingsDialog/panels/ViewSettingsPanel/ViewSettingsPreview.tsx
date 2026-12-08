@@ -74,7 +74,7 @@ const PreviewCard = ({
 );
 
 /**
- * La mostra del panell «Pàgina i distribució» (pas 7c): un full amb tres
+ * La mostra del panell «Pàgina i disposició» (pas 7c): un full amb tres
  * seqüències de colors diferents (de 4, 5 i 6 pictogrames, numerats), tal com
  * començaria un document nou. A dalt, l'etiqueta de la disposició, la mateixa
  * que a la capçalera de la pàgina de la vista. En columnes, files o lliure, els

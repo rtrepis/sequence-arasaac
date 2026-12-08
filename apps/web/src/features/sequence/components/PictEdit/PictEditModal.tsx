@@ -43,7 +43,7 @@ interface PictEditProps {
 
 /**
  * Accions que el diàleg ja ofereix pel seu compte: hi ets, a l'edició, i
- * «Eliminar» és el botó vermell del peu.
+ * «Elimina» és el botó vermell del peu.
  */
 const ACTIONS_IN_DIALOG: PictogramActionKey[] = ["edit", "delete"];
 

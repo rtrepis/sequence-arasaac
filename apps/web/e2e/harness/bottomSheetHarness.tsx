@@ -37,7 +37,7 @@ const Harness = (): ReactElement => {
         label="Ajustos"
         showLabel="Mostra els ajustos"
         hideLabel="Amaga els ajustos"
-        returnLabel="Torna al full"
+        returnLabel="Torna a la pàgina"
         header={<span>Document › Pàgina 1</span>}
       >
         <Box sx={{ p: 2 }}>

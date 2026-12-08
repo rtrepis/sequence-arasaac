@@ -10,7 +10,7 @@ import { readFileSync } from "node:fs";
 // (`/MediaBox`) i on hi cau la imatge. Són les dues coses que cap prova de la
 // interfície pot confirmar, i justament on hi havia la fallada.
 
-const PDF_BUTTON = "Descarregar PDF";
+const PDF_BUTTON = "Descarrega el PDF";
 const SCREEN_OPTION = "Pantalla";
 const PAGE_SIZE_LABEL = "Mida de pàgina";
 
@@ -122,12 +122,12 @@ test("amb la mida «Pantalla» no s'ofereix la descàrrega del PDF", async ({
   await page.getByRole("combobox", { name: PAGE_SIZE_LABEL }).click();
   await page.getByRole("option", { name: SCREEN_OPTION, exact: true }).click();
 
-  // Amb aquesta mida la barra només ofereix «Presentar»: ni imprimir ni
+  // Amb aquesta mida la barra només ofereix «Presenta»: ni imprimir ni
   // PDF. És la raó per la qual el full mal dimensionat que descrivia B9 no
   // arriba mai a l'usuari, i queda fixat aquí perquè es vegi si algú torna a
   // oferir la descàrrega: el hook ja fa el full a mida, però qui reobri el botó
   // ha de saber que aquesta prova l'estava esperant.
-  await expect(page.getByRole("button", { name: "Presentar" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Presenta" })).toBeVisible();
   await expect(page.getByRole("button", { name: PDF_BUTTON })).toHaveCount(0);
 });
 

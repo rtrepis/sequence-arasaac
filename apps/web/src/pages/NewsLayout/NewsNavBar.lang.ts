@@ -19,7 +19,7 @@ const messages = defineMessages({
   },
   openMenu: {
     id: "components.newsNavBar.openMenu",
-    defaultMessage: "Obrir menú de navegació",
+    defaultMessage: "Obre el menú de navegació",
     description: "Etiqueta ARIA per al botó del logotip que obre el menú en mobile",
   },
 });

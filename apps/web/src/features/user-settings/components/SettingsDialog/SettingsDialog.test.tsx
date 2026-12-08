@@ -13,7 +13,7 @@ import SettingsDialog from "./SettingsDialog";
 const TAB_NAMES = [
   "User",
   "My style",
-  "Page and arrangement",
+  "Page and layout",
   "Personal vocabulary",
 ];
 
@@ -35,7 +35,7 @@ describe("SettingsDialog", () => {
     });
 
     expect(
-      screen.getByRole("tab", { name: "Page and arrangement" }),
+      screen.getByRole("tab", { name: "Page and layout" }),
     ).toHaveAttribute("aria-selected", "true");
   });
 
@@ -46,12 +46,12 @@ describe("SettingsDialog", () => {
     });
 
     await userEvent.click(
-      screen.getByRole("tab", { name: "Page and arrangement" }),
+      screen.getByRole("tab", { name: "Page and layout" }),
     );
 
     expect(store.getState().ui.settingsActiveTab).toBe("view");
     expect(
-      screen.getByRole("tab", { name: "Page and arrangement" }),
+      screen.getByRole("tab", { name: "Page and layout" }),
     ).toHaveAttribute("aria-selected", "true");
   });
 
@@ -59,7 +59,7 @@ describe("SettingsDialog", () => {
     const onClose = vi.fn();
     renderWithProviders(<SettingsDialog open onClose={onClose} />);
 
-    await userEvent.click(screen.getByRole("button", { name: "close" }));
+    await userEvent.click(screen.getByRole("button", { name: "Close" }));
 
     expect(onClose).toHaveBeenCalledOnce();
   });
@@ -87,7 +87,7 @@ describe("SettingsDialog", () => {
     ).toBeInTheDocument();
   });
 
-  it("la disposició dels documents nous es tria a «Pàgina i distribució» i es desa en tancar", async () => {
+  it("la disposició dels documents nous es tria a «Pàgina i disposició» i es desa en tancar", async () => {
     const store = createAppStore();
     store.dispatch(updateSettingsActiveTabActionCreator("view"));
     renderWithProviders(<SettingsDialog open onClose={vi.fn()} />, {
@@ -106,7 +106,7 @@ describe("SettingsDialog", () => {
     // La direcció només és d'una pàgina simple
     expect(screen.queryByText("Direction")).not.toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole("button", { name: "close" }));
+    await userEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(store.getState().ui.viewSettings.disposition).toBe("columns");
   });
 });

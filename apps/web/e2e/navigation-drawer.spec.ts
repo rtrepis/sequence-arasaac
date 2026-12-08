@@ -24,7 +24,7 @@ test("cada apartat de la configuració és una entrada que hi va directe", async
 }) => {
   await page.goto("/ca/create-sequence", { waitUntil: "domcontentloaded" });
 
-  for (const tab of ["El meu estil", "Pàgina i distribució", "Usuari"]) {
+  for (const tab of ["El meu estil", "Pàgina i disposició", "Usuari"]) {
     await openMenu(page);
     await page.getByRole("button", { name: tab, exact: true }).click();
     const dialog = page.getByRole("dialog", { name: "Configuracions" });
@@ -33,7 +33,7 @@ test("cada apartat de la configuració és una entrada que hi va directe", async
       "aria-selected",
       "true",
     );
-    await dialog.getByRole("button", { name: "tancar" }).click();
+    await dialog.getByRole("button", { name: "Tanca" }).click();
     await expect(dialog).toBeHidden();
   }
 });
@@ -157,9 +157,9 @@ test.describe("amb l'edició nova", () => {
     // Les sortides, a la barra de baix, i la seva línia quadra amb la del peu
     // del menú
     const bar = page.getByTestId("view-actions-bar");
-    await expect(bar.getByRole("button", { name: "Imprimir" })).toBeVisible();
+    await expect(bar.getByRole("button", { name: "Imprimeix" })).toBeVisible();
     await expect(
-      bar.getByRole("button", { name: "Descarregar PDF" }),
+      bar.getByRole("button", { name: "Descarrega el PDF" }),
     ).toBeVisible();
     const footer = sidebar(page)
       .getByRole("button", { name: "Configuracions" })

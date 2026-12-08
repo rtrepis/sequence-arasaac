@@ -25,24 +25,24 @@ const messages = defineMessages({
   },
   addButton: {
     id: "components.defaultSettings.vocabularyPanel.addButton",
-    defaultMessage: "Add",
+    defaultMessage: "Afegeix",
     description: "Botó per afegir una paraula al vocabulari personal",
   },
   cancelButton: {
     id: "components.defaultSettings.vocabularyPanel.cancelButton",
-    defaultMessage: "Cancel",
+    defaultMessage: "Cancel·la",
     description: "Botó per sortir del mode edició sense desar els canvis",
   },
   formHintNew: {
     id: "components.defaultSettings.vocabularyPanel.formHintNew",
     defaultMessage:
-      "Write the word, choose its pictogram and press Add to save it in your vocabulary.",
+      "Escriu la paraula, tria el seu pictograma i prem Afegeix per desar-la al teu vocabulari.",
     description: "Guia del formulari quan es crea una paraula nova",
   },
   formHintEditing: {
     id: "components.defaultSettings.vocabularyPanel.formHintEditing",
     defaultMessage:
-      "You are editing «{word}». Change what you need and press Update.",
+      "Estàs editant «{word}». Canvia el que calgui i prem Actualitza.",
     description: "Guia del formulari quan s'edita una paraula ja desada",
   },
   nameCollision: {
@@ -78,7 +78,7 @@ const messages = defineMessages({
   },
   updateButton: {
     id: "components.defaultSettings.vocabularyPanel.updateButton",
-    defaultMessage: "Update",
+    defaultMessage: "Actualitza",
     description: "Botó per actualitzar una paraula existent",
   },
   loginRequired: {

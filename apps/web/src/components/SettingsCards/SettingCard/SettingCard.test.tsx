@@ -11,8 +11,8 @@ describe("Give a component Setting Item", () => {
   describe("When rendered whit 'skins' array", () => {
     test("Then should show button and image all skins subtract uiSettingDefaultType", () => {
       const pathExpect = "/img/settings/skin/";
-      const skins = ["Asian", "Aztec", "Black", "Mulatto", "White"];
-      const uiSettingDefaultType = "White";
+      const skins = ["Light", "Medium-light", "Medium", "Medium-dark", "Dark"];
+      const uiSettingDefaultType = "Light";
 
       render(
         <SettingCard state="Asian" setting="skin" setState={mockDispatch} />
@@ -38,7 +38,7 @@ describe("Give a component Setting Item", () => {
 
   describe("When rendered", () => {
     test("Then should show 'apply all' button", () => {
-      const expectButtons = ["Apply All"];
+      const expectButtons = ["Apply to all"];
 
       render(
         <SettingCard setting="skin" state={"aztec"} setState={mockDispatch} />

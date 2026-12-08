@@ -21,7 +21,7 @@ const messages = defineMessages({
   },
   openMenu: {
     id: "components.headerControls.openMenu",
-    defaultMessage: "Obrir menú de compte i idioma",
+    defaultMessage: "Obre el menú de compte i idioma",
     description:
       "Etiqueta ARIA del botó que plega inici de sessió, registre i idioma en mòbil",
   },

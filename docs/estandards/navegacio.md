@@ -106,7 +106,7 @@ Novetats en pinten un de propi, només per sobre. Pla: `docs/plans/PLA-vista-nov
   (declara la seva amplada a `--app-aside-width`, `ASIDE_WIDTH_VARIABLE`, que llegeixen `AppShell`,
   la barra de baix de la vista i el botó d'estat); a la tauleta va per sobre del full i comença
   plegada. Les accions de la vista (ajustar el full, Imprimir i el PDF; amb la mida de pàgina
-  «Pantalla», «Presentar», la pantalla completa) són a la barra de baix (`ViewActionsBar`), germana
+  «Pantalla», «Presenta», la pantalla completa) són a la barra de baix (`ViewActionsBar`), germana
   de la de l'edició. La mida «Pantalla» és una opció més de «Mida de pàgina», a la columna (C30): la
   pantalla sencera ja no és un interruptor a part. Allà on el navegador no fa la pantalla completa
   (l'iPhone), ni la mida ni el botó no hi surten (P2, F5a). La barra fa la

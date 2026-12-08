@@ -76,7 +76,7 @@ const AdminClientErrorsTable = (): ReactElement => {
       // canviat i tornar-les a demanar només mouria la pantalla sota el ratolí
       setErrors((current) => current.filter((item) => item.id !== error.id));
     } catch {
-      setActionError("No s'ha pogut esborrar l'error.");
+      setActionError("No s'ha pogut eliminar l'error.");
     }
   };
 
@@ -91,8 +91,8 @@ const AdminClientErrorsTable = (): ReactElement => {
       const deleted = await deleteClientErrorsBefore(newest);
       setResult(
         deleted === 1
-          ? "S'ha esborrat 1 error del registre."
-          : `S'han esborrat ${deleted} errors del registre.`,
+          ? "S'ha eliminat 1 error del registre."
+          : `S'han eliminat ${deleted} errors del registre.`,
       );
       // Es torna a demanar la llista perquè el buidat pot haver-se endut errors
       // que no hi sortien, i en pot haver arribat algun de nou mentrestant
@@ -189,12 +189,12 @@ const AdminClientErrorsTable = (): ReactElement => {
                       {/* Sense confirmació: és una línia de registre ja llegida
                           i el que es perd es refà sol la pròxima vegada que
                           l'error passi. Buidar-ho tot, això sí que es pregunta */}
-                      <Tooltip title="Esborra l'error del registre">
+                      <Tooltip title="Elimina l'error del registre">
                         <StyledIconButton
                           onClick={() => void handleDelete(error)}
                           color="inherit"
                           size="small"
-                          aria-label={`Esborra l'error ${error.code} de ${formatMoment(error.createdAt)}`}
+                          aria-label={`Elimina l'error ${error.code} de ${formatMoment(error.createdAt)}`}
                         >
                           <AiOutlineDelete />
                         </StyledIconButton>
@@ -232,7 +232,7 @@ const AdminClientErrorsTable = (): ReactElement => {
         title="Buides el registre d'errors?"
         body={
           newest
-            ? `S'esborraran tots els errors registrats fins a ${formatMoment(newest)}, també els que no caben en aquest llistat. Els que arribin a partir d'ara es conserven. No es pot desfer.`
+            ? `S'eliminaran tots els errors registrats fins a ${formatMoment(newest)}, també els que no caben en aquest llistat. Els que arribin a partir d'ara es conserven. No es pot desfer.`
             : ""
         }
         confirmLabel="Buida el registre"
