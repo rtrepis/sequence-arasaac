@@ -1682,9 +1682,11 @@ de Microsoft i el que fan el PowerPoint, el Keynote i el Google Slides.)*
   - Han canviat també els `defaultMessage` dels `.lang.ts`, les descripcions de `ca.json` que
     citaven els noms vells, les proves (unitàries i e2e), `docs/estandards/configuracions.md`,
     `navegacio.md` i el fonament 03.
-  - **Queda fora**: `settings.skins.*` en castellà diu «Negre», «Mulat» i «Blanc» (és català), i
-    els textos del panell d'administració són escrits al codi, sense catàleg («Esborra l'error del
-    registre»).
+  - Després, el mateix dia: `settings.skins.*` en castellà deia «Negre», «Mulat» i «Blanc» (en
+    català), i ara diu «Negro», «Mulato» i «Blanco». Aquests noms no surten mai escrits a la pantalla:
+    els botons de la pell són imatges, i el nom només el llegeix el lector de pantalla. El panell
+    d'administració, que és en català sense catàleg per decisió (`comptes-i-quotes.md`), també
+    diu «Elimina» en comptes d'«Esborra».
 
 ### C30 — «Pantalla sencera» i «Pantalla completa» es diuen igual fora del català ✅ Resolta
 
