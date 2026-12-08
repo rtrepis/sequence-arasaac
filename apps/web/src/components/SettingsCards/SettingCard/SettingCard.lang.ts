@@ -19,41 +19,42 @@ export const settingsCardLang: SettingsCardLang = {
       description: "Setting Hair label",
     }),
   },
+  // Els tons de pell, de clar a fosc. Es diuen pel to i no per l'ètnia, com
+  // els emojis d'Unicode; les claus són les d'ARASAAC i no es mostren
   skin: {
+    white: {
+      message: defineMessage({
+        id: "settings.skins.white",
+        defaultMessage: "Clara",
+        description: "To de pell (el més clar), pel to i no per l'ètnia",
+      }),
+    },
     asian: {
       message: defineMessage({
         id: "settings.skins.asian",
-        defaultMessage: "Asian",
-        description: "Type of setting skin",
+        defaultMessage: "Clara mitjana",
+        description: "To de pell (el segon més clar), pel to i no per l'ètnia",
       }),
     },
-
     aztec: {
       message: defineMessage({
         id: "settings.skins.aztec",
-        defaultMessage: "Aztec",
-        description: "Type of setting skin",
-      }),
-    },
-    black: {
-      message: defineMessage({
-        id: "settings.skins.black",
-        defaultMessage: "Black",
-        description: "Type of setting skin",
+        defaultMessage: "Mitjana",
+        description: "To de pell (el del mig), pel to i no per l'ètnia",
       }),
     },
     mulatto: {
       message: defineMessage({
         id: "settings.skins.mulatto",
-        defaultMessage: "Mulatto",
-        description: "Type of setting skin",
+        defaultMessage: "Fosca mitjana",
+        description: "To de pell (el segon més fosc), pel to i no per l'ètnia",
       }),
     },
-    white: {
+    black: {
       message: defineMessage({
-        id: "settings.skins.white",
-        defaultMessage: "White",
-        description: "Type of setting skin",
+        id: "settings.skins.black",
+        defaultMessage: "Fosca",
+        description: "To de pell (el més fosc), pel to i no per l'ètnia",
       }),
     },
   },

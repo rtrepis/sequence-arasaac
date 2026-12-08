@@ -1687,6 +1687,11 @@ de Microsoft i el que fan el PowerPoint, el Keynote i el Google Slides.)*
     els botons de la pell són imatges, i el nom només el llegeix el lector de pantalla. El panell
     d'administració, que és en català sense catàleg per decisió (`comptes-i-quotes.md`), també
     diu «Elimina» en comptes d'«Esborra».
+  - I els tons de pell ja no tenen nom d'ètnia («Asiàtic», «Asteca», «Negre», «Mulat», «Blanc»;
+    «mulat» és ofensiu): es diuen pel to, com els emojis d'Unicode, i van de clar a fosc: Clara,
+    Clara mitjana, Mitjana, Fosca mitjana, Fosca (i l'equivalent dels noms d'Unicode en cada
+    idioma). Les claus internes (`white`, `asian`…) són les de l'API d'ARASAAC i no canvien, ni
+    tampoc els `.saac`.
 
 ### C30 — «Pantalla sencera» i «Pantalla completa» es diuen igual fora del català ✅ Resolta
 

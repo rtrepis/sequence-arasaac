@@ -1253,28 +1253,28 @@
     "description": "Type of setting text position"
   },
   "settings.skins.asian": {
-    "message": "Asiàtic",
-    "description": "Type of setting skin"
+    "message": "Clara mitjana",
+    "description": "Nom accessible d'un dels cinc tons de pell dels pictogrames (el segon més clar). Va pel to, no per l'ètnia, com els tons de pell dels emojis d'Unicode: la clau (`asian`) és la d'ARASAAC i no es mostra"
   },
   "settings.skins.aztec": {
-    "message": "Asteca",
-    "description": "Type of setting skin"
+    "message": "Mitjana",
+    "description": "Nom accessible d'un dels cinc tons de pell dels pictogrames (el del mig). Va pel to, no per l'ètnia, com els tons de pell dels emojis d'Unicode: la clau (`aztec`) és la d'ARASAAC i no es mostra"
   },
   "settings.skins.black": {
-    "message": "Negre",
-    "description": "Type of setting skin"
+    "message": "Fosca",
+    "description": "Nom accessible d'un dels cinc tons de pell dels pictogrames (el més fosc). Va pel to, no per l'ètnia, com els tons de pell dels emojis d'Unicode: la clau (`black`) és la d'ARASAAC i no es mostra"
   },
   "settings.skins.label": {
     "message": "Pell",
     "description": "Setting skin label"
   },
   "settings.skins.mulatto": {
-    "message": "Mulat",
-    "description": "Type of setting skin"
+    "message": "Fosca mitjana",
+    "description": "Nom accessible d'un dels cinc tons de pell dels pictogrames (el segon més fosc). Va pel to, no per l'ètnia, com els tons de pell dels emojis d'Unicode: la clau (`mulatto`) és la d'ARASAAC i no es mostra"
   },
   "settings.skins.white": {
-    "message": "Blanc",
-    "description": "Type of setting skin"
+    "message": "Clara",
+    "description": "Nom accessible d'un dels cinc tons de pell dels pictogrames (el més clar). Va pel to, no per l'ètnia, com els tons de pell dels emojis d'Unicode: la clau (`white`) és la d'ARASAAC i no es mostra"
   },
   "settings.textPosition.bottom": {
     "message": "Sota",
