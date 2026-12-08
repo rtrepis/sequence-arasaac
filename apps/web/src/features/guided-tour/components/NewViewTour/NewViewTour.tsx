@@ -8,6 +8,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useIntl, type IntlShape } from "react-intl";
 import { GuidedTour, type GuidedTourStep } from "@components/GuidedTour";
+import { trackEvent, yesNo } from "@shared/analytics/analytics";
 import { useSidebarDevice } from "@components/AppNavigationDrawer/sidebarLayout";
 import {
   clearTourRequest,
@@ -182,6 +183,7 @@ const NewViewTour = ({ kind }: NewViewTourProps): React.ReactElement => {
       if (isDialogOpen()) return;
       window.clearInterval(timer);
       setOpen(true);
+      trackEvent("tour_start", { tour: kind, trigger: "auto" });
     }, AUTO_START_DELAY);
     return () => window.clearInterval(timer);
   }, [kind]);
@@ -191,6 +193,7 @@ const NewViewTour = ({ kind }: NewViewTourProps): React.ReactElement => {
     if (requested !== kind) return;
     clearTourRequest();
     setOpen(true);
+    trackEvent("tour_start", { tour: kind, trigger: "menu" });
   }, [requested, kind]);
 
   const steps = useMemo(
@@ -211,9 +214,10 @@ const NewViewTour = ({ kind }: NewViewTourProps): React.ReactElement => {
         progress: (current, total) =>
           intl.formatMessage(messages.progress, { current, total }),
       }}
-      onClose={() => {
+      onClose={(finished) => {
         // Saltada o acabada, ja s'ha vist: no torna a sortir sola
         markTourSeen(kind);
+        trackEvent("tour_close", { tour: kind, finished: yesNo(finished) });
         setOpen(false);
       }}
     />

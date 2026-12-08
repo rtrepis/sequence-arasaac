@@ -71,6 +71,7 @@ import {
 import { FREE_TEMPLATE, LayoutTemplate } from "../model/templates";
 import { fitSheetBlocks } from "../model/naturalBox";
 import { naturalBoxOfState } from "./blockGrowth";
+import { trackEvent } from "@shared/analytics/analytics";
 
 /** Identificadors nous de fulls i col·locacions: els mateixos que escriu el fitxer. */
 const newLayoutId: NewLayoutId = (prefix) => newSaacId(prefix);
@@ -321,6 +322,7 @@ export const addTextBlockThunk =
         ),
       ),
     );
+    trackEvent("text_block_add");
     return placement.id;
   };
 

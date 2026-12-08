@@ -21,7 +21,8 @@
         dataLayer.push(arguments);
       }
       gtag("js", new Date());
-      gtag("config", "%VITE_GOOGLE_ANALYTICS_ID%");
+      // Les vistes de pàgina les envia només usePageTracking, a cada ruta
+      gtag("config", "%VITE_GOOGLE_ANALYTICS_ID%", { send_page_view: false });
     </script>
     <title>SequenciAAC</title>
   </head>

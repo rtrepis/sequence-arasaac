@@ -1,7 +1,7 @@
 import { useIntl } from "react-intl";
 import { useFeedback } from "@/context/FeedbackContext";
 import feedbackMessages from "@/context/FeedbackContext/FeedbackContext.lang";
-import { trackEvent } from "@shared/hooks/usePageTracking";
+import { trackEvent } from "@shared/analytics/analytics";
 import { Ai } from "@/types/sequence";
 import useSearchPictogram from "../../hooks/useSearchPictogram";
 import { parseSearchPhrase } from "./magicSearchUtils";
@@ -58,10 +58,9 @@ const useSequentialSearch = (onComplete?: () => void) => {
   const searchPhrase = (phrase: string) => {
     const { words, isAi } = parseSearchPhrase(phrase);
 
-    trackEvent({
-      event: isAi ? "ia-magic-search" : "magic-search",
-      event_category: "Search API",
-      event_label: isAi ? "IA Search API" : "Search API",
+    trackEvent("magic_search", {
+      search_mode: isAi ? "ai" : "words",
+      word_count: words.length,
     });
 
     searchWords(words);

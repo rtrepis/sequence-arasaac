@@ -16,6 +16,7 @@ import { useAppSelector } from "@/app/hooks";
 import { useAccountQuota } from "@features/backend/user-settings/hooks/useAccountQuota";
 import ImageSizeDialog, { type ImageSizeOffer } from "./ImageSizeDialog";
 import messages from "./UploadImageButton.lang";
+import { trackEvent } from "@shared/analytics/analytics";
 
 /** Mida de la icona dins del botó de 55×55 de StyledToggleButtonGroup. */
 const ICON_SIZE = 28;
@@ -75,6 +76,7 @@ const UploadImageButton = ({
 
   const applyImage = (dataUrl: string) => {
     onUpload(dataUrl);
+    trackEvent("image_upload");
     showSnackbar({
       message: intl.formatMessage({ ...messages.uploaded }),
       severity: "success",

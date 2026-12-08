@@ -25,7 +25,7 @@ import StyledIconButton from "@/style/StyledIconButton";
 import useWindowResize from "@shared/hooks/useWindowResize";
 import React from "react";
 import { shallowEqual } from "react-redux";
-import { trackEvent } from "@shared/hooks/usePageTracking";
+import { trackEvent } from "@shared/analytics/analytics";
 import { usePageFormat } from "@features/print/hooks/usePageFormat";
 import {
   PreviewFit,
@@ -435,12 +435,7 @@ const ViewSequencesSettingsContent = ({
     currentScale,
   } = useFullscreen({
     onEnter: () => {
-      trackEvent({
-        event: "full-screen-view",
-        event_category: "View",
-        event_label: "Full Screen",
-        value: `sizePict_${viewSettings.sizePict}`,
-      });
+      trackEvent("fullscreen_enter");
     },
     scale: 0.82,
   });
@@ -543,14 +538,12 @@ const ViewSequencesSettingsContent = ({
     checkBeforePrint("print", () => {
       (document.activeElement as HTMLElement)?.blur();
       printWithOrientation(pageFormat);
-      trackEvent({
-        event: "click-print-view",
-        event_category: "View",
-        event_label: "Print view",
-        value: `size_${viewSettings.sizePict}`,
+      trackEvent("print", {
+        paper: pageFormat.size,
+        orientation: pageFormat.orientation,
       });
     });
-  }, [pageFormat, viewSettings.sizePict, checkBeforePrint]);
+  }, [pageFormat, checkBeforePrint]);
 
   // Els nivells de la columna (R8): Document, Pàgina N i, si n'hi ha, el bloc
   const sheetCount = isFreeLayout && pages ? pages.sheets.length : 1;

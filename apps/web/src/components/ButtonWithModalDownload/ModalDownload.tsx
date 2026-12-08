@@ -27,7 +27,7 @@ import {
   downloadSaac,
   SaacFileExtension,
 } from "@features/sequence/saac/download";
-import { trackEvent } from "@shared/hooks/usePageTracking";
+import { trackEvent } from "@shared/analytics/analytics";
 import { useFeedback } from "@/context/FeedbackContext";
 import feedbackMessages from "@/context/FeedbackContext/FeedbackContext.lang";
 
@@ -108,12 +108,7 @@ const ModalDownload = ({
       }),
     );
     dispatch(documentMadeDurableActionCreator({ kind: "file" }));
-    trackEvent({
-      event: "safe-event",
-      event_category: "file",
-      event_label: "safe:",
-      value: "documentState",
-    });
+    trackEvent("file_save", { kind: "document" });
   };
 
   const onSaveStyle = () => {
@@ -122,12 +117,7 @@ const ModalDownload = ({
       serializeSaac(buildStyleFileV3(style ?? myStyle, styleTitle)),
       STYLE_FILE_EXTENSION,
     );
-    trackEvent({
-      event: "safe-event",
-      event_category: "file",
-      event_label: "safe:",
-      value: "style",
-    });
+    trackEvent("file_save", { kind: "style" });
   };
 
   return (

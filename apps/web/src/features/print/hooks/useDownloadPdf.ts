@@ -14,7 +14,7 @@ import {
   type RequestFailure,
 } from "@features/backend/api/requestFailure";
 import { reportClientError } from "@features/backend/api/clientErrorReport";
-import { trackEvent } from "@shared/hooks/usePageTracking";
+import { trackEvent } from "@shared/analytics/analytics";
 import messages from "./useDownloadPdf.lang";
 import { PRINT_ROOT_ID } from "./usePrintSheet";
 
@@ -377,11 +377,10 @@ export const useDownloadPdf = (pageFormat: PageFormat) => {
         severity: "success",
       });
 
-      trackEvent({
-        event: "download-pdf-view",
-        event_category: "View",
-        event_label: "Download PDF",
-        value: `${pageFormat.size}_${pageFormat.orientation}`,
+      trackEvent("pdf_download", {
+        paper: pageFormat.size,
+        orientation: pageFormat.orientation,
+        page_count: sheets.length,
       });
     } catch (error) {
       // classifyRequestFailure no és només per a peticions: d'una excepció del

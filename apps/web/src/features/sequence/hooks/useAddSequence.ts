@@ -9,6 +9,7 @@ import {
 import { addNewSequenceThunk } from "@features/free-layout/store/freeLayoutThunks";
 import headerMessages from "@features/sequence/components/SequenceHeader/SequenceHeader.lang";
 import messages from "./useAddSequence.lang";
+import { trackEvent } from "@shared/analytics/analytics";
 
 /**
  * Quantes seqüències pot tenir un document, com a molt (B45, V6 de
@@ -52,6 +53,7 @@ const useAddSequence = (): (() => void) => {
     // Va a l'última pàgina, segons la seva disposició
     dispatch(addNewSequenceThunk(amount));
     dispatch(changeActiveSAACActionCreator(amount));
+    trackEvent("sequence_add", { method: "new", sequence_count: amount + 1 });
     showSnackbar({
       message: intl.formatMessage(headerMessages.added),
       severity: "success",
@@ -99,6 +101,10 @@ export const useDuplicateSequence = (): ((
       }),
     );
     dispatch(changeActiveSAACActionCreator(amount));
+    trackEvent("sequence_add", {
+      method: "duplicate",
+      sequence_count: amount + 1,
+    });
     showSnackbar({
       message: intl.formatMessage(messages.duplicated, { name }),
       severity: "success",

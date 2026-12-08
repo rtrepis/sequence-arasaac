@@ -36,6 +36,7 @@ import AuthForm from "@features/backend/auth/components/AuthForm";
 import authMessages from "@features/backend/auth/components/AuthModal.lang";
 import { selectIsLoggedIn } from "@features/backend/auth/store/authSelectors";
 import messages from "./VocabularySettingsPanel.lang";
+import { trackEvent, yesNo } from "@shared/analytics/analytics";
 
 const VocabularySettingsPanel = (): React.ReactElement => {
   const intl = useIntl();
@@ -133,6 +134,9 @@ const VocabularySettingsPanel = (): React.ReactElement => {
         customImageUrl: pictState.url,
       }),
     );
+    trackEvent("vocabulary_word_save", {
+      custom_image: yesNo(Boolean(pictState.url)),
+    });
 
     showSnackbar({
       message: intl.formatMessage(
