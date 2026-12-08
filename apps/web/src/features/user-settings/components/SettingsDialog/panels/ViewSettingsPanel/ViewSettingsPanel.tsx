@@ -68,6 +68,7 @@ import {
   VIEW_DEFAULT_DISPOSITION,
 } from "@/configs/viewSettingsConfig";
 import React from "react";
+import { isFullscreenSupported } from "@features/print/hooks/useFullScreen";
 
 // Prefix dels ids dels títols de fila, per lligar-los als controls amb aria-labelledby
 const VIEW_PANEL_LABEL_ID = "view-settings-panel";
@@ -230,6 +231,9 @@ const ViewSettingsPanel = forwardRef<DefaultSettingsPanelHandle>(
             // pàgina simple
             sequenceCount={simple ? 2 : 1}
             showDirection={simple}
+            // Sense pantalla completa al navegador (l'iPhone), la mida
+            // «Pantalla» no hi és (P2, F5a)
+            showScreen={isFullscreenSupported()}
             onPageSizeChange={handlePageSizeChange}
             onDirectionChange={handleDirectionChange}
             onSequenceSpaceChange={handleSequenceSpaceChange}

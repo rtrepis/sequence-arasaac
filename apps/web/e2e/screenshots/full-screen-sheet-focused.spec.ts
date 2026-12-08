@@ -19,10 +19,10 @@ import {
 } from "./demoDocument";
 
 // Captures de la notícia «full-screen-sheet» (N-4 de `docs/plans/PLA-noticies.md`):
-// l'interruptor «Pantalla sencera», el full amb la forma de la pantalla i la
-// pantalla completa, que ara només hi és amb la pantalla sencera. Tots dos, a
-// la barra de baix de la vista nova. Una tanda
-// per idioma, sobre el document de demostració (fixture 19).
+// la mida de pàgina «Pantalla», a la columna de la vista nova, el full amb la
+// forma de la pantalla i el botó «Presentar» de la barra de baix, que només hi
+// és amb aquesta mida (C30). Una tanda per idioma, sobre el document de
+// demostració (fixture 19).
 //
 // Executar amb el servidor de desenvolupament engegat:
 //   npx playwright test e2e/screenshots/full-screen-sheet-focused.spec.ts
@@ -73,31 +73,47 @@ for (const locale of LOCALES) {
       .click();
     await waitNoSnackbar(page);
 
-    // 1. L'interruptor, a la barra de baix de la vista: la captura va
-    // centrada a la barra, i el cursor, damunt de l'interruptor
-    const bar = page.getByTestId("view-actions-bar");
-    const fullSheet = bar.getByRole("checkbox", {
+    // 1. La mida «Pantalla», al desplegable de la columna: la captura va
+    // centrada a la llista oberta, i el cursor, damunt de l'opció
+    const aside = page.getByTestId("view-settings-aside");
+    const size = aside.getByRole("combobox", {
+      name: t(locale, "pages.viewSequence.pageSize.label"),
+    });
+    if (!(await size.isVisible())) {
+      // El nivell «Document» de la columna, si és plegat
+      await aside
+        .getByRole("button", {
+          name: new RegExp(
+            `^${t(locale, "pages.viewSequence.levels.document")}`,
+          ),
+        })
+        .first()
+        .click();
+    }
+    await size.scrollIntoViewIfNeeded();
+    await size.click();
+    const listbox = page.getByRole("listbox");
+    const screenOption = listbox.getByRole("option", {
       name: t(locale, "pages.viewSequence.fullScreen.label"),
+      exact: true,
     });
-    await fullSheet.check();
-    await waitNoSnackbar(page);
-    await page.waitForTimeout(800);
-    const onSwitch = await offsetTo(bar, fullSheet, 6, 6);
-    // L'ajuda de l'interruptor surt en aturar-s'hi el ratolí
-    await fullSheet.hover();
-    await page.waitForTimeout(1200);
-    await shot(page, bar, out(locale, "interruptor"), {
-      size: { width: 900, height: 300 },
-      mouseOffset: onSwitch,
+    await screenOption.hover();
+    await page.waitForTimeout(600);
+    const onOption = await offsetTo(listbox, screenOption, 6, 4);
+    await shot(page, listbox, out(locale, "mida"), {
+      size: { width: 900, height: 420 },
+      mouseOffset: onOption,
     });
-    await shot(page, bar, out(locale, "portada"), {
+    await shot(page, listbox, out(locale, "portada"), {
       size: COVER,
       highlight: true,
-      mouseOffset: onSwitch,
+      mouseOffset: onOption,
     });
-    // El rètol d'ajuda de l'interruptor no ha de sortir a les captures que venen
+    await screenOption.click();
+    await waitNoSnackbar(page);
     await page.mouse.move(1, 1);
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(800);
+    const bar = page.getByTestId("view-actions-bar");
 
     // 2. El full pren la forma de la pantalla: la pàgina lliure, amb els blocs
     await page
@@ -109,8 +125,8 @@ for (const locale of LOCALES) {
       noCursor: true,
     });
 
-    // 3. La pantalla completa, amb el botó de la barra de baix. Comença per la
-    // pàgina que es mira: la primera
+    // 3. «Presentar», el botó de la barra de baix, i la pantalla completa.
+    // Comença per la pàgina que es mira: la primera
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(400);
     const button = bar.getByRole("button", {

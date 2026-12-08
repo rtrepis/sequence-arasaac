@@ -50,7 +50,7 @@ const sheetRatio = async (page: Page): Promise<number> => {
 };
 
 test.describe("a l'escriptori", () => {
-  test("amb pàgines en blocs, la pantalla sencera s'encén i els blocs s'hi recol·loquen", async ({
+  test("amb pàgines en blocs, es tria la mida «Pantalla» i els blocs s'hi recol·loquen", async ({
     page,
   }) => {
     await withScreen(page, 1920, 1080);
@@ -58,9 +58,8 @@ test.describe("a l'escriptori", () => {
     // A4 vertical
     expect(await sheetRatio(page)).toBeLessThan(1);
 
-    const fullscreen = page.getByRole("checkbox", { name: "Pantalla sencera" });
-    await expect(fullscreen).toBeEnabled();
-    await fullscreen.check();
+    await page.getByRole("combobox", { name: "Mida de pàgina" }).click();
+    await page.getByRole("option", { name: "Pantalla", exact: true }).click();
 
     // El full és la pantalla, apaïsada
     await expect.poll(() => sheetRatio(page)).toBeGreaterThan(1.7);
@@ -75,8 +74,8 @@ test.describe("a l'escriptori", () => {
     // I es continua treballant en blocs: la fila «Disposició» hi és
     await expect(page.getByText("Disposició").first()).toBeVisible();
 
-    // La pantalla completa ensenya les pàgines una a una
-    await page.getByRole("button", { name: "Pantalla completa" }).click();
+    // «Presentar» ensenya les pàgines una a una, a pantalla completa
+    await page.getByRole("button", { name: "Presentar" }).click();
     await expect
       .poll(() => page.evaluate(() => document.fullscreenElement?.id ?? ""))
       .toBe("view-pages");
@@ -118,14 +117,12 @@ test.describe("a l'escriptori", () => {
     ).toHaveCount(0);
   });
 
-  test("a la pantalla sencera no hi ha ni imprimir ni PDF", async ({
+  test("amb la mida «Pantalla» no hi ha ni imprimir ni PDF", async ({
     page,
   }) => {
     await withScreen(page, 1280, 720);
     await openInView(page, SCREEN);
-    await expect(
-      page.getByRole("button", { name: "Pantalla completa" }),
-    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Presentar" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Imprimir" })).toHaveCount(0);
     await expect(page.getByRole("button", { name: /PDF/ })).toHaveCount(0);
   });

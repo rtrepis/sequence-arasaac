@@ -120,16 +120,10 @@ export function useFullscreen(config: FullscreenConfig = {}): FullscreenState {
 }
 
 /**
- * Utilitat per verificar si el navegador suporta fullscreen
+ * Si aquest navegador pot posar un element qualsevol a pantalla completa. Es
+ * mira només l'API sense prefix, que és la que criden els botons: el Safari de
+ * l'iPhone no la té (només la dels vídeos), i allà el botó no ha de sortir
+ * (P2 de `docs/BACKLOG-ux.md`, decisió F5a).
  */
-export function isFullscreenSupported(): boolean {
-  return (
-    document.fullscreenEnabled ||
-    // @ts-expect-error - vendor prefixes
-    document.webkitFullscreenEnabled ||
-    // @ts-expect-error - vendor prefixes
-    document.mozFullScreenEnabled ||
-    // @ts-expect-error - vendor prefixes
-    document.msFullscreenEnabled
-  );
-}
+export const isFullscreenSupported = (): boolean =>
+  document.fullscreenEnabled === true;

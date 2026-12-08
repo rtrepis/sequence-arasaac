@@ -59,7 +59,7 @@ l'entrada.
 
 | Id | Què | Per què ara | Esforç | Decisió prèvia |
 |---|---|---|---|---|
-| P2 | La vista al mòbil en dispositius de debò | La release no surt sense la vista al mòbil, i l'emulació no ho pot dir tot | S | Sí: F5a, si la pantalla completa no funciona a l'iPhone |
+| P2 | La vista al mòbil en dispositius de debò | La release no surt sense la vista al mòbil, i l'emulació no ho pot dir tot | S | Presa: F5a (2026-12-07), ni el botó ni la pantalla sencera surten on no funciona. Queden F5b–F5f |
 | B37 | Els estils: pictogrames que copien l'estil (E1) i accions que acaben igual a la pantalla | E1 grava retocs falsos al `.saac`; la galeria d'estils és abans de la release i no ha d'heretar el desordre | L | Preses (D1–D24); pla d'execució a `docs/plans/PLA-estils.md` §10. Queda D23 (l'escriptori) |
 
 ### Després
@@ -68,7 +68,7 @@ l'entrada.
 |---|---|---|---|---|
 | C1 | Botons que només diuen què fan amb el hover | En tauleta no hi ha hover, i la tauleta és el dispositiu habitual en AAC | M | Sí: on es fa lloc a les etiquetes visibles |
 | C28 | Girar el mòbil tanca el diàleg d'edició | Es pot perdre el que s'estava editant, i girar el mòbil és habitual | S | No |
-| C30 | «Pantalla sencera» i «Pantalla completa» es diuen igual fora del català | La notícia de la pantalla sencera ja ho ha de rodejar; com més tard, més textos el citen | S | Sí: el nom de l'interruptor en cada idioma |
+| C31 | Noms que confonen: esborrar o treure, full o pàgina, disposició o distribució, restableix o restaura, i la forma dels botons | Com més textos i notícies hi ha, més costa canviar-los | M | Sí: cada terme, abans de tocar els catàlegs |
 
 ### Més endavant
 
@@ -98,6 +98,7 @@ l'entrada.
 | C26 | 12 codis d'error de l'API no tenen text | Tornar a encendre els comptes |
 | B29 | La previsualització del vocabulari personal sobresurt del requadre | Tornar a encendre els comptes: el vocabulari personal només hi és amb compte (`ACCOUNTS_ENABLED` a `SettingsDialog`). La solució continua sent una línia (`ScaleToFit`) |
 | B44 | La marca «personalitzat» no diu que el retoc és del vocabulari personal (D5) | Tornar a encendre els comptes: el vocabulari personal només hi és amb compte |
+| B47 | Instal·lar l'app a la pantalla d'inici (PWA): pantalla completa de debò a l'iPhone | Tornar a encendre els comptes: a l'iOS, l'app instal·lada no veu el que hi ha al Safari, i sense compte l'usuari la trobaria buida |
 
 ---
 
@@ -132,6 +133,25 @@ blocs», un pla que es proposava a §13 i no es va arribar a escriure.)*
   caixa.
 - **Després del pla dels estils** (B37): la part d'estil dels blocs (lletra, color, fons) ha anat
   allà (`docs/plans/PLA-estils.md`, §8.5).
+
+### B47 — Instal·lar l'app a la pantalla d'inici (PWA) 💡 Idea (ajornada)
+
+*(Ve de F5a de P2, 2026-12-07.)*
+
+- **Què**: que l'app es pugui afegir a la pantalla d'inici del mòbil i de la tauleta i s'obri sense
+  les barres del navegador. Avui és l'única manera de tenir pantalla completa de debò a l'iPhone,
+  on ni el botó «Presentar» ni la mida «Pantalla» no surten perquè el Safari no
+  ho permet (P2, F5a).
+- **Per què s'ajorna**: a l'iOS, l'app instal·lada té l'emmagatzematge **separat** del Safari:
+  l'esborrany (IndexedDB) i la configuració (`localStorage`) que l'usuari té al navegador no hi
+  serien, i se la trobaria buida. Amb els comptes encesos, el document i la configuració al núvol
+  ho resolen. Es planteja quan es tornin a encendre.
+- **Cal decidir-ho abans d'implementar-ho**: el `manifest` (nom, icones, `display: standalone`,
+  `apple-mobile-web-app-capable`), si cal un *service worker* (per instal·lar-la a Android, i què
+  passa sense connexió), com es diu a l'usuari que la pot instal·lar, i si el botó «Presentar» i la mida
+  «Pantalla» tornen a sortir a l'app instal·lada. Abans de res, mirar
+  `docs/estudis/ESTUDI-limits-serveis-gratuits.md` (Vercel) i l'esborrany de
+  `docs/estandards/estat-i-persistencia.md`.
 
 ### B31 — Aplicar canvis d'estil per seqüència ✅ Resolta (com a estils de bloc, R7)
 
@@ -1600,7 +1620,44 @@ Inconsistència de forma o deute intern, sense un moment concret d'acció equivo
 - **Què el desencalla**: tornar a encendre els comptes. Cal saber, en pintar la marca, si el retoc
   és el del vocabulari (comparar-lo amb el perfil de la paraula).
 
-### C30 — «Pantalla sencera» i «Pantalla completa» es diuen igual fora del català 🔴 Oberta
+### C31 — Noms que confonen a la interfície 🔴 Oberta
+
+*(Revisió de nomenclatura del 2026-12-07, en resoldre C30. Comparada amb Termcat, la guia d'estil
+de Microsoft i el que fan el PowerPoint, el Keynote i el Google Slides.)*
+
+- **On**: els catàlegs de `packages/i18n/messages/app/` (el català és la font).
+- **Per què importa**: dues paraules per a una sola cosa fan pensar que són dues coses, i una paraula
+  per a dues fa pensar que són la mateixa. Com més notícies i visites guiades els citen, més costa
+  canviar-los.
+- **Què hi ha i què es proposa** (cada punt, una decisió de l'usuari abans de tocar res):
+  1. **Esborrar o treure.** «Elimina la seqüència» (menú) i «Treu la seqüència» (la confirmació de
+     la mateixa acció), «Esborra la pàgina», i «Treu d'aquesta pàgina», que no esborra res. La guia
+     de Microsoft demana no fer servir *delete* per *remove*. Proposta: **Elimina** quan la cosa
+     desapareix i **Treu** quan només surt d'un lloc; «Esborra» se'n va. El castellà té la mateixa
+     barreja («Quita», «Elimina», «Borrar»).
+  2. **Full o pàgina.** «Torna al full», «Els blocs del full», «S'ha adaptat el full», al costat de
+     «Pàgina anterior» i «Pàgina 1 de 2»; en anglès, «Show the whole page» i «Back to the sheet».
+     El Word i el Google Docs només diuen «pàgina». Proposta: **pàgina** a la interfície; «full»,
+     als documents interns.
+  3. **Disposició, distribució i format.** La fila «Disposició» a la vista; «Pàgina i distribució»,
+     «Restaura la pàgina i la distribució» i «Format de pàgina» a la Configuració; en anglès,
+     «Layout» i «Arrangement». Proposta: **disposició** a tot arreu; «plantilla» es queda.
+  4. **Restableix o restaura.** «Restableix», «Restableix l'estil», «Restableix els pictogrames» i
+     «Restaura la pàgina i la distribució». Proposta: **Restableix** (B5 ja ho havia unificat; aquest
+     va entrar després).
+  5. **La forma dels botons.** El català barreja imperatiu i infinitiu («Aplicar tots», «Imprimir»,
+     «Descarregar PDF», «Presentar», al costat de «Desa el document»), i Termcat recomana
+     l'imperatiu. El castellà, igual («Añadir secuencia», «Elimina la secuencia», «Restablecer»,
+     «Restablece los pictogramas»). L'anglès barreja les majúscules («Page Size», «Apply All»,
+     «Custom Text», i «Full screen» al costat) i l'ortografia («customized», «customised»).
+     Proposta: imperatiu en català, una sola forma en castellà, i en anglès *sentence case* i
+     ortografia americana.
+  6. **«Vista»**, que és el nom de la pàgina i també surt a «els ajustos de la vista», mentre que
+     els fonaments en diuen «vista d'aquesta seqüència» d'una altra cosa. No es canvia abans de la
+     release: la visita guiada i les notícies el fan servir molt.
+- **«Personalitzat»** (dos sentits) és B44, ajornada amb els comptes.
+
+### C30 — «Pantalla sencera» i «Pantalla completa» es diuen igual fora del català ✅ Resolta
 
 *(Trobada en escriure la notícia `full-screen-sheet`, 2026-11-20.)*
 
@@ -1619,6 +1676,24 @@ Inconsistència de forma o deute intern, sense un moment concret d'acció equivo
   quatre idiomes es llegeix «activa Pantalla completa… apareix el botó Pantalla completa»: la
   troballa pesa més que abans. Quan es resolgui, cal tocar `news.full-screen-sheet.*` (content, pas
   1, pas 3 i els alt).
+
+- **✅ 2026-12-08, resolta** (branca `ccr-6a1a30a3-fmd34i`), amb una decisió de l'usuari que va
+  més enllà del nom: la pantalla sencera **deixa de ser un interruptor** i passa a ser una mida
+  més del desplegable «Mida de pàgina», **«Pantalla»** (A4 · A3 · Carta · Tabloide · Pantalla), i
+  el botó de pantalla completa es diu **«Presentar»**. És el que fan les eines de presentacions: la
+  forma de la diapositiva és una mida (el PowerPoint en diu «Pantalla panoràmica (16:9)»), i
+  ensenyar-les una a una és «Presenta». «Pantalla completa» és el nom del mecanisme del navegador,
+  no el de la funció. En infinitiu, com «Imprimir» i «Descarregar PDF», del mateix lloc (si C31
+  passa els botons a l'imperatiu, aniran tots tres junts). Als cinc idiomes: Pantalla / Pantalla /
+  Screen / Écran / Schermo i Presentar / Presentar / Present / Présenter / Presenta.
+  - **El model no canvia**: el document continua desant `size: "FULLSCREEN"` i `screen` en píxels
+    CSS (el paper virtual del 2026-11-18, ADR-005), i no cal tocar el `.saac`. Només canvia la
+    manera de triar-ho: `GlobalViewControls` (la columna, el panell de baix i la Configuració) i
+    `ViewSquenceSettings`, que treu l'interruptor de la barra de baix.
+  - Sense pantalla completa al navegador (P2, F5a), la mida «Pantalla» no s'ofereix, tret que el
+    document ja la porti.
+  - Han canviat la notícia `full-screen-sheet` (textos i la primera captura, ara `mida.png`), la
+    visita guiada (`features.guidedTour.view.actions.body`) i `docs/estandards/navegacio.md`.
 
 ### C20 — Errors d'axe als controls del formulari d'edició del pictograma 🔴 Oberta
 
@@ -2151,6 +2226,18 @@ l'ha de desencallar.
   acció acaba amb un missatge». Cal triar entre una pantalla completa simulada (una capa fixa que
   ocupi tota la finestra, amb prova) o no mostrar el botó allà on no funciona. Des del 2026-11-19
   el botó només hi és amb la pantalla sencera encesa, però el cas continua sent el mateix.
+- **2026-12-07, F5a provada i decidida**: a l'iPhone, el botó «Pantalla completa» no feia res i
+  no deia res (el Safari de l'iPhone només posa vídeos a pantalla completa). La pantalla completa
+  no és el propòsit de l'app, i l'usuari decideix **amagar-la** allà on el navegador no la té, i
+  amb ella **l'interruptor «Pantalla sencera»**, que només té sentit per anar-hi (des de C30, la mida
+  «Pantalla» del desplegable i el botó «Presentar»):
+  `isFullscreenSupported` (`features/print/hooks/useFullScreen.ts`) mira `document.fullscreenEnabled`,
+  i ni `ViewSquenceSettings` (el botó, la barra de baix i la columna) ni `ViewSettingsPanel` (la
+  Configuració) no els posen. Excepció: si el document ja ve amb la pantalla sencera, l'interruptor
+  hi és per poder-la apagar i tornar al paper; un cop apagada, desapareix. Proves e2e a
+  `mobile-view.spec.ts` («sense pantalla completa al navegador»). La pantalla completa de debò a
+  l'iPhone, com a app instal·lada, va a **B47**, ajornada fins que es tornin a encendre els comptes.
+  Queden F5b–F5f.
 - **Desencalla**: tenir els dispositius a mà amb el servidor de proves desplegat.
 
 ## Novetats pendents de publicar

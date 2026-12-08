@@ -2,8 +2,6 @@ import {
   Box,
   Collapse,
   Divider,
-  FormControlLabel,
-  Switch,
   GlobalStyles,
   Stack,
   Tooltip,
@@ -34,12 +32,11 @@ import {
   useScaleCalculator,
   usePrintDimensions,
 } from "@features/print/hooks/useScaleCalculator";
+import { isMediumScreen } from "@features/print/utils/pageFormat";
 import {
-  isMediumScreen,
-  PaperSize,
-  regionalPaperSize,
-} from "@features/print/utils/pageFormat";
-import { useFullscreen } from "@features/print/hooks/useFullScreen";
+  isFullscreenSupported,
+  useFullscreen,
+} from "@features/print/hooks/useFullScreen";
 import { useViewManager } from "@features/print/hooks/useViewManager";
 import { useAppSelector, useAppDispatch } from "@/app/hooks";
 import {
@@ -425,6 +422,12 @@ const ViewSequencesSettingsContent = ({
   // Dimensions d'impressió
   const printDimensions = usePrintDimensions(pageFormat);
 
+  // Si el navegador pot fer la pantalla completa: al Safari de l'iPhone no
+  // pot, i allà ni el botó «Presentar» ni la mida «Pantalla» surten (P2 de
+  // `docs/BACKLOG-ux.md`, F5a). La mida sí que hi és si el document ja la
+  // porta, perquè es vegi quina és i es pugui tornar a un paper
+  const canFullscreen = useMemo(() => isFullscreenSupported(), []);
+
   // Gestió de fullscreen
   const {
     isFullscreen: isInFullscreen,
@@ -693,7 +696,8 @@ const ViewSequencesSettingsContent = ({
           </Tooltip>
         </>
       ) : (
-        !isInFullscreen && (
+        !isInFullscreen &&
+        canFullscreen && (
           <Tooltip title={intl.formatMessage(messages.tooltipFullscreen)}>
             <StyledIconButton
               aria-label={intl.formatMessage(messages.tooltipFullscreen)}
@@ -775,43 +779,11 @@ const ViewSequencesSettingsContent = ({
    * Les accions de la barra de baix de la vista nova: ajustar el full amb
    * icona (un ajust de la mirada), i les sortides amb text, que són el que s'hi
    * ve a fer. Girar el full és a la columna, al nivell «Document», com al mòbil
-   * (V11). Amb la pantalla sencera, l'única sortida és la pantalla
-   * completa (vegeu `renderToolbar`).
+   * (V11). Amb la mida «Pantalla», l'única sortida és «Presentar» (vegeu
+   * `renderToolbar`).
    */
-  // El paper d'abans de la pantalla sencera, per tornar-hi en apagar-la
-  // (com el selector de la columna, `GlobalViewControls`)
-  const lastPaperRef = useRef<PaperSize | null>(null);
-  if (pageSize !== "FULLSCREEN") lastPaperRef.current = pageSize;
-  const fullscreenSwitchId = "view-actions-fullscreen";
   const renderActions = (): React.ReactElement => (
     <>
-      {/* La pantalla sencera: a la vista nova, aquí i no a la columna. Canvia
-          què es fa amb el document (mirar-lo a la pantalla o imprimir-lo), i
-          per això va amb les sortides. L'ajuda en descriu l'interruptor
-          (`describeChild`): el nom és el de l'etiqueta que es veu */}
-      <Tooltip
-        describeChild
-        title={intl.formatMessage(messages.fullScreenHelper)}
-      >
-        <FormControlLabel
-          sx={{ mr: 1 }}
-          control={
-            <Switch
-              id={fullscreenSwitchId}
-              checked={isFullscreen}
-              onChange={(_, checked) =>
-                setPageSize(
-                  checked
-                    ? "FULLSCREEN"
-                    : (lastPaperRef.current ??
-                        regionalPaperSize(navigator.languages ?? [])),
-                )
-              }
-            />
-          }
-          label={intl.formatMessage(messages.fullScreen)}
-        />
-      </Tooltip>
       {!isFullscreen && (
         <>
           <Tooltip
@@ -864,7 +836,7 @@ const ViewSequencesSettingsContent = ({
           </StyledButton>
         </>
       )}
-      {isFullscreen && !isInFullscreen && (
+      {isFullscreen && !isInFullscreen && canFullscreen && (
         <StyledButton
           variant="contained"
           size="large"
@@ -1089,7 +1061,7 @@ const ViewSequencesSettingsContent = ({
             pageSize={pageSize}
             sequenceCount={1}
             showDirection={false}
-            showFullscreen={!isNewWide}
+            showScreen={canFullscreen}
             onPageSizeChange={setPageSize}
             onDirectionChange={handleDirectionChange}
             onSequenceSpaceChange={handleSequenceSpaceChange}

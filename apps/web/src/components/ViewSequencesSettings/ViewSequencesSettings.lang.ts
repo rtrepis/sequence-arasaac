@@ -76,15 +76,16 @@ const messages = defineMessages({
   },
   fullScreen: {
     id: "pages.viewSequence.fullScreen.label",
-    defaultMessage: "Full Screen",
-    description: "Setting property",
+    defaultMessage: "Screen",
+    description:
+      "Mida de pàgina, al desplegable amb els papers (A4, Carta…): la pantalla. El full pren la forma d'aquesta pantalla, apaïsada, per presentar el document i no per imprimir-lo. Ha de ser una sola paraula, diferent de la del botó «Presentar» (C30 del backlog)",
   },
   fullScreenHelper: {
     id: "pages.viewSequence.fullScreen.helper",
     defaultMessage:
-      "To show the document full screen, not to print it: the sheet takes the shape of this screen",
+      "For presenting the document, not for printing it: the sheet takes the shape of this screen",
     description:
-      "Ajuda de l'interruptor «Pantalla sencera», sota la mida de pàgina: diu per a què serveix (mostrar el document a pantalla completa) i què canvia (el full pren la forma d'aquesta pantalla, apaïsada, i no hi ha ni imprimir ni PDF)",
+      "Ajuda de la mida de pàgina quan s'hi tria «Pantalla»: diu per a què serveix (presentar el document) i què canvia (el full pren la forma d'aquesta pantalla, apaïsada, i no hi ha ni imprimir ni PDF)",
   },
   alignmentH: {
     id: "pages.viewSequence.alignmentH.label",
@@ -118,8 +119,9 @@ const messages = defineMessages({
   },
   tooltipFullscreen: {
     id: "pages.viewSequence.tooltip.fullscreen",
-    defaultMessage: "Full screen",
-    description: "Tooltip del botó de pantalla completa",
+    defaultMessage: "Present",
+    description:
+      "Botó de la barra de la vista que mostra el document a pantalla completa, les pàgines una a una, com el «Presenta» de les eines de presentacions. Només hi és amb la mida «Pantalla». En infinitiu, com «Imprimir» i «Descarregar PDF», que són al mateix lloc",
   },
   tooltipHideSettings: {
     id: "pages.viewSequence.tooltip.hideSettings",

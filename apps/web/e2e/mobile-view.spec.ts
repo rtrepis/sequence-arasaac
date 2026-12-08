@@ -30,6 +30,16 @@ const LOCAL_IMAGE = fs.readFileSync(
 const FREE_PORTRAIT = "16-mode-lliure.saac";
 /** La pàgina única de sempre, amb diverses seqüències. */
 const SIMPLE = "02-diverses-pestanyes.saac";
+/** Un document desat amb la pantalla sencera encesa. */
+const SCREEN_SHAPED = "18-pantalla-sencera.saac";
+
+/** Un navegador sense pantalla completa: el Safari de l'iPhone només hi posa vídeos. */
+const withoutFullscreen = (page: Page) =>
+  page.addInitScript(() => {
+    Object.defineProperty(Document.prototype, "fullscreenEnabled", {
+      get: () => false,
+    });
+  });
 
 test.beforeEach(async ({ page }) => {
   await page.route("https://fonts.googleapis.com/**", (route) =>
@@ -159,18 +169,24 @@ const doubleTapToOpen = async (page: Page, locator: Locator): Promise<void> => {
   }).toPass({ timeout: 15000 });
 };
 
+/** Tria una mida al desplegable «Mida de pàgina» (el panell ha de ser obert). */
+const chooseSize = async (page: Page, name: string): Promise<void> => {
+  await page.getByRole("combobox", { name: "Mida de pàgina" }).click();
+  await page.getByRole("option", { name, exact: true }).click();
+};
+
 /**
- * A pantalla completa. Només s'hi va amb la pantalla sencera, que és per
- * mirar el document a la pantalla: s'encén al panell i es fa servir el botó
- * de dalt, que amb un paper no hi és.
+ * A pantalla completa. Només s'hi va amb la mida «Pantalla», que és per
+ * presentar el document: es tria al panell i es fa servir el botó
+ * «Presentar» de dalt, que amb un paper no hi és.
  */
 const goFullscreen = async (page: Page): Promise<void> => {
   await page.getByRole("button", { name: "Mostra els ajustos" }).press("Enter");
   await expectSnap(page, "half");
-  await page.getByRole("checkbox", { name: "Pantalla sencera" }).check();
+  await chooseSize(page, "Pantalla");
   await page.getByRole("button", { name: "Amaga els ajustos" }).press("Enter");
   await expectSnap(page, "collapsed");
-  await page.getByRole("button", { name: "Pantalla completa" }).tap();
+  await page.getByRole("button", { name: "Presentar" }).tap();
 };
 
 /** L'element que hi ha de debò en un punt de la pantalla (el que rep el dit). */
@@ -306,10 +322,10 @@ const runSuite = (): void => {
     await openInView(page, FREE_PORTRAIT);
     const print = page.getByRole("button", { name: "Imprimir" });
     await expect(print).toBeVisible();
-    // Amb un paper, la pantalla completa no hi és: és de la pantalla sencera
-    await expect(
-      page.getByRole("button", { name: "Pantalla completa" }),
-    ).toHaveCount(0);
+    // Amb un paper, «Presentar» no hi és: és de la mida «Pantalla»
+    await expect(page.getByRole("button", { name: "Presentar" })).toHaveCount(
+      0,
+    );
     // A dalt de tot, per damunt de la capçalera de la pàgina
     const pageTitle = page.getByRole("button", { name: "Pàgina 1 de 2" });
     expect((await boxOf(print)).y).toBeLessThan((await boxOf(pageTitle)).y);
@@ -385,7 +401,56 @@ const runSuite = (): void => {
     await expect(panel(page)).toHaveAttribute("data-snap", "collapsed");
   });
 
-  test("pantalla sencera: sota la mida de pàgina, i el full és la pantalla apaïsada", async ({
+  test("sense pantalla completa al navegador (l'iPhone), ni «Presentar» ni la mida «Pantalla» hi són (P2, F5a)", async ({
+    page,
+  }) => {
+    await withoutFullscreen(page);
+    await openInView(page, FREE_PORTRAIT);
+    await page
+      .getByRole("button", { name: "Mostra els ajustos" })
+      .press("Enter");
+    await expectSnap(page, "half");
+    // Els papers hi són, però la pantalla no
+    await page.getByRole("combobox", { name: "Mida de pàgina" }).click();
+    await expect(
+      page.getByRole("option", { name: "A4", exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("option", { name: "Pantalla", exact: true }),
+    ).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("button", { name: "Presentar" })).toHaveCount(
+      0,
+    );
+  });
+
+  test("sense pantalla completa al navegador, un document amb la mida «Pantalla» pot tornar a un paper (P2, F5a)", async ({
+    page,
+  }) => {
+    await withoutFullscreen(page);
+    await openInView(page, SCREEN_SHAPED);
+    // El botó no hi és, encara que el full tingui la forma de la pantalla
+    await expect(page.getByRole("button", { name: "Presentar" })).toHaveCount(
+      0,
+    );
+    await page
+      .getByRole("button", { name: "Mostra els ajustos" })
+      .press("Enter");
+    await expectSnap(page, "half");
+    // La mida diu quina és, i s'hi pot triar un paper per imprimir
+    const size = page.getByRole("combobox", { name: "Mida de pàgina" });
+    await expect(size).toHaveText("Pantalla");
+    await chooseSize(page, "A4");
+    await expect(size).toHaveText("A4");
+    // Un cop fora, la pantalla ja no s'hi ofereix
+    await size.click();
+    await expect(
+      page.getByRole("option", { name: "Pantalla", exact: true }),
+    ).toHaveCount(0);
+    await page.keyboard.press("Escape");
+  });
+
+  test("la mida «Pantalla»: el full és la pantalla apaïsada", async ({
     page,
   }) => {
     await openInView(page, SIMPLE);
@@ -397,15 +462,18 @@ const runSuite = (): void => {
     await expectSnap(page, "half");
 
     const size = page.getByRole("combobox", { name: "Mida de pàgina" });
-    const fullscreen = page.getByRole("checkbox", { name: "Pantalla sencera" });
     await expect(size).toHaveText("A4");
-    await fullscreen.check();
-    // El paper s'apaga i continua dient quin era
-    await expect(size).toHaveAttribute("aria-disabled", "true");
-    await expect(size).toHaveText("A4");
+    await chooseSize(page, "Pantalla");
+    await expect(size).toHaveText("Pantalla");
+    // L'ajuda diu que és per presentar, no per imprimir
+    await expect(
+      page.getByText("Per presentar el document, no per imprimir-lo", {
+        exact: false,
+      }),
+    ).toBeVisible();
 
     // El full, amb la forma de la pantalla apaïsada, també amb el mòbil dret:
-    // la pantalla sencera es mira girada
+    // la pantalla es mira girada
     await page
       .getByRole("button", { name: "Amaga els ajustos" })
       .press("Enter");
@@ -421,17 +489,14 @@ const runSuite = (): void => {
       })
       .toBeLessThan(0.02);
 
-    // En treure-la, torna el paper d'abans
+    // Per tornar al paper, es tria
     await page
       .getByRole("button", { name: "Mostra els ajustos" })
       .press("Enter");
     await expectSnap(page, "half");
-    await fullscreen.uncheck();
-    await expect(size).not.toHaveAttribute("aria-disabled", "true");
+    await chooseSize(page, "A4");
     await expect(size).toHaveText("A4");
   });
-
-  // ---- Fase 5: els casos difícils ----
 
   test("a sencer, els avisos no tapen la franja que torna al full", async ({
     page,
