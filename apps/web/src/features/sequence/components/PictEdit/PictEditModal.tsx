@@ -33,6 +33,7 @@ import {
 } from "@features/sequence/store/styleSlice";
 import { fitSequenceTextThunk } from "@features/sequence/store/sequenceStyleThunks";
 import React from "react";
+import { trackEvent } from "@shared/analytics/analytics";
 
 interface PictEditProps {
   pictogram: PictSequence;
@@ -142,6 +143,7 @@ const PictEditModal = ({
         text: newText === "" ? undefined : newText,
       }),
     );
+    trackEvent("pictogram_text_edit", { via: "card" });
   };
 
   const handlerCancelText = () => {
@@ -200,6 +202,9 @@ const PictEditModal = ({
 
   const handleClose = () => {
     setSubmit(true);
+    // Un cop per editor tancat: el formulari torna a desar sol a cada canvi
+    // mentre `submit` és cert, i allà es comptaria més d'una vegada
+    trackEvent("pictogram_edit");
     setOpen(false);
     // Retorna el focus al botó que va obrir el dialog
     triggerRef.current?.focus();

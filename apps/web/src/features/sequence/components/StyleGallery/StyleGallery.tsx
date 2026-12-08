@@ -86,6 +86,7 @@ import { findPlacement } from "@features/free-layout/model/sheets";
 import { useSetDefaultStyle } from "@features/sequence/hooks/useSetDefaultStyle";
 import { readText } from "@features/sequence/hooks/useOpenSaacFile";
 import messages from "./StyleGallery.lang";
+import { trackEvent } from "@shared/analytics/analytics";
 
 /** El pictograma de mostra quan la seqüència no en té cap amb imatge */
 const SAMPLE_PICTOGRAM_ID = 6009;
@@ -302,8 +303,11 @@ const StyleGallery = ({
         cross: false,
       };
 
-  const choose = (name: string, style?: SequenceStyle) => {
+  // `origin`, d'on surt l'estil, només per a l'analítica d'ús: `base`, `mine`,
+  // `file` o `app_<clau>`
+  const choose = (origin: string, name: string, style?: SequenceStyle) => {
     const choice = { name, ...(style && { style }) };
+    trackEvent("style_choose", { target: target.kind, style: origin });
     dispatch(
       target.kind === "block"
         ? chooseBlockStyleThunk(target.placementId, choice)
@@ -317,8 +321,8 @@ const StyleGallery = ({
     // sencera amb un altre nom
     if (option.key === "current" || (option.isBase && option.selected))
       onClose();
-    else if (option.isBase) choose(baseStyleName ?? option.name);
-    else choose(option.name, option.style);
+    else if (option.isBase) choose("base", baseStyleName ?? option.name);
+    else choose(option.key.replace(/^app-/, "app_"), option.name, option.style);
   };
 
   const handleFile = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -351,7 +355,7 @@ const StyleGallery = ({
         ? parsed.title
         : (parsed.document.styleName ?? parsed.document.title)) ||
       fileBaseName(file.name);
-    choose(name, style);
+    choose("file", name, style);
   };
 
   const closeMenu = () => setMenu(null);

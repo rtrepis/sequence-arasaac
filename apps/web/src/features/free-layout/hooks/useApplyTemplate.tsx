@@ -15,6 +15,7 @@ import {
 import { useSequenceName } from "../components/FreeLayoutPages/useSequenceName";
 import { useTextBlockName } from "../components/FreeLayoutPages/TextBlock";
 import messages from "../components/ViewLevels/ViewLevels.lang";
+import { trackEvent } from "@shared/analytics/analytics";
 
 interface ApplyTemplate {
   /** Aplica la plantilla, o pregunta abans si se'n perdrien blocs */
@@ -40,8 +41,10 @@ export const useApplyTemplate = (sheetIndex: number): ApplyTemplate => {
       ? intl.formatMessage(TEMPLATE_SLOT_TEXTS[label])
       : "";
   // Torna a repartir la pàgina: surt el snackbar amb «Desfés»
-  const run = (template: LayoutTemplate) =>
+  const run = (template: LayoutTemplate) => {
     dispatch(applyTemplateThunk(sheetIndex, template, labelText));
+    trackEvent("template_apply", { template: template.id });
+  };
 
   const apply = (template: LayoutTemplate) => {
     const sheet = pages?.sheets[sheetIndex];

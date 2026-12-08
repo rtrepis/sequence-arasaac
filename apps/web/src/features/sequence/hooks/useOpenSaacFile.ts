@@ -19,7 +19,7 @@ import type { RootState } from "@/app/store";
 import { useAppDispatch } from "@/app/hooks";
 import { useFeedback } from "@/context/FeedbackContext";
 import feedbackMessages from "@/context/FeedbackContext/FeedbackContext.lang";
-import { trackEvent } from "@shared/hooks/usePageTracking";
+import { trackEvent } from "@shared/analytics/analytics";
 import { loadDocumentSaacActionCreator } from "@features/sequence/store/documentSlice";
 import { documentMadeDurableActionCreator } from "@features/sequence/store/documentStatusSlice";
 import {
@@ -168,11 +168,9 @@ export const useOpenSaacFile = () => {
       }
       hideBackdrop();
 
-      trackEvent({
-        event: "load-event",
-        event_category: "file",
-        event_label: intent === "open" ? "load" : "load-style",
-        value: parsed.kind,
+      trackEvent("file_open", {
+        intent: intent === "open" ? "document" : "style",
+        result: parsed.kind,
       });
 
       if (parsed.kind === "invalid") {

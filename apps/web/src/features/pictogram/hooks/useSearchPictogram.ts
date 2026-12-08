@@ -20,6 +20,7 @@ import {
   selectActiveSequenceStyle,
 } from "@features/sequence/style/styleSelectors";
 import { stripInherited } from "@features/sequence/style/pictogramStyle";
+import { trackEvent } from "@shared/analytics/analytics";
 
 const useSearchPictogram = () => {
   // L'estil que hereten els pictogrames nous (el de la seqüència activa, o el
@@ -59,6 +60,11 @@ const useSearchPictogram = () => {
       const profile = wordProfiles.find(
         (p) => p.word.toLowerCase() === wordAraSaac.toLowerCase(),
       );
+      // Des d'una targeta es canvia la imatge d'aquella targeta; si no, és la
+      // cerca màgica afegint-ne una de nova. El vocabulari personal només
+      // s'aplica a les noves
+      const origin = isUpdate ? "card" : "magic";
+      const fromVocabulary = !isUpdate && profile !== undefined;
 
       try {
         const data = await searchPictogramByWord(wordAraSaac, locale, isExtends);
@@ -66,6 +72,10 @@ const useSearchPictogram = () => {
         const findBestPict: number[] = [];
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (data as any[]).map((pictogram: any) => findBestPict.push(pictogram._id));
+        trackEvent("pictogram_search", {
+          origin,
+          result: fromVocabulary ? "vocabulary" : "arasaac",
+        });
 
         if (isUpdate) {
           const toPictUpdate: PictApiAraForEdit = {
@@ -102,6 +112,10 @@ const useSearchPictogram = () => {
           dispatch(sortSequenceActionCreator());
         }
       } catch {
+        trackEvent("pictogram_search", {
+          origin,
+          result: fromVocabulary ? "vocabulary" : "not_found",
+        });
         if (isUpdate) {
           const toPictNotFound: PictApiAraForEdit = {
             indexSequence: indexSequence,

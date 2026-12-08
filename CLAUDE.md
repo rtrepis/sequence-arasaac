@@ -191,6 +191,7 @@ abans de tocar la seva àrea; no cal llegir-los tots.
 | `docs/estandards/backend.md` | `features/backend/*` i els mòduls d'`apps/api` |
 | `docs/estandards/comptes-i-quotes.md` | Autenticació, registre, quotes, imatges al núvol, panell d'administració, desplegament |
 | `docs/estandards/correus.md` | `apps/api/src/shared/emailLayout.ts` i `mailer.ts` |
+| `docs/estandards/analitica.md` | Un esdeveniment de Google Analytics (`shared/analytics/`), el fragment de GA d'`index.html` o la configuració de la propietat de GA4 |
 | `docs/estandards/noticies.md` | Una notícia de Novetats: `newsItems.ts`, les claus `news.*`, les captures i els specs de `e2e/screenshots/`. Hi ha la regla «sense tecnicismes» |
 
 ## Estudis i feina pendent

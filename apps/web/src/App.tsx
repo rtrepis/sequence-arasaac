@@ -31,7 +31,7 @@ const ForgotPasswordPage = lazy(
 );
 const AdminPage = lazy(() => import("./pages/AdminPage/AdminPage"));
 
-import { usePageTracking } from "@shared/hooks/usePageTracking";
+import { usePageTracking } from "@shared/analytics/usePageTracking";
 import { ACCOUNTS_ENABLED } from "./configs/accountsConfig";
 import { useAppSelector } from "./app/hooks";
 
