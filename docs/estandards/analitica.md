@@ -77,8 +77,10 @@ recull sol.
 1. **Dimensions personalitzades** (Administrador → Definicions personalitzades),
    d'àmbit «Esdeveniment», una per paràmetre: `search_mode`, `origin`, `result`,
    `via`, `custom_image`, `method`, `template`, `target`, `style`, `kind`,
-   `intent`, `paper`, `orientation`, `tour`, `trigger`, `finished`. I com a
-   **mètriques** personalitzades: `word_count`, `sequence_count`, `page_count`.
+   `intent`, `paper`, `orientation`, `tour`, `trigger`, `finished`, i també els
+   tres números, `word_count`, `sequence_count` i `page_count`. Com a dimensions i
+   no com a mètriques: una mètrica només se suma, i el que es vol saber és com es
+   reparteixen (quants documents tenen 1, 2 o 3 seqüències).
    Sense això, els paràmetres arriben però no surten als informes. No són
    retroactives: compten des que es creen.
 2. **Mesura millorada** (Fluxos de dades → el flux web): apagar «Canvis de pàgina
@@ -91,7 +93,12 @@ recull sol.
 
 Els límits del pla gratuït (500 noms d'esdeveniment, 50 dimensions, 50 mètriques)
 són a `docs/estudis/ESTUDI-limits-serveis-gratuits.md` §7. Aquí se'n fan servir 18
-noms, 16 dimensions i 3 mètriques.
+noms i 19 dimensions.
+
+## El taulell
+
+Les exploracions de GA4 que responen les preguntes d'ús, pas a pas, són a
+`docs/estandards/analitica-exploracions.md`.
 
 ## Consentiment
 
