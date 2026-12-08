@@ -61,6 +61,12 @@ saber **qui** fa res.
 | `template_apply` | `template` | Plantilla aplicada a una pàgina |
 | `text_block_add` | — | Bloc de text afegit |
 | `style_choose` | `target` (`sequence`/`block`), `style` (`base`/`mine`/`file`/`app_<clau>`) | Estil triat a la Galeria |
+| `my_style_edit` | `setting` (`font`, `number_font`, `numbered`, `text_position`, `border_in`, `border_out`, `skin`, `hair`, `color`, `fitzgerald`) | Un ajust del panell «El meu estil» canviat, en tancar la configuració (un per ajust) |
+| `my_style_set` | `source` (`gallery`/`file`) | El meu estil substituït per un de la Galeria o per un fitxer d'estil |
+| `page_preference_edit` | `setting` (el nom de l'ajust: `pageSize`, `orientation`, `direction`, `disposition`, `sizePict`…) | Una preferència de pàgina dels documents nous canviada a Configuració, en tancar-la (un per ajust; mai el valor) |
+| `page_setup_change` | `setting` (`paper`/`orientation`/`direction`), `value` | El paper, l'orientació o la direcció del document, a la columna de la vista |
+| `page_disposition_change` | `disposition` (`auto`/`columns`/`rows`/`free`) | La disposició d'una pàgina |
+| `page_setting_change` | `setting` (`direction`/`gap`) | La direcció o l'espai entre seqüències d'una pàgina concreta (l'espai, en deixar anar el control) |
 | `file_save` | `kind` (`document`/`style`) | Fitxer desat |
 | `file_open` | `intent` (`document`/`style`), `result` (`document`/`style`/`invalid`) | Fitxer obert |
 | `print` | `paper`, `orientation` | Imprimir des de la vista |
@@ -77,7 +83,8 @@ recull sol.
 1. **Dimensions personalitzades** (Administrador → Definicions personalitzades),
    d'àmbit «Esdeveniment», una per paràmetre: `search_mode`, `origin`, `result`,
    `via`, `custom_image`, `method`, `template`, `target`, `style`, `kind`,
-   `intent`, `paper`, `orientation`, `tour`, `trigger`, `finished`, i també els
+   `intent`, `paper`, `orientation`, `tour`, `trigger`, `finished`, `setting`,
+   `source`, `value`, `disposition`, i també els
    tres números, `word_count`, `sequence_count` i `page_count`. Com a dimensions i
    no com a mètriques: una mètrica només se suma, i el que es vol saber és com es
    reparteixen (quants documents tenen 1, 2 o 3 seqüències).
@@ -92,8 +99,8 @@ recull sol.
    Retenció de dades). Tampoc no és retroactiva.
 
 Els límits del pla gratuït (500 noms d'esdeveniment, 50 dimensions, 50 mètriques)
-són a `docs/estudis/ESTUDI-limits-serveis-gratuits.md` §7. Aquí se'n fan servir 18
-noms i 19 dimensions.
+són a `docs/estudis/ESTUDI-limits-serveis-gratuits.md` §7. Aquí se'n fan servir 24
+noms i 23 dimensions.
 
 ## El taulell
 

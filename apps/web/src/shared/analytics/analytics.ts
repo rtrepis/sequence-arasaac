@@ -54,6 +54,34 @@ export interface AnalyticsEvents {
    */
   style_choose: { target: "sequence" | "block"; style: string };
 
+  // --- El meu estil i les preferències de pàgina (Configuració) ---
+  /**
+   * Un ajust del meu estil canviat al panell «El meu estil», en tancar la
+   * configuració: un esdeveniment per ajust (`font`, `border_in`, `skin`…).
+   */
+  my_style_edit: { setting: string };
+  /** El meu estil substituït sencer: per un de la Galeria o per un fitxer d'estil */
+  my_style_set: { source: "gallery" | "file" };
+  /**
+   * Una preferència de pàgina dels documents nous canviada (panell de la vista
+   * de Configuració), en tancar-la: un per ajust (`pageSize`, `disposition`…).
+   * Mai el valor: l'autor és text de l'usuari.
+   */
+  page_preference_edit: { setting: string };
+
+  // --- La pàgina del document (columna de la vista) ---
+  /** El paper, l'orientació o la direcció del document, amb el valor triat */
+  page_setup_change: {
+    setting: "paper" | "orientation" | "direction";
+    value: string;
+  };
+  /** La disposició d'una pàgina: simple, columnes, files o lliure */
+  page_disposition_change: {
+    disposition: "auto" | "columns" | "rows" | "free";
+  };
+  /** La direcció o l'espai entre seqüències d'una pàgina concreta */
+  page_setting_change: { setting: "direction" | "gap" };
+
   // --- Fitxers ---
   file_save: { kind: "document" | "style" };
   /** `intent`, què s'ha volgut obrir; `result`, què s'hi ha trobat */

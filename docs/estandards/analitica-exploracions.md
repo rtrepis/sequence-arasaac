@@ -4,10 +4,11 @@
 > quan s'afegeix un esdeveniment a `shared/analytics/` i cal que surti al taulell.
 > Els esdeveniments i les regles són a `docs/estandards/analitica.md`.
 
-El taulell són **dues exploracions** de GA4 (menú **Explora**): una **exploració
-lliure** amb una pestanya per pregunta, i un **embut** amb el recorregut des
-d'obrir l'editor fins a la feina feta. Muntar-les costa uns 20 minuts, i només
-cal fer-ho una vegada.
+El taulell són **tres exploracions** de GA4 (menú **Explora**): una
+**exploració lliure** amb una pestanya per pregunta d'ús, un **embut** amb el
+recorregut des d'obrir l'editor fins a la feina feta, i una altra exploració
+lliure per a la **configuració** (el meu estil, la pàgina i la disposició).
+Muntar-les costa uns 30 minuts, i només cal fer-ho una vegada.
 
 Els noms dels menús van en català i, entre parèntesis, en anglès, que és com
 surten si el panell de GA és en anglès.
@@ -45,7 +46,7 @@ Al **+** de **Dimensions**, importar:
 - De les personalitzades, totes: `search_mode`, `origin`, `result`, `via`,
   `custom_image`, `method`, `sequence_count`, `template`, `target`, `style`,
   `kind`, `intent`, `paper`, `orientation`, `page_count`, `word_count`, `tour`,
-  `trigger`, `finished`.
+  `trigger`, `finished`. (Les de la configuració van a l'exploració 3.)
 
 Al **+** de **Mètriques**: **Recompte d'esdeveniments** (*Event count*) i **Total
 d'usuaris** (*Total users*).
@@ -115,6 +116,35 @@ es perd més gent que a l'ordinador.
 El que hi diu: en quin pas es perd la gent. Si molts arriben al pas 3 i pocs al
 4, el problema és la vista o la impressió; si molts es queden al pas 1, és
 començar.
+
+## Exploració 3: «SequenciAAC · Configuració»
+
+Les 10 pestanyes de l'exploració 1 ja són plenes: la configuració va a part.
+**Explora → Exploració lliure**, «Últims 28 dies». A **Variables**: **Nom de
+l'esdeveniment** i les personalitzades `setting`, `source`, `value` i
+`disposition`; com a mètriques, **Recompte d'esdeveniments** i **Total
+d'usuaris**.
+
+| # | Pestanya | Visualització | Files | Columnes | Valors | Filtre (nom de l'esdeveniment) | Què respon |
+|---|---|---|---|---|---|---|---|
+| 1 | Resum | Taula | Nom de l'esdeveniment | — | Total d'usuaris, Recompte d'esdeveniments | regex `my_style_edit\|my_style_set\|page_preference_edit\|page_setup_change\|page_disposition_change\|page_setting_change` | Quanta gent toca cada tipus de configuració |
+| 2 | El meu estil | Barres | `setting` | — | Total d'usuaris | `my_style_edit` | Quins ajustos del meu estil es canvien (lletra, vores, pell…) |
+| 3 | D'on surt el meu estil | Taula | `source` | — | Total d'usuaris, Recompte d'esdeveniments | `my_style_set` | Si el meu estil es fa a mà (pestanya 2) o se n'agafa un de la Galeria o d'un fitxer |
+| 4 | Preferències de pàgina | Barres | `setting` | — | Total d'usuaris | `page_preference_edit` | Quines preferències dels documents nous es canvien (paper, disposició, mida…) |
+| 5 | Pàgina del document | Taula | `setting`, `value` | — | Recompte d'esdeveniments, Total d'usuaris | `page_setup_change` | Quin paper, orientació i direcció es trien per al document |
+| 6 | Disposició | Anell (*Donut*) | `disposition` | — | Recompte d'esdeveniments | `page_disposition_change` | Si les pàgines es deixen simples o es passen a columnes, files o lliure |
+| 7 | Ajustos d'una pàgina | Taula | `setting` | — | Recompte d'esdeveniments, Total d'usuaris | `page_setting_change` | Si es canvia la direcció o l'espai d'una pàgina concreta |
+
+Regex de la pestanya 1, per copiar:
+
+```
+my_style_edit|my_style_set|page_preference_edit|page_setup_change|page_disposition_change|page_setting_change
+```
+
+Per llegir-la: un ajust que gairebé ningú no toca és un candidat a amagar o a
+simplificar; un de molt tocat, a posar-lo més a mà. A la pestanya 4, els noms
+són els de l'app (`pageSize`, `sizePict`, `pictSpaceBetween`…), no els de la
+pantalla.
 
 ## Quan s'afegeix un esdeveniment
 
