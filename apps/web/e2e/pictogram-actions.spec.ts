@@ -75,7 +75,9 @@ test("el menú contextual surt sencer a la finestra", async ({ page }) => {
   const popoverBox = (await popover.boundingBox())!;
   const viewport = page.viewportSize()!;
   expect(popoverBox.y).toBeGreaterThanOrEqual(0);
-  expect(popoverBox.y + popoverBox.height).toBeLessThanOrEqual(viewport.height);
+  expect(popoverBox.y + popoverBox.height).toBeLessThanOrEqual(
+    viewport.height,
+  );
   expect(popoverBox.x).toBeGreaterThanOrEqual(0);
   expect(popoverBox.x + popoverBox.width).toBeLessThanOrEqual(viewport.width);
 });
