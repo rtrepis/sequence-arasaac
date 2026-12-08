@@ -11,18 +11,29 @@
       name="description"
       content="Web site crate for make pictograms sequence"
     />
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=%VITE_GOOGLE_ANALYTICS_ID%"
-    ></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      // Les vistes de pàgina les envia només usePageTracking, a cada ruta
-      gtag("config", "%VITE_GOOGLE_ANALYTICS_ID%", { send_page_view: false });
+      // Google Analytics només a la web publicada: ni amb `vite` (mode de
+      // desenvolupament) ni obrint un build a l'ordinador (`vite preview`, els
+      // tests e2e). Sense GA, `trackEvent` no envia res (vegeu
+      // docs/estandards/analitica.md)
+      (function () {
+        var id = "%VITE_GOOGLE_ANALYTICS_ID%";
+        var isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(
+          location.hostname,
+        );
+        if ("%MODE%" !== "production" || isLocal || !/^G-/.test(id)) return;
+        var script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+        document.head.appendChild(script);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          dataLayer.push(arguments);
+        };
+        gtag("js", new Date());
+        // Les vistes de pàgina les envia només usePageTracking, a cada ruta
+        gtag("config", id, { send_page_view: false });
+      })();
     </script>
     <title>SequenciAAC</title>
   </head>
