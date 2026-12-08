@@ -204,8 +204,8 @@ const messages = defineMessages({
   },
   viewActionsBody: {
     id: "features.guidedTour.view.actions.body",
-    defaultMessage: "A la barra de baix hi ha Imprimir i Descarregar PDF: el full que veus és el que surt. L'interruptor Pantalla sencera dona al full la forma de la pantalla, per mostrar el document en una tauleta o un projector.",
-    description: "Visita de la vista, a l'escriptori: el pas de la barra de baix. «Imprimir» i «Descarregar PDF» són els noms dels botons",
+    defaultMessage: "A la barra de baix hi ha Imprimir i Descarregar PDF: el full que veus és el que surt. Amb la mida de pàgina Pantalla, el full pren la forma de la pantalla, i el botó Presentar el mostra en una tauleta o un projector.",
+    description: "Visita de la vista, a l'escriptori: el pas de la barra de baix. «Imprimir», «Descarregar PDF» i «Presentar» són els noms dels botons, i «Pantalla», el de la mida de pàgina",
   },
   viewActionsMobileBody: {
     id: "features.guidedTour.view.actionsMobile.body",

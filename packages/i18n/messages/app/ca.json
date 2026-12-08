@@ -975,12 +975,12 @@
     "message": "Direcció"
   },
   "pages.viewSequence.fullScreen.label": {
-    "message": "Pantalla sencera",
-    "description": "Setting property"
+    "message": "Pantalla",
+    "description": "Mida de pàgina, al desplegable amb els papers (A4, Carta…): la pantalla. El full pren la forma d'aquesta pantalla, apaïsada, per presentar el document i no per imprimir-lo. Ha de ser una sola paraula, diferent de la del botó «Presentar» (C30 del backlog)"
   },
   "pages.viewSequence.fullScreen.helper": {
-    "message": "Per mostrar el document a pantalla completa, no per imprimir-lo: el full pren la forma d'aquesta pantalla",
-    "description": "Ajuda de l'interruptor «Pantalla sencera», sota la mida de pàgina: diu per a què serveix (mostrar el document a pantalla completa) i què canvia (el full pren la forma d'aquesta pantalla, apaïsada, i no hi ha ni imprimir ni PDF)"
+    "message": "Per presentar el document, no per imprimir-lo: el full pren la forma d'aquesta pantalla",
+    "description": "Ajuda de la mida de pàgina quan s'hi tria «Pantalla»: diu per a què serveix (presentar el document) i què canvia (el full pren la forma d'aquesta pantalla, apaïsada, i no hi ha ni imprimir ni PDF)"
   },
   "pages.viewSequence.pageSize.label": {
     "message": "Mida de pàgina"
@@ -1035,7 +1035,8 @@
     "description": "Tooltip del botó de descàrrega de PDF"
   },
   "pages.viewSequence.tooltip.fullscreen": {
-    "message": "Pantalla completa"
+    "message": "Presentar",
+    "description": "Botó de la barra de la vista que mostra el document a pantalla completa, les pàgines una a una, com el «Presenta» de les eines de presentacions. Només hi és amb la mida «Pantalla». En infinitiu, com «Imprimir» i «Descarregar PDF», que són al mateix lloc"
   },
   "pages.viewSequence.tooltip.hideSettings": {
     "message": "Amaga els ajustos de la vista",
@@ -2799,23 +2800,23 @@
     "description": "Paràgraf de tancament de la notícia «mobile-view»"
   },
   "news.full-screen-sheet.title": {
-    "message": "Pantalla sencera: el full amb la forma de la pantalla",
-    "description": "Títol de la notícia «full-screen-sheet» (l'interruptor «Pantalla sencera»)"
+    "message": "Per presentar: el full amb la forma de la pantalla",
+    "description": "Títol de la notícia «full-screen-sheet» (la mida de pàgina «Pantalla» i el botó «Presentar»)"
   },
   "news.full-screen-sheet.summary": {
-    "message": "Per mostrar el document en una tauleta o un projector: el full pren la forma de la pantalla. El botó de pantalla completa ara és aquí.",
+    "message": "Per presentar el document en una tauleta o un projector: tria la mida Pantalla i el full pren la forma de la pantalla. El botó de pantalla completa ara es diu Presentar.",
     "description": "Resum de la notícia «full-screen-sheet» a la targeta del carrusel"
   },
   "news.full-screen-sheet.content": {
-    "message": "<p><b>Si buscaves el botó de pantalla completa</b>: ara surt quan encens <b>Pantalla sencera</b>, a la barra de baix de la <b>Vista</b>, si el teu navegador ho permet. Amb un paper (A4, Carta…), ja no hi és.</p><p>El motiu és que un full de paper no s'assembla a una pantalla: un A4 a pantalla completa deixava franges buides als costats i els pictogrames petits. Amb la pantalla sencera, el full pren la forma de la teva pantalla, i el document s'hi veu sencer i tan gran com es pot.</p>",
-    "description": "Introducció de la notícia «full-screen-sheet». Pot portar <p> i <b>. Ha de dir al primer paràgraf on és ara el botó de pantalla completa"
+    "message": "<p><b>Si buscaves el botó de pantalla completa</b>: ara es diu <b>Presentar</b> i surt a la barra de baix de la <b>Vista</b> quan tries la mida de pàgina <b>Pantalla</b>, si el teu navegador ho permet. Amb un paper (A4, Carta…), no hi és.</p><p>El motiu és que un full de paper no s'assembla a una pantalla: un A4 a pantalla completa deixava franges buides als costats i els pictogrames petits. Amb la mida Pantalla, el full pren la forma de la teva pantalla, i el document s'hi veu sencer i tan gran com es pot.</p>",
+    "description": "Introducció de la notícia «full-screen-sheet». Pot portar <p> i <b>. Ha de dir al primer paràgraf on és ara el botó de pantalla completa i que es diu «Presentar»"
   },
   "news.full-screen-sheet.step1.description": {
-    "message": "<p>A la barra de baix de la <b>Vista</b>, encén <b>Pantalla sencera</b>. És per mostrar el document en una tauleta, un projector o una pissarra digital, no per imprimir-lo: amb la pantalla sencera, no s'imprimeix ni es desa en PDF.</p><p>Si el teu navegador no permet la pantalla completa (el de l'iPhone, per exemple), l'interruptor no hi surt.</p>",
+    "message": "<p>A la columna de la <b>Vista</b>, a <b>Mida de pàgina</b>, tria <b>Pantalla</b>, al costat dels papers. És per presentar el document en una tauleta, un projector o una pissarra digital, no per imprimir-lo: amb la mida Pantalla, no s'imprimeix ni es desa en PDF.</p><p>Si el teu navegador no permet la pantalla completa (el de l'iPhone, per exemple), la mida Pantalla no hi surt.</p>",
     "description": "Descripció d'un pas de la notícia «full-screen-sheet». Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
   },
   "news.full-screen-sheet.step1.alt": {
-    "message": "La barra de baix de la vista, amb l'interruptor «Pantalla sencera» encès, el botó «Pantalla completa» al costat i l'ajuda que diu que és per mostrar el document, no per imprimir-lo.",
+    "message": "La columna de la vista, amb el desplegable «Mida de pàgina» obert: A4, A3, Carta, Tabloide i Pantalla, amb el cursor damunt de Pantalla.",
     "description": "Text alternatiu d'una captura de la notícia «full-screen-sheet»"
   },
   "news.full-screen-sheet.step2.description": {
@@ -2827,19 +2828,19 @@
     "description": "Text alternatiu d'una captura de la notícia «full-screen-sheet»"
   },
   "news.full-screen-sheet.step3.description": {
-    "message": "<p>Amb la pantalla sencera encesa, a la barra de baix, al lloc dels botons d'imprimir i del PDF, hi apareix el botó <b>Pantalla completa</b>. La pantalla completa ensenya les pàgines una a una: es passa de pàgina amb les fletxes de les vores o, a la tauleta, lliscant el dit.</p>",
+    "message": "<p>Amb la mida Pantalla, a la barra de baix, al lloc dels botons d'imprimir i del PDF, hi apareix el botó <b>Presentar</b>. Ensenya les pàgines una a una, a pantalla completa: es passa de pàgina amb les fletxes de les vores o, a la tauleta, lliscant el dit.</p>",
     "description": "Descripció d'un pas de la notícia «full-screen-sheet». Pot portar <p>, <b>, <ul>, <ol> i <li>. Els noms de botons han de ser els reals de l'app"
   },
   "news.full-screen-sheet.step3.alt": {
-    "message": "La barra de baix de la vista, amb el botó «Pantalla completa», de quatre fletxes, assenyalat pel cursor.",
+    "message": "La barra de baix de la vista, amb el botó «Presentar», de quatre fletxes, assenyalat pel cursor.",
     "description": "Text alternatiu d'una captura de la notícia «full-screen-sheet»"
   },
   "news.full-screen-sheet.step3.screen.alt": {
-    "message": "La pantalla completa: la pàgina lliure ocupa tota la pantalla, amb la fletxa per tornar a la pàgina anterior a l'esquerra.",
+    "message": "La presentació: la pàgina lliure ocupa tota la pantalla, amb la fletxa per tornar a la pàgina anterior a l'esquerra.",
     "description": "Text alternatiu d'una captura de la notícia «full-screen-sheet»"
   },
   "news.full-screen-sheet.closing": {
-    "message": "Per imprimir, apaga la pantalla sencera i tria un paper: el document torna a la mida de pàgina que tenia.",
+    "message": "Per imprimir, tria un paper a Mida de pàgina (A4, Carta…): el full hi torna.",
     "description": "Paràgraf de tancament de la notícia «full-screen-sheet»"
   },
   "news.reorder-pictograms.title": {
@@ -4074,8 +4075,8 @@
     "description": "Visita de la vista: el pas d'imprimir i desar en PDF, títol"
   },
   "features.guidedTour.view.actions.body": {
-    "message": "A la barra de baix hi ha Imprimir i Descarregar PDF: el full que veus és el que surt. L'interruptor Pantalla sencera dona al full la forma de la pantalla, per mostrar el document en una tauleta o un projector.",
-    "description": "Visita de la vista, a l'escriptori: el pas de la barra de baix. «Imprimir» i «Descarregar PDF» són els noms dels botons"
+    "message": "A la barra de baix hi ha Imprimir i Descarregar PDF: el full que veus és el que surt. Amb la mida de pàgina Pantalla, el full pren la forma de la pantalla, i el botó Presentar el mostra en una tauleta o un projector.",
+    "description": "Visita de la vista, a l'escriptori: el pas de la barra de baix. «Imprimir», «Descarregar PDF» i «Presentar» són els noms dels botons, i «Pantalla», el de la mida de pàgina"
   },
   "features.guidedTour.view.actionsMobile.body": {
     "message": "Aquests dos botons imprimeixen el document i el desen en PDF.",

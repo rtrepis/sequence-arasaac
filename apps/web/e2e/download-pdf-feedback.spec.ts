@@ -35,7 +35,9 @@ const gotoView = async (page: Page): Promise<void> => {
   await expect(page.locator(".preview-content")).toBeAttached();
 };
 
-test("diu que està generant, i ho diu com a regió d'estat", async ({ page }) => {
+test("diu que està generant, i ho diu com a regió d'estat", async ({
+  page,
+}) => {
   await slowDownCapture(page, 2000);
   await gotoView(page);
 

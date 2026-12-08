@@ -306,7 +306,7 @@ export const newsItems: NewsItem[] = [
     steps: [
       {
         descriptionId: screenId("step1.description"),
-        image: screenImage("interruptor", "step1"),
+        image: screenImage("mida", "step1"),
       },
       {
         descriptionId: screenId("step2.description"),

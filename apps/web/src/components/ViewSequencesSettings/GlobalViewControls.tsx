@@ -1,11 +1,5 @@
-import {
-  MenuItem,
-  Select,
-  SelectChangeEvent,
-  Slider,
-  Switch,
-} from "@mui/material";
-import React, { useRef } from "react";
+import { MenuItem, Select, SelectChangeEvent, Slider } from "@mui/material";
+import React from "react";
 import { FormattedMessage } from "react-intl";
 import { MdTableRows, MdViewColumn } from "react-icons/md";
 import { MdScreenRotation } from "react-icons/md";
@@ -15,11 +9,7 @@ import {
   PageOrientation,
   PageSize,
 } from "@/types/ui";
-import {
-  PAGE_SIZES,
-  PaperSize,
-  regionalPaperSize,
-} from "@features/print/utils/pageFormat";
+import { PAGE_SIZES } from "@features/print/utils/pageFormat";
 import StyledToggleButtonGroup from "@/style/StyledToggleButtonGroup";
 import { SettingRow, IconToggleButton } from "@/components/SettingsLayout";
 import messages from "./ViewSequencesSettings.lang";
@@ -52,10 +42,11 @@ interface GlobalViewControlsProps {
   /** La fila de la direcció. A la columna de la vista és del nivell «Pàgina» */
   showDirection?: boolean;
   /**
-   * La fila de la pantalla sencera. A la vista nova és a la barra de baix, amb
-   * les accions (`docs/plans/PLA-vista-nova.md`, fase 7)
+   * Si la mida de pàgina ofereix «Pantalla». Allà on el navegador no pot fer
+   * la pantalla completa (l'iPhone) no l'ofereix, tret que el document ja la
+   * porti (P2 de `docs/BACKLOG-ux.md`, F5a)
    */
-  showFullscreen?: boolean;
+  showScreen?: boolean;
   /**
    * Files que van després de l'orientació i abans de l'espai entre
    * seqüències i la direcció: la disposició, al panell de la configuració
@@ -78,39 +69,44 @@ const GlobalViewControls = ({
   onOrientationChange,
   showPaper = true,
   showDirection = true,
-  showFullscreen = true,
+  showScreen = true,
   afterOrientation,
 }: GlobalViewControlsProps): React.ReactElement => {
   const isFullscreen = pageSize === "FULLSCREEN";
-  // El paper d'abans de la pantalla sencera: el selector el continua
-  // ensenyant (apagat), i en treure la pantalla sencera s'hi torna. Si el
-  // document ja venia a pantalla sencera, el paper de la regió
-  const lastPaper = useRef<PaperSize | null>(null);
-  if (!isFullscreen) lastPaper.current = pageSize;
-  const paper: PaperSize =
-    lastPaper.current ?? regionalPaperSize(navigator.languages ?? []);
 
   return (
     <>
+      {/* La pantalla és una mida més, al costat dels papers (C30): el full
+          pren la forma d'aquesta pantalla, per presentar el document i no per
+          imprimir-lo. Llavors l'ajuda ho diu */}
       {showPaper && (
         <SettingRow
           title={<FormattedMessage {...messages.pageSize} />}
           labelId={`${GLOBAL_CONTROLS_LABEL_ID}-page-size`}
+          helperId={`${GLOBAL_CONTROLS_LABEL_ID}-page-size-helper`}
+          helper={
+            isFullscreen ? (
+              <FormattedMessage {...messages.fullScreenHelper} />
+            ) : undefined
+          }
         >
-          {/* Sense InputLabel flotant: el títol de la fila ja fa d'etiqueta.
-              Amb la pantalla sencera no hi ha paper: el selector s'apaga */}
-          <Select<PaperSize>
-            value={paper}
-            disabled={isFullscreen}
-            onChange={(event: SelectChangeEvent<PaperSize>) =>
-              onPageSizeChange(event.target.value as PaperSize)
+          {/* Sense InputLabel flotant: el títol de la fila ja fa d'etiqueta */}
+          <Select<PageSize>
+            value={pageSize}
+            onChange={(event: SelectChangeEvent<PageSize>) =>
+              onPageSizeChange(event.target.value as PageSize)
             }
             size="small"
             fullWidth
             labelId={`${GLOBAL_CONTROLS_LABEL_ID}-page-size`}
+            inputProps={{
+              "aria-describedby": isFullscreen
+                ? `${GLOBAL_CONTROLS_LABEL_ID}-page-size-helper`
+                : undefined,
+            }}
           >
             {PAGE_SIZES.filter(
-              (size): size is PaperSize => size !== "FULLSCREEN",
+              (size) => size !== "FULLSCREEN" || showScreen || isFullscreen,
             ).map((size) => (
               <MenuItem key={size} value={size}>
                 {PAGE_SIZE_LABELS[size]}
@@ -120,29 +116,7 @@ const GlobalViewControls = ({
         </SettingRow>
       )}
 
-      {/* La pantalla sencera, sota la mida: la previsualització segueix la
-          proporció de la pantalla en comptes de la d'un paper */}
-      {showPaper && showFullscreen && (
-        <SettingRow
-          title={<FormattedMessage {...messages.fullScreen} />}
-          labelId={`${GLOBAL_CONTROLS_LABEL_ID}-fullscreen`}
-          helperId={`${GLOBAL_CONTROLS_LABEL_ID}-fullscreen-helper`}
-          helper={<FormattedMessage {...messages.fullScreenHelper} />}
-        >
-          <Switch
-            checked={isFullscreen}
-            onChange={(_, checked) =>
-              onPageSizeChange(checked ? "FULLSCREEN" : paper)
-            }
-            inputProps={{
-              "aria-labelledby": `${GLOBAL_CONTROLS_LABEL_ID}-fullscreen`,
-              "aria-describedby": `${GLOBAL_CONTROLS_LABEL_ID}-fullscreen-helper`,
-            }}
-          />
-        </SettingRow>
-      )}
-
-      {/* Amb la pantalla sencera, l'orientació és la de la pantalla */}
+      {/* Amb la pantalla, l'orientació és la de la pantalla */}
       {onOrientationChange && !isFullscreen && (
         <SettingRow
           title={<FormattedMessage {...messages.tooltipOrientation} />}

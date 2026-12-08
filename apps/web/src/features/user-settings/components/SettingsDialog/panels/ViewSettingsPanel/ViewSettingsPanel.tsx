@@ -231,11 +231,9 @@ const ViewSettingsPanel = forwardRef<DefaultSettingsPanelHandle>(
             // pàgina simple
             sequenceCount={simple ? 2 : 1}
             showDirection={simple}
-            // Sense pantalla completa al navegador (l'iPhone), la pantalla
-            // sencera no hi és, tret que ja estigui triada (P2, F5a)
-            showFullscreen={
-              isFullscreenSupported() || localSettings.pageSize === "FULLSCREEN"
-            }
+            // Sense pantalla completa al navegador (l'iPhone), la mida
+            // «Pantalla» no hi és (P2, F5a)
+            showScreen={isFullscreenSupported()}
             onPageSizeChange={handlePageSizeChange}
             onDirectionChange={handleDirectionChange}
             onSequenceSpaceChange={handleSequenceSpaceChange}

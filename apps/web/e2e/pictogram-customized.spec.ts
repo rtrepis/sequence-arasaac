@@ -284,8 +284,8 @@ test("la marca no surt a la vista, la pantalla completa ni el PDF", async ({
 
   // La pantalla completa pinta el mateix full, més gran
   await page.getByRole("combobox").filter({ hasText: /A4|A3/ }).first().click();
-  await page.getByRole("option", { name: /completa|sencera/i }).click();
-  await page.getByRole("button", { name: "Pantalla completa" }).click();
+  await page.getByRole("option", { name: "Pantalla", exact: true }).click();
+  await page.getByRole("button", { name: "Presentar" }).click();
   await expect(marks(page)).toHaveCount(0);
 });
 
