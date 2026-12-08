@@ -47,6 +47,7 @@ import StyledIconButton from "@/style/StyledIconButton";
 import { SETTINGS_MOBILE_BREAKPOINT } from "@components/SettingsLayout";
 import { Theme } from "@mui/material/styles";
 import ScaleToFit from "@components/SettingsLayout/ScaleToFit";
+import { trackEvent } from "@shared/analytics/analytics";
 
 interface PictEditFormProps {
   pictogram: PictSequence;
@@ -125,6 +126,18 @@ const PictEditForm = ({
     pictogram.settings.textPosition ?? defaultTextPosition;
   const [textPosition, setTextPosition] = useState(initialTextPosition);
   const [text, setText] = useState(pictogram.text);
+  // Per a l'analítica d'ús: si en tancar l'editor (el formulari es desmunta)
+  // el text és un altre que en obrir-lo. El formulari desa sol a cada canvi,
+  // i per això no es pot comptar en desar
+  const textRef = useRef(text);
+  textRef.current = text;
+  useEffect(() => {
+    const initialText = textRef.current ?? "";
+    return () => {
+      if ((textRef.current ?? "") !== initialText)
+        trackEvent("pictogram_text_edit", { via: "editor" });
+    };
+  }, []);
 
   const initialSkin = pictogram.img.settings.skin ?? defaultSkin;
   const [skin, setSkin] = useState(initialSkin);

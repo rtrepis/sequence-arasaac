@@ -264,7 +264,7 @@ present encara que no hi hagi cap límit escrit que ho prohibeixi.
 per defecte** (14 com a màxim en el pla estàndard). Els informes passen a
 mostrejar-se en volums alts, sense avisar.
 
-**Com el fem servir:** `shared/analytics/` envia vistes de pàgina i 16
+**Com el fem servir:** `shared/analytics/` envia vistes de pàgina i 17
 esdeveniments d'ús via `gtag` (llista a `docs/estandards/analitica.md`). Res que
 s'acosti als 500 noms. L'únic a saber és que
 **la retenció per defecte són 2 mesos**: si es vol comparar amb l'any passat,

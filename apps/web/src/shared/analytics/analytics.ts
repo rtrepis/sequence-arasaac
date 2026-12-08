@@ -31,8 +31,13 @@ export interface AnalyticsEvents {
   };
   /** S'ha posat una imatge pròpia (a una targeta o al vocabulari personal) */
   image_upload: Record<string, never>;
-  /** L'editor d'un pictograma tancat (`editor`), o el seu text escrit a la targeta */
-  pictogram_edit: { via: "editor" | "inline_text" };
+  /** S'ha obert i tancat l'editor d'un pictograma */
+  pictogram_edit: Record<string, never>;
+  /**
+   * El text d'un pictograma ha canviat: dins de l'editor o escrivint-lo
+   * directament a la targeta. Només que ha canviat, mai el text.
+   */
+  pictogram_text_edit: { via: "editor" | "card" };
   /** S'ha desat una paraula al vocabulari personal */
   vocabulary_word_save: { custom_image: YesNo };
 

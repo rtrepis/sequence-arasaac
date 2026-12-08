@@ -45,7 +45,8 @@ saber **qui** fa res.
 | `magic_search` | `search_mode` (`words`/`ai`), `word_count` | Cerca màgica |
 | `pictogram_search` | `origin` (`magic`/`card`), `result` (`arasaac`/`vocabulary`/`not_found`) | Cada paraula cercada a ARASAAC |
 | `image_upload` | — | Imatge pròpia posada |
-| `pictogram_edit` | `via` (`editor`/`inline_text`) | Editor del pictograma tancat, o text escrit a la targeta |
+| `pictogram_edit` | — | Editor d'un pictograma obert i tancat |
+| `pictogram_text_edit` | `via` (`editor`/`card`) | El text d'un pictograma ha canviat (a l'editor, comptat en tancar-lo, o a la targeta) |
 | `vocabulary_word_save` | `custom_image` | Paraula desada al vocabulari personal |
 | `sequence_add` | `method` (`new`/`duplicate`), `sequence_count` | Seqüència nova o duplicada |
 | `template_apply` | `template` | Plantilla aplicada a una pàgina |
@@ -80,7 +81,7 @@ recull sol.
    Retenció de dades). Tampoc no és retroactiva.
 
 Els límits del pla gratuït (500 noms d'esdeveniment, 50 dimensions, 50 mètriques)
-són a `docs/estudis/ESTUDI-limits-serveis-gratuits.md` §7. Aquí se'n fan servir 17
+són a `docs/estudis/ESTUDI-limits-serveis-gratuits.md` §7. Aquí se'n fan servir 18
 noms, 16 dimensions i 3 mètriques.
 
 ## Consentiment
