@@ -39,10 +39,9 @@ saber **qui** fa res.
   Llavors `window.gtag` no existeix i `trackEvent` no envia res.
   *Per què*: el `.env` porta l'identificador de la propietat de producció, i les
   proves a l'ordinador es barrejaven amb l'ús real (en desenvolupament, a més,
-  `React.StrictMode` dobla les vistes de pàgina). Per mirar què s'enviaria en
-  local, `window.dataLayer` no existeix: cal obrir el build amb una adreça que no
-  sigui local (`vite preview --host` i la IP de l'ordinador), i llavors sí que
-  s'envia a GA.
+  `React.StrictMode` dobla les vistes de pàgina). Per veure-hi els esdeveniments
+  en local, cal obrir el build amb una adreça que no sigui local (`vite preview
+  --host` i la IP de l'ordinador); llavors sí que s'envien a GA.
 - **Les vistes de pàgina les envia només `usePageTracking`**, a cada canvi de
   ruta. `index.html` configura GA amb `send_page_view: false`.
   *Per què*: abans la càrrega de la pàgina ja en comptava una i el hook una altra.
