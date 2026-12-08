@@ -2,6 +2,7 @@ import { KeyboardEvent, SyntheticEvent, useMemo, useState } from "react";
 import {
   currentWord,
   filterByCurrentWord,
+  matchCase,
   MIN_WORD_LENGTH,
 } from "./magicSearchUtils";
 
@@ -27,11 +28,11 @@ const useWordSuggestions = (keywords: string[]) => {
   // Si l'usuari navega manualment (fletxes/ratolí), preval sobre el primer suggeriment
   const suggestionForTab = highlightedOption ?? topSuggestion;
 
-  // Substitueix la paraula actual per la seleccionada i hi afegeix la coma,
-  // sense perdre el focus de l'input
+  // Substitueix la paraula actual per la seleccionada (amb les majúscules que
+  // ha escrit l'usuari) i hi afegeix la coma, sense perdre el focus de l'input
   const selectWord = (word: string) => {
     const parts = phrase.split(",");
-    parts[parts.length - 1] = ` ${word}`;
+    parts[parts.length - 1] = ` ${matchCase(word, currentWord(phrase))}`;
     setPhrase(`${parts.join(",")}, `);
     setForceClosed(true);
     setHighlightedOption(null);
