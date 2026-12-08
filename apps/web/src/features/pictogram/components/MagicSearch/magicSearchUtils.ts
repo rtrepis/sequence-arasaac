@@ -32,6 +32,25 @@ export const filterByCurrentWord = (
   });
 };
 
+// Adapta les majúscules del suggeriment a com l'usuari ha escrit la paraula:
+// tot en majúscules → suggeriment en majúscules; inicial majúscula → inicial
+// majúscula; altrament, el suggeriment tal com ve
+export const matchCase = (suggestion: string, typed: string): string => {
+  // Només compten els caràcters que tenen majúscula i minúscula (les lletres)
+  const letters = Array.from(typed)
+    .filter((char) => char.toLocaleLowerCase() !== char.toLocaleUpperCase())
+    .join("");
+  if (letters === "") return suggestion;
+  if (letters.length > 1 && letters === letters.toLocaleUpperCase()) {
+    return suggestion.toLocaleUpperCase();
+  }
+  const first = letters.charAt(0);
+  if (first !== first.toLocaleLowerCase()) {
+    return suggestion.charAt(0).toLocaleUpperCase() + suggestion.slice(1);
+  }
+  return suggestion;
+};
+
 // Converteix la frase separada per comes en una llista de paraules netes
 export const stringToWords = (phrase: string): string[] =>
   phrase

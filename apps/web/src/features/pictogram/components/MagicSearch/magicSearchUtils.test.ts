@@ -1,6 +1,7 @@
 import {
   currentWord,
   filterByCurrentWord,
+  matchCase,
   parseSearchPhrase,
   stringToWords,
 } from "./magicSearchUtils";
@@ -17,6 +18,24 @@ describe("magicSearchUtils", () => {
 
     it("hauria de retornar cadena buida just després d'una coma", () => {
       expect(currentWord("nen, ")).toBe("");
+    });
+  });
+
+  describe("matchCase", () => {
+    it("hauria de deixar el suggeriment igual si s'escriu en minúscules", () => {
+      expect(matchCase("cinturó", "cin")).toBe("cinturó");
+    });
+
+    it("hauria de posar-ho tot en majúscules si s'escriu en majúscules", () => {
+      expect(matchCase("cinturó", "CIN")).toBe("CINTURÓ");
+    });
+
+    it("hauria de posar la inicial en majúscula si s'escriu amb inicial majúscula", () => {
+      expect(matchCase("cinturó", "Cin")).toBe("Cinturó");
+    });
+
+    it("no hauria de tocar el suggeriment si no hi ha lletres", () => {
+      expect(matchCase("cinturó", "")).toBe("cinturó");
     });
   });
 
