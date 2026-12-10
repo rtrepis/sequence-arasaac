@@ -1084,5 +1084,13 @@
   "features.guidedTour.edit.cards.body": "Trascina un pittogramma per spostarlo: gli altri si fanno da parte. E se una parola non ci sta, la scheda te lo segnala in arancione e ti propone come farla stare.",
   "features.guidedTour.edit.cardsMobile.body": "Tieni premuto un pittogramma e muovi il dito per spostarlo; se lo sollevi senza muoverlo, si apre il suo menu. E se una parola non ci sta, la scheda te lo segnala in arancione.",
   "features.guidedTour.view.sheet.title": "I blocchi della pagina",
-  "features.guidedTour.view.sheet.body": "Tocca una sequenza o un blocco della pagina per vederne le impostazioni. Nelle pagine libere, puoi spostarlo e cambiarne la dimensione. Ogni blocco può avere il suo stile, e la pagina può avere etichette di testo."
+  "features.guidedTour.view.sheet.body": "Tocca una sequenza o un blocco della pagina per vederne le impostazioni. Nelle pagine libere, puoi spostarlo e cambiarne la dimensione. Ogni blocco può avere il suo stile, e la pagina può avere etichette di testo.",
+  "components.settingCardSearchOrder.cardTitle": "Ordine della ricerca",
+  "components.settingCardSearchOrder.ariaLabel": "Quali pittogrammi compaiono per primi nella ricerca",
+  "components.settingCardSearchOrder.arasaac": "ARASAAC",
+  "components.settingCardSearchOrder.schematicFirst": "Schematici",
+  "components.settingCardSearchOrder.schematicLast": "Descrittivi",
+  "components.settingCardSearchOrder.helperArasaac": "I pittogrammi compaiono nell'ordine in cui li fornisce ARASAAC.",
+  "components.settingCardSearchOrder.helperSchematicFirst": "Prima quelli schematici, più semplici e astratti. All'interno di ogni gruppo, l'ordine di ARASAAC.",
+  "components.settingCardSearchOrder.helperSchematicLast": "Prima quelli descrittivi, più vicini alla realtà. All'interno di ogni gruppo, l'ordine di ARASAAC."
 }

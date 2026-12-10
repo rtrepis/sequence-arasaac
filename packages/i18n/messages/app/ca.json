@@ -4213,5 +4213,37 @@
   "features.guidedTour.view.sheet.body": {
     "message": "Toca una seqüència o un bloc de la pàgina per veure'n els ajustos. A les pàgines lliures, el pots moure i canviar-ne la mida. Cada bloc pot tenir el seu estil, i la pàgina pot portar rètols de text.",
     "description": "Visita de la vista: el pas del full, amb els blocs (seqüències i rètols)"
+  },
+  "components.settingCardSearchOrder.cardTitle": {
+    "message": "Ordre de la cerca",
+    "description": "Títol de l'ajust que tria quins pictogrames surten primer en cercar"
+  },
+  "components.settingCardSearchOrder.ariaLabel": {
+    "message": "Quins pictogrames surten primer en cercar",
+    "description": "Aria label del grup de botons de l'ordre de la cerca"
+  },
+  "components.settingCardSearchOrder.arasaac": {
+    "message": "ARASAAC",
+    "description": "Opció: l'ordre en què ARASAAC dona els pictogrames, sense tocar-lo"
+  },
+  "components.settingCardSearchOrder.schematicFirst": {
+    "message": "Esquemàtics",
+    "description": "Opció: primer els pictogrames esquemàtics d'ARASAAC. Ha de ser curt: va sota una icona"
+  },
+  "components.settingCardSearchOrder.schematicLast": {
+    "message": "Descriptius",
+    "description": "Opció: primer els pictogrames descriptius d'ARASAAC (els que no són esquemàtics). «Descriptius» és el nom que fa servir ARASAAC. Ha de ser curt: va sota una icona"
+  },
+  "components.settingCardSearchOrder.helperArasaac": {
+    "message": "Els pictogrames surten en l'ordre en què els dona ARASAAC.",
+    "description": "Explicació de l'opció «ARASAAC» de l'ordre de la cerca"
+  },
+  "components.settingCardSearchOrder.helperSchematicFirst": {
+    "message": "Primer els esquemàtics, més simples i abstractes. Dins de cada grup, l'ordre d'ARASAAC.",
+    "description": "Explicació de l'opció «Esquemàtics» de l'ordre de la cerca. La descripció dels dos estils és la d'ARASAAC"
+  },
+  "components.settingCardSearchOrder.helperSchematicLast": {
+    "message": "Primer els descriptius, més semblants a la realitat. Dins de cada grup, l'ordre d'ARASAAC.",
+    "description": "Explicació de l'opció «Descriptius» de l'ordre de la cerca. La descripció dels dos estils és la d'ARASAAC"
   }
 }

@@ -15,6 +15,7 @@ import type {
   UserUsage,
   QuotaLimits,
   ImageQuality,
+  PictogramSearchOrder,
 } from "@sequence-arasaac/shared-types";
 import {
   cloudinaryAssetSchema,
@@ -44,6 +45,7 @@ export interface IUser extends Document {
   wordProfiles: WordProfile[];
   wordProfileAssets: CloudinaryAsset[];
   imageQuality: ImageQuality;
+  searchOrder: PictogramSearchOrder;
   tier: UserTier;
   // --- Identitat i estat del compte ---
   emailVerified: boolean;
@@ -226,6 +228,14 @@ const userSchema = new Schema<IUser>(
       enum: ["print", "standard", "compact"],
       required: true,
       default: "print",
+    },
+    // Quins pictogrames surten primer en cercar. Viu al compte perquè és una
+    // preferència de l'usuari, i així el segueix d'un dispositiu a l'altre.
+    searchOrder: {
+      type: String,
+      enum: ["arasaac", "schematic-first", "schematic-last"],
+      required: true,
+      default: "arasaac",
     },
     tier: {
       type: String,

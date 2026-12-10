@@ -10,6 +10,7 @@ import {
   UserTier,
   ImageQuality,
   PageSize,
+  PictogramSearchOrder,
 } from "@/types/ui";
 import { WordProfile } from "@features/word-profile/model/WordProfile";
 import { DEFAULT_IMAGE_QUALITY } from "@/utils/imageToBase64";
@@ -94,6 +95,8 @@ const uiInitialState: Ui = {
   },
   wordProfiles: [],
   imageQuality: DEFAULT_IMAGE_QUALITY,
+  // Per defecte, l'ordre d'ARASAAC tal com arriba: és el que hi havia abans
+  searchOrder: "arasaac",
   tier: "free",
 };
 
@@ -255,6 +258,15 @@ const uiSlice = createSlice({
     updateImageQuality: (previousUi, action: PayloadAction<ImageQuality>) => {
       previousUi.imageQuality = action.payload;
     },
+
+    // Quins pictogrames surten primer en cercar. Com la qualitat, només queda
+    // reflectit aquí fins que l'usuari desa les preferències.
+    updateSearchOrder: (
+      previousUi,
+      action: PayloadAction<PictogramSearchOrder>,
+    ) => {
+      previousUi.searchOrder = action.payload;
+    },
   },
 });
 
@@ -278,4 +290,5 @@ export const {
   setWordProfiles: setWordProfilesActionCreator,
   setTier: setTierActionCreator,
   updateImageQuality: updateImageQualityActionCreator,
+  updateSearchOrder: updateSearchOrderActionCreator,
 } = uiSlice.actions;

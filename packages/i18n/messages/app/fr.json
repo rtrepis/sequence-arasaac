@@ -1084,5 +1084,13 @@
   "features.guidedTour.edit.cards.body": "Faites glisser un pictogramme pour le changer de place : les autres se décalent. Et si un mot ne tient pas, la carte le signale en orange et vous propose comment le faire tenir.",
   "features.guidedTour.edit.cardsMobile.body": "Maintenez un pictogramme appuyé et bougez le doigt pour le changer de place ; si vous le levez sans bouger, son menu s'ouvre. Et si un mot ne tient pas, la carte le signale en orange.",
   "features.guidedTour.view.sheet.title": "Les blocs de la page",
-  "features.guidedTour.view.sheet.body": "Touchez une séquence ou un bloc de la page pour voir ses réglages. Sur les pages libres, vous pouvez le déplacer et changer sa taille. Chaque bloc peut avoir son style, et la page peut porter des étiquettes de texte."
+  "features.guidedTour.view.sheet.body": "Touchez une séquence ou un bloc de la page pour voir ses réglages. Sur les pages libres, vous pouvez le déplacer et changer sa taille. Chaque bloc peut avoir son style, et la page peut porter des étiquettes de texte.",
+  "components.settingCardSearchOrder.cardTitle": "Ordre de la recherche",
+  "components.settingCardSearchOrder.ariaLabel": "Quels pictogrammes apparaissent en premier lors d'une recherche",
+  "components.settingCardSearchOrder.arasaac": "ARASAAC",
+  "components.settingCardSearchOrder.schematicFirst": "Schématiques",
+  "components.settingCardSearchOrder.schematicLast": "Descriptifs",
+  "components.settingCardSearchOrder.helperArasaac": "Les pictogrammes apparaissent dans l'ordre donné par ARASAAC.",
+  "components.settingCardSearchOrder.helperSchematicFirst": "D'abord les schématiques, plus simples et abstraits. Dans chaque groupe, l'ordre d'ARASAAC.",
+  "components.settingCardSearchOrder.helperSchematicLast": "D'abord les descriptifs, plus proches de la réalité. Dans chaque groupe, l'ordre d'ARASAAC."
 }
