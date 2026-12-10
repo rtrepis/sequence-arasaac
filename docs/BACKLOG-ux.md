@@ -185,6 +185,10 @@ blocs», un pla que es proposava a §13 i no es va arribar a escriure.)*
 - **Abandonada (2026-12-10)**, per decisió de l'usuari: per passar d'Edició a Vista al mòbil, el
   camí és el menú lateral, i no s'hi afegeix cap control. Queda fet el que tanca els diàlegs amb el
   gest d'enrere.
+- **El lliscament es treu** (2026-12-10): fora `useEdgeSwipeNavigation`, els dos passos «lliscant»
+  de la visita guiada del mòbil (la pestanya del menú ja diu que hi ha l'Edició i la Vista) i, a la
+  notícia `new-layout` (apartat 6), «llisca el dit des de la vora» passa a «obre el menú i toca
+  **Vista**», en els cinc idiomes.
 
 ### B47 — Instal·lar l'app a la pantalla d'inici (PWA) 💡 Idea (ajornada)
 

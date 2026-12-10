@@ -4022,14 +4022,6 @@
     "message": "Aquest botó et diu on es desa la feina i de quan és. Per guardar-la en un fitxer, al menú hi ha Descarrega.",
     "description": "Visita de l'edició: el pas del botó d'estat. «Descarrega» és l'entrada del menú lateral"
   },
-  "features.guidedTour.edit.swipe.title": {
-    "message": "Passa a la Vista lliscant",
-    "description": "Visita de l'edició, al mòbil: el pas de lliscar des de la vora, títol"
-  },
-  "features.guidedTour.edit.swipe.body": {
-    "message": "Llisca el dit des de la vora dreta de la pantalla cap a l'esquerra i aniràs a la Vista. Des de la Vista, llisca des de la vora esquerra per tornar a l'Edició.",
-    "description": "Visita de l'edició, al mòbil: com es passa d'Edició a Vista lliscant des de la vora"
-  },
   "features.guidedTour.end.title": {
     "message": "Ja ho tens",
     "description": "Darrer pas de les visites guiades, títol"
@@ -4081,14 +4073,6 @@
   "features.guidedTour.view.actionsMobile.body": {
     "message": "Aquests dos botons imprimeixen el document i el desen en PDF.",
     "description": "Visita de la vista, al mòbil: el pas dels botons d'imprimir i del PDF, a dalt"
-  },
-  "features.guidedTour.view.swipe.title": {
-    "message": "Torna a l'Edició lliscant",
-    "description": "Visita de la vista, al mòbil: el pas de lliscar des de la vora, títol"
-  },
-  "features.guidedTour.view.swipe.body": {
-    "message": "Llisca el dit des de la vora esquerra de la pantalla cap a la dreta i tornaràs a l'Edició. Les pàgines del document es desplacen una sota l'altra.",
-    "description": "Visita de la vista, al mòbil: com es torna a l'Edició lliscant des de la vora"
   },
   "news.new-layout.title": {
     "message": "L'Edició i la Vista, renovades",
@@ -4167,7 +4151,7 @@
     "description": "Títol de l'apartat 6: al mòbil"
   },
   "news.new-layout.step6.description": {
-    "message": "<p>Al mòbil és la mateixa pantalla. Per passar de l'Edició a la Vista, llisca el dit des de la vora dreta cap a l'esquerra; per tornar, des de la vora esquerra cap a la dreta. A la Vista, les pàgines es desplacen una sota l'altra, i els ajustos són al panell de baix.</p>",
+    "message": "<p>Al mòbil és la mateixa pantalla. Per passar de l'Edició a la Vista, obre el menú amb la pestanya de la vora esquerra i toca <b>Vista</b>; per tornar, toca <b>Edició</b>. A la Vista, les pàgines es desplacen una sota l'altra, i els ajustos són al panell de baix.</p>",
     "description": "Apartat 6: com es fa servir al mòbil"
   },
   "news.new-layout.step6.alt": {
