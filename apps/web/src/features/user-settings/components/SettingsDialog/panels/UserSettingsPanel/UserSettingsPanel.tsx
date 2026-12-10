@@ -1,6 +1,7 @@
 import { FormattedMessage } from "react-intl";
 import SettingCardLang from "@components/SettingsCards/SettingCardOptions/lang/SettingCardLang";
 import SettingCardLangAppToggle from "@components/SettingsCards/SettingCardOptions/lang/SettingCardLangAppToggle";
+import SettingCardSearchOrder from "@components/SettingsCards/SettingCardSearchOrder/SettingCardSearchOrder";
 import SettingCardTheme from "@components/SettingsCards/SettingCardTheme/SettingCardTheme";
 import SettingCardImageQuality from "@components/SettingsCards/SettingCardImageQuality/SettingCardImageQuality";
 import {
@@ -35,6 +36,9 @@ const UserSettingsPanel = (): React.ReactElement => {
       <SectionTitle title={<FormattedMessage {...messages.sectionLanguage} />}>
         <SettingCardLangAppToggle />
         <SettingCardLang setting="languagesSearch" />
+        {/* Al costat de l'idioma de cerca: totes dues decideixen què torna
+            una cerca, i cap de les dues no toca el document */}
+        <SettingCardSearchOrder />
       </SectionTitle>
 
       <SectionTitle

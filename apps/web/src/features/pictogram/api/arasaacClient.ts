@@ -1,6 +1,7 @@
 import axios from "axios";
 import { Hair, PictApiAraSettings, Skin } from "../../../types/sequence";
 import type { PictogramVariant } from "@features/sequence/saac/types";
+import type { PictogramSearchOrder } from "@/types/ui";
 import {
   DEFAULT_FITZGERALD_CATEGORY_COLORS,
   FITZGERALD_NONE_COLOR,
@@ -29,6 +30,31 @@ export const searchPictogramByWord = async (
     `${araSaacURL}pictograms/${locale}/${search}/${word.toLocaleLowerCase()}`,
   );
   return data;
+};
+
+// Un resultat d'ARASAAC és esquemàtic si ho diu explícitament. Si no porta el
+// camp, compta com a no esquemàtic.
+const isSchematic = (pictogram: unknown): boolean =>
+  typeof pictogram === "object" &&
+  pictogram !== null &&
+  (pictogram as { schematic?: unknown }).schematic === true;
+
+// Posa primer els esquemàtics o els que no ho són, segons la preferència de
+// l'usuari. No ordena: no sabem amb quin criteri ordena ARASAAC, i per això
+// dins de cada grup es conserva l'ordre en què arriben. Amb "arasaac" la llista
+// queda tal com és.
+export const orderBySchematic = <T>(
+  results: T[],
+  order: PictogramSearchOrder,
+): T[] => {
+  if (order === "arasaac") return results;
+
+  const schematic = results.filter(isSchematic);
+  const rest = results.filter((pictogram) => !isSchematic(pictogram));
+
+  return order === "schematic-first"
+    ? [...schematic, ...rest]
+    : [...rest, ...schematic];
 };
 
 // Obté les dades d'un pictograma per ID.

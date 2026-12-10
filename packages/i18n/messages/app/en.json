@@ -1084,5 +1084,13 @@
   "features.guidedTour.edit.cards.body": "Drag a pictogram to move it: the others move aside. And if a word doesn't fit, the card marks it in orange and suggests how to make it fit.",
   "features.guidedTour.edit.cardsMobile.body": "Press and hold a pictogram and move your finger to move it; if you lift it without moving, its menu opens. And if a word doesn't fit, the card marks it in orange.",
   "features.guidedTour.view.sheet.title": "The blocks on the page",
-  "features.guidedTour.view.sheet.body": "Tap a sequence or a block on the page to see its settings. On free pages, you can move it and change its size. Each block can have its own style, and the page can carry text labels."
+  "features.guidedTour.view.sheet.body": "Tap a sequence or a block on the page to see its settings. On free pages, you can move it and change its size. Each block can have its own style, and the page can carry text labels.",
+  "components.settingCardSearchOrder.cardTitle": "Search order",
+  "components.settingCardSearchOrder.ariaLabel": "Which pictograms come first when searching",
+  "components.settingCardSearchOrder.arasaac": "ARASAAC",
+  "components.settingCardSearchOrder.schematicFirst": "Schematic",
+  "components.settingCardSearchOrder.schematicLast": "Non-schematic",
+  "components.settingCardSearchOrder.helperArasaac": "Pictograms appear in the order ARASAAC gives them.",
+  "components.settingCardSearchOrder.helperSchematicFirst": "Schematic pictograms first, then the rest. Within each group, the ARASAAC order.",
+  "components.settingCardSearchOrder.helperSchematicLast": "Non-schematic pictograms first, then the schematic ones. Within each group, the ARASAAC order."
 }

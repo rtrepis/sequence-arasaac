@@ -1084,5 +1084,13 @@
   "features.guidedTour.edit.cards.body": "Arrastra un pictograma para cambiarlo de sitio: los demás se apartan. Y si una palabra no cabe, la tarjeta te lo marca en naranja y te propone cómo hacerla caber.",
   "features.guidedTour.edit.cardsMobile.body": "Mantén pulsado un pictograma y mueve el dedo para cambiarlo de sitio; si lo levantas sin moverlo, se abre su menú. Y si una palabra no cabe, la tarjeta te lo marca en naranja.",
   "features.guidedTour.view.sheet.title": "Los bloques de la página",
-  "features.guidedTour.view.sheet.body": "Toca una secuencia o un bloque de la página para ver sus ajustes. En las páginas libres, puedes moverlo y cambiar su tamaño. Cada bloque puede tener su estilo, y la página puede llevar rótulos de texto."
+  "features.guidedTour.view.sheet.body": "Toca una secuencia o un bloque de la página para ver sus ajustes. En las páginas libres, puedes moverlo y cambiar su tamaño. Cada bloque puede tener su estilo, y la página puede llevar rótulos de texto.",
+  "components.settingCardSearchOrder.cardTitle": "Orden de la búsqueda",
+  "components.settingCardSearchOrder.ariaLabel": "Qué pictogramas salen primero al buscar",
+  "components.settingCardSearchOrder.arasaac": "ARASAAC",
+  "components.settingCardSearchOrder.schematicFirst": "Esquemáticos",
+  "components.settingCardSearchOrder.schematicLast": "No esquemáticos",
+  "components.settingCardSearchOrder.helperArasaac": "Los pictogramas salen en el orden en que los da ARASAAC.",
+  "components.settingCardSearchOrder.helperSchematicFirst": "Primero los pictogramas esquemáticos y después el resto. Dentro de cada grupo, el orden de ARASAAC.",
+  "components.settingCardSearchOrder.helperSchematicLast": "Primero los pictogramas que no son esquemáticos y después los esquemáticos. Dentro de cada grupo, el orden de ARASAAC."
 }
