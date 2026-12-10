@@ -68,6 +68,8 @@ l'entrada.
 |---|---|---|---|---|
 | C1 | Botons que només diuen què fan amb el hover | En tauleta no hi ha hover, i la tauleta és el dispositiu habitual en AAC | M | Sí: on es fa lloc a les etiquetes visibles |
 | C28 | Girar el mòbil tanca el diàleg d'edició | Es pot perdre el que s'estava editant, i girar el mòbil és habitual | S | No |
+| B48 | Al mòbil, la llista de seqüències del menú lateral és una finestreta | En un mòbil petit (360×640) li queden 56 px: una seqüència i mitja. És on es canvia de seqüència | S | Sí: quina de les opcions |
+| B49 | Lliscar des de la vora per passar d'Edició a Vista no s'entén i xoca amb el gest d'enrere | No es veu enlloc, i a l'Android (i a l'iPhone, a la vora esquerra) el sistema s'emporta el gest i surt de la pàgina | M | Sí: el control visible que el substitueix |
 
 ### Més endavant
 
@@ -132,6 +134,52 @@ blocs», un pla que es proposava a §13 i no es va arribar a escriure.)*
   caixa.
 - **Després del pla dels estils** (B37): la part d'estil dels blocs (lletra, color, fons) ha anat
   allà (`docs/plans/PLA-estils.md`, §8.5).
+
+### B48 — Al mòbil, la llista de seqüències del menú lateral és una finestreta 🔴 Oberta
+
+*(Oberta el 2026-12-10, branca `claude/android-swipe-back-arrow-nvjdrm`.)*
+
+- **Què passa**: al menú lateral (`AppNavigationDrawer`), només la llista de seqüències es desplaça;
+  la resta (logotip, Inici, Novetats, Edició, Vista, Document nou, Descarrega, Carrega, la visita
+  guiada i Configuracions) és fixa. Al mòbil, la llista es queda amb el que sobra: **56 px en un
+  mòbil de 360×640** i 176 px en un de 412×760 (mesurat amb Playwright, sis seqüències). Fer-hi
+  scroll amb el dit és difícil, i és justament on es canvia de seqüència.
+- **Opcions**:
+  1. **Al mòbil, es desplaça el menú sencer**, i no només la llista. La barra de Configuracions es
+     queda fixa a baix. La llista ocupa tantes files com seqüències hi ha, i el dit fa scroll a tot
+     el calaix, que és el que espera. És el canvi més petit (S).
+  2. **Treure alçada de dalt**: Inici, Novetats, Edició i Vista en una fila d'icones amb text, i
+     Document nou, Descarrega i Carrega dins d'un sol «Document ⋯». Allibera uns 200 px. Es pot
+     sumar a l'1.
+  3. Plegar la secció del document (acordió), tancada per defecte al mòbil. Amaga accions que es
+     fan servir.
+- **Proposta**: l'1, i el 2 si després encara se'n veuen poques.
+- **De passada**: l'avís «S'ha afegit una seqüència» surt damunt del menú obert i en tapa la llista.
+
+### B49 — Lliscar des de la vora per passar d'Edició a Vista no s'entén 🔴 Oberta
+
+*(Oberta el 2026-12-10, branca `claude/android-swipe-back-arrow-nvjdrm`. Ve de V11 de
+`docs/plans/PLA-vista-nova.md`.)*
+
+- **Què passa**: `useEdgeSwipeNavigation` (`AppShell`) passa a la Vista lliscant des de la vora
+  dreta, i a l'Edició des de l'esquerra. Té dos problemes:
+  1. **No es veu enlloc**: res de la pantalla no diu que el gest existeix. Al mòbil, l'únic camí
+     visible a la Vista és obrir el menú.
+  2. **Xoca amb el sistema**: a l'Android amb navegació per gestos, **totes dues vores** són el gest
+     d'enrere (la fletxa que surt). El sistema se l'emporta abans que arribi a la pàgina, i en
+     comptes d'anar a la Vista, el navegador torna a la pàgina anterior. A l'iPhone, la vora
+     esquerra és l'enrere del Safari. El gest de l'app és justament el de sortir.
+- **Ja fet** (mateixa branca): amb un diàleg obert (`AppDialog`, `AppFullScreenDialog`), el gest
+  d'enrere tanca el diàleg i es queda a la pàgina (`shared/hooks/useCloseOnBack.ts`). Com que és
+  l'enrere del navegador, la feina del diàleg d'edició es desa igual que amb «Tanca».
+- **Opcions**:
+  1. **Treure el lliscament i posar un control visible**: un interruptor «Edició | Vista» a la
+     fila del títol de la seqüència, al mòbil. És el patró dels segmented buttons de Material.
+  2. Una barra de navegació de baix amb Edició i Vista. És el patró de Material per a dues a cinc
+     destinacions, però al mòbil la barra de baix ja té + i la cerca.
+  3. Mantenir el lliscament però **lluny de la vora** (per exemple, sobre la fila del títol), amb la
+     pàgina seguint el dit. És fràgil: dins del contingut el dit ja arrossega pictogrames i blocs.
+- **Proposta**: l'1. El gest es treu: no es pot fer conviure amb el del sistema.
 
 ### B47 — Instal·lar l'app a la pantalla d'inici (PWA) 💡 Idea (ajornada)
 
