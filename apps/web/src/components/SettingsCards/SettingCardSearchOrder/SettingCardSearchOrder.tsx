@@ -1,5 +1,5 @@
-// Quins pictogrames surten primer en cercar: els esquemàtics, els que no ho
-// són o l'ordre d'ARASAAC tal com arriba.
+// Quins pictogrames surten primer en cercar: els esquemàtics, els descriptius
+// (els que no són esquemàtics, segons ARASAAC) o l'ordre d'ARASAAC tal com arriba.
 //
 // Mana sobre el pictograma que s'afegeix amb la cerca i sobre la llista
 // d'alternatives de la targeta. No canvia res del que ja hi ha al document.
@@ -45,7 +45,7 @@ const SEARCH_ORDER_OPTIONS: {
 ];
 
 // La icona a dalt i el nom a sota. L'amplada és automàtica, com a la qualitat
-// de les imatges: «No esquemàtics» no cap als 55 px del botó quadrat
+// de les imatges: «Descriptius» no cap als 55 px del botó quadrat
 const optionSx = {
   flexDirection: "column",
   gap: 0.25,

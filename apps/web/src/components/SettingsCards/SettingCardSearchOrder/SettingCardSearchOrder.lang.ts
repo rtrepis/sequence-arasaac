@@ -26,9 +26,9 @@ const messages = defineMessages({
   },
   schematicLast: {
     id: "components.settingCardSearchOrder.schematicLast",
-    defaultMessage: "Non-schematic",
+    defaultMessage: "Descriptive",
     description:
-      "Opció: primer els pictogrames que no són esquemàtics. Ha de ser curt: va sota una icona",
+      "Opció: primer els pictogrames descriptius d'ARASAAC (els que no són esquemàtics). «Descriptius» és el nom que fa servir ARASAAC. Ha de ser curt: va sota una icona",
   },
   helperArasaac: {
     id: "components.settingCardSearchOrder.helperArasaac",
@@ -38,15 +38,16 @@ const messages = defineMessages({
   helperSchematicFirst: {
     id: "components.settingCardSearchOrder.helperSchematicFirst",
     defaultMessage:
-      "Schematic pictograms first, then the rest. Within each group, the ARASAAC order.",
-    description: "Explicació de l'opció «Esquemàtics» de l'ordre de la cerca",
+      "Schematic ones first, simpler and more abstract. Within each group, the ARASAAC order.",
+    description:
+      "Explicació de l'opció «Esquemàtics» de l'ordre de la cerca. La descripció dels dos estils és la d'ARASAAC",
   },
   helperSchematicLast: {
     id: "components.settingCardSearchOrder.helperSchematicLast",
     defaultMessage:
-      "Non-schematic pictograms first, then the schematic ones. Within each group, the ARASAAC order.",
+      "Descriptive ones first, closer to reality. Within each group, the ARASAAC order.",
     description:
-      "Explicació de l'opció «No esquemàtics» de l'ordre de la cerca",
+      "Explicació de l'opció «Descriptius» de l'ordre de la cerca. La descripció dels dos estils és la d'ARASAAC",
   },
 });
 

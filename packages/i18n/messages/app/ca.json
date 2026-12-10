@@ -4231,19 +4231,19 @@
     "description": "Opció: primer els pictogrames esquemàtics d'ARASAAC. Ha de ser curt: va sota una icona"
   },
   "components.settingCardSearchOrder.schematicLast": {
-    "message": "No esquemàtics",
-    "description": "Opció: primer els pictogrames que no són esquemàtics. Ha de ser curt: va sota una icona"
+    "message": "Descriptius",
+    "description": "Opció: primer els pictogrames descriptius d'ARASAAC (els que no són esquemàtics). «Descriptius» és el nom que fa servir ARASAAC. Ha de ser curt: va sota una icona"
   },
   "components.settingCardSearchOrder.helperArasaac": {
     "message": "Els pictogrames surten en l'ordre en què els dona ARASAAC.",
     "description": "Explicació de l'opció «ARASAAC» de l'ordre de la cerca"
   },
   "components.settingCardSearchOrder.helperSchematicFirst": {
-    "message": "Primer els pictogrames esquemàtics i després la resta. Dins de cada grup, l'ordre d'ARASAAC.",
-    "description": "Explicació de l'opció «Esquemàtics» de l'ordre de la cerca"
+    "message": "Primer els esquemàtics, més simples i abstractes. Dins de cada grup, l'ordre d'ARASAAC.",
+    "description": "Explicació de l'opció «Esquemàtics» de l'ordre de la cerca. La descripció dels dos estils és la d'ARASAAC"
   },
   "components.settingCardSearchOrder.helperSchematicLast": {
-    "message": "Primer els pictogrames que no són esquemàtics i després els esquemàtics. Dins de cada grup, l'ordre d'ARASAAC.",
-    "description": "Explicació de l'opció «No esquemàtics» de l'ordre de la cerca"
+    "message": "Primer els descriptius, més semblants a la realitat. Dins de cada grup, l'ordre d'ARASAAC.",
+    "description": "Explicació de l'opció «Descriptius» de l'ordre de la cerca. La descripció dels dos estils és la d'ARASAAC"
   }
 }

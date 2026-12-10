@@ -1089,8 +1089,8 @@
   "components.settingCardSearchOrder.ariaLabel": "Quels pictogrammes apparaissent en premier lors d'une recherche",
   "components.settingCardSearchOrder.arasaac": "ARASAAC",
   "components.settingCardSearchOrder.schematicFirst": "Schématiques",
-  "components.settingCardSearchOrder.schematicLast": "Non schématiques",
+  "components.settingCardSearchOrder.schematicLast": "Descriptifs",
   "components.settingCardSearchOrder.helperArasaac": "Les pictogrammes apparaissent dans l'ordre donné par ARASAAC.",
-  "components.settingCardSearchOrder.helperSchematicFirst": "D'abord les pictogrammes schématiques, puis les autres. Dans chaque groupe, l'ordre d'ARASAAC.",
-  "components.settingCardSearchOrder.helperSchematicLast": "D'abord les pictogrammes non schématiques, puis les schématiques. Dans chaque groupe, l'ordre d'ARASAAC."
+  "components.settingCardSearchOrder.helperSchematicFirst": "D'abord les schématiques, plus simples et abstraits. Dans chaque groupe, l'ordre d'ARASAAC.",
+  "components.settingCardSearchOrder.helperSchematicLast": "D'abord les descriptifs, plus proches de la réalité. Dans chaque groupe, l'ordre d'ARASAAC."
 }

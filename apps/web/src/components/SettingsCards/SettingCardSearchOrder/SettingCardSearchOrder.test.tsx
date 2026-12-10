@@ -26,13 +26,11 @@ describe("SettingCardSearchOrder", () => {
     expect(store.getState().ui.searchOrder).toBe("schematic-first");
     expect(
       screen.getByText(
-        "Schematic pictograms first, then the rest. Within each group, the ARASAAC order.",
+        "Schematic ones first, simpler and more abstract. Within each group, the ARASAAC order.",
       ),
     ).toBeInTheDocument();
 
-    await userEvent.click(
-      screen.getByRole("button", { name: "Non-schematic" }),
-    );
+    await userEvent.click(screen.getByRole("button", { name: "Descriptive" }));
     expect(store.getState().ui.searchOrder).toBe("schematic-last");
   });
 });
