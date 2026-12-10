@@ -16,6 +16,7 @@ import {
   appDialogTitle,
   appDialogTitleGroup,
 } from "./appDialog.styled";
+import useCloseOnBack from "@shared/hooks/useCloseOnBack";
 
 interface AppDialogProps {
   open: boolean;
@@ -93,6 +94,8 @@ const AppDialog = ({
   const isMobile = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down("sm"),
   );
+  // Al mòbil, el gest d'enrere tanca el diàleg i no surt de la pàgina
+  useCloseOnBack(open, onClose);
 
   return (
     <Dialog

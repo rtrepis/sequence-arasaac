@@ -76,6 +76,12 @@ Tot el que sura per damunt de la pàgina. Font única de veritat:
   `md` la barra és `position: fixed` i no ocupa lloc: el buit que la compensa el
   posa el propi diàleg, i la mostra enganxada dels panells s'hi aparta amb
   `SETTINGS_APPBAR_OFFSET`, que en surt. Un sol número, en un sol lloc.
+- **El gest d'enrere tanca el diàleg** (lliscar des de la vora a l'Android, el
+  botó d'enrere), i no surt de la pàgina de sota. Ho fan tots dos diàlegs
+  canònics amb `useCloseOnBack` (`shared/hooks/`), només als dispositius tàctils:
+  en obrir-se posen una entrada a l'historial amb la mateixa adreça, i el gest
+  la treu. Tanca la capa de dalt, i crida el mateix `onClose` que la creu. Per
+  això un diàleg que desa en tancar desa igual (B49).
 - Drawer, menús i popovers són capes de navegació i queden fora d'aquest
   estàndard.
 

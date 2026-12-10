@@ -18,6 +18,7 @@ import {
   appFullScreenTitle,
   appFullScreenToolbar,
 } from "./appFullScreenDialog.styled";
+import useCloseOnBack from "@shared/hooks/useCloseOnBack";
 
 /** Un tab de la barra: el valor que identifica el panell, la icona i el text. */
 export interface AppFullScreenDialogTab<TValue extends string> {
@@ -68,57 +69,62 @@ const AppFullScreenDialog = <TValue extends string>({
   activeTab,
   onTabChange,
   children,
-}: AppFullScreenDialogProps<TValue>): ReactElement => (
-  <Dialog
-    fullScreen
-    open={open}
-    onClose={onClose}
-    slots={{ transition: Transition }}
-    // El nom va al `Paper`, que és qui porta `role="dialog"`: a l'arrel del
-    // Dialog, el diàleg quedava sense nom per al lector de pantalla
-    slotProps={{ paper: { "aria-label": title } }}
-  >
-    <AppBar sx={appFullScreenAppBar} elevation={1}>
-      <Toolbar sx={appFullScreenToolbar}>
-        <Typography
-          sx={appFullScreenTitle}
-          variant="h6"
-          component="div"
-          fontWeight={800}
-        >
-          {title}
-        </Typography>
+}: AppFullScreenDialogProps<TValue>): ReactElement => {
+  // Al mòbil, el gest d'enrere tanca el diàleg i no surt de la pàgina
+  useCloseOnBack(open, onClose);
 
-        {tabs && (
-          // Scrollable perquè en mòbil el tab seleccionat amb text no desbordi
-          <Tabs
-            value={activeTab}
-            onChange={(_, value: TValue) => onTabChange?.(value)}
-            variant="scrollable"
-            scrollButtons="auto"
-            sx={{ ...tabsStyled, flex: 1 }}
+  return (
+    <Dialog
+      fullScreen
+      open={open}
+      onClose={onClose}
+      slots={{ transition: Transition }}
+      // El nom va al `Paper`, que és qui porta `role="dialog"`: a l'arrel del
+      // Dialog, el diàleg quedava sense nom per al lector de pantalla
+      slotProps={{ paper: { "aria-label": title } }}
+    >
+      <AppBar sx={appFullScreenAppBar} elevation={1}>
+        <Toolbar sx={appFullScreenToolbar}>
+          <Typography
+            sx={appFullScreenTitle}
+            variant="h6"
+            component="div"
+            fontWeight={800}
           >
-            {tabs.map(({ value, icon, label }) => (
-              <AppTab key={value} value={value} icon={icon} label={label} />
-            ))}
-          </Tabs>
-        )}
+            {title}
+          </Typography>
 
-        <IconButton
-          edge="end"
-          color="inherit"
-          onClick={onClose}
-          aria-label={closeLabel}
-        >
-          <AiOutlineClose />
-        </IconButton>
-      </Toolbar>
-    </AppBar>
+          {tabs && (
+            // Scrollable perquè en mòbil el tab seleccionat amb text no desbordi
+            <Tabs
+              value={activeTab}
+              onChange={(_, value: TValue) => onTabChange?.(value)}
+              variant="scrollable"
+              scrollButtons="auto"
+              sx={{ ...tabsStyled, flex: 1 }}
+            >
+              {tabs.map(({ value, icon, label }) => (
+                <AppTab key={value} value={value} icon={icon} label={label} />
+              ))}
+            </Tabs>
+          )}
 
-    <Box sx={appFullScreenAppBarSpacer} />
+          <IconButton
+            edge="end"
+            color="inherit"
+            onClick={onClose}
+            aria-label={closeLabel}
+          >
+            <AiOutlineClose />
+          </IconButton>
+        </Toolbar>
+      </AppBar>
 
-    {children}
-  </Dialog>
-);
+      <Box sx={appFullScreenAppBarSpacer} />
+
+      {children}
+    </Dialog>
+  );
+};
 
 export default AppFullScreenDialog;
