@@ -47,6 +47,10 @@ const MagicSearch = ({
   const handleSubmit = (event: SyntheticEvent) => {
     event.preventDefault();
     searchPhrase(phrase);
+    // Al mòbil, treure el focus del camp tanca el teclat i deixa veure el
+    // resultat de la cerca. A l'escriptori el focus s'hi queda per continuar
+    // escrivint
+    if (bottomBar) inputRef.current?.blur();
   };
 
   const languagesSearchTitle =
