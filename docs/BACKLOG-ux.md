@@ -68,8 +68,6 @@ l'entrada.
 |---|---|---|---|---|
 | C1 | Botons que només diuen què fan amb el hover | En tauleta no hi ha hover, i la tauleta és el dispositiu habitual en AAC | M | Sí: on es fa lloc a les etiquetes visibles |
 | C28 | Girar el mòbil tanca el diàleg d'edició | Es pot perdre el que s'estava editant, i girar el mòbil és habitual | S | No |
-| B48 | Al mòbil, la llista de seqüències del menú lateral és una finestreta | En un mòbil petit (360×640) li queden 56 px: una seqüència i mitja. És on es canvia de seqüència | S | Sí: quina de les opcions |
-| B49 | Lliscar des de la vora per passar d'Edició a Vista no s'entén i xoca amb el gest d'enrere | No es veu enlloc, i a l'Android (i a l'iPhone, a la vora esquerra) el sistema s'emporta el gest i surt de la pàgina | M | Sí: el control visible que el substitueix |
 
 ### Més endavant
 
@@ -135,7 +133,7 @@ blocs», un pla que es proposava a §13 i no es va arribar a escriure.)*
 - **Després del pla dels estils** (B37): la part d'estil dels blocs (lletra, color, fons) ha anat
   allà (`docs/plans/PLA-estils.md`, §8.5).
 
-### B48 — Al mòbil, la llista de seqüències del menú lateral és una finestreta 🔴 Oberta
+### B48 — Al mòbil, la llista de seqüències del menú lateral és una finestreta ✅ Resolta
 
 *(Oberta el 2026-12-10, branca `claude/android-swipe-back-arrow-nvjdrm`.)*
 
@@ -154,9 +152,13 @@ blocs», un pla que es proposava a §13 i no es va arribar a escriure.)*
   3. Plegar la secció del document (acordió), tancada per defecte al mòbil. Amaga accions que es
      fan servir.
 - **Proposta**: l'1, i el 2 si després encara se'n veuen poques.
+- **Resolta (2026-12-10)** amb l'1: el menú per sobre del contingut (`renderContent(false, true)`,
+  el del mòbil i el de la tauleta desplegada) es desplaça sencer, i la barra de Configuracions es
+  queda fixa a baix. El menú fix de la tauleta i l'escriptori no canvia. Al 360×640, la zona que
+  es desplaça fa 559 px i s'hi veuen les sis seqüències. El 2 no ha calgut.
 - **De passada**: l'avís «S'ha afegit una seqüència» surt damunt del menú obert i en tapa la llista.
 
-### B49 — Lliscar des de la vora per passar d'Edició a Vista no s'entén 🔴 Oberta
+### B49 — Lliscar des de la vora per passar d'Edició a Vista no s'entén ➖ Abandonada
 
 *(Oberta el 2026-12-10, branca `claude/android-swipe-back-arrow-nvjdrm`. Ve de V11 de
 `docs/plans/PLA-vista-nova.md`.)*
@@ -180,6 +182,9 @@ blocs», un pla que es proposava a §13 i no es va arribar a escriure.)*
   3. Mantenir el lliscament però **lluny de la vora** (per exemple, sobre la fila del títol), amb la
      pàgina seguint el dit. És fràgil: dins del contingut el dit ja arrossega pictogrames i blocs.
 - **Proposta**: l'1. El gest es treu: no es pot fer conviure amb el del sistema.
+- **Abandonada (2026-12-10)**, per decisió de l'usuari: per passar d'Edició a Vista al mòbil, el
+  camí és el menú lateral, i no s'hi afegeix cap control. Queda fet el que tanca els diàlegs amb el
+  gest d'enrere.
 
 ### B47 — Instal·lar l'app a la pantalla d'inici (PWA) 💡 Idea (ajornada)
 
