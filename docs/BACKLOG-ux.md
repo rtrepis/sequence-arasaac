@@ -688,6 +688,22 @@ la prova falla: el PDF en blanc es desava amb el missatge d'èxit.
 
 Ambigüitat real, però amb context (posició, títol de secció) que ajuda a desfer-la.
 
+### B50 — Al mòbil, la tarja del pas del full de la visita de la vista surt de la pantalla ✅ Resolta
+
+*(Trobada el 2026-12-12, en provar la visita amb la barra de baix del mòbil. Ja passava abans de la
+barra.)*
+
+- **Què passa**: al Pixel 7, al pas «Els blocs de la pàgina» de la visita de la vista
+  (`NewViewTour`, objectiu `[id^="view-page-frame-"]`), el full il·luminat ocupa gairebé tota
+  l'alçada i `GuidedTour` posa la tarja a sota, on només en cap la capçalera: «Següent» queda fora
+  de la pantalla i no es pot tocar. Amb el teclat (Enter) s'hi passa; amb el dit, no.
+- **Proposta**: que `GuidedTour` posi la tarja per sobre de l'objectiu quan no hi cap a sota, i si
+  no hi cap enlloc, que la deixi damunt de l'objectiu, ancorada a baix de la pantalla.
+- **Resolta (2026-12-12)**: al `Popper` de `GuidedTour`, `preventOverflow` amb `altAxis` i sense
+  `tether`: si la targeta no hi cap enlloc, es queda dins de la pantalla per damunt del tros
+  il·luminat. Els passos que hi cabien no canvien. Prova e2e a `edit-mobile.spec.ts`, que recorre
+  la visita de la vista al Pixel 7 tocant «Següent» a cada pas.
+
 ### B1 — Una icona de núvol per a dues destinacions oposades ✅ Resolta
 
 Branca `claude/backlog-branch-master-64uh75`.

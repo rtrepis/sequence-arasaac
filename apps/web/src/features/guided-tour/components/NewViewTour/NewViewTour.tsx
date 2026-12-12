@@ -75,6 +75,17 @@ const editSteps = (intl: IntlShape, mobile: boolean): GuidedTourStep[] => {
       title: text("editAddTitle"),
       body: text("editAddBody"),
     },
+    // Al mòbil, la barra de baix: Edició i Vista, i el botó d'estat a la dreta
+    ...(mobile
+      ? [
+          {
+            id: "nav",
+            targets: ['[data-testid="mobile-nav-bar"]'],
+            title: text("editNavTitle"),
+            body: text("editNavBody"),
+          },
+        ]
+      : []),
     {
       id: "status",
       targets: ['[data-tour="document-status"]'],
@@ -138,6 +149,17 @@ const viewSteps = (intl: IntlShape, mobile: boolean): GuidedTourStep[] => {
           title: text("viewActionsTitle"),
           body: text("viewActionsBody"),
         },
+    // Al mòbil, la barra de baix: per tornar a l'Edició, i el botó d'estat
+    ...(mobile
+      ? [
+          {
+            id: "nav",
+            targets: ['[data-testid="mobile-nav-bar"]'],
+            title: text("viewNavTitle"),
+            body: text("viewNavBody"),
+          },
+        ]
+      : []),
     { id: "end", title: text("endTitle"), body: text("endBody") },
   ];
 };

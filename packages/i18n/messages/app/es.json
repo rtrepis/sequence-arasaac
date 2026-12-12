@@ -1026,7 +1026,7 @@
   "features.guidedTour.edit.welcome.body": "Desde la última versión, SequenciAAC ha cambiado mucho: una pantalla nueva, un estilo para cada secuencia, páginas a tu manera y más. Te damos una vuelta por las novedades: puedes saltarla cuando quieras.",
   "features.guidedTour.edit.menu.title": "El menú",
   "features.guidedTour.edit.menu.body": "Aquí tienes la Edición y la Vista, el documento (nuevo, descargarlo o cargar uno) y, abajo, las Configuraciones, donde ahora está Mi estilo: el estilo con el que nacen los documentos nuevos. La pestaña del borde contrae el menú y lo vuelve a abrir.",
-  "features.guidedTour.edit.menuTab.body": "Toca esta pestaña para abrir el menú: están la Edición y la Vista, el documento, las secuencias y las Configuraciones, donde ahora está Mi estilo.",
+  "features.guidedTour.edit.menuTab.body": "Toca esta pestaña para abrir el menú: están el documento, las secuencias y las Configuraciones, donde ahora está Mi estilo.",
   "features.guidedTour.edit.sequences.title": "Las secuencias del documento",
   "features.guidedTour.edit.sequences.body": "Toca una para editarla. El botón de tres puntos de cada una le cambia el estilo o el nombre, la duplica o la elimina. Un documento puede tener hasta 20 secuencias.",
   "features.guidedTour.edit.name.title": "El nombre de la secuencia",
@@ -1069,8 +1069,8 @@
   "news.new-layout.step5.description": "<p>En la <b>Vista</b>, el menú se contrae para dejar sitio a la hoja, y los ajustes están en la columna de la derecha: los del documento, los de la página y los del bloque que tocas. Abajo están <b>Imprimir</b> y <b>Descargar PDF</b>.</p>",
   "news.new-layout.step5.alt": "La Vista: el menú contraído a la izquierda, la hoja en el centro, la columna de ajustes a la derecha y, abajo, los botones de imprimir y de descargar el PDF.",
   "news.new-layout.step6.title": "En el móvil",
-  "news.new-layout.step6.description": "<p>En el móvil es la misma pantalla. Para pasar de la Edición a la Vista, abre el menú con la pestaña del borde izquierdo y toca <b>Vista</b>; para volver, toca <b>Edición</b>. En la Vista, las páginas se desplazan una debajo de otra, y los ajustes están en el panel de abajo.</p>",
-  "news.new-layout.step6.alt": "Dos móviles: a la izquierda la Edición, con el nombre de la secuencia arriba y la búsqueda abajo; a la derecha la Vista, con la hoja y el panel de ajustes abajo.",
+  "news.new-layout.step6.description": "<p>En el móvil es la misma pantalla. Abajo del todo están <b>Edición</b> y <b>Vista</b>: toca una para pasar de una a otra. Al lado está el botón que te dice dónde se guarda el trabajo. En la Vista, las páginas se desplazan una debajo de otra, y los ajustes están en el panel de abajo.</p>",
+  "news.new-layout.step6.alt": "Dos móviles: a la izquierda la Edición, con el nombre de la secuencia arriba y la búsqueda abajo; a la derecha la Vista, con la hoja y el panel de ajustes abajo. En los dos, abajo del todo, Edición, Vista y el botón de estado.",
   "news.new-layout.step7.title": "La visita guiada",
   "news.new-layout.step7.description": "<p>La primera vez que abres la Edición y la Vista, una visita guiada te enseña, paso a paso, cada parte de la pantalla y las novedades desde la última versión. Puedes saltarla, y puedes repetirla cuando quieras desde el menú, en <b>Visita guiada</b>.</p>",
   "news.new-layout.step7.alt": "La visita guiada en el paso del menú: el menú iluminado y, al lado, la tarjeta con la explicación y los botones para ir adelante y atrás.",
@@ -1096,5 +1096,9 @@
   "news.search-order.step1.alt": "El menú de Configuraciones abierto al pie del menú lateral, con el cursor sobre la entrada Usuario.",
   "news.search-order.step2.description": "<p>En la sección <b>Idioma</b>, bajo el idioma de búsqueda, está <b>Orden de la búsqueda</b>, con tres opciones:</p><ul><li><b>ARASAAC</b>: como hasta ahora, en el orden en que los da ARASAAC.</li><li><b>Esquemáticos</b>: primero los esquemáticos.</li><li><b>Descriptivos</b>: primero los descriptivos.</li></ul><p>Dentro de cada grupo, los pictogramas mantienen el orden de ARASAAC. La opción queda guardada como el resto de preferencias.</p>",
   "news.search-order.step2.alt": "El ajuste «Orden de la búsqueda» con las opciones ARASAAC, Esquemáticos y Descriptivos, y Esquemáticos elegido.",
-  "components.mobileNavBar.label": "Edición y vista"
+  "components.mobileNavBar.label": "Edición y vista",
+  "features.guidedTour.edit.nav.title": "Edición y Vista",
+  "features.guidedTour.edit.nav.body": "Con estos dos botones de abajo pasas de la Edición a la Vista y vuelves.",
+  "features.guidedTour.view.nav.title": "Vuelve a la Edición",
+  "features.guidedTour.view.nav.body": "Toca Edición, abajo, para volver a las secuencias. Al lado está el botón que te dice dónde se guarda el trabajo."
 }

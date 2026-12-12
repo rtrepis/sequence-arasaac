@@ -199,3 +199,30 @@ test("el «+» s'obre cap amunt i afegeix un pictograma buit o una seqüència",
   await page.getByRole("menuitem", { name: "Afegeix una seqüència" }).click();
   await expect(heading(page)).toHaveText("Seqüència 4");
 });
+
+test("la visita de la vista es pot fer sencera amb el dit: «Següent» sempre és a la pantalla (B50)", async ({
+  page,
+}) => {
+  // La visita de l'edició ja vista; la de la vista, no: surt sola en arribar-hi
+  await page.addInitScript(() =>
+    localStorage.setItem("guidedTourSeen", '["edit"]'),
+  );
+  await open(page);
+  await page
+    .getByTestId("mobile-nav-bar")
+    .getByRole("link", { name: "Vista" })
+    .click();
+  const tour = page.getByTestId("guided-tour");
+  await expect(tour).toBeVisible();
+
+  const next = tour.getByRole("button", { name: "Següent" });
+  // Al full de la vista, que ocupa gairebé tota la pantalla, la targeta no hi
+  // cap ni a sobre ni a sota: es queda dins de la pantalla, damunt del full
+  while ((await next.count()) > 0) {
+    await expect(next).toBeInViewport({ ratio: 1 });
+    await next.click();
+  }
+  await expect(tour.getByRole("button", { name: "Fet" })).toBeInViewport({
+    ratio: 1,
+  });
+});

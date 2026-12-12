@@ -59,7 +59,7 @@ const messages = defineMessages({
   },
   editMenuTabBody: {
     id: "features.guidedTour.edit.menuTab.body",
-    defaultMessage: "Toca aquesta pestanya per obrir el menú: hi ha l'Edició i la Vista, el document, les seqüències i les Configuracions, on ara hi ha El meu estil.",
+    defaultMessage: "Toca aquesta pestanya per obrir el menú: hi ha el document, les seqüències i les Configuracions, on ara hi ha El meu estil.",
     description: "Visita de l'edició, al mòbil: el pas de la pestanya que obre el menú lateral",
   },
   editSequencesTitle: {
@@ -126,6 +126,16 @@ const messages = defineMessages({
     id: "features.guidedTour.edit.status.body",
     defaultMessage: "Aquest botó et diu on es desa la feina i de quan és. Per guardar-la en un fitxer, al menú hi ha Descarrega.",
     description: "Visita de l'edició: el pas del botó d'estat. «Descarrega» és l'entrada del menú lateral",
+  },
+  editNavTitle: {
+    id: "features.guidedTour.edit.nav.title",
+    defaultMessage: "Edició i Vista",
+    description: "Visita de l'edició, al mòbil: el pas de la barra de baix (Edició, Vista i el botó d'estat), títol",
+  },
+  editNavBody: {
+    id: "features.guidedTour.edit.nav.body",
+    defaultMessage: "Amb aquests dos botons de baix passes de l'Edició a la Vista i hi tornes.",
+    description: "Visita de l'edició, al mòbil: el pas de la barra de baix, amb els botons Edició i Vista",
   },
   endTitle: {
     id: "features.guidedTour.end.title",
@@ -201,6 +211,16 @@ const messages = defineMessages({
     id: "features.guidedTour.view.actionsMobile.body",
     defaultMessage: "Aquests dos botons imprimeixen el document i el desen en PDF.",
     description: "Visita de la vista, al mòbil: el pas dels botons d'imprimir i del PDF, a dalt",
+  },
+  viewNavTitle: {
+    id: "features.guidedTour.view.nav.title",
+    defaultMessage: "Torna a l'Edició",
+    description: "Visita de la vista, al mòbil: el pas de la barra de baix (Edició, Vista i el botó d'estat), títol",
+  },
+  viewNavBody: {
+    id: "features.guidedTour.view.nav.body",
+    defaultMessage: "Toca Edició, a baix, per tornar a les seqüències. Al costat hi ha el botó que et diu on es desa la feina.",
+    description: "Visita de la vista, al mòbil: el pas de la barra de baix, amb el botó Edició i el botó d'estat",
   },
 });
 

@@ -204,6 +204,10 @@ Tot el que sura per damunt de la pàgina. Font única de veritat:
   queda a la targeta i va al botó principal de cada pas. Esc o «Salta la visita» la tanquen, i a
   l'últim pas només hi ha «Fet». La targeta porta la forma de la casa (`APP_CORNER_RADIUS`) i els
   botons de peu dels diàlegs (`StyledButton`, `inherit` i el principal ple).
+- **La targeta va al costat del que il·lumina** (a sota; si no hi cap, a sobre o als costats) **i
+  no surt mai de la pantalla**: si no hi cap enlloc, com el full de la vista al mòbil, es queda
+  dins de la pantalla per damunt del tros il·luminat. Tapar-ne un tros és millor que deixar
+  «Següent» fora de l'abast del dit (B50).
 - **Surt sola una vegada** per pàgina i navegador, quan no hi ha cap diàleg obert, i **es torna a
   fer des del menú** («Visita guiada»). Haver-la vista es recorda al navegador (`guidedTourSeen`):
   és de la pantalla, no del document ni de les preferències.

@@ -1026,7 +1026,7 @@
   "features.guidedTour.edit.welcome.body": "Depuis la dernière version, SequenciAAC a beaucoup changé : un nouvel écran, un style pour chaque séquence, des pages à votre façon et plus encore. Voici une visite des nouveautés : vous pouvez la passer quand vous voulez.",
   "features.guidedTour.edit.menu.title": "Le menu",
   "features.guidedTour.edit.menu.body": "Vous y trouvez l'Édition et la Vue, le document (nouveau, le télécharger ou en charger un) et, en bas, les Paramètres, avec maintenant Mon style : le style avec lequel naissent les nouveaux documents. L'onglet du bord réduit le menu et le rouvre.",
-  "features.guidedTour.edit.menuTab.body": "Touchez cet onglet pour ouvrir le menu : il contient l'Édition et la Vue, le document, les séquences et les Paramètres, avec maintenant Mon style.",
+  "features.guidedTour.edit.menuTab.body": "Touchez cet onglet pour ouvrir le menu : il contient le document, les séquences et les Paramètres, avec maintenant Mon style.",
   "features.guidedTour.edit.sequences.title": "Les séquences du document",
   "features.guidedTour.edit.sequences.body": "Touchez-en une pour la modifier. Le bouton à trois points de chacune change son style ou son nom, la duplique ou la supprime. Un document peut contenir jusqu'à 20 séquences.",
   "features.guidedTour.edit.name.title": "Le nom de la séquence",
@@ -1069,8 +1069,8 @@
   "news.new-layout.step5.description": "<p>Dans la <b>Vue</b>, le menu se réduit pour laisser de la place à la feuille, et les réglages sont dans la colonne de droite : ceux du document, de la page et du bloc que vous touchez. En bas, il y a <b>Imprimer</b> et <b>Télécharger en PDF</b>.</p>",
   "news.new-layout.step5.alt": "La Vue : le menu réduit à gauche, la feuille au milieu, la colonne des réglages à droite et, en bas, les boutons pour imprimer et télécharger le PDF.",
   "news.new-layout.step6.title": "Sur le téléphone",
-  "news.new-layout.step6.description": "<p>Sur le téléphone, c'est le même écran. Pour passer de l'Édition à la Vue, ouvrez le menu avec l'onglet du bord gauche et touchez <b>Vue</b> ; pour revenir, touchez <b>Édition</b>. Dans la Vue, les pages défilent l'une sous l'autre, et les réglages sont dans le panneau du bas.</p>",
-  "news.new-layout.step6.alt": "Deux téléphones : à gauche l'Édition, avec le nom de la séquence en haut et la recherche en bas ; à droite la Vue, avec la feuille et le panneau des réglages en bas.",
+  "news.new-layout.step6.description": "<p>Sur le téléphone, c'est le même écran. Tout en bas, il y a <b>Édition</b> et <b>Vue</b> : touchez-en un pour passer de l'un à l'autre. À côté, un bouton vous indique où votre travail est enregistré. Dans la Vue, les pages défilent l'une sous l'autre, et les réglages sont dans le panneau du bas.</p>",
+  "news.new-layout.step6.alt": "Deux téléphones : à gauche l'Édition, avec le nom de la séquence en haut et la recherche en bas ; à droite la Vue, avec la feuille et le panneau des réglages en bas. Sur les deux, tout en bas, Édition, Vue et le bouton d'état.",
   "news.new-layout.step7.title": "La visite guidée",
   "news.new-layout.step7.description": "<p>La première fois que vous ouvrez l'Édition et la Vue, une visite guidée vous montre, pas à pas, chaque partie de l'écran et les nouveautés depuis la dernière version. Vous pouvez la passer, et la refaire quand vous voulez depuis le menu, dans <b>Visite guidée</b>.</p>",
   "news.new-layout.step7.alt": "La visite guidée à l'étape du menu : le menu mis en lumière et, à côté, la carte avec l'explication et les boutons pour avancer et reculer.",
@@ -1096,5 +1096,9 @@
   "news.search-order.step1.alt": "Le menu Paramètres ouvert en bas du menu latéral, avec le curseur sur l'entrée Utilisateur.",
   "news.search-order.step2.description": "<p>Dans la section <b>Langue</b>, sous la langue de recherche, il y a <b>Ordre de la recherche</b>, avec trois options :</p><ul><li><b>ARASAAC</b> : comme avant, dans l'ordre donné par ARASAAC.</li><li><b>Schématiques</b> : les schématiques d'abord.</li><li><b>Descriptifs</b> : les descriptifs d'abord.</li></ul><p>Dans chaque groupe, les pictogrammes gardent l'ordre d'ARASAAC. L'option est enregistrée comme le reste de tes préférences.</p>",
   "news.search-order.step2.alt": "Le réglage « Ordre de la recherche » avec les options ARASAAC, Schématiques et Descriptifs, et Schématiques choisi.",
-  "components.mobileNavBar.label": "Édition et vue"
+  "components.mobileNavBar.label": "Édition et vue",
+  "features.guidedTour.edit.nav.title": "Édition et Vue",
+  "features.guidedTour.edit.nav.body": "Avec ces deux boutons en bas, vous passez de l'Édition à la Vue et vous revenez.",
+  "features.guidedTour.view.nav.title": "Revenir à l'Édition",
+  "features.guidedTour.view.nav.body": "Touchez Édition, en bas, pour revenir aux séquences. À côté, un bouton vous indique où votre travail est enregistré."
 }

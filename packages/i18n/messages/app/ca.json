@@ -3979,7 +3979,7 @@
     "description": "Visita de l'edició: el pas del menú lateral (escriptori i tauleta). Edició, Vista i Configuracions són els noms de les entrades del menú"
   },
   "features.guidedTour.edit.menuTab.body": {
-    "message": "Toca aquesta pestanya per obrir el menú: hi ha l'Edició i la Vista, el document, les seqüències i les Configuracions, on ara hi ha El meu estil.",
+    "message": "Toca aquesta pestanya per obrir el menú: hi ha el document, les seqüències i les Configuracions, on ara hi ha El meu estil.",
     "description": "Visita de l'edició, al mòbil: el pas de la pestanya que obre el menú lateral"
   },
   "features.guidedTour.edit.sequences.title": {
@@ -4151,11 +4151,11 @@
     "description": "Títol de l'apartat 6: al mòbil"
   },
   "news.new-layout.step6.description": {
-    "message": "<p>Al mòbil és la mateixa pantalla. Per passar de l'Edició a la Vista, obre el menú amb la pestanya de la vora esquerra i toca <b>Vista</b>; per tornar, toca <b>Edició</b>. A la Vista, les pàgines es desplacen una sota l'altra, i els ajustos són al panell de baix.</p>",
+    "message": "<p>Al mòbil és la mateixa pantalla. A baix de tot hi ha <b>Edició</b> i <b>Vista</b>: toca'n una per passar de l'una a l'altra. Al costat hi ha el botó que et diu on es desa la feina. A la Vista, les pàgines es desplacen una sota l'altra, i els ajustos són al panell de baix.</p>",
     "description": "Apartat 6: com es fa servir al mòbil"
   },
   "news.new-layout.step6.alt": {
-    "message": "Dos mòbils: a l'esquerra l'Edició, amb el nom de la seqüència a dalt i la cerca a baix; a la dreta la Vista, amb el full i el panell d'ajustos a baix.",
+    "message": "Dos mòbils: a l'esquerra l'Edició, amb el nom de la seqüència a dalt i la cerca a baix; a la dreta la Vista, amb el full i el panell d'ajustos a baix. A tots dos, a baix de tot, Edició, Vista i el botó d'estat.",
     "description": "Text alternatiu: dos mòbils, l'edició i la vista"
   },
   "news.new-layout.step7.title": {
@@ -4261,5 +4261,21 @@
   "components.mobileNavBar.label": {
     "message": "Edició i vista",
     "description": "Nom accessible de la barra de baix del mòbil que porta a l'edició i a la vista i té el botó d'estat del document"
+  },
+  "features.guidedTour.edit.nav.title": {
+    "message": "Edició i Vista",
+    "description": "Visita de l'edició, al mòbil: el pas de la barra de baix (Edició, Vista i el botó d'estat), títol"
+  },
+  "features.guidedTour.edit.nav.body": {
+    "message": "Amb aquests dos botons de baix passes de l'Edició a la Vista i hi tornes.",
+    "description": "Visita de l'edició, al mòbil: el pas de la barra de baix, amb els botons Edició i Vista"
+  },
+  "features.guidedTour.view.nav.title": {
+    "message": "Torna a l'Edició",
+    "description": "Visita de la vista, al mòbil: el pas de la barra de baix (Edició, Vista i el botó d'estat), títol"
+  },
+  "features.guidedTour.view.nav.body": {
+    "message": "Toca Edició, a baix, per tornar a les seqüències. Al costat hi ha el botó que et diu on es desa la feina.",
+    "description": "Visita de la vista, al mòbil: el pas de la barra de baix, amb el botó Edició i el botó d'estat"
   }
 }
