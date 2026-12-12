@@ -56,6 +56,7 @@ export type {
   UserUsage,
   QuotaLimits,
   ImageQuality,
+  PictogramSearchOrder,
   UserQuotaStatus,
   UserAsset,
   AppConfig,

@@ -78,6 +78,14 @@ export interface UserUsage {
 // "print"; qui té l'espai just pot triar de gastar-ne menys per imatge.
 export type ImageQuality = "print" | "standard" | "compact";
 
+// Quins pictogrames surten primer en cercar, segons la propietat `schematic`
+// d'ARASAAC. No és cap ordenació: separa els resultats en dos grups i, dins de
+// cada grup, conserva l'ordre en què els dona ARASAAC. "arasaac" no toca res.
+export type PictogramSearchOrder =
+  | "arasaac"
+  | "schematic-first"
+  | "schematic-last";
+
 // Consum i límits d'un compte tal com els veu el seu propietari.
 // maxImageBytes hi va perquè és el que fa que "imatges que et caben" sigui una
 // xifra i no una estimació: cap imatge no pot passar d'aquest pes.
@@ -165,6 +173,7 @@ export interface UserUiSettings {
   defaultSettings: DefaultSettings;
   wordProfiles?: WordProfile[];
   imageQuality?: ImageQuality;
+  searchOrder?: PictogramSearchOrder;
   tier?: UserTier;
   // Estat del compte. Viatja amb les preferències perquè el frontend el sàpiga
   // en restaurar la sessió, sense una crida addicional: decideix si cal

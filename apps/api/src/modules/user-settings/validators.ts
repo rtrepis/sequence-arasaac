@@ -41,6 +41,9 @@ export const updateUiSettingsSchema = z.object({
   defaultSettings: defaultSettingsZodSchema,
   wordProfiles: z.array(wordProfileZodSchema).optional(),
   imageQuality: z.enum(["print", "standard", "compact"]).optional(),
+  searchOrder: z
+    .enum(["arasaac", "schematic-first", "schematic-last"])
+    .optional(),
 });
 
 export type UpdateUiSettingsInput = z.infer<typeof updateUiSettingsSchema>;

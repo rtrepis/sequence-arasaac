@@ -3,12 +3,13 @@ import { PageSize, PageOrientation } from "@features/print/utils/pageFormat";
 import { WordProfile } from "@features/word-profile/model/WordProfile";
 import type {
   ImageQuality,
+  PictogramSearchOrder,
   QuotaLimits,
   UserRole,
   UserUsage,
 } from "@sequence-arasaac/shared-types";
 
-export type { ImageQuality, QuotaLimits, UserUsage };
+export type { ImageQuality, PictogramSearchOrder, QuotaLimits, UserUsage };
 
 export type UserTier = "free";
 
@@ -36,6 +37,8 @@ export interface Ui {
   wordProfiles: WordProfile[];
   /** Qualitat amb què es codifiquen les imatges que puja l'usuari. */
   imageQuality: ImageQuality;
+  /** Quins pictogrames surten primer en cercar: esquemàtics o no. */
+  searchOrder: PictogramSearchOrder;
   tier: UserTier;
 }
 
@@ -54,6 +57,7 @@ export interface UserUiSettings {
   defaultSettings: DefaultSettings;
   wordProfiles?: WordProfile[];
   imageQuality?: ImageQuality;
+  searchOrder?: PictogramSearchOrder;
   tier?: UserTier;
   emailVerified?: boolean;
   role?: UserRole;
