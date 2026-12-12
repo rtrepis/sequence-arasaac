@@ -17,6 +17,7 @@ import {
   IconToggleButton,
 } from "@components/SettingsLayout";
 import { FormattedMessage, useIntl } from "react-intl";
+import { trackEvent } from "@shared/analytics/analytics";
 import { forwardRef, useImperativeHandle, useState } from "react";
 import {
   MdFormatAlignLeft,
@@ -88,6 +89,13 @@ const ViewSettingsPanel = forwardRef<DefaultSettingsPanelHandle>(
     useImperativeHandle(ref, () => ({
       syncToRedux: () => {
         dispatch(viewSettingsActionCreator(localSettings));
+        // Per a l'analítica d'ús: quines preferències s'han canviat (el nom
+        // de l'ajust, mai el valor: l'autor és text de l'usuari)
+        (Object.keys(localSettings) as (keyof ViewSettings)[])
+          .filter((key) => localSettings[key] !== reduxViewSettings[key])
+          .forEach((setting) =>
+            trackEvent("page_preference_edit", { setting }),
+          );
       },
     }));
 
