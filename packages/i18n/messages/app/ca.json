@@ -4022,14 +4022,6 @@
     "message": "Aquest botó et diu on es desa la feina i de quan és. Per guardar-la en un fitxer, al menú hi ha Descarrega.",
     "description": "Visita de l'edició: el pas del botó d'estat. «Descarrega» és l'entrada del menú lateral"
   },
-  "features.guidedTour.edit.swipe.title": {
-    "message": "Passa a la Vista lliscant",
-    "description": "Visita de l'edició, al mòbil: el pas de lliscar des de la vora, títol"
-  },
-  "features.guidedTour.edit.swipe.body": {
-    "message": "Llisca el dit des de la vora dreta de la pantalla cap a l'esquerra i aniràs a la Vista. Des de la Vista, llisca des de la vora esquerra per tornar a l'Edició.",
-    "description": "Visita de l'edició, al mòbil: com es passa d'Edició a Vista lliscant des de la vora"
-  },
   "features.guidedTour.end.title": {
     "message": "Ja ho tens",
     "description": "Darrer pas de les visites guiades, títol"
@@ -4081,14 +4073,6 @@
   "features.guidedTour.view.actionsMobile.body": {
     "message": "Aquests dos botons imprimeixen el document i el desen en PDF.",
     "description": "Visita de la vista, al mòbil: el pas dels botons d'imprimir i del PDF, a dalt"
-  },
-  "features.guidedTour.view.swipe.title": {
-    "message": "Torna a l'Edició lliscant",
-    "description": "Visita de la vista, al mòbil: el pas de lliscar des de la vora, títol"
-  },
-  "features.guidedTour.view.swipe.body": {
-    "message": "Llisca el dit des de la vora esquerra de la pantalla cap a la dreta i tornaràs a l'Edició. Les pàgines del document es desplacen una sota l'altra.",
-    "description": "Visita de la vista, al mòbil: com es torna a l'Edició lliscant des de la vora"
   },
   "news.new-layout.title": {
     "message": "L'Edició i la Vista, renovades",
@@ -4167,7 +4151,7 @@
     "description": "Títol de l'apartat 6: al mòbil"
   },
   "news.new-layout.step6.description": {
-    "message": "<p>Al mòbil és la mateixa pantalla. Per passar de l'Edició a la Vista, llisca el dit des de la vora dreta cap a l'esquerra; per tornar, des de la vora esquerra cap a la dreta. A la Vista, les pàgines es desplacen una sota l'altra, i els ajustos són al panell de baix.</p>",
+    "message": "<p>Al mòbil és la mateixa pantalla. Per passar de l'Edició a la Vista, obre el menú amb la pestanya de la vora esquerra i toca <b>Vista</b>; per tornar, toca <b>Edició</b>. A la Vista, les pàgines es desplacen una sota l'altra, i els ajustos són al panell de baix.</p>",
     "description": "Apartat 6: com es fa servir al mòbil"
   },
   "news.new-layout.step6.alt": {
@@ -4213,5 +4197,65 @@
   "features.guidedTour.view.sheet.body": {
     "message": "Toca una seqüència o un bloc de la pàgina per veure'n els ajustos. A les pàgines lliures, el pots moure i canviar-ne la mida. Cada bloc pot tenir el seu estil, i la pàgina pot portar rètols de text.",
     "description": "Visita de la vista: el pas del full, amb els blocs (seqüències i rètols)"
+  },
+  "components.settingCardSearchOrder.cardTitle": {
+    "message": "Ordre de la cerca",
+    "description": "Títol de l'ajust que tria quins pictogrames surten primer en cercar"
+  },
+  "components.settingCardSearchOrder.ariaLabel": {
+    "message": "Quins pictogrames surten primer en cercar",
+    "description": "Aria label del grup de botons de l'ordre de la cerca"
+  },
+  "components.settingCardSearchOrder.arasaac": {
+    "message": "ARASAAC",
+    "description": "Opció: l'ordre en què ARASAAC dona els pictogrames, sense tocar-lo"
+  },
+  "components.settingCardSearchOrder.schematicFirst": {
+    "message": "Esquemàtics",
+    "description": "Opció: primer els pictogrames esquemàtics d'ARASAAC. Ha de ser curt: va sota una icona"
+  },
+  "components.settingCardSearchOrder.schematicLast": {
+    "message": "Descriptius",
+    "description": "Opció: primer els pictogrames descriptius d'ARASAAC (els que no són esquemàtics). «Descriptius» és el nom que fa servir ARASAAC. Ha de ser curt: va sota una icona"
+  },
+  "components.settingCardSearchOrder.helperArasaac": {
+    "message": "Els pictogrames surten en l'ordre en què els dona ARASAAC.",
+    "description": "Explicació de l'opció «ARASAAC» de l'ordre de la cerca"
+  },
+  "components.settingCardSearchOrder.helperSchematicFirst": {
+    "message": "Primer els esquemàtics, més simples i abstractes. Dins de cada grup, l'ordre d'ARASAAC.",
+    "description": "Explicació de l'opció «Esquemàtics» de l'ordre de la cerca. La descripció dels dos estils és la d'ARASAAC"
+  },
+  "components.settingCardSearchOrder.helperSchematicLast": {
+    "message": "Primer els descriptius, més semblants a la realitat. Dins de cada grup, l'ordre d'ARASAAC.",
+    "description": "Explicació de l'opció «Descriptius» de l'ordre de la cerca. La descripció dels dos estils és la d'ARASAAC"
+  },
+  "news.search-order.title": {
+    "message": "Tria quins pictogrames surten primer en cercar",
+    "description": "Títol de la notícia «search-order»"
+  },
+  "news.search-order.summary": {
+    "message": "Els esquemàtics, més simples, o els descriptius, més semblants a la realitat: ara pots triar quins surten primer quan busques un pictograma.",
+    "description": "Resum de la notícia «search-order» al carrusel"
+  },
+  "news.search-order.content": {
+    "message": "<p>ARASAAC dibuixa molts pictogrames en dos estils: els <b>esquemàtics</b>, més simples i abstractes, i els <b>descriptius</b>, més semblants a la realitat. Fins ara la cerca te'ls donava barrejats, en l'ordre d'ARASAAC. Ara pots triar quins vols veure primer.</p><p>Val per a la <b>Cerca màgica</b>, que afegeix a la seqüència el primer pictograma de la llista, i per als pictogrames que et proposa una targeta quan en vols canviar el dibuix. El que ja tens al document no canvia.</p>",
+    "description": "Cos de la notícia «search-order»"
+  },
+  "news.search-order.step1.description": {
+    "message": "<p>Al peu del menú lateral, obre <b>Configuracions</b> i tria <b>Usuari</b>.</p>",
+    "description": "Descripció del pas 1 de «search-order»"
+  },
+  "news.search-order.step1.alt": {
+    "message": "El menú de Configuracions obert al peu del menú lateral, amb el cursor damunt de l'entrada Usuari.",
+    "description": "Text alternatiu de la imatge del pas 1 de «search-order»"
+  },
+  "news.search-order.step2.description": {
+    "message": "<p>A la secció <b>Idioma</b>, sota l'idioma de la cerca, hi ha <b>Ordre de la cerca</b>, amb tres opcions:</p><ul><li><b>ARASAAC</b>: com fins ara, en l'ordre en què els dona ARASAAC.</li><li><b>Esquemàtics</b>: primer els esquemàtics.</li><li><b>Descriptius</b>: primer els descriptius.</li></ul><p>Dins de cada grup, els pictogrames mantenen l'ordre d'ARASAAC. L'opció es queda desada com la resta de preferències.</p>",
+    "description": "Descripció del pas 2 de «search-order»"
+  },
+  "news.search-order.step2.alt": {
+    "message": "L'ajust «Ordre de la cerca» amb les opcions ARASAAC, Esquemàtics i Descriptius, i Esquemàtics triat.",
+    "description": "Text alternatiu de la imatge del pas 2 de «search-order»"
   }
 }

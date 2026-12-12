@@ -81,15 +81,6 @@ const editSteps = (intl: IntlShape, mobile: boolean): GuidedTourStep[] => {
       title: text("editStatusTitle"),
       body: text("editStatusBody"),
     },
-    ...(mobile
-      ? [
-          {
-            id: "swipe",
-            title: text("editSwipeTitle"),
-            body: text("editSwipeBody"),
-          },
-        ]
-      : []),
     {
       id: "end",
       title: text("endTitle"),
@@ -147,15 +138,6 @@ const viewSteps = (intl: IntlShape, mobile: boolean): GuidedTourStep[] => {
           title: text("viewActionsTitle"),
           body: text("viewActionsBody"),
         },
-    ...(mobile
-      ? [
-          {
-            id: "swipe",
-            title: text("viewSwipeTitle"),
-            body: text("viewSwipeBody"),
-          },
-        ]
-      : []),
     { id: "end", title: text("endTitle"), body: text("endBody") },
   ];
 };

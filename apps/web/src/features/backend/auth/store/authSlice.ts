@@ -11,6 +11,7 @@ import {
   setWordProfilesActionCreator,
   setTierActionCreator,
   updateImageQualityActionCreator,
+  updateSearchOrderActionCreator,
 } from "@features/user-settings/store/uiSlice";
 import {
   clearQuotaActionCreator,
@@ -66,6 +67,7 @@ const syncSettingsAfterAuth = async (
       viewSettings,
       wordProfiles,
       imageQuality,
+      searchOrder,
       tier,
       emailVerified,
       role,
@@ -87,6 +89,7 @@ const syncSettingsAfterAuth = async (
       dispatch(applyUserViewSettingsActionCreator(viewSettings));
     if (wordProfiles) dispatch(setWordProfilesActionCreator(wordProfiles));
     if (imageQuality) dispatch(updateImageQualityActionCreator(imageQuality));
+    if (searchOrder) dispatch(updateSearchOrderActionCreator(searchOrder));
     if (tier) dispatch(setTierActionCreator(tier));
     // El consum arriba amb la configuració: cap petició de més, i és el moment
     // en què l'app sap del cert com està el compte

@@ -13,6 +13,7 @@ import {
   extractPictCategory,
   extractPictSettings,
   extractPictVariants,
+  orderBySchematic,
 } from "../api/arasaacClient";
 import {
   selectActiveSequenceCardDefaults,
@@ -45,6 +46,10 @@ const useSearchPictogram = () => {
 
   const dispatch = useAppDispatch();
   const locale = useAppSelector((state) => state.ui.lang.search);
+  // Quins pictogrames surten primer: els esquemàtics, els altres o l'ordre
+  // d'ARASAAC. Mana tant sobre el pictograma que s'afegeix com sobre la llista
+  // d'alternatives de la targeta, que surten de la mateixa llista
+  const searchOrder = useAppSelector((state) => state.ui.searchOrder);
 
   // Cerca pictogrames per paraula i actualitza o afegeix a la seqüència.
   const getSearchPictogram = useCallback(
@@ -67,7 +72,10 @@ const useSearchPictogram = () => {
       const fromVocabulary = !isUpdate && profile !== undefined;
 
       try {
-        const data = await searchPictogramByWord(wordAraSaac, locale, isExtends);
+        const data = orderBySchematic(
+          await searchPictogramByWord(wordAraSaac, locale, isExtends),
+          searchOrder,
+        );
 
         const findBestPict: number[] = [];
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -150,7 +158,7 @@ const useSearchPictogram = () => {
         }
       }
     },
-    [locale, dispatch, amountSequence, wordProfiles, inherited],
+    [locale, dispatch, amountSequence, wordProfiles, inherited, searchOrder],
   );
 
   // Obté les settings d'un pictograma per ID i actualitza la seqüència.

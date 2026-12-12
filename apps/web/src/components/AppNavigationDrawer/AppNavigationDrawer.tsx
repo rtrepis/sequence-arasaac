@@ -334,8 +334,11 @@ const AppNavigationDrawer = ({
   /**
    * El contingut del menú. `collapsed`: la tira d'icones, amb el que es fa més
    * sovint i prou; la resta és al menú sencer, a un clic del botó de dalt.
+   * `scrollAll`: es desplaça tot el menú menys la barra de baix, i no només la
+   * llista de seqüències. És el del menú per sobre (el del mòbil): en una
+   * pantalla baixa, a la llista sola li quedava una finestreta de 56 px (B48)
    */
-  const renderContent = (collapsed: boolean) => (
+  const renderContent = (collapsed: boolean, scrollAll = false) => (
     <Box
       sx={{
         width: collapsed ? SIDEBAR_WIDTH_MINI : SIDEBAR_WIDTH_FULL,
@@ -348,161 +351,182 @@ const AppNavigationDrawer = ({
       aria-label={intl.formatMessage(messages.sidebar)}
       data-tour="menu"
     >
-      {/* Dalt: el logotip i el nom de l'app; a la tira d'icones, el logotip
-          sol. El nom de la pàgina (h1) el porta `AppShell` */}
+      {/* Tot el que hi ha damunt de la barra de baix. Amb `scrollAll` es
+          desplaça sencer (en bloc i no en flex, perquè les llistes no
+          s'encongeixin); si no, només s'hi desplaça la llista de seqüències */}
       <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: collapsed ? "center" : "flex-start",
-          gap: 1.5,
-          px: collapsed ? 0 : 2,
-          minHeight: APP_TOUCH_TARGET_MIN + 16,
-          flexShrink: 0,
-        }}
+        sx={
+          scrollAll
+            ? { flexGrow: 1, minHeight: 0, overflowY: "auto" }
+            : {
+                flexGrow: 1,
+                minHeight: 0,
+                display: "flex",
+                flexDirection: "column",
+              }
+        }
       >
-        <img src="/favicon.png" alt="" height={25} width={34.16} />
-        {!collapsed && (
-          <Typography
-            component="span"
-            variant="h5"
-            fontWeight={800}
-            noWrap
-            aria-hidden
-          >
-            {intl.formatMessage(barMessages.title)}
-          </Typography>
-        )}
-      </Box>
+        {/* Dalt: el logotip i el nom de l'app; a la tira d'icones, el logotip
+          sol. El nom de la pàgina (h1) el porta `AppShell` */}
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: collapsed ? "center" : "flex-start",
+            gap: 1.5,
+            px: collapsed ? 0 : 2,
+            minHeight: APP_TOUCH_TARGET_MIN + 16,
+            flexShrink: 0,
+          }}
+        >
+          <img src="/favicon.png" alt="" height={25} width={34.16} />
+          {!collapsed && (
+            <Typography
+              component="span"
+              variant="h5"
+              fontWeight={800}
+              noWrap
+              aria-hidden
+            >
+              {intl.formatMessage(barMessages.title)}
+            </Typography>
+          )}
+        </Box>
 
-      <Divider />
+        <Divider />
 
-      {/* Els destins */}
-      <List dense={!collapsed}>
+        {/* Els destins */}
+        <List dense={!collapsed}>
+          {!collapsed && (
+            <>
+              <SidebarItem
+                collapsed={false}
+                icon={<AiOutlineHome aria-hidden />}
+                label={intl.formatMessage(messages.welcome)}
+                to="/"
+                onClick={onClose}
+              />
+              <SidebarItem
+                collapsed={false}
+                icon={<AiOutlineRead aria-hidden />}
+                label={intl.formatMessage(messages.news)}
+                to={`/${locale}/news`}
+                onClick={onClose}
+              />
+            </>
+          )}
+          <SidebarItem
+            collapsed={collapsed}
+            icon={<AiOutlineEdit aria-hidden />}
+            label={intl.formatMessage(navigationMessages.edit)}
+            selected={isEditPage}
+            onClick={() => handleNavigate(`/${locale}/create-sequence`)}
+          />
+          <SidebarItem
+            collapsed={collapsed}
+            icon={<AiOutlineEye aria-hidden />}
+            label={intl.formatMessage(navigationMessages.view)}
+            selected={isViewPage}
+            onClick={() => handleNavigate(`/${locale}/view-sequence`)}
+          />
+        </List>
+
         {!collapsed && (
           <>
-            <SidebarItem
-              collapsed={false}
-              icon={<AiOutlineHome aria-hidden />}
-              label={intl.formatMessage(messages.welcome)}
-              to="/"
-              onClick={onClose}
-            />
-            <SidebarItem
-              collapsed={false}
-              icon={<AiOutlineRead aria-hidden />}
-              label={intl.formatMessage(messages.news)}
-              to={`/${locale}/news`}
-              onClick={onClose}
-            />
+            <Divider />
+
+            {/* El document, amb les operacions del botó d'estat */}
+            <List dense>
+              {/* Amb el document buit no hi ha res a buidar, com al botó d'estat */}
+              <SidebarItem
+                collapsed={false}
+                icon={<AiOutlineFileAdd aria-hidden />}
+                label={intl.formatMessage(statusFabMessages.actionNew)}
+                onClick={handleNewDocument}
+                disabled={durability === "pristine"}
+              />
+              <SidebarItem
+                collapsed={false}
+                icon={<AiOutlineDownload aria-hidden />}
+                label={intl.formatMessage(messages.download)}
+                onClick={handleDownloadOpen}
+              />
+              <SidebarItem
+                collapsed={false}
+                icon={<AiOutlineFolderOpen aria-hidden />}
+                label={intl.formatMessage(messages.load)}
+                onClick={handleLoadClick}
+              />
+            </List>
+
+            <Divider />
+
+            {/* Les seqüències del document, com les converses: al menú fix és
+              l'única part que es desplaça (al de per sobre, tot el menú), i la
+              configuració es queda sempre a baix */}
+            <Typography
+              variant="overline"
+              color="text.secondary"
+              sx={{ px: 2, pt: 1 }}
+            >
+              {/* A prop del límit, quantes n'hi ha i quantes en pot tenir */}
+              {sequenceAmount >= SEQUENCES_COUNT_FROM
+                ? intl.formatMessage(sequenceListMessages.titleCount, {
+                    count: sequenceAmount,
+                    max: MAX_SEQUENCES,
+                  })
+                : intl.formatMessage(sequenceListMessages.title)}
+            </Typography>
+            <Box
+              data-tour="sequences"
+              sx={
+                scrollAll
+                  ? {}
+                  : { flexGrow: 1, minHeight: 0, overflowY: "auto" }
+              }
+            >
+              <SequenceNavList
+                onSelected={handleSequenceSelected}
+                showActive={isEditPage}
+              />
+            </Box>
           </>
         )}
-        <SidebarItem
-          collapsed={collapsed}
-          icon={<AiOutlineEdit aria-hidden />}
-          label={intl.formatMessage(navigationMessages.edit)}
-          selected={isEditPage}
-          onClick={() => handleNavigate(`/${locale}/create-sequence`)}
-        />
-        <SidebarItem
-          collapsed={collapsed}
-          icon={<AiOutlineEye aria-hidden />}
-          label={intl.formatMessage(navigationMessages.view)}
-          selected={isViewPage}
-          onClick={() => handleNavigate(`/${locale}/view-sequence`)}
-        />
-      </List>
 
-      {!collapsed && (
-        <>
-          <Divider />
+        {/* A la tira d'icones, l'espai empeny la configuració a baix */}
+        {collapsed && <Box sx={{ flexGrow: 1 }} />}
 
-          {/* El document, amb les operacions del botó d'estat */}
-          <List dense>
-            {/* Amb el document buit no hi ha res a buidar, com al botó d'estat */}
-            <SidebarItem
-              collapsed={false}
-              icon={<AiOutlineFileAdd aria-hidden />}
-              label={intl.formatMessage(statusFabMessages.actionNew)}
-              onClick={handleNewDocument}
-              disabled={durability === "pristine"}
-            />
-            <SidebarItem
-              collapsed={false}
-              icon={<AiOutlineDownload aria-hidden />}
-              label={intl.formatMessage(messages.download)}
-              onClick={handleDownloadOpen}
-            />
-            <SidebarItem
-              collapsed={false}
-              icon={<AiOutlineFolderOpen aria-hidden />}
-              label={intl.formatMessage(messages.load)}
-              onClick={handleLoadClick}
-            />
-          </List>
-
-          <Divider />
-
-          {/* Les seqüències del document, com les converses: és l'única part
-              que es desplaça, i la configuració es queda sempre a baix */}
-          <Typography
-            variant="overline"
-            color="text.secondary"
-            sx={{ px: 2, pt: 1 }}
-          >
-            {/* A prop del límit, quantes n'hi ha i quantes en pot tenir */}
-            {sequenceAmount >= SEQUENCES_COUNT_FROM
-              ? intl.formatMessage(sequenceListMessages.titleCount, {
-                  count: sequenceAmount,
-                  max: MAX_SEQUENCES,
-                })
-              : intl.formatMessage(sequenceListMessages.title)}
-          </Typography>
-          <Box
-            data-tour="sequences"
-            sx={{ flexGrow: 1, minHeight: 0, overflowY: "auto" }}
-          >
-            <SequenceNavList
-              onSelected={handleSequenceSelected}
-              showActive={isEditPage}
-            />
-          </Box>
-        </>
-      )}
-
-      {/* A la tira d'icones, l'espai empeny la configuració a baix */}
-      {collapsed && <Box sx={{ flexGrow: 1 }} />}
-
-      {/* La visita guiada de la pàgina on s'és (l'edició o la vista) i
+        {/* La visita guiada de la pàgina on s'és (l'edició o la vista) i
           tornar a l'edició d'abans (B42), amb el menú obert, com les
           seqüències: a la tira d'icones no hi són. Tornar a la d'abans, només a
           l'escriptori, on es pot triar: al mòbil la vista és sempre la nova */}
-      {!collapsed && (isEditPage || isViewPage || canChooseLayout) && (
-        <List dense sx={{ flexShrink: 0 }}>
-          {(isEditPage || isViewPage) && (
-            <SidebarItem
-              collapsed={false}
-              icon={<MdOutlineTour aria-hidden />}
-              label={intl.formatMessage(guidedTourMessages.menuEntry)}
-              onClick={() => {
-                onClose();
-                requestTour(isViewPage ? "view" : "edit");
-              }}
-            />
-          )}
-          {canChooseLayout && (
-            <SidebarItem
-              collapsed={false}
-              icon={<MdUndo aria-hidden />}
-              label={intl.formatMessage(editLayoutMessages.backToClassic)}
-              onClick={() => {
-                onClose();
-                chooseLayout("classic");
-              }}
-            />
-          )}
-        </List>
-      )}
+        {!collapsed && (isEditPage || isViewPage || canChooseLayout) && (
+          <List dense sx={{ flexShrink: 0 }}>
+            {(isEditPage || isViewPage) && (
+              <SidebarItem
+                collapsed={false}
+                icon={<MdOutlineTour aria-hidden />}
+                label={intl.formatMessage(guidedTourMessages.menuEntry)}
+                onClick={() => {
+                  onClose();
+                  requestTour(isViewPage ? "view" : "edit");
+                }}
+              />
+            )}
+            {canChooseLayout && (
+              <SidebarItem
+                collapsed={false}
+                icon={<MdUndo aria-hidden />}
+                label={intl.formatMessage(editLayoutMessages.backToClassic)}
+                onClick={() => {
+                  onClose();
+                  chooseLayout("classic");
+                }}
+              />
+            )}
+          </List>
+        )}
+      </Box>
 
       {/* A baix: la configuració i el compte, en un sol botó que obre el
           menú. Amb sessió, hi surt la rodona de l'usuari. La línia de dalt, a
@@ -629,7 +653,7 @@ const AppNavigationDrawer = ({
           },
         }}
       >
-        {renderContent(false)}
+        {renderContent(false, true)}
         <SidebarTab
           placement="attached"
           direction="collapse"

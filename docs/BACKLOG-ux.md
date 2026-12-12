@@ -133,6 +133,63 @@ blocs», un pla que es proposava a §13 i no es va arribar a escriure.)*
 - **Després del pla dels estils** (B37): la part d'estil dels blocs (lletra, color, fons) ha anat
   allà (`docs/plans/PLA-estils.md`, §8.5).
 
+### B48 — Al mòbil, la llista de seqüències del menú lateral és una finestreta ✅ Resolta
+
+*(Oberta el 2026-12-10, branca `claude/android-swipe-back-arrow-nvjdrm`.)*
+
+- **Què passa**: al menú lateral (`AppNavigationDrawer`), només la llista de seqüències es desplaça;
+  la resta (logotip, Inici, Novetats, Edició, Vista, Document nou, Descarrega, Carrega, la visita
+  guiada i Configuracions) és fixa. Al mòbil, la llista es queda amb el que sobra: **56 px en un
+  mòbil de 360×640** i 176 px en un de 412×760 (mesurat amb Playwright, sis seqüències). Fer-hi
+  scroll amb el dit és difícil, i és justament on es canvia de seqüència.
+- **Opcions**:
+  1. **Al mòbil, es desplaça el menú sencer**, i no només la llista. La barra de Configuracions es
+     queda fixa a baix. La llista ocupa tantes files com seqüències hi ha, i el dit fa scroll a tot
+     el calaix, que és el que espera. És el canvi més petit (S).
+  2. **Treure alçada de dalt**: Inici, Novetats, Edició i Vista en una fila d'icones amb text, i
+     Document nou, Descarrega i Carrega dins d'un sol «Document ⋯». Allibera uns 200 px. Es pot
+     sumar a l'1.
+  3. Plegar la secció del document (acordió), tancada per defecte al mòbil. Amaga accions que es
+     fan servir.
+- **Proposta**: l'1, i el 2 si després encara se'n veuen poques.
+- **Resolta (2026-12-10)** amb l'1: el menú per sobre del contingut (`renderContent(false, true)`,
+  el del mòbil i el de la tauleta desplegada) es desplaça sencer, i la barra de Configuracions es
+  queda fixa a baix. El menú fix de la tauleta i l'escriptori no canvia. Al 360×640, la zona que
+  es desplaça fa 559 px i s'hi veuen les sis seqüències. El 2 no ha calgut.
+- **De passada**: l'avís «S'ha afegit una seqüència» surt damunt del menú obert i en tapa la llista.
+
+### B49 — Lliscar des de la vora per passar d'Edició a Vista no s'entén ➖ Abandonada
+
+*(Oberta el 2026-12-10, branca `claude/android-swipe-back-arrow-nvjdrm`. Ve de V11 de
+`docs/plans/PLA-vista-nova.md`.)*
+
+- **Què passa**: `useEdgeSwipeNavigation` (`AppShell`) passa a la Vista lliscant des de la vora
+  dreta, i a l'Edició des de l'esquerra. Té dos problemes:
+  1. **No es veu enlloc**: res de la pantalla no diu que el gest existeix. Al mòbil, l'únic camí
+     visible a la Vista és obrir el menú.
+  2. **Xoca amb el sistema**: a l'Android amb navegació per gestos, **totes dues vores** són el gest
+     d'enrere (la fletxa que surt). El sistema se l'emporta abans que arribi a la pàgina, i en
+     comptes d'anar a la Vista, el navegador torna a la pàgina anterior. A l'iPhone, la vora
+     esquerra és l'enrere del Safari. El gest de l'app és justament el de sortir.
+- **Ja fet** (mateixa branca): amb un diàleg obert (`AppDialog`, `AppFullScreenDialog`), el gest
+  d'enrere tanca el diàleg i es queda a la pàgina (`shared/hooks/useCloseOnBack.ts`). Com que és
+  l'enrere del navegador, la feina del diàleg d'edició es desa igual que amb «Tanca».
+- **Opcions**:
+  1. **Treure el lliscament i posar un control visible**: un interruptor «Edició | Vista» a la
+     fila del títol de la seqüència, al mòbil. És el patró dels segmented buttons de Material.
+  2. Una barra de navegació de baix amb Edició i Vista. És el patró de Material per a dues a cinc
+     destinacions, però al mòbil la barra de baix ja té + i la cerca.
+  3. Mantenir el lliscament però **lluny de la vora** (per exemple, sobre la fila del títol), amb la
+     pàgina seguint el dit. És fràgil: dins del contingut el dit ja arrossega pictogrames i blocs.
+- **Proposta**: l'1. El gest es treu: no es pot fer conviure amb el del sistema.
+- **Abandonada (2026-12-10)**, per decisió de l'usuari: per passar d'Edició a Vista al mòbil, el
+  camí és el menú lateral, i no s'hi afegeix cap control. Queda fet el que tanca els diàlegs amb el
+  gest d'enrere.
+- **El lliscament es treu** (2026-12-10): fora `useEdgeSwipeNavigation`, els dos passos «lliscant»
+  de la visita guiada del mòbil (la pestanya del menú ja diu que hi ha l'Edició i la Vista) i, a la
+  notícia `new-layout` (apartat 6), «llisca el dit des de la vora» passa a «obre el menú i toca
+  **Vista**», en els cinc idiomes.
+
 ### B47 — Instal·lar l'app a la pantalla d'inici (PWA) 💡 Idea (ajornada)
 
 *(Ve de F5a de P2, 2026-12-07.)*

@@ -127,16 +127,6 @@ const messages = defineMessages({
     defaultMessage: "Aquest botó et diu on es desa la feina i de quan és. Per guardar-la en un fitxer, al menú hi ha Descarrega.",
     description: "Visita de l'edició: el pas del botó d'estat. «Descarrega» és l'entrada del menú lateral",
   },
-  editSwipeTitle: {
-    id: "features.guidedTour.edit.swipe.title",
-    defaultMessage: "Passa a la Vista lliscant",
-    description: "Visita de l'edició, al mòbil: el pas de lliscar des de la vora, títol",
-  },
-  editSwipeBody: {
-    id: "features.guidedTour.edit.swipe.body",
-    defaultMessage: "Llisca el dit des de la vora dreta de la pantalla cap a l'esquerra i aniràs a la Vista. Des de la Vista, llisca des de la vora esquerra per tornar a l'Edició.",
-    description: "Visita de l'edició, al mòbil: com es passa d'Edició a Vista lliscant des de la vora",
-  },
   endTitle: {
     id: "features.guidedTour.end.title",
     defaultMessage: "Ja ho tens",
@@ -211,16 +201,6 @@ const messages = defineMessages({
     id: "features.guidedTour.view.actionsMobile.body",
     defaultMessage: "Aquests dos botons imprimeixen el document i el desen en PDF.",
     description: "Visita de la vista, al mòbil: el pas dels botons d'imprimir i del PDF, a dalt",
-  },
-  viewSwipeTitle: {
-    id: "features.guidedTour.view.swipe.title",
-    defaultMessage: "Torna a l'Edició lliscant",
-    description: "Visita de la vista, al mòbil: el pas de lliscar des de la vora, títol",
-  },
-  viewSwipeBody: {
-    id: "features.guidedTour.view.swipe.body",
-    defaultMessage: "Llisca el dit des de la vora esquerra de la pantalla cap a la dreta i tornaràs a l'Edició. Les pàgines del document es desplacen una sota l'altra.",
-    description: "Visita de la vista, al mòbil: com es torna a l'Edició lliscant des de la vora",
   },
 });
 

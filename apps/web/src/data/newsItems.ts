@@ -129,7 +129,36 @@ const printImage = (name: string, step: number): NewsImage => ({
 });
 const printId = (key: string): string => `news.print-matches-preview.${key}`;
 
+const SEARCH_ORDER = "/img/news/search-order/{locale}";
+const searchOrderImage = (name: string, step: number): NewsImage => ({
+  src: `${SEARCH_ORDER}/${name}.png`,
+  altId: `news.search-order.step${step}.alt`,
+});
+const searchOrderId = (key: string): string => `news.search-order.${key}`;
+
 export const newsItems: NewsItem[] = [
+  {
+    // L'ajust «Ordre de la cerca»: primer els pictogrames esquemàtics o els
+    // descriptius. Surt amb la release 2.5.0
+    slug: "search-order",
+    titleId: searchOrderId("title"),
+    summaryId: searchOrderId("summary"),
+    contentId: searchOrderId("content"),
+    coverImage: `${SEARCH_ORDER}/portada.png`,
+    images: [],
+    steps: [
+      {
+        descriptionId: searchOrderId("step1.description"),
+        image: searchOrderImage("menu", 1),
+      },
+      {
+        descriptionId: searchOrderId("step2.description"),
+        image: searchOrderImage("ajust", 2),
+      },
+    ],
+    date: "2026-12-10",
+    category: "millora",
+  },
   {
     // La vista nova, la de per defecte des d'aquesta release (V12 de
     // `docs/plans/PLA-vista-nova.md`), i la visita guiada que l'ensenya

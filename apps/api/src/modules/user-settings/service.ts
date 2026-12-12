@@ -44,7 +44,7 @@ const notFound = (): AppError => {
 
 export const getUiSettings = async (userId: string): Promise<UserUiSettings> => {
   const user = await UserModel.findById(userId).select(
-    "settings langSettings theme viewSettings wordProfiles imageQuality tier quotaOverride usage emailVerified role"
+    "settings langSettings theme viewSettings wordProfiles imageQuality searchOrder tier quotaOverride usage emailVerified role"
   );
   if (!user) throw notFound();
 
@@ -57,6 +57,7 @@ export const getUiSettings = async (userId: string): Promise<UserUiSettings> => 
     defaultSettings: user.settings,
     wordProfiles: user.wordProfiles ?? [],
     imageQuality: user.imageQuality ?? "print",
+    searchOrder: user.searchOrder ?? "arasaac",
     tier: user.tier ?? "free",
     emailVerified: user.emailVerified ?? false,
     role: user.role ?? "user",
@@ -109,6 +110,10 @@ export const updateUiSettings = async (
   // amb el valor per defecte els canviaria la preferència sense demanar-ho.
   if (data.imageQuality !== undefined) {
     update.imageQuality = data.imageQuality;
+  }
+  // El mateix per a l'ordre de la cerca
+  if (data.searchOrder !== undefined) {
+    update.searchOrder = data.searchOrder;
   }
 
   // El consum i l'esborrat de les imatges que sobren s'apliquen DESPRÉS

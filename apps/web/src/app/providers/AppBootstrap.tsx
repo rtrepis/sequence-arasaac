@@ -9,6 +9,7 @@ import {
   updateThemeActionCreator,
   applyUserViewSettingsActionCreator,
   updateImageQualityActionCreator,
+  updateSearchOrderActionCreator,
   regionalPageSizeDetectedActionCreator,
 } from "@features/user-settings/store/uiSlice";
 import { regionalPaperSize } from "@features/print/utils/pageFormat";
@@ -56,6 +57,9 @@ const AppBootstrap = ({ children }: AppBootstrapProps): ReactElement => {
       }
       if (storedUi.imageQuality) {
         dispatch(updateImageQualityActionCreator(storedUi.imageQuality));
+      }
+      if (storedUi.searchOrder) {
+        dispatch(updateSearchOrderActionCreator(storedUi.searchOrder));
       }
     } else {
       // Fallback: detecta l'idioma del navegador

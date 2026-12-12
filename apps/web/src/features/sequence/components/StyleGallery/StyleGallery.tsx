@@ -582,6 +582,7 @@ const StyleGallery = ({
             onClick={() => {
               // No toca el document obert: només el meu estil
               setAsDefault(menu.option.style, { withView: false });
+              trackEvent("my_style_set", { source: "gallery" });
               closeMenu();
             }}
           >

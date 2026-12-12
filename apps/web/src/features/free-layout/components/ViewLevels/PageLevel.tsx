@@ -1,3 +1,4 @@
+import { trackEvent } from "@shared/analytics/analytics";
 import React from "react";
 import { MenuItem, Select, Slider } from "@mui/material";
 import { MdCropPortrait, MdTableRows, MdViewColumn } from "react-icons/md";
@@ -186,6 +187,10 @@ const PageLevel = ({
                 if (!value) return;
                 if (sheet) dispatch(setSheetDirectionThunk(index, value));
                 else implicit.onDirectionChange(value);
+                // Sense pàgina pròpia, la direcció és la del document, i ja la
+                // compta `page_setup_change`
+                if (sheet)
+                  trackEvent("page_setting_change", { setting: "direction" });
               }}
               aria-labelledby={`${LABEL_ID}-direction`}
             >
@@ -219,6 +224,10 @@ const PageLevel = ({
                 if (sheet) dispatch(setSheetGapThunk(index, next));
                 else implicit.onGapChange(next);
               }}
+              // Una vegada en deixar anar el control, no a cada pas
+              onChangeCommitted={() =>
+                trackEvent("page_setting_change", { setting: "gap" })
+              }
               aria-labelledby={`${LABEL_ID}-gap`}
             />
           </SettingRow>

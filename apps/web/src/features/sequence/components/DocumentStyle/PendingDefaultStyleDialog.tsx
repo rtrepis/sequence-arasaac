@@ -20,6 +20,7 @@ import confirmMessages from "@components/ConfirmDialog/ConfirmDialog.lang";
 import SettingsSaveErrorDialog from "@features/backend/user-settings/components/SettingsSaveErrorDialog";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import { pendingDefaultStyleSetActionCreator } from "@features/sequence/store/styleSlice";
+import { trackEvent } from "@shared/analytics/analytics";
 import { useSetDefaultStyle } from "@features/sequence/hooks/useSetDefaultStyle";
 import messages from "./DocumentStyle.lang";
 
@@ -34,7 +35,10 @@ const PendingDefaultStyleDialog = (): React.ReactElement => {
     dispatch(pendingDefaultStyleSetActionCreator(null));
 
   const handleMakeDefault = () => {
-    if (pending) setAsDefault(pending);
+    if (pending) {
+      setAsDefault(pending);
+      trackEvent("my_style_set", { source: "file" });
+    }
     handleCancel();
   };
 
