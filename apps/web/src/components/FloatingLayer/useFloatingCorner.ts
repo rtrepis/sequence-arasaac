@@ -11,11 +11,15 @@ import { setFloatingCorner } from "./floatingCorner";
  * els controls flotants de l'app fan `APP_CONTROL_SIZE` de costat i la reserva
  * ja es deriva d'aquell token. El que canvia d'una capa a l'altra és l'alçada
  * del text, no l'amplada del botó.
+ *
+ * Amb `enabled` a `false` no declara res: la capa existeix però no és al racó
+ * (el botó d'estat, quan al mòbil viu a la barra de baix).
  */
-export const useFloatingCorner = (id: string): void => {
+export const useFloatingCorner = (id: string, enabled = true): void => {
   useEffect(() => {
+    if (!enabled) return undefined;
     setFloatingCorner(id, FLOATING_CONTROL_CLEARANCE);
 
     return () => setFloatingCorner(id, null);
-  }, [id]);
+  }, [id, enabled]);
 };

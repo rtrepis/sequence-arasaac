@@ -1095,5 +1095,6 @@
   "news.search-order.step1.description": "<p>En bas du menu latéral, ouvre <b>Paramètres</b> et choisis <b>Utilisateur</b>.</p>",
   "news.search-order.step1.alt": "Le menu Paramètres ouvert en bas du menu latéral, avec le curseur sur l'entrée Utilisateur.",
   "news.search-order.step2.description": "<p>Dans la section <b>Langue</b>, sous la langue de recherche, il y a <b>Ordre de la recherche</b>, avec trois options :</p><ul><li><b>ARASAAC</b> : comme avant, dans l'ordre donné par ARASAAC.</li><li><b>Schématiques</b> : les schématiques d'abord.</li><li><b>Descriptifs</b> : les descriptifs d'abord.</li></ul><p>Dans chaque groupe, les pictogrammes gardent l'ordre d'ARASAAC. L'option est enregistrée comme le reste de tes préférences.</p>",
-  "news.search-order.step2.alt": "Le réglage « Ordre de la recherche » avec les options ARASAAC, Schématiques et Descriptifs, et Schématiques choisi."
+  "news.search-order.step2.alt": "Le réglage « Ordre de la recherche » avec les options ARASAAC, Schématiques et Descriptifs, et Schématiques choisi.",
+  "components.mobileNavBar.label": "Édition et vue"
 }

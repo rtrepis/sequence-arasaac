@@ -286,6 +286,11 @@ Tot el que sura per damunt de la pàgina. Font única de veritat:
 - **Una sola àncora**: `FLOATING_EDGE_GAP` (16 px) del cantó, tant per al botó
   d'estat com per a les fletxes de novetats —i, per sota de `sm`, també per als
   avisos flotants, que hi comparteixen franja.
+- **Al mòbil, el botó d'estat no sura**: viu a la dreta de la barra de navegació
+  de baix (`MobileNavBar`, vegeu `navegacio.md`), i la frase d'estat i les
+  accions en surten cap amunt. Mentre hi és, no declara el racó
+  (`useFloatingCorner` amb `enabled` a `false`) i els avisos ocupen tota
+  l'amplada.
 
 ## Estat de migració
 

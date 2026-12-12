@@ -667,28 +667,6 @@ test.describe("al telèfon (Pixel 7)", () => {
   const { defaultBrowserType: _browser, ...pixel } = devices["Pixel 7"];
   test.use(pixel);
   runSuite();
-
-  test("lliscar des de la vora passa de la vista a l'edició i tornar (V11)", async ({
-    page,
-  }) => {
-    await openInView(page, SIMPLE);
-    const viewport = page.viewportSize();
-    if (!viewport) throw new Error("sense viewport");
-    const drag = await finger(page);
-    const y = viewport.height / 2;
-
-    // Lliscar per dins de la pantalla no canvia de pàgina: només des de la vora
-    await drag({ x: 80, y }, { x: 300, y });
-    await expect(page).toHaveURL(/\/view-sequence/);
-
-    // A la vista, des de la vora esquerra cap a la dreta: a l'edició
-    await drag({ x: 4, y }, { x: 220, y });
-    await expect(page).toHaveURL(/\/create-sequence/);
-
-    // A l'edició, des de la vora dreta cap a l'esquerra: a la vista
-    await drag({ x: viewport.width - 4, y }, { x: viewport.width - 220, y });
-    await expect(page).toHaveURL(/\/view-sequence/);
-  });
 });
 
 test.describe("a la tauleta en vertical (iPad Mini)", () => {

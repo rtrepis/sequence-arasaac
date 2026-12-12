@@ -1,12 +1,13 @@
 // L'estructura de la vista nova (`docs/plans/PLA-vista-nova.md`): a dalt, només
 // la franja verda de la pàgina d'inici; al costat, el menú lateral
 // (`AppNavigationDrawer`), com el d'un xat; i el contingut. Sense barra de dalt:
-// Edició, Vista i la configuració són al menú.
+// Edició, Vista i la configuració són al menú. Al mòbil, Edició i Vista també
+// són a la barra de baix (`MobileNavBar`), amb el botó d'estat.
 //
 // La vista vella és `BarNavigation`, sencera i sense condicions. `LanguageLayout`
 // tria l'una o l'altra amb `useEditLayout`, i el dia que es retiri la vella (B42)
 // n'hi haurà prou d'esborrar-la.
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Box, Container } from "@mui/material";
 import { FormattedMessage, useIntl } from "react-intl";
 import { useLocation } from "react-router-dom";
@@ -17,6 +18,8 @@ import SidebarTab from "@components/AppNavigationDrawer/SidebarTab";
 import drawerMessages from "@components/AppNavigationDrawer/AppNavigationDrawer.lang";
 import {
   ASIDE_WIDTH_VARIABLE,
+  BOTTOM_NAV_HEIGHT_VARIABLE,
+  BottomNavHeightContext,
   SIDEBAR_TAB_WIDTH,
   SIDEBAR_WIDTH_FULL,
   SIDEBAR_WIDTH_MINI,
@@ -29,6 +32,7 @@ import {
 } from "@components/AppNavigationDrawer/sidebarLayout";
 import barMessages from "@components/BarNavigation/BarNavigation.lang";
 import useRouteAnnouncement from "@components/BarNavigation/useRouteAnnouncement";
+import { MobileNavBar, useMobileNavBarShown } from "@components/MobileNavBar";
 
 /** Fora de la pantalla però llegible pels lectors de pantalla */
 const visuallyHidden = {
@@ -42,9 +46,17 @@ const visuallyHidden = {
 interface AppShellProps {
   // ReactNode i no ReactElement: com a layout rep diversos fills (avisos + Outlet)
   children: React.ReactNode;
+  /**
+   * El que va a la dreta de la barra de baix del mòbil (`MobileNavBar`): el
+   * botó d'estat del document, que arriba de fora perquè és d'una feature
+   */
+  bottomNavEnd?: React.ReactNode;
 }
 
-const AppShell = ({ children }: AppShellProps): React.ReactElement => {
+const AppShell = ({
+  children,
+  bottomNavEnd,
+}: AppShellProps): React.ReactElement => {
   const intl = useIntl();
   const routeAnnouncement = useRouteAnnouncement();
 
@@ -92,6 +104,27 @@ const AppShell = ({ children }: AppShellProps): React.ReactElement => {
     if (page === "edit") setCollapsed(false);
   }
 
+  // La barra de baix del mòbil, a l'edició i a la vista. La seva alçada es
+  // mesura (la vora segura de baix del telèfon hi suma) i es passa a les capes
+  // que s'hi posen a sobre
+  const showBottomNav = useMobileNavBarShown();
+  const bottomNavRef = useRef<HTMLElement>(null);
+  const [bottomNavHeight, setBottomNavHeight] = useState(0);
+  useLayoutEffect(() => {
+    const nav = bottomNavRef.current;
+    if (!showBottomNav || !nav) {
+      setBottomNavHeight(0);
+      return undefined;
+    }
+    const measure = () =>
+      setBottomNavHeight(Math.round(nav.getBoundingClientRect().height));
+    measure();
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const observer = new ResizeObserver(measure);
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, [showBottomNav]);
+
   // En passar a l'escriptori, el menú per sobre ja no té sentit
   useEffect(() => {
     if (device === "desktop") setOverlayOpen(false);
@@ -104,6 +137,7 @@ const AppShell = ({ children }: AppShellProps): React.ReactElement => {
         [SIDEBAR_WIDTH_VARIABLE]: `${sidebarWidth}px`,
         [TOP_HEIGHT_VARIABLE]: `${TOP_STRIP_HEIGHT}px`,
         [TOP_FIXED_VARIABLE]: `${TOP_STRIP_HEIGHT}px`,
+        [BOTTOM_NAV_HEIGHT_VARIABLE]: `${bottomNavHeight}px`,
         // El contingut comença on acaben el menú i la franja, i acaba on comença
         // la columna fixa de la dreta, si n'hi ha (la dels ajustos de la vista,
         // que declara la seva amplada). Al paper no hi són
@@ -174,9 +208,13 @@ const AppShell = ({ children }: AppShellProps): React.ReactElement => {
         }}
       >
         <SidebarWidthContext.Provider value={sidebarWidth}>
-          {children}
+          <BottomNavHeightContext.Provider value={bottomNavHeight}>
+            {children}
+          </BottomNavHeightContext.Provider>
         </SidebarWidthContext.Provider>
       </Container>
+
+      {showBottomNav && <MobileNavBar ref={bottomNavRef} end={bottomNavEnd} />}
     </Box>
   );
 };

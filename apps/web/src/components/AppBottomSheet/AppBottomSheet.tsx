@@ -116,6 +116,12 @@ export interface AppBottomSheetProps {
    * `FloatingLayer`. Només cal canviar-lo si mai n'hi hagués dos alhora.
    */
   layerId?: string;
+  /**
+   * El que hi ha fix a baix de tot, per sota del panell (la barra de baix del
+   * mòbil), en px: el panell s'hi posa a sobre. Amb el teclat virtual obert, el
+   * teclat ho tapa i el panell puja amb el teclat.
+   */
+  bottomOffset?: number;
 }
 
 /** El gest que s'està fent sobre la capçalera. */
@@ -140,9 +146,18 @@ const AppBottomSheet = ({
   header,
   children,
   layerId = "app-bottom-sheet",
+  bottomOffset = 0,
 }: AppBottomSheetProps): ReactElement => {
   const contentId = useId();
-  const viewport = useVisibleViewport();
+  const visibleViewport = useVisibleViewport();
+  // El panell treballa amb el que queda damunt del que hi ha a baix (el teclat
+  // o la barra de sota, el que sigui més alt): és la seva pantalla
+  const bottom = Math.max(visibleViewport.bottom, bottomOffset);
+  const viewport = {
+    ...visibleViewport,
+    height: visibleViewport.height - (bottom - visibleViewport.bottom),
+    bottom,
+  };
 
   // Plegat, es veu la capçalera i prou: la seva alçada es mesura, perquè
   // depèn del que s'hi posi i de l'amplada
@@ -200,8 +215,8 @@ const AppBottomSheet = ({
   const floor = Math.min(settledVisible, heights.half);
   useEffect(() => {
     setFloatingFloor(layerId, floor + viewport.bottom);
-    setFloatingInset(layerId, settledVisible);
-  }, [layerId, floor, settledVisible, viewport.bottom]);
+    setFloatingInset(layerId, settledVisible + bottomOffset);
+  }, [layerId, floor, settledVisible, viewport.bottom, bottomOffset]);
 
   // El sòcol: on es queda el botó d'estat, que no segueix el panell quan puja
   // (el panell el tapa a mig i a sencer). Només depèn de l'alçada plegat

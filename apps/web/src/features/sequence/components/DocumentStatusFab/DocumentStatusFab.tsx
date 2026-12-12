@@ -5,6 +5,10 @@
 // Existeix perquè l'autodesat és invisible: la seqüència es guarda sola al
 // navegador, però qui la mira no en té cap senyal i no pot saber que allò
 // encara no és enlloc de durador (troballa A1b de l'auditoria d'UX).
+//
+// Té dos llocs (`placement`): sura al racó inferior dret, i al mòbil viu a la
+// dreta de la barra de baix (`MobileNavBar`), amb Edició i Vista. Mai tots
+// dos: quan hi ha la barra, el que sura no es pinta.
 import React, { ReactElement, useState } from "react";
 import {
   Box,
@@ -46,6 +50,7 @@ import { floatingBaseCss, useFloatingCorner } from "@components/FloatingLayer";
 import SaveDocumentModal from "@features/backend/documents/components/SaveDocumentModal";
 import ModalDownload from "@components/ButtonWithModalDownload/ModalDownload";
 import ConfirmDialog from "@components/ConfirmDialog/ConfirmDialog";
+import { useMobileNavBarShown } from "@components/MobileNavBar";
 import messages from "./DocumentStatusFab.lang";
 import { selectIsLoggedIn } from "@features/backend/auth/store/authSelectors";
 import { ACCOUNTS_ENABLED } from "@/configs/accountsConfig";
@@ -69,7 +74,20 @@ const isToday = (at: number): boolean => {
   );
 };
 
-const DocumentStatusFab = (): ReactElement => {
+interface DocumentStatusFabProps {
+  /**
+   * `floating`: sura al racó de la finestra. `bar`: dins de la barra de baix del
+   * mòbil, i el que hi s'obre (la frase d'estat i les accions) creix cap amunt
+   */
+  placement?: "floating" | "bar";
+}
+
+/** El costat del botó a la barra de baix: el mateix que el «+» de la cerca */
+const BAR_CONTROL_SIZE = 48;
+
+const DocumentStatusFab = ({
+  placement = "floating",
+}: DocumentStatusFabProps): ReactElement | null => {
   const intl = useIntl();
   const dispatch = useAppDispatch();
   const status = useAppSelector(selectDocumentStatus);
@@ -80,8 +98,14 @@ const DocumentStatusFab = (): ReactElement => {
   const [isDownloadOpen, setIsDownloadOpen] = useState(false);
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
 
-  // Mentre el botó hi sigui, els avisos del peu li deixen el racó lliure
-  useFloatingCorner("document-status-fab");
+  // A la vista nova, al mòbil, el botó és a la barra de baix i no sura
+  const { isNew } = useEditLayout();
+  const navBarShown = useMobileNavBarShown() && isNew;
+  const inBar = placement === "bar";
+  const isHiddenFloating = !inBar && navBarShown;
+
+  // Mentre el botó sigui al racó, els avisos del peu li deixen lloc
+  useFloatingCorner("document-status-fab", !inBar && !isHiddenFloating);
 
   const durability = getDocumentDurability(status);
 
@@ -249,7 +273,6 @@ const DocumentStatusFab = (): ReactElement => {
   // A la vista nova, «Descarrega» i «Document nou» ja són al menú lateral: el
   // botó només diu on és la feina i, amb sessió, la desa al núvol
   // (`docs/plans/PLA-vista-nova.md`)
-  const { isNew } = useEditLayout();
   const allActions = [
     ...(isLoggedIn
       ? [
@@ -283,122 +306,150 @@ const DocumentStatusFab = (): ReactElement => {
     ? allActions.filter((action) => action.key === "cloud")
     : allActions;
 
+  if (isHiddenFloating) return null;
+
+  // La columna: la frase d'estat a dalt i el botó a baix, alineats a la dreta i
+  // ancorats a baix, de manera que el que s'hi afegeix creix cap amunt sense
+  // haver de calcular-ne l'alçada
+  const columnSx = {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-end",
+    gap: 1,
+  } as const;
+
+  const controlSize = inBar ? BAR_CONTROL_SIZE : APP_CONTROL_SIZE;
+
   return (
     <>
       <Box
         data-tour="document-status"
-        sx={{
-          position: "fixed",
-          // Just per damunt del panell de baix plegat (el sòcol que declara
-          // `AppBottomSheet`), i no el segueix quan puja: a mig i a sencer el
-          // panell el tapa, i es torna a veure quan baixa. Sense panell, zero
-          bottom: `calc(${FLOATING_EDGE_GAP}px + ${floatingBaseCss})`,
-          // A la vista nova, a l'esquerra de la columna d'ajustos fixa
-          right: `calc(${FLOATING_EDGE_GAP}px + var(${ASIDE_WIDTH_VARIABLE}, 0px))`,
-          // Columna alineada a la dreta i ancorada a baix: el que s'hi afegeix
-          // creix cap amunt, de manera que la frase d'estat queda per sobre de
-          // les accions sense haver de calcular-ne l'alçada
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "flex-end",
-          gap: 1,
-          // Per sota del panell de baix (`mobileStepper`), que el tapa quan
-          // puja; per damunt de tota la resta de la pàgina
-          zIndex: (theme) => theme.zIndex.mobileStepper - 1,
-          "@media print": { display: "none" },
-        }}
+        sx={
+          inBar
+            ? {
+                // A la barra ocupa només el botó; la columna en surt per dalt
+                position: "relative",
+                width: controlSize,
+                height: controlSize,
+                flexShrink: 0,
+              }
+            : {
+                position: "fixed",
+                // Just per damunt del panell de baix plegat (el sòcol que declara
+                // `AppBottomSheet`), i no el segueix quan puja: a mig i a sencer el
+                // panell el tapa, i es torna a veure quan baixa. Sense panell, zero
+                bottom: `calc(${FLOATING_EDGE_GAP}px + ${floatingBaseCss})`,
+                // A la vista nova, a l'esquerra de la columna d'ajustos fixa
+                right: `calc(${FLOATING_EDGE_GAP}px + var(${ASIDE_WIDTH_VARIABLE}, 0px))`,
+                // Per sota del panell de baix (`mobileStepper`), que el tapa quan
+                // puja; per damunt de tota la resta de la pàgina
+                zIndex: (theme) => theme.zIndex.mobileStepper - 1,
+                "@media print": { display: "none" },
+              }
+        }
       >
-        {/* La frase d'estat va a dalt de tot de la columna: les accions
+        <Box
+          sx={
+            inBar
+              ? { ...columnSx, position: "absolute", right: 0, bottom: 0 }
+              : columnSx
+          }
+        >
+          {/* La frase d'estat va a dalt de tot de la columna: les accions
             s'obren cap amunt i les seves etiquetes ocupen l'esquerra, on
             abans hi queia el panell */}
-        {isOpen && (
-          <Paper
-            elevation={3}
-            sx={{
-              width: 260,
-              maxWidth: `calc(100vw - ${FLOATING_EDGE_GAP * 2}px)`,
-              p: 1.5,
-              borderRadius: `${APP_CORNER_RADIUS}px`,
-              pointerEvents: "none",
+          {isOpen && (
+            <Paper
+              elevation={3}
+              sx={{
+                width: 260,
+                maxWidth: `calc(100vw - ${FLOATING_EDGE_GAP * 2}px)`,
+                p: 1.5,
+                borderRadius: `${APP_CORNER_RADIUS}px`,
+                pointerEvents: "none",
+              }}
+            >
+              <Typography variant="body2" fontWeight="bold">
+                {statusText}
+              </Typography>
+              {hintText && (
+                <Typography variant="caption" color="text.secondary">
+                  {hintText}
+                </Typography>
+              )}
+            </Paper>
+          )}
+
+          <SpeedDial
+            ariaLabel={`${intl.formatMessage(messages.fabLabel)}: ${statusText}`}
+            open={isOpen}
+            // Només obre el clic (que el teclat també provoca amb Enter). El
+            // ratolí per sobre no: passar pel racó no és voler saber on es desa
+            // la feina, i amb l'obertura per hover el clic següent la tancaria,
+            // de manera que el botó semblaria mort. El focus tampoc: en tancar-se
+            // el diàleg de descàrrega el focus torna al botó i el panell es
+            // tornaria a obrir tot sol.
+            onOpen={(_event, reason) => {
+              if (reason !== "toggle") return;
+
+              setIsOpen(true);
+              // El gest que Firefox necessita per concedir emmagatzematge
+              // persistent, i el moment de l'app on demanar-lo té més sentit:
+              // qui obre això està preguntant precisament on es desa la feina
+              void requestPersistentStorage();
+            }}
+            // Tanca tot menys treure-hi el ratolí de sobre: qui l'ha obert per
+            // llegir l'estat pot moure el cursor mentre llegeix
+            onClose={(_event, reason) => {
+              if (reason !== "mouseLeave") setIsOpen(false);
+            }}
+            icon={statusIcon}
+            // La forma del toggle seleccionat, que és la marca de la casa: fins
+            // ara era un `Fab` rodó de MUI, sense cap decisió nostra i sense
+            // assemblar-se a cap dels controls que té a sota
+            FabProps={{
+              sx: [
+                floatingControlSx(fabColor),
+                // La icona, tan gran com la dels altres controls de la casa (el
+                // botó d'estil de la capçalera): la de MUI hi quedava petita
+                {
+                  width: controlSize,
+                  height: controlSize,
+                  fontSize: inBar ? 24 : 26,
+                  "& svg": { fontSize: "inherit" },
+                },
+              ],
             }}
           >
-            <Typography variant="body2" fontWeight="bold">
-              {statusText}
-            </Typography>
-            {hintText && (
-              <Typography variant="caption" color="text.secondary">
-                {hintText}
-              </Typography>
-            )}
-          </Paper>
-        )}
-
-        <SpeedDial
-          ariaLabel={`${intl.formatMessage(messages.fabLabel)}: ${statusText}`}
-          open={isOpen}
-          // Només obre el clic (que el teclat també provoca amb Enter). El
-          // ratolí per sobre no: passar pel racó no és voler saber on es desa
-          // la feina, i amb l'obertura per hover el clic següent la tancaria,
-          // de manera que el botó semblaria mort. El focus tampoc: en tancar-se
-          // el diàleg de descàrrega el focus torna al botó i el panell es
-          // tornaria a obrir tot sol.
-          onOpen={(_event, reason) => {
-            if (reason !== "toggle") return;
-
-            setIsOpen(true);
-            // El gest que Firefox necessita per concedir emmagatzematge
-            // persistent, i el moment de l'app on demanar-lo té més sentit:
-            // qui obre això està preguntant precisament on es desa la feina
-            void requestPersistentStorage();
-          }}
-          // Tanca tot menys treure-hi el ratolí de sobre: qui l'ha obert per
-          // llegir l'estat pot moure el cursor mentre llegeix
-          onClose={(_event, reason) => {
-            if (reason !== "mouseLeave") setIsOpen(false);
-          }}
-          icon={statusIcon}
-          // La forma del toggle seleccionat, que és la marca de la casa: fins
-          // ara era un `Fab` rodó de MUI, sense cap decisió nostra i sense
-          // assemblar-se a cap dels controls que té a sota
-          FabProps={{
-            sx: [
-              floatingControlSx(fabColor),
-              // La icona, tan gran com la dels altres controls de la casa (el
-              // botó d'estil de la capçalera): la de MUI hi quedava petita
-              {
-                width: APP_CONTROL_SIZE,
-                height: APP_CONTROL_SIZE,
-                fontSize: 26,
-                "& svg": { fontSize: "inherit" },
-              },
-            ],
-          }}
-        >
-          {actions.map((action) => (
-            <SpeedDialAction
-              key={action.key}
-              icon={action.icon}
-              tooltipTitle={action.label}
-              tooltipOpen
-              onClick={action.onClick}
-              // Les etiquetes sempre visibles (l'usuari tàctil no té hover) i
-              // en una sola línia: partides s'encavalquen amb l'acció del costat
-              sx={{
-                ".MuiSpeedDialAction-staticTooltipLabel": {
-                  whiteSpace: "nowrap",
-                },
-              }}
-              // El `small` de MUI es queda a 40, per sota de la diana mínima
-              FabProps={{
-                disabled: action.disabled,
-                sx: [
-                  floatingControlSx(),
-                  { width: APP_TOUCH_TARGET_MIN, height: APP_TOUCH_TARGET_MIN },
-                ],
-              }}
-            />
-          ))}
-        </SpeedDial>
+            {actions.map((action) => (
+              <SpeedDialAction
+                key={action.key}
+                icon={action.icon}
+                tooltipTitle={action.label}
+                tooltipOpen
+                onClick={action.onClick}
+                // Les etiquetes sempre visibles (l'usuari tàctil no té hover) i
+                // en una sola línia: partides s'encavalquen amb l'acció del costat
+                sx={{
+                  ".MuiSpeedDialAction-staticTooltipLabel": {
+                    whiteSpace: "nowrap",
+                  },
+                }}
+                // El `small` de MUI es queda a 40, per sota de la diana mínima
+                FabProps={{
+                  disabled: action.disabled,
+                  sx: [
+                    floatingControlSx(),
+                    {
+                      width: APP_TOUCH_TARGET_MIN,
+                      height: APP_TOUCH_TARGET_MIN,
+                    },
+                  ],
+                }}
+              />
+            ))}
+          </SpeedDial>
+        </Box>
       </Box>
 
       {/* Anunci per a lectors de pantalla. Només els estats que l'usuari ha de

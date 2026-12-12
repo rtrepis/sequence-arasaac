@@ -189,6 +189,10 @@ blocs», un pla que es proposava a §13 i no es va arribar a escriure.)*
   de la visita guiada del mòbil (la pestanya del menú ja diu que hi ha l'Edició i la Vista) i, a la
   notícia `new-layout` (apartat 6), «llisca el dit des de la vora» passa a «obre el menú i toca
   **Vista**», en els cinc idiomes.
+- **Represa amb l'opció 2 (2026-12-12)**, per decisió de l'usuari: al mòbil, a l'edició i a la
+  vista, una barra de baix amb **Edició** i **Vista** i el botó d'estat (`MobileNavBar`), sota la
+  cerca i sota el panell d'ajustos. Vegeu «Menú lateral» a `docs/estandards/navegacio.md`. La prova
+  e2e del lliscament (V11, `mobile-view.spec.ts`), que havia quedat sense treure, se'n va.
 
 ### B47 — Instal·lar l'app a la pantalla d'inici (PWA) 💡 Idea (ajornada)
 
