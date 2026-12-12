@@ -259,7 +259,11 @@ const GuidedTour = ({
               placement="bottom"
               disablePortal
               // A sota del tros il·luminat; si no hi cap (el menú lateral fa
-              // tota l'alçada), a sobre, al costat o a l'altre costat
+              // tota l'alçada), a sobre, al costat o a l'altre costat. I si no
+              // hi cap enlloc (al mòbil, el full de la vista ocupa gairebé tota
+              // la pantalla), la targeta es queda dins de la pantalla, per
+              // damunt del tros il·luminat: és millor tapar-ne un tros que
+              // deixar «Següent» fora de l'abast del dit (B50)
               modifiers={[
                 {
                   name: "flip",
@@ -268,7 +272,10 @@ const GuidedTour = ({
                     fallbackPlacements: ["top", "right", "left"],
                   },
                 },
-                { name: "preventOverflow", options: { padding: 8 } },
+                {
+                  name: "preventOverflow",
+                  options: { padding: 8, altAxis: true, tether: false },
+                },
               ]}
             >
               {card}

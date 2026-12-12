@@ -68,7 +68,6 @@ l'entrada.
 |---|---|---|---|---|
 | C1 | Botons que només diuen què fan amb el hover | En tauleta no hi ha hover, i la tauleta és el dispositiu habitual en AAC | M | Sí: on es fa lloc a les etiquetes visibles |
 | C28 | Girar el mòbil tanca el diàleg d'edició | Es pot perdre el que s'estava editant, i girar el mòbil és habitual | S | No |
-| B50 | Al mòbil, la visita guiada de la vista deixa la tarja del pas del full fora de la pantalla | El botó «Següent» no es veu i la visita queda encallada al tercer pas | S | No |
 
 ### Més endavant
 
@@ -689,7 +688,7 @@ la prova falla: el PDF en blanc es desava amb el missatge d'èxit.
 
 Ambigüitat real, però amb context (posició, títol de secció) que ajuda a desfer-la.
 
-### B50 — Al mòbil, la tarja del pas del full de la visita de la vista surt de la pantalla 🔴 Oberta
+### B50 — Al mòbil, la tarja del pas del full de la visita de la vista surt de la pantalla ✅ Resolta
 
 *(Trobada el 2026-12-12, en provar la visita amb la barra de baix del mòbil. Ja passava abans de la
 barra.)*
@@ -700,6 +699,10 @@ barra.)*
   de la pantalla i no es pot tocar. Amb el teclat (Enter) s'hi passa; amb el dit, no.
 - **Proposta**: que `GuidedTour` posi la tarja per sobre de l'objectiu quan no hi cap a sota, i si
   no hi cap enlloc, que la deixi damunt de l'objectiu, ancorada a baix de la pantalla.
+- **Resolta (2026-12-12)**: al `Popper` de `GuidedTour`, `preventOverflow` amb `altAxis` i sense
+  `tether`: si la targeta no hi cap enlloc, es queda dins de la pantalla per damunt del tros
+  il·luminat. Els passos que hi cabien no canvien. Prova e2e a `edit-mobile.spec.ts`, que recorre
+  la visita de la vista al Pixel 7 tocant «Següent» a cada pas.
 
 ### B1 — Una icona de núvol per a dues destinacions oposades ✅ Resolta
 
