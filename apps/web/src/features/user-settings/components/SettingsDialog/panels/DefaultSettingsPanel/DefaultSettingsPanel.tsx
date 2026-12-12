@@ -24,6 +24,7 @@ import {
 } from "@/configs/defaultSettingsConfig";
 import { updateDefaultSettingsActionCreator } from "@features/user-settings/store/uiSlice";
 import { deepEqual } from "@features/sequence/style/styleModel";
+import { trackEvent } from "@shared/analytics/analytics";
 import MyStyleHeader from "./MyStyleHeader";
 import { FormattedMessage } from "react-intl";
 import formMessages from "./DefaultForm.lang";
@@ -33,6 +34,42 @@ import DefaultForm from "./DefaultForm";
 export interface DefaultSettingsPanelHandle {
   syncToRedux: () => void;
 }
+
+// El nom amb què es compta cada ajust del meu estil a l'analítica d'ús. Amb
+// `Record`, un ajust nou que no hi sigui no compila
+type Group = keyof DefaultSettings;
+const MY_STYLE_SETTINGS: {
+  [G in Group]: Record<keyof DefaultSettings[G], string>;
+} = {
+  pictApiAra: {
+    fitzgerald: "fitzgerald",
+    skin: "skin",
+    hair: "hair",
+    color: "color",
+  },
+  pictSequence: {
+    borderIn: "border_in",
+    borderOut: "border_out",
+    font: "font",
+    numberFont: "number_font",
+    numbered: "numbered",
+    textPosition: "text_position",
+  },
+};
+
+/** Els noms dels ajustos del meu estil que canvien de `before` a `after` */
+const changedMyStyleSettings = (
+  before: DefaultSettings,
+  after: DefaultSettings,
+): string[] =>
+  (Object.keys(MY_STYLE_SETTINGS) as Group[]).flatMap((group) => {
+    const names: Record<string, string> = MY_STYLE_SETTINGS[group];
+    const was: Record<string, unknown> = { ...before[group] };
+    const now: Record<string, unknown> = { ...after[group] };
+    return Object.keys(names)
+      .filter((key) => !deepEqual(was[key], now[key]))
+      .map((key) => names[key]);
+  });
 
 const DefaultSettingsPanel = forwardRef<DefaultSettingsPanelHandle>(
   (_, ref): React.ReactElement => {
@@ -121,6 +158,10 @@ const DefaultSettingsPanel = forwardRef<DefaultSettingsPanelHandle>(
       const settings = buildSettings();
       if (deepEqual(settings, myStyle)) return;
       dispatch(updateDefaultSettingsActionCreator(settings));
+      // Per a l'analítica d'ús: quins ajustos s'han canviat, no a quin valor
+      changedMyStyleSettings(myStyle, settings).forEach((setting) =>
+        trackEvent("my_style_edit", { setting }),
+      );
     }, [dispatch, buildSettings, myStyle]);
 
     useImperativeHandle(ref, () => ({ syncToRedux }), [syncToRedux]);

@@ -508,6 +508,19 @@ const ViewSequencesSettingsContent = ({
       current.orientation === orientation
     )
       return;
+    // Per a l'analítica d'ús: què ha canviat l'usuari, amb el valor triat
+    if (current.pageSize !== pageSize)
+      trackEvent("page_setup_change", { setting: "paper", value: pageSize });
+    if (current.orientation !== orientation)
+      trackEvent("page_setup_change", {
+        setting: "orientation",
+        value: orientation,
+      });
+    if (current.direction !== direction)
+      trackEvent("page_setup_change", {
+        setting: "direction",
+        value: direction,
+      });
     // Amb la pantalla sencera, el full canvia de mida i els blocs s'hi
     // recol·loquen (`changePageLayoutThunk`)
     dispatch(

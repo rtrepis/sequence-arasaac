@@ -1,3 +1,4 @@
+import { trackEvent } from "@shared/analytics/analytics";
 import type { RootState } from "@/app/store";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import { isBoxed } from "@features/free-layout/model/placement";
@@ -65,6 +66,7 @@ export const useSheetDisposition = (
 
   const change = (next: Disposition) => {
     if (next === disposition) return;
+    trackEvent("page_disposition_change", { disposition: next });
     if (next === "auto") {
       dispatch(setSheetModeThunk(sheetIndex, "auto"));
       return;
