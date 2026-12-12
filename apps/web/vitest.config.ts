@@ -33,7 +33,6 @@ export default mergeConfig(
         "src/components/PictogramCard/PictogramCard.test.tsx",
         "src/components/PictogramSearch/PictogramSearch.test.tsx",
         "src/components/SettingsCards/SettingCard/SettingCard.test.tsx",
-        "src/features/pictogram/components/MagicSearch/MagicSearch.test.tsx",
         "src/features/user-settings/store/uiSlice.test.tsx",
       ],
     },

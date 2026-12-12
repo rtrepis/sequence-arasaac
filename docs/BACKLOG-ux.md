@@ -85,7 +85,7 @@ l'entrada.
 | N3 | Notícia de llegibilitat | Prioritat baixa i cost alt (captura d'«abans») | M |
 | B30 | No hi ha historial de desfer i refer | El desfer que ja existeix cobreix els canvis d'estil, «Aplica a tots» i «Restableix», que són els que esborren més feina d'un cop | L |
 | C20 | Errors d'axe als controls del formulari d'edició del pictograma | Són d'abans; surten ara que la prova desplega la configuració. C17 ja n'ha tret els switches | M | No |
-| C10 | Vuit fitxers de test en quarantena | El runner i l'arnès ja hi són; queda portar-los-hi o esborrar-los, un per un | S cada un | Sí: per cada fitxer, reviure o esborrar |
+| C10 | Set fitxers de test en quarantena | El runner i l'arnès ja hi són; queda portar-los-hi o esborrar-los, un per un | S cada un | Sí: per cada fitxer, reviure o esborrar |
 
 ### Ajornades (comptes apagats)
 
@@ -1983,11 +1983,12 @@ Branca `claude/document-limit-users-sjig8o`.
 
 ### C10 — La suite de tests del web no compilava ni s'executava 🔴 Oberta (en quarantena)
 
-*(Actualitzada el 2026-10-03: dels dotze fitxers en quarantena en queden vuit, vegeu C21.)*
+*(Actualitzada el 2026-10-03: dels dotze fitxers en quarantena en queden vuit, vegeu C21. El
+2026-12-08 en surt `MagicSearch`, reescrit sobre `renderWithProviders`: en queden set.)*
 
 *(Trobada en posar la barrera de tipus de C9. Mig resolta en reorganitzar `Modals/`.)*
 
-- **On**: els vuit fitxers llistats al `exclude` de `vitest.config.ts` i del `tsconfig.json`.
+- **On**: els set fitxers llistats al `exclude` de `vitest.config.ts` i del `tsconfig.json`.
 - **Què s'ha fet**: el web ja té runner i arnès.
   - `vitest` + `jsdom` al workspace (`vitest.config.ts` hereta els alias del `vite.config.ts`, així
     no hi ha dues llistes que es puguin desalinear); `npm test` = `vitest run`.
@@ -2001,9 +2002,9 @@ Branca `claude/document-limit-users-sjig8o`.
     `applyAllReset.test.ts`) es muntaven el seu propi store amb quatre slices i ara fan servir
     `createAppStore`.
   - Estat: **140 tests verds** al web i 81 a l'API (`npx turbo test`).
-- **Què queda**: vuit fitxers en quarantena, tots del mateix motiu.
-  1. **Model d'estat anterior** (vuit): `App.test.tsx`, `BarNavigation`, `PictogramAmount`,
-     `PictogramCard`, `PictogramSearch`, `SettingCard`, `MagicSearch`, `uiSlice.test.tsx`. Escrits
+- **Què queda**: set fitxers en quarantena, tots del mateix motiu.
+  1. **Model d'estat anterior** (set): `App.test.tsx`, `BarNavigation`, `PictogramAmount`,
+     `PictogramCard`, `PictogramSearch`, `SettingCard`, `uiSlice.test.tsx`. Escrits
      contra un slice `sequence` que ja no existeix, amb API de Jest i props que han canviat.
   2. ~~**Expectatives caducades** (quatre)~~ — **tancat el 2026-10-03 amb C21**.
      `usePageFormat.test.ts` i `useScaleCalculator.test.ts` esperaven les mides `PAGE_FORMATS`
