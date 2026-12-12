@@ -1088,5 +1088,12 @@
   "components.settingCardSearchOrder.schematicLast": "Descriptivos",
   "components.settingCardSearchOrder.helperArasaac": "Los pictogramas salen en el orden en que los da ARASAAC.",
   "components.settingCardSearchOrder.helperSchematicFirst": "Primero los esquemáticos, más simples y abstractos. Dentro de cada grupo, el orden de ARASAAC.",
-  "components.settingCardSearchOrder.helperSchematicLast": "Primero los descriptivos, más parecidos a la realidad. Dentro de cada grupo, el orden de ARASAAC."
+  "components.settingCardSearchOrder.helperSchematicLast": "Primero los descriptivos, más parecidos a la realidad. Dentro de cada grupo, el orden de ARASAAC.",
+  "news.search-order.title": "Elige qué pictogramas salen primero al buscar",
+  "news.search-order.summary": "Los esquemáticos, más simples, o los descriptivos, más parecidos a la realidad: ahora puedes elegir cuáles salen primero cuando buscas un pictograma.",
+  "news.search-order.content": "<p>ARASAAC dibuja muchos pictogramas en dos estilos: los <b>esquemáticos</b>, más simples y abstractos, y los <b>descriptivos</b>, más parecidos a la realidad. Hasta ahora la búsqueda te los daba mezclados, en el orden de ARASAAC. Ahora puedes elegir cuáles quieres ver primero.</p><p>Vale para la <b>Búsqueda mágica</b>, que añade a la secuencia el primer pictograma de la lista, y para los pictogramas que te propone una tarjeta cuando quieres cambiar su dibujo. Lo que ya tienes en el documento no cambia.</p>",
+  "news.search-order.step1.description": "<p>Al pie del menú lateral, abre <b>Configuraciones</b> y elige <b>Usuario</b>.</p>",
+  "news.search-order.step1.alt": "El menú de Configuraciones abierto al pie del menú lateral, con el cursor sobre la entrada Usuario.",
+  "news.search-order.step2.description": "<p>En la sección <b>Idioma</b>, bajo el idioma de búsqueda, está <b>Orden de la búsqueda</b>, con tres opciones:</p><ul><li><b>ARASAAC</b>: como hasta ahora, en el orden en que los da ARASAAC.</li><li><b>Esquemáticos</b>: primero los esquemáticos.</li><li><b>Descriptivos</b>: primero los descriptivos.</li></ul><p>Dentro de cada grupo, los pictogramas mantienen el orden de ARASAAC. La opción queda guardada como el resto de preferencias.</p>",
+  "news.search-order.step2.alt": "El ajuste «Orden de la búsqueda» con las opciones ARASAAC, Esquemáticos y Descriptivos, y Esquemáticos elegido."
 }

@@ -1088,5 +1088,12 @@
   "components.settingCardSearchOrder.schematicLast": "Descrittivi",
   "components.settingCardSearchOrder.helperArasaac": "I pittogrammi compaiono nell'ordine in cui li fornisce ARASAAC.",
   "components.settingCardSearchOrder.helperSchematicFirst": "Prima quelli schematici, più semplici e astratti. All'interno di ogni gruppo, l'ordine di ARASAAC.",
-  "components.settingCardSearchOrder.helperSchematicLast": "Prima quelli descrittivi, più vicini alla realtà. All'interno di ogni gruppo, l'ordine di ARASAAC."
+  "components.settingCardSearchOrder.helperSchematicLast": "Prima quelli descrittivi, più vicini alla realtà. All'interno di ogni gruppo, l'ordine di ARASAAC.",
+  "news.search-order.title": "Scegli quali pittogrammi compaiono per primi nella ricerca",
+  "news.search-order.summary": "Gli schematici, più semplici, o i descrittivi, più simili alla realtà: ora puoi scegliere quali compaiono per primi quando cerchi un pittogramma.",
+  "news.search-order.content": "<p>ARASAAC disegna molti pittogrammi in due stili: gli <b>schematici</b>, più semplici e astratti, e i <b>descrittivi</b>, più simili alla realtà. Finora la ricerca te li dava mescolati, nell'ordine di ARASAAC. Ora puoi scegliere quali vuoi vedere per primi.</p><p>Vale per la <b>Ricerca magica</b>, che aggiunge alla sequenza il primo pittogramma dell'elenco, e per i pittogrammi che una scheda ti propone quando ne vuoi cambiare il disegno. Quello che hai già nel documento non cambia.</p>",
+  "news.search-order.step1.description": "<p>In fondo al menu laterale, apri <b>Impostazioni</b> e scegli <b>Utente</b>.</p>",
+  "news.search-order.step1.alt": "Il menu Impostazioni aperto in fondo al menu laterale, con il cursore sulla voce Utente.",
+  "news.search-order.step2.description": "<p>Nella sezione <b>Lingua</b>, sotto la lingua di ricerca, c'è <b>Ordine della ricerca</b>, con tre opzioni:</p><ul><li><b>ARASAAC</b>: come finora, nell'ordine in cui li dà ARASAAC.</li><li><b>Schematici</b>: prima gli schematici.</li><li><b>Descrittivi</b>: prima i descrittivi.</li></ul><p>All'interno di ogni gruppo, i pittogrammi mantengono l'ordine di ARASAAC. L'opzione resta salvata come il resto delle preferenze.</p>",
+  "news.search-order.step2.alt": "L'impostazione «Ordine della ricerca» con le opzioni ARASAAC, Schematici e Descrittivi, con Schematici scelto."
 }

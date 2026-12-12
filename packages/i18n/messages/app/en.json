@@ -1088,5 +1088,12 @@
   "components.settingCardSearchOrder.schematicLast": "Descriptive",
   "components.settingCardSearchOrder.helperArasaac": "Pictograms appear in the order ARASAAC gives them.",
   "components.settingCardSearchOrder.helperSchematicFirst": "Schematic ones first, simpler and more abstract. Within each group, the ARASAAC order.",
-  "components.settingCardSearchOrder.helperSchematicLast": "Descriptive ones first, closer to reality. Within each group, the ARASAAC order."
+  "components.settingCardSearchOrder.helperSchematicLast": "Descriptive ones first, closer to reality. Within each group, the ARASAAC order.",
+  "news.search-order.title": "Choose which pictograms come first when you search",
+  "news.search-order.summary": "Schematic ones, simpler, or descriptive ones, closer to reality: you can now choose which come first when you look for a pictogram.",
+  "news.search-order.content": "<p>ARASAAC draws many pictograms in two styles: <b>schematic</b> ones, simpler and more abstract, and <b>descriptive</b> ones, closer to reality. Until now, search gave them to you mixed together, in the ARASAAC order. Now you can choose which you want to see first.</p><p>It applies to <b>Magic search</b>, which adds the first pictogram on the list to the sequence, and to the pictograms a card suggests when you want to change its drawing. What you already have in the document does not change.</p>",
+  "news.search-order.step1.description": "<p>At the bottom of the side menu, open <b>Settings</b> and choose <b>User</b>.</p>",
+  "news.search-order.step1.alt": "The Settings menu open at the bottom of the side menu, with the cursor over the User entry.",
+  "news.search-order.step2.description": "<p>In the <b>Language</b> section, below the search language, there is <b>Search order</b>, with three options:</p><ul><li><b>ARASAAC</b>: as before, in the order ARASAAC gives them.</li><li><b>Schematic</b>: schematic ones first.</li><li><b>Descriptive</b>: descriptive ones first.</li></ul><p>Within each group, pictograms keep the ARASAAC order. The option is saved like the rest of your preferences.</p>",
+  "news.search-order.step2.alt": "The «Search order» setting with the options ARASAAC, Schematic and Descriptive, with Schematic selected."
 }

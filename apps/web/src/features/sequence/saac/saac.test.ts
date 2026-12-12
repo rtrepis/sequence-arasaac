@@ -1026,7 +1026,12 @@ describe("l'estil de la seqüència (20)", () => {
       JSON.parse(readText(SEQUENCE_STYLE)),
     );
     const again = documentToV3(document, serializeContext);
-    expect(again).toEqual({ ...file, meta: { ...file.meta, updatedAt: NOW } });
+    // `savedWith` és la versió de l'app que desa: canvia a cada release
+    expect(again).toEqual({
+      ...file,
+      savedWith: again.savedWith,
+      meta: { ...file.meta, updatedAt: NOW },
+    });
     expect(documentFromV3(again)).toEqual(document);
   });
 
