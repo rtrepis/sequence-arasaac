@@ -107,10 +107,12 @@ import {
 } from "@features/free-layout/hooks/usePageView";
 import { SectionTitle, SETTINGS_ROW_GAP } from "@/components/SettingsLayout";
 import {
+  BOTTOM_NAV_HEIGHT_VARIABLE,
   SIDEBAR_WIDTH_VARIABLE,
   TOP_FIXED_VARIABLE,
   TOP_HEIGHT_VARIABLE,
   useSidebarDevice,
+  useBottomNavHeight,
   useSidebarWidth,
 } from "@components/AppNavigationDrawer/sidebarLayout";
 import useEditLayout from "@features/sequence/hooks/useEditLayout";
@@ -127,8 +129,10 @@ const PREVIEW_COLUMN_GAP = 16;
  * Al mòbil, el que queda a sobre del panell de baix no passa mai de la meitat
  * de la pantalla: a sencer, el full es queda a la mida de mig i el panell el
  * tapa, deixant-ne la franja que torna a mig (`docs/plans/fets/PLA-vista-mobil.md`, §4).
+ * La meitat es compta del que queda damunt de la barra de baix (`MobileNavBar`),
+ * que el panell té a sota.
  */
-const MOBILE_STAGE_BOTTOM = `min(${floatingFloorCss}, 50dvh)`;
+const MOBILE_STAGE_BOTTOM = `min(${floatingFloorCss}, calc(50dvh + var(${BOTTOM_NAV_HEIGHT_VARIABLE}, 0px) / 2))`;
 
 /**
  * Al mòbil, el que ocupen els bàners que l'app posa a dalt del contingut (l'estil
@@ -230,6 +234,7 @@ const ViewSequencesSettingsContent = ({
   const [windowWidth, screenHeight] = useWindowResize();
   // L'amplada que queda per a la vista: la finestra menys el menú lateral fix
   const screenWidth = windowWidth - useSidebarWidth();
+  const bottomNavHeight = useBottomNavHeight();
 
   // Obtenir configuració des de Redux
   const initialViewSettings = useAppSelector((state) => state.ui.viewSettings);
@@ -1335,6 +1340,9 @@ const ViewSequencesSettingsContent = ({
                 hideLabel={intl.formatMessage(messages.mobileHideSettings)}
                 returnLabel={intl.formatMessage(messages.mobileBackToSheet)}
                 header={crumbsNode}
+                // A sota hi ha la barra de baix del mòbil (Edició, Vista i
+                // el botó d'estat)
+                bottomOffset={bottomNavHeight}
               >
                 <Stack
                   id={SETTINGS_COLUMN_ID}

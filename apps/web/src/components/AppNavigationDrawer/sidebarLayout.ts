@@ -88,3 +88,21 @@ export const useSidebarWidth = (): number => useContext(SidebarWidthContext);
  * i les capes fixes (la barra de baix de la vista, el botó d'estat).
  */
 export const ASIDE_WIDTH_VARIABLE = "--app-aside-width";
+
+/**
+ * Variable CSS amb l'alçada de la barra de baix del mòbil (`MobileNavBar`:
+ * Edició, Vista i el botó d'estat), o res si no n'hi ha. La declara `AppShell`;
+ * la llegeixen les capes fixes que s'hi han de posar a sobre.
+ */
+export const BOTTOM_NAV_HEIGHT_VARIABLE = "--app-bottom-nav-height";
+
+/**
+ * L'alçada de la barra de baix del mòbil, en px (0 si no n'hi ha). La dona
+ * `AppShell`, que la mesura. La fan servir els càlculs en JavaScript de les
+ * capes que hi van a sobre: la barra de la cerca de l'edició i el panell de baix
+ * de la vista.
+ */
+export const BottomNavHeightContext = createContext(0);
+
+export const useBottomNavHeight = (): number =>
+  useContext(BottomNavHeightContext);

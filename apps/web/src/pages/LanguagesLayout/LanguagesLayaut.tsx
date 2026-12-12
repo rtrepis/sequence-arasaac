@@ -30,7 +30,8 @@ const LanguageLayout = ({ localeBrowser }: { localeBrowser: string }) => {
       <NewDocumentPagesSync />
       {/* I amb una còpia del meu estil, que no segueix mai (D1) */}
       <NewDocumentStyleSync />
-      <LayoutShell>
+      {/* Al mòbil, el botó d'estat és a la barra de baix, amb Edició i Vista */}
+      <LayoutShell bottomNavEnd={<DocumentStatusFab placement="bar" />}>
         {/* L'avís de verificació va aquí i no dins de cada pàgina: així apareix
             tant a l'editor com al visualitzador sense duplicar-lo */}
         <EmailVerificationBanner />
@@ -50,7 +51,8 @@ const LanguageLayout = ({ localeBrowser }: { localeBrowser: string }) => {
         <SessionExpiredNotice />
       </LayoutShell>
       {/* Fora del Container: és una capa flotant, no contingut de la pàgina, i
-          ha de quedar al racó de la finestra i no al del contenidor centrat */}
+          ha de quedar al racó de la finestra i no al del contenidor centrat.
+          Quan hi ha la barra de baix del mòbil, no es pinta: és a la barra */}
       <DocumentStatusFab />
     </AppIntlProvider>
   );

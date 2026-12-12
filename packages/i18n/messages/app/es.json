@@ -1095,5 +1095,6 @@
   "news.search-order.step1.description": "<p>Al pie del menú lateral, abre <b>Configuraciones</b> y elige <b>Usuario</b>.</p>",
   "news.search-order.step1.alt": "El menú de Configuraciones abierto al pie del menú lateral, con el cursor sobre la entrada Usuario.",
   "news.search-order.step2.description": "<p>En la sección <b>Idioma</b>, bajo el idioma de búsqueda, está <b>Orden de la búsqueda</b>, con tres opciones:</p><ul><li><b>ARASAAC</b>: como hasta ahora, en el orden en que los da ARASAAC.</li><li><b>Esquemáticos</b>: primero los esquemáticos.</li><li><b>Descriptivos</b>: primero los descriptivos.</li></ul><p>Dentro de cada grupo, los pictogramas mantienen el orden de ARASAAC. La opción queda guardada como el resto de preferencias.</p>",
-  "news.search-order.step2.alt": "El ajuste «Orden de la búsqueda» con las opciones ARASAAC, Esquemáticos y Descriptivos, y Esquemáticos elegido."
+  "news.search-order.step2.alt": "El ajuste «Orden de la búsqueda» con las opciones ARASAAC, Esquemáticos y Descriptivos, y Esquemáticos elegido.",
+  "components.mobileNavBar.label": "Edición y vista"
 }

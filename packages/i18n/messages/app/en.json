@@ -1095,5 +1095,6 @@
   "news.search-order.step1.description": "<p>At the bottom of the side menu, open <b>Settings</b> and choose <b>User</b>.</p>",
   "news.search-order.step1.alt": "The Settings menu open at the bottom of the side menu, with the cursor over the User entry.",
   "news.search-order.step2.description": "<p>In the <b>Language</b> section, below the search language, there is <b>Search order</b>, with three options:</p><ul><li><b>ARASAAC</b>: as before, in the order ARASAAC gives them.</li><li><b>Schematic</b>: schematic ones first.</li><li><b>Descriptive</b>: descriptive ones first.</li></ul><p>Within each group, pictograms keep the ARASAAC order. The option is saved like the rest of your preferences.</p>",
-  "news.search-order.step2.alt": "The «Search order» setting with the options ARASAAC, Schematic and Descriptive, with Schematic selected."
+  "news.search-order.step2.alt": "The «Search order» setting with the options ARASAAC, Schematic and Descriptive, with Schematic selected.",
+  "components.mobileNavBar.label": "Edit and view"
 }

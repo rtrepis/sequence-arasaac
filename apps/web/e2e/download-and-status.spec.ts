@@ -94,14 +94,12 @@ test("el snackbar no tapa el botó d'estat en mòbil", async ({ page }) => {
   expect(fabBox).not.toBeNull();
   expect(alertBox).not.toBeNull();
 
-  // El snackbar acaba abans que comenci el botó: no hi ha encavalcament
-  // horitzontal, que és l'única manera de conviure a la mateixa franja de baix
-  expect(alertBox!.x + alertBox!.width).toBeLessThanOrEqual(fabBox!.x);
+  // Al mòbil, el botó d'estat viu a la barra de baix (`MobileNavBar`) i
+  // l'avís sura damunt de la cerca, que és damunt de la barra: no hi ha
+  // encavalcament, perquè l'avís acaba abans que comenci el botó
+  expect(alertBox!.y + alertBox!.height).toBeLessThanOrEqual(fabBox!.y);
 
-  // I hi conviuen alineats: la mateixa base que el botó —els 8 px de MUI el
-  // deixaven caure per sota— i l'àncora de la casa al cantó esquerre
-  const alertBottom = alertBox!.y + alertBox!.height;
-  const fabBottom = fabBox!.y + fabBox!.height;
-  expect(Math.abs(alertBottom - fabBottom)).toBeLessThanOrEqual(1);
+  // Amb el racó lliure, l'avís ocupa l'amplada amb l'àncora de la casa al
+  // cantó esquerre
   expect(Math.abs(alertBox!.x - FLOATING_EDGE_GAP)).toBeLessThanOrEqual(1);
 });

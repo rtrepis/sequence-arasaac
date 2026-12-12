@@ -114,6 +114,17 @@ Novetats en pinten un de propi, només per sobre. Pla: `docs/plans/PLA-vista-nov
   vella no canvia.
 - **El botó d'estat de la vista nova només diu on és la feina** (i, amb sessió, la desa al núvol):
   Descarrega i Document nou són al menú lateral i no es repeteixen al botó.
+- **Al mòbil, a baix de tot hi ha la barra de navegació** (`components/MobileNavBar/`), a l'edició i
+  a la vista: **Edició** i **Vista** a l'esquerra (icona i text sempre, enllaços amb
+  `aria-current`, el destí actual amb la marca dels toggles) i, a la dreta, **el botó d'estat**, que
+  al mòbil viu aquí i no sura al racó (`DocumentStatusFab` amb `placement="bar"`; el que sura no es
+  pinta mentre hi hagi la barra, `useMobileNavBarShown`). La pinta `AppShell`, que en mesura
+  l'alçada i la declara a `--app-bottom-nav-height` (`BOTTOM_NAV_HEIGHT_VARIABLE`) i a
+  `useBottomNavHeight()`. La cerca de l'edició (`EditBottomBar`) i el panell d'ajustos de la vista
+  (`AppBottomSheet`, prop `bottomOffset`) s'hi posen a sobre; amb el teclat virtual obert, el teclat
+  tapa la barra i el que hi ha a sobre puja amb el teclat. El botó d'estat va a la barra i no a
+  `components/` perquè les dependències van en un sol sentit: li arriba de `LanguageLayout` per la
+  prop `bottomNavEnd`. Ve de B49 (opció 2).
 - **No s'imprimeix**: el menú fix, la franja, la columna de la vista, la barra de baix i les pestanyes porten `@media print { display: none }`,
   i la impressió només pinta el full (`usePrintSheet`).
 

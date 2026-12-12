@@ -51,9 +51,54 @@ test("sense pestanyes ni comptador: la capçalera, la graella i la cerca a baix"
   await expect(
     bar.getByRole("combobox", { name: /Cerca màgica/ }),
   ).toBeVisible();
+  // La cerca s'asseu damunt de la barra de baix (Edició, Vista i l'estat), que
+  // és a baix de tot
   const box = (await bar.boundingBox())!;
+  const nav = (await page.getByTestId("mobile-nav-bar").boundingBox())!;
   const viewport = page.viewportSize()!;
-  expect(Math.round(box.y + box.height)).toBe(viewport.height);
+  expect(Math.round(box.y + box.height)).toBe(Math.round(nav.y));
+  expect(Math.round(nav.y + nav.height)).toBe(viewport.height);
+});
+
+test("la barra de baix porta a la vista i a l'edició, i hi viu el botó d'estat", async ({
+  page,
+}) => {
+  await open(page);
+  const nav = page.getByRole("navigation", { name: "Edició i vista" });
+  const edit = nav.getByRole("link", { name: "Edició" });
+  const view = nav.getByRole("link", { name: "Vista" });
+  await expect(edit).toHaveAttribute("aria-current", "page");
+  await expect(view).not.toHaveAttribute("aria-current", "page");
+
+  // Un sol botó d'estat, i és a la barra: el que sura al racó no hi és
+  const status = page.getByRole("button", { name: /^On es desa la feina/ });
+  await expect(status).toHaveCount(1);
+  await expect(
+    nav.getByRole("button", { name: /^On es desa la feina/ }),
+  ).toBeVisible();
+
+  // Diana tàctil dels dos destins
+  for (const link of [edit, view]) {
+    const box = (await link.boundingBox())!;
+    expect(box.height).toBeGreaterThanOrEqual(44);
+  }
+
+  await view.click();
+  await expect(page).toHaveURL(/\/view-sequence/);
+  await expect(view).toHaveAttribute("aria-current", "page");
+  // A la vista, el panell d'ajustos plegat s'asseu damunt de la barra
+  const sheet = page.locator("[role=region][data-snap]");
+  await expect(sheet).toHaveAttribute("data-snap", "collapsed");
+  const navBox = (await nav.boundingBox())!;
+  const header = (await page
+    .getByTestId("app-bottom-sheet-header")
+    .boundingBox())!;
+  expect(Math.round(header.y + header.height)).toBeLessThanOrEqual(
+    Math.round(navBox.y),
+  );
+
+  await edit.click();
+  await expect(page).toHaveURL(/\/create-sequence/);
 });
 
 /** Obre el menú lateral amb la pestanya de la vora de la pantalla */

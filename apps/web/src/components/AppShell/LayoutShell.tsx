@@ -5,6 +5,8 @@ import AppShell from "./AppShell";
 
 interface LayoutShellProps {
   children: React.ReactNode;
+  /** El botó d'estat de la barra de baix del mòbil (només a la nova) */
+  bottomNavEnd?: React.ReactNode;
 }
 
 /**
@@ -12,10 +14,13 @@ interface LayoutShellProps {
  * `AppShell`, amb el menú lateral; la vella, `BarNavigation`, amb la barra i el
  * calaix del logotip. Se'n va amb la vella (B42).
  */
-const LayoutShell = ({ children }: LayoutShellProps): React.ReactElement => {
+const LayoutShell = ({
+  children,
+  bottomNavEnd,
+}: LayoutShellProps): React.ReactElement => {
   const { isNew } = useEditLayout();
   return isNew ? (
-    <AppShell>{children}</AppShell>
+    <AppShell bottomNavEnd={bottomNavEnd}>{children}</AppShell>
   ) : (
     <BarNavigation>{children}</BarNavigation>
   );

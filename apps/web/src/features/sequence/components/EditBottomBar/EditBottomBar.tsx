@@ -11,6 +11,10 @@
 // sòcol), els avisos també (el terra), i el contingut en reserva l'alçada
 // perquè l'última fila de pictogrames no hi quedi a sota.
 //
+// Al mòbil, a sota seu hi ha la barra de baix (`MobileNavBar`: Edició, Vista i
+// el botó d'estat), i s'hi posa a sobre. Amb el teclat obert, el teclat tapa
+// aquella barra i aquesta puja amb el teclat.
+//
 // No surt mai al paper: la impressió només pinta el full (`usePrintSheet`).
 import React, { useEffect, useId, useRef, useState } from "react";
 import {
@@ -41,7 +45,10 @@ import {
   setFloatingInset,
 } from "@components/FloatingLayer";
 import { useVisibleViewport } from "@components/AppBottomSheet/useVisibleViewport";
-import { SIDEBAR_WIDTH_VARIABLE } from "@components/AppNavigationDrawer/sidebarLayout";
+import {
+  SIDEBAR_WIDTH_VARIABLE,
+  useBottomNavHeight,
+} from "@components/AppNavigationDrawer/sidebarLayout";
 
 /** Com a molt, els pictogrames d'una seqüència (el límit del comptador d'abans) */
 const MAX_PICTOGRAMS = 60;
@@ -51,6 +58,9 @@ const EditBottomBar = (): React.ReactElement => {
   const barRef = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(0);
   const viewport = useVisibleViewport();
+  // Damunt de la barra de baix del mòbil o del teclat, el que sigui més alt
+  const bottomNavHeight = useBottomNavHeight();
+  const bottom = Math.max(viewport.bottom, bottomNavHeight);
   const intl = useIntl();
   const dispatch = useAppDispatch();
   const { showSnackbar } = useFeedback();
@@ -103,11 +113,11 @@ const EditBottomBar = (): React.ReactElement => {
 
   useEffect(() => {
     if (height === 0) return;
-    const occupied = height + viewport.bottom;
+    const occupied = height + bottom;
     setFloatingBase(layerId, occupied);
     setFloatingFloor(layerId, occupied);
-    setFloatingInset(layerId, height);
-  }, [layerId, height, viewport.bottom]);
+    setFloatingInset(layerId, height + bottomNavHeight);
+  }, [layerId, height, bottom, bottomNavHeight]);
 
   useEffect(
     () => () => {
@@ -128,13 +138,17 @@ const EditBottomBar = (): React.ReactElement => {
         // queda a l'alçada de la del peu del menú (`BOTTOM_BAR_HEIGHT`)
         left: `var(${SIDEBAR_WIDTH_VARIABLE}, 0px)`,
         right: 0,
-        bottom: `${viewport.bottom}px`,
+        bottom: `${bottom}px`,
         zIndex: (theme) => theme.zIndex.appBar - 1,
         bgcolor: "background.default",
         borderTop: 1,
         borderColor: "divider",
         pt: 1,
-        pb: "calc(8px + env(safe-area-inset-bottom, 0px))",
+        // La vora segura de baix del telèfon, si no hi ha la barra de sota
+        pb:
+          bottomNavHeight > 0
+            ? 1
+            : "calc(8px + env(safe-area-inset-bottom, 0px))",
         pl: "max(16px, env(safe-area-inset-left, 0px))",
         pr: "max(16px, env(safe-area-inset-right, 0px))",
         "@media print": { display: "none" },
