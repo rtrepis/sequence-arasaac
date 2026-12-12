@@ -1026,7 +1026,7 @@
   "features.guidedTour.edit.welcome.body": "Dall'ultima versione, SequenciAAC è cambiata molto: una schermata nuova, uno stile per ogni sequenza, pagine a modo tuo e altro ancora. Ecco un giro tra le novità: puoi saltarlo quando vuoi.",
   "features.guidedTour.edit.menu.title": "Il menu",
   "features.guidedTour.edit.menu.body": "Qui trovi Modifica e Vista, il documento (nuovo, scaricarlo o caricarne uno) e, in basso, le Impostazioni, dove ora c'è Il mio stile: lo stile con cui nascono i nuovi documenti. La linguetta sul bordo comprime il menu e lo riapre.",
-  "features.guidedTour.edit.menuTab.body": "Tocca questa linguetta per aprire il menu: ci sono Modifica e Vista, il documento, le sequenze e le Impostazioni, dove ora c'è Il mio stile.",
+  "features.guidedTour.edit.menuTab.body": "Tocca questa linguetta per aprire il menu: ci sono il documento, le sequenze e le Impostazioni, dove ora c'è Il mio stile.",
   "features.guidedTour.edit.sequences.title": "Le sequenze del documento",
   "features.guidedTour.edit.sequences.body": "Toccane una per modificarla. Il pulsante a tre puntini di ciascuna ne cambia lo stile o il nome, la duplica o la elimina. Un documento può avere fino a 20 sequenze.",
   "features.guidedTour.edit.name.title": "Il nome della sequenza",
@@ -1069,8 +1069,8 @@
   "news.new-layout.step5.description": "<p>Nella <b>Vista</b>, il menu si comprime per lasciare spazio al foglio, e le impostazioni sono nella colonna a destra: quelle del documento, della pagina e del blocco che tocchi. In basso ci sono <b>Stampa</b> e <b>Scarica come PDF</b>.</p>",
   "news.new-layout.step5.alt": "La Vista: il menu compresso a sinistra, il foglio al centro, la colonna delle impostazioni a destra e, in basso, i pulsanti per stampare e scaricare il PDF.",
   "news.new-layout.step6.title": "Sul telefono",
-  "news.new-layout.step6.description": "<p>Sul telefono è la stessa schermata. Per passare da Modifica a Vista, apri il menu con la linguetta sul bordo sinistro e tocca <b>Vista</b>; per tornare, tocca <b>Modifica</b>. Nella Vista, le pagine scorrono una sotto l'altra, e le impostazioni sono nel pannello in basso.</p>",
-  "news.new-layout.step6.alt": "Due telefoni: a sinistra Modifica, con il nome della sequenza in alto e la ricerca in basso; a destra la Vista, con il foglio e il pannello delle impostazioni in basso.",
+  "news.new-layout.step6.description": "<p>Sul telefono è la stessa schermata. In fondo ci sono <b>Modifica</b> e <b>Vista</b>: toccane uno per passare dall'uno all'altro. Accanto c'è il pulsante che ti dice dove viene salvato il lavoro. Nella Vista, le pagine scorrono una sotto l'altra, e le impostazioni sono nel pannello in basso.</p>",
+  "news.new-layout.step6.alt": "Due telefoni: a sinistra Modifica, con il nome della sequenza in alto e la ricerca in basso; a destra la Vista, con il foglio e il pannello delle impostazioni in basso. In entrambi, in fondo, Modifica, Vista e il pulsante di stato.",
   "news.new-layout.step7.title": "La visita guidata",
   "news.new-layout.step7.description": "<p>La prima volta che apri Modifica e Vista, una visita guidata ti mostra, passo dopo passo, ogni parte dello schermo e le novità dall'ultima versione. Puoi saltarla, e puoi ripeterla quando vuoi dal menu, in <b>Visita guidata</b>.</p>",
   "news.new-layout.step7.alt": "La visita guidata al passo del menu: il menu illuminato e, accanto, la scheda con la spiegazione e i pulsanti per andare avanti e indietro.",
@@ -1096,5 +1096,9 @@
   "news.search-order.step1.alt": "Il menu Impostazioni aperto in fondo al menu laterale, con il cursore sulla voce Utente.",
   "news.search-order.step2.description": "<p>Nella sezione <b>Lingua</b>, sotto la lingua di ricerca, c'è <b>Ordine della ricerca</b>, con tre opzioni:</p><ul><li><b>ARASAAC</b>: come finora, nell'ordine in cui li dà ARASAAC.</li><li><b>Schematici</b>: prima gli schematici.</li><li><b>Descrittivi</b>: prima i descrittivi.</li></ul><p>All'interno di ogni gruppo, i pittogrammi mantengono l'ordine di ARASAAC. L'opzione resta salvata come il resto delle preferenze.</p>",
   "news.search-order.step2.alt": "L'impostazione «Ordine della ricerca» con le opzioni ARASAAC, Schematici e Descrittivi, con Schematici scelto.",
-  "components.mobileNavBar.label": "Modifica e vista"
+  "components.mobileNavBar.label": "Modifica e vista",
+  "features.guidedTour.edit.nav.title": "Modifica e Vista",
+  "features.guidedTour.edit.nav.body": "Con questi due pulsanti in basso passi da Modifica a Vista e torni indietro.",
+  "features.guidedTour.view.nav.title": "Torna a Modifica",
+  "features.guidedTour.view.nav.body": "Tocca Modifica, in basso, per tornare alle sequenze. Accanto c'è il pulsante che ti dice dove viene salvato il lavoro."
 }

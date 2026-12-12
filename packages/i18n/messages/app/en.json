@@ -1026,7 +1026,7 @@
   "features.guidedTour.edit.welcome.body": "Since the last version, SequenciAAC has changed a lot: a new screen, a style for each sequence, pages your way and more. Here's a tour of what's new: you can skip it whenever you like.",
   "features.guidedTour.edit.menu.title": "The menu",
   "features.guidedTour.edit.menu.body": "Here you have Edit and View, the document (new, download it or load one) and, at the bottom, Settings, which now include My style: the style new documents start with. The tab on the edge collapses the menu and opens it again.",
-  "features.guidedTour.edit.menuTab.body": "Tap this tab to open the menu: it has Edit and View, the document, the sequences and Settings, which now include My style.",
+  "features.guidedTour.edit.menuTab.body": "Tap this tab to open the menu: it has the document, the sequences and Settings, which now include My style.",
   "features.guidedTour.edit.sequences.title": "The document's sequences",
   "features.guidedTour.edit.sequences.body": "Tap one to edit it. The three-dot button on each one changes its style or name, duplicates it or deletes it. A document can have up to 20 sequences.",
   "features.guidedTour.edit.name.title": "The sequence's name",
@@ -1069,8 +1069,8 @@
   "news.new-layout.step5.description": "<p>In <b>View</b>, the menu collapses to make room for the sheet, and the settings are in the column on the right: the document's, the page's and those of the block you tap. At the bottom are <b>Print</b> and <b>Download PDF</b>.</p>",
   "news.new-layout.step5.alt": "View: the menu collapsed on the left, the sheet in the middle, the settings column on the right and, at the bottom, the print and download PDF buttons.",
   "news.new-layout.step6.title": "On a phone",
-  "news.new-layout.step6.description": "<p>On a phone it's the same screen. To go from Edit to View, open the menu with the tab on the left edge and tap <b>View</b>; to come back, tap <b>Edit</b>. In View, the pages scroll one below the other, and the settings are in the panel at the bottom.</p>",
-  "news.new-layout.step6.alt": "Two phones: on the left Edit, with the sequence's name at the top and the search at the bottom; on the right View, with the sheet and the settings panel at the bottom.",
+  "news.new-layout.step6.description": "<p>On a phone it's the same screen. At the very bottom are <b>Edit</b> and <b>View</b>: tap one to switch between them. Next to them is the button that tells you where your work is saved. In View, the pages scroll one below the other, and the settings are in the panel at the bottom.</p>",
+  "news.new-layout.step6.alt": "Two phones: on the left Edit, with the sequence's name at the top and the search at the bottom; on the right View, with the sheet and the settings panel at the bottom. On both, at the very bottom, Edit, View and the status button.",
   "news.new-layout.step7.title": "The guided tour",
   "news.new-layout.step7.description": "<p>The first time you open Edit and View, a guided tour shows you, step by step, each part of the screen and what's new since the last version. You can skip it, and you can take it again whenever you like from the menu, under <b>Guided tour</b>.</p>",
   "news.new-layout.step7.alt": "The guided tour at the menu step: the menu highlighted and, next to it, the card with the explanation and the buttons to go forward and back.",
@@ -1096,5 +1096,9 @@
   "news.search-order.step1.alt": "The Settings menu open at the bottom of the side menu, with the cursor over the User entry.",
   "news.search-order.step2.description": "<p>In the <b>Language</b> section, below the search language, there is <b>Search order</b>, with three options:</p><ul><li><b>ARASAAC</b>: as before, in the order ARASAAC gives them.</li><li><b>Schematic</b>: schematic ones first.</li><li><b>Descriptive</b>: descriptive ones first.</li></ul><p>Within each group, pictograms keep the ARASAAC order. The option is saved like the rest of your preferences.</p>",
   "news.search-order.step2.alt": "The «Search order» setting with the options ARASAAC, Schematic and Descriptive, with Schematic selected.",
-  "components.mobileNavBar.label": "Edit and view"
+  "components.mobileNavBar.label": "Edit and view",
+  "features.guidedTour.edit.nav.title": "Edit and View",
+  "features.guidedTour.edit.nav.body": "With these two buttons at the bottom you go from Edit to View and back.",
+  "features.guidedTour.view.nav.title": "Back to Edit",
+  "features.guidedTour.view.nav.body": "Tap Edit, at the bottom, to go back to the sequences. Next to it is the button that tells you where your work is saved."
 }
