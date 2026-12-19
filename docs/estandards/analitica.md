@@ -60,9 +60,14 @@ saber **qui** fa res.
   producció, fora de `localhost`/`127.0.0.1`, i si `VITE_POSTHOG_KEY` comença per
   `phc_`. La llibreria (`posthog-js`) es baixa a part amb un import dinàmic, i els
   esdeveniments d'abans que acabi de carregar es guarden i s'envien després.
-- **El testimoni és públic.** `VITE_POSTHOG_KEY` (`phc_…`) i `VITE_POSTHOG_HOST`
-  (el núvol de la UE, `https://eu.i.posthog.com`) són al `.env`: el navegador els
-  porta igualment, com l'identificador de GA.
+- **El testimoni és públic i va al codi.** El testimoni (`phc_…`) i el servidor (el
+  núvol de la UE, `https://eu.i.posthog.com`) són a `posthog.ts` com a valors per
+  defecte; `VITE_POSTHOG_KEY` i `VITE_POSTHOG_HOST`, si hi són, manen.
+  *Per què*: el navegador el porta igualment i només serveix per enviar
+  esdeveniments. Al codi, la web publicada l'envia encara que el servidor no tingui
+  el `.env` (que és al repositori malgrat que el `.gitignore` l'ignora, i ja s'ha
+  perdut alguna vegada). El preu: una altra publicació del mateix codi, fora de
+  `localhost`, també enviaria al projecte.
 - **Sense galetes ni res desat al navegador**: `cookieless_mode: "always"`. PostHog
   compta els visitants amb un resum que calcula al servidor i canvia cada dia.
   *Per què*: no hi ha avís de galetes (vegeu «Consentiment»). **Cal tenir activat

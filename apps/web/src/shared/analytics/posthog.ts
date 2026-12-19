@@ -15,6 +15,13 @@ import type { PostHog } from "posthog-js";
 
 type Pending = { name: string; properties?: Record<string, unknown> };
 
+// El projecte de PostHog de l'app. El testimoni és públic (el navegador el porta
+// a cada petició i només serveix per enviar esdeveniments): va al codi perquè la
+// web publicada l'envia encara que el servidor no tingui el `.env`. Les
+// variables `VITE_POSTHOG_KEY` i `VITE_POSTHOG_HOST`, si hi són, manen.
+const DEFAULT_KEY = "phc_wMK5WEXQBoCnKS553rHJCd9CVtxvQQg4prDPUXqV6JVs";
+const DEFAULT_HOST = "https://eu.i.posthog.com";
+
 let client: PostHog | null = null;
 let pending: Pending[] | null = null;
 
@@ -31,15 +38,14 @@ const shouldLoad = (key: string | undefined): key is string =>
 
 /** Carrega PostHog una sola vegada, a l'arrencada de l'app */
 export const initPostHog = (): void => {
-  const key = import.meta.env.VITE_POSTHOG_KEY;
+  const key = import.meta.env.VITE_POSTHOG_KEY || DEFAULT_KEY;
   if (pending !== null || client !== null || !shouldLoad(key)) return;
   pending = [];
 
   import("posthog-js")
     .then(({ default: posthog }) => {
       posthog.init(key, {
-        api_host:
-          import.meta.env.VITE_POSTHOG_HOST ?? "https://eu.i.posthog.com",
+        api_host: import.meta.env.VITE_POSTHOG_HOST || DEFAULT_HOST,
         defaults: "2026-08-30",
         cookieless_mode: "always",
         person_profiles: "identified_only",
