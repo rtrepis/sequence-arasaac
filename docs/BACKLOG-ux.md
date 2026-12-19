@@ -1621,6 +1621,9 @@ Inconsistència de forma o deute intern, sense un moment concret d'acció equivo
 - **2026-12-06 (release)**: la nova passa a ser la de **per defecte** a l'escriptori (V12 de
   `docs/plans/PLA-vista-nova.md`). La d'abans continua a un clic, des del menú lateral. Les proves
   e2e la fixen al `storageState` de `playwright.config.ts`: en retirar-la, cal treure'l.
+- **2026-12-19**: per decidir-ho amb dades, cada vista de pàgina porta quina pantalla es veu
+  (`edit_layout`: `new`/`classic`, a GA4 i a PostHog; vegeu `docs/estandards/analitica.md`). En
+  retirar la d'abans, cal treure el paràmetre.
 
 ### B46 — Passar d'Edició a Vista és lent, sobretot la primera vegada 🚧 En part resolta
 
