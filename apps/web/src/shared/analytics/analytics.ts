@@ -153,6 +153,15 @@ declare global {
   }
 }
 
+/** L'adreça d'una vista de pàgina, si els paràmetres en porten */
+const pageLocation = (params: unknown): string | undefined =>
+  typeof params === "object" &&
+  params !== null &&
+  "page_location" in params &&
+  typeof params.page_location === "string"
+    ? params.page_location
+    : undefined;
+
 /** Converteix un sí o no en el valor que s'envia */
 export const yesNo = (value: boolean): YesNo => (value ? "yes" : "no");
 
@@ -162,15 +171,23 @@ export const yesNo = (value: boolean): YesNo => (value ? "yes" : "no");
  * no rep res: l'analítica no pot trencar ni omplir la consola de cap acció de
  * l'usuari.
  *
- * A PostHog, la vista de pàgina va amb el seu nom propi (`$pageview`) i sense
- * paràmetres: l'adreça i el títol ja els afegeix PostHog.
+ * A PostHog, la vista de pàgina va amb el seu nom propi (`$pageview`) i amb
+ * l'adreça que diu el router (`$current_url`), no la que PostHog llegiria del
+ * navegador quan l'envia.
  */
 export const trackEvent = <N extends AnalyticsEventName>(
   name: N,
   ...params: ParamsArg<N>
 ): void => {
   if (typeof window === "undefined") return;
-  if (name === "page_view") captureInPostHog("$pageview");
-  else captureInPostHog(name, params[0]);
+  if (name === "page_view") {
+    const url = pageLocation(params[0]);
+    captureInPostHog(
+      "$pageview",
+      url === undefined
+        ? undefined
+        : { $current_url: url, $pathname: new URL(url).pathname },
+    );
+  } else captureInPostHog(name, params[0]);
   if (typeof window.gtag === "function") window.gtag("event", name, params[0]);
 };

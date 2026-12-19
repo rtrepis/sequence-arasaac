@@ -46,10 +46,18 @@ saber **qui** fa res.
 - **Les vistes de pàgina les envia només `usePageTracking`**, a cada canvi de
   ruta. `index.html` configura GA amb `send_page_view: false`.
   *Per què*: abans la càrrega de la pàgina ja en comptava una i el hook una altra.
+- **Una vista de pàgina es compta quan l'adreça s'ha estabilitzat** (300 ms
+  sense canviar). L'adreça de pas d'una redirecció (`/create-sequence` →
+  `/ca/create-sequence`) no es compta.
+  *Per què*: les primeres dades de PostHog (2026-12-19) mostraven dues vistes
+  per cada entrada a l'editor des de la pàgina d'inici. GA4 en rebia les dues
+  igual, amb adreces diferents.
 - **Cada esdeveniment va a GA4 i a PostHog alhora**, des de `trackEvent`. Cap
   component no crida PostHog directament. A PostHog, `page_view` va com a
-  `$pageview` (el nom que PostHog fa servir als seus informes) i sense paràmetres,
-  perquè l'adreça i el títol ja els posa ell.
+  `$pageview` (el nom que PostHog fa servir als seus informes), amb l'adreça que
+  diu el router (`$current_url`, `$pathname`) i no la que PostHog llegiria del
+  navegador en enviar-la. Els esdeveniments que arriben abans que PostHog acabi
+  de carregar es guarden amb l'hora i l'adreça d'aquell moment.
   *Per què*: PostHog té connector per a Claude, i amb les dades allà es poden fer
   els taulells i les consultes des de la conversa; GA4 es manté mentre es
   comparen. Decisió de l'usuari del 2026-12-19.

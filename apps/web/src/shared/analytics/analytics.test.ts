@@ -45,13 +45,16 @@ describe("trackEvent", () => {
     });
   });
 
-  it("a PostHog, la vista de pàgina va com a $pageview i sense paràmetres", () => {
+  it("a PostHog, la vista de pàgina va com a $pageview amb l'adreça del router", () => {
     trackEvent("page_view", {
       page_path: "/ca",
       page_location: "https://example.com/ca",
       page_title: "SequenciAAC",
     });
 
-    expect(captureInPostHog).toHaveBeenCalledWith("$pageview");
+    expect(captureInPostHog).toHaveBeenCalledWith("$pageview", {
+      $current_url: "https://example.com/ca",
+      $pathname: "/ca",
+    });
   });
 });
