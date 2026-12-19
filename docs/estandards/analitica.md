@@ -67,6 +67,9 @@ saber **qui** fa res.
 | `page_setup_change` | `setting` (`paper`/`orientation`/`direction`), `value` | El paper, l'orientació o la direcció del document, a la columna de la vista |
 | `page_disposition_change` | `disposition` (`auto`/`columns`/`rows`/`free`) | La disposició d'una pàgina |
 | `page_setting_change` | `setting` (`direction`/`gap`) | La direcció o l'espai entre seqüències d'una pàgina concreta (l'espai, en deixar anar el control) |
+| `pictogram_view_change` | `setting` (`size`/`space`/`alignment_h`/`alignment_v`), `scope` (`sequence`/`block`/`page`) | La mida, l'espai o l'alineació dels pictogrames d'un bloc, en deixar anar el control (amb el teclat, una per pas). `page`: amb «Igual a tots els blocs» |
+| `text_block_change` | `setting` (`text`/`font_size`/`bold`/`alignment_h`/`alignment_v`) | Un ajust d'un bloc de text; `text`, en sortir del camp si s'hi ha escrit (mai què) |
+| `block_action` | `action` (`move`, `resize`, `columns`, `make_common`, `remove_common`, `copy_to_page`, `remove`, `reset_pictograms`, `add_to_page`, `uniform_on`, `uniform_off`), `block_kind` (`sequence`/`text`/`unknown`) | Una acció sobre un bloc: arrossegar-lo, el menú «⋯», les columnes, posar-lo a la pàgina… |
 | `file_save` | `kind` (`document`/`style`) | Fitxer desat |
 | `file_open` | `intent` (`document`/`style`), `result` (`document`/`style`/`invalid`) | Fitxer obert |
 | `print` | `paper`, `orientation` | Imprimir des de la vista |
@@ -84,7 +87,7 @@ recull sol.
    d'àmbit «Esdeveniment», una per paràmetre: `search_mode`, `origin`, `result`,
    `via`, `custom_image`, `method`, `template`, `target`, `style`, `kind`,
    `intent`, `paper`, `orientation`, `tour`, `trigger`, `finished`, `setting`,
-   `source`, `value`, `disposition`, i també els
+   `source`, `value`, `disposition`, `scope`, `action`, `block_kind`, i també els
    tres números, `word_count`, `sequence_count` i `page_count`. Com a dimensions i
    no com a mètriques: una mètrica només se suma, i el que es vol saber és com es
    reparteixen (quants documents tenen 1, 2 o 3 seqüències).
@@ -99,8 +102,8 @@ recull sol.
    Retenció de dades). Tampoc no és retroactiva.
 
 Els límits del pla gratuït (500 noms d'esdeveniment, 50 dimensions, 50 mètriques)
-són a `docs/estudis/ESTUDI-limits-serveis-gratuits.md` §7. Aquí se'n fan servir 24
-noms i 23 dimensions.
+són a `docs/estudis/ESTUDI-limits-serveis-gratuits.md` §7. Aquí se'n fan servir 27
+noms i 26 dimensions.
 
 ## El taulell
 

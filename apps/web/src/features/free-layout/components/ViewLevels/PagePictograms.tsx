@@ -1,3 +1,4 @@
+import { trackEvent } from "@shared/analytics/analytics";
 import React from "react";
 import { Switch } from "@mui/material";
 import { FormattedMessage, useIntl } from "react-intl";
@@ -6,7 +7,9 @@ import { useSequenceName } from "@features/free-layout/components/FreeLayoutPage
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import type { SequenceViewSettings } from "@/types/document";
 import { SettingRow } from "@/components/SettingsLayout";
-import SequenceViewRows from "@components/ViewSequencesSettings/SequenceViewRows";
+import SequenceViewRows, {
+  type SequenceViewRow,
+} from "@components/ViewSequencesSettings/SequenceViewRows";
 import { applyViewSettingsToAllActionCreator } from "@features/sequence/store/documentSlice";
 import { selectDocumentStyle } from "@features/sequence/style/styleSelectors";
 import {
@@ -18,6 +21,14 @@ import messages from "./ViewLevels.lang";
 
 /** Prefix dels ids dels títols de fila, per lligar-los als controls. */
 const LABEL_ID = "view-level-pictograms";
+
+/** El nom amb què es compta cada fila a l'analítica d'ús */
+const VIEW_ROW_SETTING = {
+  size: "size",
+  space: "space",
+  alignmentH: "alignment_h",
+  alignmentV: "alignment_v",
+} as const satisfies Record<SequenceViewRow, string>;
 
 interface PagePictogramsProps {
   /** La pàgina del bloc; a la pàgina única de sempre, 0 */
@@ -73,6 +84,10 @@ const PagePictograms = ({
    */
   const handleUniformChange = (checked: boolean) => {
     page.setUniform(checked);
+    trackEvent("block_action", {
+      action: checked ? "uniform_on" : "uniform_off",
+      block_kind: "sequence",
+    });
     if (!checked || !page.differs || !page.smallest) return;
     const { sizePict, pictSpaceBetween, alignmentH, alignmentV } =
       page.smallest.view;
@@ -110,6 +125,13 @@ const PagePictograms = ({
         view={uniform ? page.view : view}
         labelId={LABEL_ID}
         onChange={uniform ? changeAll : onChange}
+        onCommit={(row) =>
+          trackEvent("pictogram_view_change", {
+            setting: VIEW_ROW_SETTING[row],
+            // Sense pàgines pròpies, cada bloc és una seqüència
+            scope: uniform ? "page" : isFree ? "block" : "sequence",
+          })
+        }
         sizeHelper={sizeHelper}
       />
     </>

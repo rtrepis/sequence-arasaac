@@ -32,6 +32,11 @@ interface SequenceViewRowsProps {
   sizeHelper?: React.ReactNode;
   /** Quines files: la mida i l'espai només són del bloc; per defecte, totes */
   rows?: readonly SequenceViewRow[];
+  /**
+   * Un canvi acabat: en deixar anar un lliscador (no a cada pas) o en triar
+   * una alineació. Per a qui ho vulgui comptar
+   */
+  onCommit?: (row: SequenceViewRow) => void;
 }
 
 /** Les files que es poden demanar. */
@@ -63,6 +68,7 @@ const SequenceViewRows = ({
   onChange,
   sizeHelper,
   rows = ALL_ROWS,
+  onCommit,
 }: SequenceViewRowsProps): React.ReactElement => (
   <>
     {rows.includes("size") && (
@@ -81,6 +87,7 @@ const SequenceViewRows = ({
           valueLabelDisplay="auto"
           valueLabelFormat={rounded}
           onChange={(_, value) => onChange({ sizePict: single(value) })}
+          onChangeCommitted={() => onCommit?.("size")}
           aria-labelledby={`${labelId}-size`}
           aria-describedby={sizeHelper ? `${labelId}-size-helper` : undefined}
         />
@@ -101,6 +108,7 @@ const SequenceViewRows = ({
           valueLabelDisplay="auto"
           valueLabelFormat={rounded}
           onChange={(_, value) => onChange({ pictSpaceBetween: single(value) })}
+          onChangeCommitted={() => onCommit?.("space")}
           aria-labelledby={`${labelId}-space`}
         />
       </SettingRow>
@@ -115,9 +123,11 @@ const SequenceViewRows = ({
         <StyledToggleButtonGroup
           value={view.alignmentH}
           exclusive
-          onChange={(_, value: SequenceAlignmentH | null) =>
-            value && onChange({ alignmentH: value })
-          }
+          onChange={(_, value: SequenceAlignmentH | null) => {
+            if (!value) return;
+            onChange({ alignmentH: value });
+            onCommit?.("alignmentH");
+          }}
           aria-labelledby={`${labelId}-alignment-h`}
         >
           <IconToggleButton value="left" message={messages.tooltipAlignLeft}>
@@ -145,9 +155,11 @@ const SequenceViewRows = ({
         <StyledToggleButtonGroup
           value={view.alignmentV}
           exclusive
-          onChange={(_, value: SequenceAlignmentV | null) =>
-            value && onChange({ alignmentV: value })
-          }
+          onChange={(_, value: SequenceAlignmentV | null) => {
+            if (!value) return;
+            onChange({ alignmentV: value });
+            onCommit?.("alignmentV");
+          }}
           aria-labelledby={`${labelId}-alignment-v`}
         >
           <IconToggleButton value="top" message={messages.tooltipAlignTop}>

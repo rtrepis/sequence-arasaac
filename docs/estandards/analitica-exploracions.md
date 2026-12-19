@@ -7,7 +7,8 @@
 El taulell són **tres exploracions** de GA4 (menú **Explora**): una
 **exploració lliure** amb una pestanya per pregunta d'ús, un **embut** amb el
 recorregut des d'obrir l'editor fins a la feina feta, i una altra exploració
-lliure per a la **configuració** (el meu estil, la pàgina i la disposició).
+lliure per a la **configuració** (el meu estil, la pàgina, la disposició i els
+blocs).
 Muntar-les costa uns 30 minuts, i només cal fer-ho una vegada.
 
 Els noms dels menús van en català i, entre parèntesis, en anglès, que és com
@@ -121,25 +122,33 @@ començar.
 
 Les 10 pestanyes de l'exploració 1 ja són plenes: la configuració va a part.
 **Explora → Exploració lliure**, «Últims 28 dies». A **Variables**: **Nom de
-l'esdeveniment** i les personalitzades `setting`, `source`, `value` i
-`disposition`; com a mètriques, **Recompte d'esdeveniments** i **Total
+l'esdeveniment** i les personalitzades `setting`, `source`, `value`,
+`disposition`, `scope`, `action` i `block_kind`; com a mètriques, **Recompte d'esdeveniments** i **Total
 d'usuaris**.
 
 | # | Pestanya | Visualització | Files | Columnes | Valors | Filtre (nom de l'esdeveniment) | Què respon |
 |---|---|---|---|---|---|---|---|
-| 1 | Resum | Taula | Nom de l'esdeveniment | — | Total d'usuaris, Recompte d'esdeveniments | regex `my_style_edit\|my_style_set\|page_preference_edit\|page_setup_change\|page_disposition_change\|page_setting_change` | Quanta gent toca cada tipus de configuració |
+| 1 | Resum | Taula | Nom de l'esdeveniment | — | Total d'usuaris, Recompte d'esdeveniments | regex (vegeu sota) | Quanta gent toca cada tipus de configuració |
 | 2 | El meu estil | Barres | `setting` | — | Total d'usuaris | `my_style_edit` | Quins ajustos del meu estil es canvien (lletra, vores, pell…) |
 | 3 | D'on surt el meu estil | Taula | `source` | — | Total d'usuaris, Recompte d'esdeveniments | `my_style_set` | Si el meu estil es fa a mà (pestanya 2) o se n'agafa un de la Galeria o d'un fitxer |
 | 4 | Preferències de pàgina | Barres | `setting` | — | Total d'usuaris | `page_preference_edit` | Quines preferències dels documents nous es canvien (paper, disposició, mida…) |
 | 5 | Pàgina del document | Taula | `setting`, `value` | — | Recompte d'esdeveniments, Total d'usuaris | `page_setup_change` | Quin paper, orientació i direcció es trien per al document |
 | 6 | Disposició | Anell (*Donut*) | `disposition` | — | Recompte d'esdeveniments | `page_disposition_change` | Si les pàgines es deixen simples o es passen a columnes, files o lliure |
 | 7 | Ajustos d'una pàgina | Taula | `setting` | — | Recompte d'esdeveniments, Total d'usuaris | `page_setting_change` | Si es canvia la direcció o l'espai d'una pàgina concreta |
+| 8 | Mida dels pictogrames | Taula | `setting` | `scope` | Total d'usuaris, Recompte d'esdeveniments | `pictogram_view_change` | Si es canvia la mida, l'espai o l'alineació dels pictogrames, i si d'un bloc o de tota la pàgina |
+| 9 | Blocs de text | Barres | `setting` | — | Total d'usuaris | `text_block_change` | Si els blocs de text s'omplen (`text`) i quins ajustos se'ls toquen |
+| 10 | Accions sobre els blocs | Taula | `action` | `block_kind` | Total d'usuaris, Recompte d'esdeveniments | `block_action` | Si els blocs s'arrosseguen, es copien, es fan comuns, se'ls canvien les columnes… |
 
 Regex de la pestanya 1, per copiar:
 
 ```
-my_style_edit|my_style_set|page_preference_edit|page_setup_change|page_disposition_change|page_setting_change
+my_style_edit|my_style_set|page_preference_edit|page_setup_change|page_disposition_change|page_setting_change|pictogram_view_change|text_block_change|block_action
 ```
+
+Amb el teclat, cada pas de fletxa d'un lliscador o d'un bloc es compta com un
+canvi: les xifres de `pictogram_view_change` i de `move`/`resize` són més altes
+que les vegades que algú s'hi ha posat. Per saber quanta gent ho fa, mirar
+**Total d'usuaris**, no el recompte.
 
 Per llegir-la: un ajust que gairebé ningú no toca és un candidat a amagar o a
 simplificar; un de molt tocat, a posar-lo més a mà. A la pestanya 4, els noms

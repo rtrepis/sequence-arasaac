@@ -1,3 +1,4 @@
+import { trackEvent } from "@shared/analytics/analytics";
 import React from "react";
 import { MenuItem, Select } from "@mui/material";
 import { MdOutlineViewQuilt } from "react-icons/md";
@@ -190,6 +191,10 @@ const BlockLevel = ({
                   value === "auto" ? "auto" : Number(value),
                 ),
               );
+              trackEvent("block_action", {
+                action: "columns",
+                block_kind: "sequence",
+              });
             }}
             size="small"
             fullWidth

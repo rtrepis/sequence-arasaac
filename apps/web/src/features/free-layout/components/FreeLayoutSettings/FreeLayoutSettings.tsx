@@ -1,3 +1,4 @@
+import { trackEvent } from "@shared/analytics/analytics";
 import React from "react";
 import { Typography } from "@mui/material";
 import { FormattedMessage, useIntl } from "react-intl";
@@ -46,9 +47,13 @@ const FreeLayoutSettings = (): React.ReactElement | null => {
                 name,
                 number: activePage + 1,
               })}
-              onClick={() =>
-                dispatch(addSequencesToSheetThunk(activePage, [key]))
-              }
+              onClick={() => {
+                dispatch(addSequencesToSheetThunk(activePage, [key]));
+                trackEvent("block_action", {
+                  action: "add_to_page",
+                  block_kind: "sequence",
+                });
+              }}
             >
               {intl.formatMessage(levelMessages.putOnPage, {
                 number: activePage + 1,

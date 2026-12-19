@@ -1,5 +1,6 @@
 // Moure i canviar la mida d'un bloc arrossegant-lo (fase 4): amb el ratolí, el
 // dit o el teclat, sempre enganxat a la quadrícula de punts (`grid.ts`).
+import { trackEvent } from "@shared/analytics/analytics";
 import React, { useRef, useState } from "react";
 import { useAppDispatch } from "@/app/hooks";
 import type { Box, SheetArea } from "../model/placement";
@@ -44,6 +45,8 @@ export const useBlockDrag = (
   box: Box,
   area: SheetArea | undefined,
   scale: number,
+  /** Només per a l'analítica d'ús */
+  blockKind: "sequence" | "text" | "unknown",
 ): BlockDrag => {
   const dispatch = useAppDispatch();
   const drag = useRef<Drag | null>(null);
@@ -63,13 +66,20 @@ export const useBlockDrag = (
     );
   };
 
-  const commit = (next: Box) => {
+  const commit = (next: Box, edges: Edges) => {
     const same =
       Math.abs(next.x - box.x) < 0.01 &&
       Math.abs(next.y - box.y) < 0.01 &&
       Math.abs(next.w - box.w) < 0.01 &&
       Math.abs(next.h - box.h) < 0.01;
-    if (!same) dispatch(setPlacementBoxThunk(placementId, next));
+    if (same) return;
+    dispatch(setPlacementBoxThunk(placementId, next));
+    // Totes quatre vores alhora és moure'l; si no, canviar-ne la mida
+    const moved = edges.left && edges.right && edges.top && edges.bottom;
+    trackEvent("block_action", {
+      action: moved ? "move" : "resize",
+      block_kind: blockKind,
+    });
   };
 
   return {
@@ -103,9 +113,10 @@ export const useBlockDrag = (
       if (!current || current.pointerId !== event.pointerId) return;
       // La caixa final, abans de tancar l'arrossegament: `target` el llegeix
       const next = current.moved ? target(event) : null;
+      const { edges } = current;
       drag.current = null;
       if (current.moved) clickAfterDrag.current = true;
-      if (next) commit(next);
+      if (next) commit(next, edges);
       setLive(null);
     },
     consumeClick: () => {
@@ -140,6 +151,7 @@ export const useBlockDrag = (
           ),
           area,
         ),
+        edges,
       );
       return true;
     },
