@@ -1,9 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { trackEvent, yesNo } from "./analytics";
+import { captureInPostHog } from "./posthog";
+
+vi.mock("./posthog", () => ({ captureInPostHog: vi.fn() }));
 
 describe("trackEvent", () => {
   afterEach(() => {
     delete window.gtag;
+    vi.mocked(captureInPostHog).mockClear();
   });
 
   it("envia l'esdeveniment amb el nom i els paràmetres", () => {
@@ -31,5 +35,23 @@ describe("trackEvent", () => {
   it("els sí o no van com a text", () => {
     expect(yesNo(true)).toBe("yes");
     expect(yesNo(false)).toBe("no");
+  });
+
+  it("també l'envia a PostHog, amb els mateixos paràmetres", () => {
+    trackEvent("file_save", { kind: "style" });
+
+    expect(captureInPostHog).toHaveBeenCalledWith("file_save", {
+      kind: "style",
+    });
+  });
+
+  it("a PostHog, la vista de pàgina va com a $pageview i sense paràmetres", () => {
+    trackEvent("page_view", {
+      page_path: "/ca",
+      page_location: "https://example.com/ca",
+      page_title: "SequenciAAC",
+    });
+
+    expect(captureInPostHog).toHaveBeenCalledWith("$pageview");
   });
 });
