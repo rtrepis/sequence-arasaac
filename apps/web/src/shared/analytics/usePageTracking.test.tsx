@@ -2,14 +2,22 @@ import { act, render } from "@testing-library/react";
 import { useEffect } from "react";
 import { MemoryRouter, useNavigate } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { trackEvent } from "./analytics";
+import { trackEvent, type EditLayoutName } from "./analytics";
 import { usePageTracking } from "./usePageTracking";
 
 vi.mock("./analytics", () => ({ trackEvent: vi.fn() }));
 
+type SentPageView = { page_path: string; edit_layout: EditLayoutName };
+
 // Una pàgina que redirigeix de seguida, com `/create-sequence` → `/ca/...`
-const Tracker = ({ redirectTo }: { redirectTo?: string }) => {
-  usePageTracking();
+const Tracker = ({
+  redirectTo,
+  editLayout = "new",
+}: {
+  redirectTo?: string;
+  editLayout?: EditLayoutName;
+}) => {
+  usePageTracking(editLayout);
   const navigate = useNavigate();
   useEffect(() => {
     if (redirectTo) navigate(redirectTo, { replace: true });
@@ -21,7 +29,7 @@ const sentPaths = (): string[] =>
   vi
     .mocked(trackEvent)
     .mock.calls.map(
-      (call) => (call[1] as { page_path: string } | undefined)?.page_path ?? "",
+      (call) => (call[1] as SentPageView | undefined)?.page_path ?? "",
     );
 
 describe("usePageTracking", () => {
@@ -54,5 +62,26 @@ describe("usePageTracking", () => {
     act(() => vi.advanceTimersByTime(300));
 
     expect(sentPaths()).toEqual(["/ca/create-sequence"]);
+  });
+
+  it("porta quina pantalla d'edició es veu, i canviar-la no compta una pàgina", () => {
+    const { rerender } = render(
+      <MemoryRouter initialEntries={["/ca/create-sequence"]}>
+        <Tracker editLayout="new" />
+      </MemoryRouter>,
+    );
+    rerender(
+      <MemoryRouter initialEntries={["/ca/create-sequence"]}>
+        <Tracker editLayout="classic" />
+      </MemoryRouter>,
+    );
+
+    act(() => vi.advanceTimersByTime(300));
+
+    const sent = vi
+      .mocked(trackEvent)
+      .mock.calls.map((call) => call[1] as SentPageView);
+    expect(sent).toHaveLength(1);
+    expect(sent[0].edit_layout).toBe("classic");
   });
 });

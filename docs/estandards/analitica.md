@@ -95,7 +95,7 @@ saber **qui** fa res.
 
 | Esdeveniment | Paràmetres | Quan |
 |---|---|---|
-| `page_view` | `page_path`, `page_location`, `page_title` | A cada ruta |
+| `page_view` | `page_path`, `page_location`, `page_title`, `edit_layout` (`new`/`classic`: la pantalla d'edició que es veu; al mòbil, sempre `new`) | A cada ruta. `edit_layout` diu quanta gent fa servir encara la pantalla d'abans (B42); el tria `App` amb `useEditLayout`, i canviar de pantalla no compta cap pàgina |
 | `magic_search` | `search_mode` (`words`/`ai`), `word_count` | Cerca màgica |
 | `pictogram_search` | `origin` (`magic`/`card`), `result` (`arasaac`/`vocabulary`/`not_found`) | Cada paraula cercada a ARASAAC |
 | `image_upload` | — | Imatge pròpia posada |
@@ -132,7 +132,8 @@ recull sol.
    d'àmbit «Esdeveniment», una per paràmetre: `search_mode`, `origin`, `result`,
    `via`, `custom_image`, `method`, `template`, `target`, `style`, `kind`,
    `intent`, `paper`, `orientation`, `tour`, `trigger`, `finished`, `setting`,
-   `source`, `value`, `disposition`, `scope`, `action`, `block_kind`, i també els
+   `source`, `value`, `disposition`, `scope`, `action`, `block_kind`,
+   `edit_layout`, i també els
    tres números, `word_count`, `sequence_count` i `page_count`. Com a dimensions i
    no com a mètriques: una mètrica només se suma, i el que es vol saber és com es
    reparteixen (quants documents tenen 1, 2 o 3 seqüències).
@@ -148,7 +149,7 @@ recull sol.
 
 Els límits del pla gratuït (500 noms d'esdeveniment, 50 dimensions, 50 mètriques)
 són a `docs/estudis/ESTUDI-limits-serveis-gratuits.md` §7. Aquí se'n fan servir 27
-noms i 26 dimensions.
+noms i 27 dimensions.
 
 ## El taulell
 

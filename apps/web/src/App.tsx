@@ -13,7 +13,8 @@ import AuthStandaloneLayout from "./pages/AuthStandaloneLayout/AuthStandaloneLay
 import { Box, CircularProgress } from "@mui/material";
 
 // Pàgines carregades de forma diferida (code splitting per ruta)
-const loadEditPage = () => import("./pages/EditSequencesPage/EditSequencesPage");
+const loadEditPage = () =>
+  import("./pages/EditSequencesPage/EditSequencesPage");
 const loadViewPage = () => import("./pages/ViewSequencePage/ViewSequencePage");
 const EditSequencesPage = lazy(loadEditPage);
 const ViewSequencePage = lazy(loadViewPage);
@@ -32,6 +33,7 @@ const ForgotPasswordPage = lazy(
 const AdminPage = lazy(() => import("./pages/AdminPage/AdminPage"));
 
 import { usePageTracking } from "@shared/analytics/usePageTracking";
+import useEditLayout from "@features/sequence/hooks/useEditLayout";
 import { ACCOUNTS_ENABLED } from "./configs/accountsConfig";
 import { useAppSelector } from "./app/hooks";
 
@@ -79,7 +81,10 @@ const RedirectNews = ({ appLang }: { appLang: string }): ReactElement => {
 };
 
 const App = (): ReactElement => {
-  usePageTracking();
+  // Quina pantalla d'edició es veu va amb cada vista de pàgina: és la que diu
+  // quanta gent fa servir encara la d'abans (B42)
+  const { isNew } = useEditLayout();
+  usePageTracking(isNew ? "new" : "classic");
   usePrefetchSiblingPage();
   const {
     lang: { app: appLang },

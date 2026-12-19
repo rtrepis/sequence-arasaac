@@ -15,10 +15,22 @@ import { captureInPostHog } from "./posthog";
 
 type YesNo = "yes" | "no";
 
+/** La pantalla d'edició: la nova o la d'abans (`useEditLayout`) */
+export type EditLayoutName = "new" | "classic";
+
 /** Els esdeveniments, amb els paràmetres de cadascun. */
 export interface AnalyticsEvents {
-  /** Una vista de pàgina: l'envia `usePageTracking` a cada canvi de ruta */
-  page_view: { page_path: string; page_location: string; page_title: string };
+  /**
+   * Una vista de pàgina: l'envia `usePageTracking` a cada canvi de ruta.
+   * `edit_layout`: la pantalla que es veu, la nova o la d'abans (B42); al mòbil,
+   * sempre la nova.
+   */
+  page_view: {
+    page_path: string;
+    page_location: string;
+    page_title: string;
+    edit_layout: EditLayoutName;
+  };
 
   // --- Pictogrames ---
   /** La cerca màgica: una frase que es converteix en pictogrames */
@@ -153,14 +165,28 @@ declare global {
   }
 }
 
-/** L'adreça d'una vista de pàgina, si els paràmetres en porten */
-const pageLocation = (params: unknown): string | undefined =>
-  typeof params === "object" &&
-  params !== null &&
-  "page_location" in params &&
-  typeof params.page_location === "string"
-    ? params.page_location
-    : undefined;
+// Els paràmetres de la vista de pàgina que a PostHog van amb el seu nom propi
+const PAGE_KEYS = new Set(["page_path", "page_location", "page_title"]);
+
+/**
+ * La vista de pàgina per a PostHog: l'adreça del router com a `$current_url` i
+ * `$pathname`, i els altres paràmetres (`edit_layout`) tal com són
+ */
+const pageViewForPostHog = (
+  params: unknown,
+): Record<string, unknown> | undefined => {
+  if (typeof params !== "object" || params === null) return undefined;
+  const rest = Object.fromEntries(
+    Object.entries(params).filter(([key]) => !PAGE_KEYS.has(key)),
+  );
+  if (!("page_location" in params) || typeof params.page_location !== "string")
+    return rest;
+  return {
+    ...rest,
+    $current_url: params.page_location,
+    $pathname: new URL(params.page_location).pathname,
+  };
+};
 
 /** Converteix un sí o no en el valor que s'envia */
 export const yesNo = (value: boolean): YesNo => (value ? "yes" : "no");
@@ -173,21 +199,15 @@ export const yesNo = (value: boolean): YesNo => (value ? "yes" : "no");
  *
  * A PostHog, la vista de pàgina va amb el seu nom propi (`$pageview`) i amb
  * l'adreça que diu el router (`$current_url`), no la que PostHog llegiria del
- * navegador quan l'envia.
+ * navegador quan l'envia; els altres paràmetres (`edit_layout`) hi van igual.
  */
 export const trackEvent = <N extends AnalyticsEventName>(
   name: N,
   ...params: ParamsArg<N>
 ): void => {
   if (typeof window === "undefined") return;
-  if (name === "page_view") {
-    const url = pageLocation(params[0]);
-    captureInPostHog(
-      "$pageview",
-      url === undefined
-        ? undefined
-        : { $current_url: url, $pathname: new URL(url).pathname },
-    );
-  } else captureInPostHog(name, params[0]);
+  if (name === "page_view")
+    captureInPostHog("$pageview", pageViewForPostHog(params[0]));
+  else captureInPostHog(name, params[0]);
   if (typeof window.gtag === "function") window.gtag("event", name, params[0]);
 };

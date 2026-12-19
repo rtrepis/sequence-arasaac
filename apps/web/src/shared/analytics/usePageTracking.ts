@@ -1,6 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { trackEvent } from "./analytics";
+import { trackEvent, type EditLayoutName } from "./analytics";
 
 // Quant ha de durar una adreça per comptar-la com a pàgina vista. Una
 // redirecció (`/create-sequence` → `/ca/create-sequence`) canvia l'adreça
@@ -9,7 +9,8 @@ const SETTLE_MS = 300;
 
 /**
  * Una vista de pàgina a cada canvi de ruta, també la primera, quan l'adreça ja
- * no canvia.
+ * no canvia. Porta quina pantalla d'edició es veu (`editLayout`): la tria la
+ * `App`, perquè `shared/` no pot dependre de `features/`.
  *
  * És l'única que les envia: `index.html` configura GA amb
  * `send_page_view: false`, perquè abans la càrrega en comptava una i aquest hook
@@ -17,8 +18,12 @@ const SETTLE_MS = 300;
  * tenir apagat «Canvis de pàgina basats en l'historial del navegador», o en
  * comptaria una tercera (vegeu `docs/estandards/analitica.md`).
  */
-export const usePageTracking = (): void => {
+export const usePageTracking = (editLayout: EditLayoutName): void => {
   const location = useLocation();
+  // La pantalla d'edició va amb cada vista de pàgina, però canviar-la no és
+  // canviar de pàgina: es llegeix en enviar-la, sense ser una dependència
+  const editLayoutRef = useRef(editLayout);
+  editLayoutRef.current = editLayout;
 
   useEffect(() => {
     const path = location.pathname + location.search;
@@ -27,6 +32,7 @@ export const usePageTracking = (): void => {
         page_path: path,
         page_location: window.location.origin + path,
         page_title: document.title,
+        edit_layout: editLayoutRef.current,
       });
     }, SETTLE_MS);
     return () => window.clearTimeout(timer);
