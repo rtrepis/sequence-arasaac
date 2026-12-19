@@ -1,5 +1,5 @@
-// L'analítica d'ús (Google Analytics 4): l'única llista dels esdeveniments que
-// l'app envia i l'única funció que els envia.
+// L'analítica d'ús (Google Analytics 4 i PostHog): l'única llista dels
+// esdeveniments que l'app envia i l'única funció que els envia.
 //
 // Cada esdeveniment diu quin ús es fa d'una funcionalitat, no qui la fa servir:
 // mai no hi va text que hagi escrit l'usuari (paraules cercades, vocabulari,
@@ -10,6 +10,8 @@
 //
 // Els noms van en `snake_case`, com els recomanats per GA4, i els valors «sí o
 // no» com a text (`"yes"`/`"no"`): GA4 desa els booleans com a text igualment.
+
+import { captureInPostHog } from "./posthog";
 
 type YesNo = "yes" | "no";
 
@@ -155,15 +157,20 @@ declare global {
 export const yesNo = (value: boolean): YesNo => (value ? "yes" : "no");
 
 /**
- * Envia un esdeveniment a GA4. Si GA no s'ha carregat (sense identificador,
- * bloquejat pel navegador, als tests), no fa res: l'analítica no pot trencar ni
- * omplir la consola de cap acció de l'usuari.
+ * Envia un esdeveniment a GA4 i a PostHog. Si un dels dos no s'ha carregat
+ * (sense identificador, en local, bloquejat pel navegador, als tests), aquell
+ * no rep res: l'analítica no pot trencar ni omplir la consola de cap acció de
+ * l'usuari.
+ *
+ * A PostHog, la vista de pàgina va amb el seu nom propi (`$pageview`) i sense
+ * paràmetres: l'adreça i el títol ja els afegeix PostHog.
  */
 export const trackEvent = <N extends AnalyticsEventName>(
   name: N,
   ...params: ParamsArg<N>
 ): void => {
-  if (typeof window === "undefined" || typeof window.gtag !== "function")
-    return;
-  window.gtag("event", name, params[0]);
+  if (typeof window === "undefined") return;
+  if (name === "page_view") captureInPostHog("$pageview");
+  else captureInPostHog(name, params[0]);
+  if (typeof window.gtag === "function") window.gtag("event", name, params[0]);
 };

@@ -5,6 +5,7 @@ import { store } from "./app/store";
 import App from "./App";
 import AppBootstrap from "./app/providers/AppBootstrap";
 import reportWebVitals from "./reportWebVitals";
+import { initPostHog } from "@shared/analytics/posthog";
 import "./index.css";
 import CssBaseline from "@mui/material/CssBaseline";
 import ThemeWrapper from "./app/providers/ThemeWrapper";
@@ -15,6 +16,8 @@ import {
   FeedbackProgress,
   FeedbackBackdrop,
 } from "./context/FeedbackContext";
+
+initPostHog();
 
 const container = document.getElementById("root")!;
 const root = createRoot(container);

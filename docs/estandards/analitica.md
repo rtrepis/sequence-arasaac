@@ -1,8 +1,9 @@
-# Analítica d'ús (Google Analytics 4)
+# Analítica d'ús (Google Analytics 4 i PostHog)
 
 > **Quan llegir-lo:** abans d'afegir, canviar o treure un esdeveniment d'analítica
 > (`apps/web/src/shared/analytics/`), de tocar el fragment de GA a
-> `apps/web/index.html` o de configurar la propietat de GA4.
+> `apps/web/index.html`, de configurar la propietat de GA4 o de tocar PostHog
+> (`shared/analytics/posthog.ts`).
 
 ## Per a què serveix
 
@@ -45,6 +46,42 @@ saber **qui** fa res.
 - **Les vistes de pàgina les envia només `usePageTracking`**, a cada canvi de
   ruta. `index.html` configura GA amb `send_page_view: false`.
   *Per què*: abans la càrrega de la pàgina ja en comptava una i el hook una altra.
+- **Cada esdeveniment va a GA4 i a PostHog alhora**, des de `trackEvent`. Cap
+  component no crida PostHog directament. A PostHog, `page_view` va com a
+  `$pageview` (el nom que PostHog fa servir als seus informes) i sense paràmetres,
+  perquè l'adreça i el títol ja els posa ell.
+  *Per què*: PostHog té connector per a Claude, i amb les dades allà es poden fer
+  els taulells i les consultes des de la conversa; GA4 es manté mentre es
+  comparen. Decisió de l'usuari del 2026-12-19.
+
+## PostHog
+
+- **Es carrega amb les mateixes condicions que GA**: només en el build de
+  producció, fora de `localhost`/`127.0.0.1`, i si `VITE_POSTHOG_KEY` comença per
+  `phc_`. La llibreria (`posthog-js`) es baixa a part amb un import dinàmic, i els
+  esdeveniments d'abans que acabi de carregar es guarden i s'envien després.
+- **El testimoni és públic i va al codi.** El testimoni (`phc_…`) i el servidor (el
+  núvol de la UE, `https://eu.i.posthog.com`) són a `posthog.ts` com a valors per
+  defecte; `VITE_POSTHOG_KEY` i `VITE_POSTHOG_HOST`, si hi són, manen.
+  *Per què*: el navegador el porta igualment i només serveix per enviar
+  esdeveniments. Al codi, la web publicada l'envia encara que el servidor no tingui
+  el `.env` (que és al repositori malgrat que el `.gitignore` l'ignora, i ja s'ha
+  perdut alguna vegada). El preu: una altra publicació del mateix codi, fora de
+  `localhost`, també enviaria al projecte.
+- **Sense galetes ni res desat al navegador**: `cookieless_mode: "always"`. PostHog
+  compta els visitants amb un resum que calcula al servidor i canvia cada dia.
+  *Per què*: no hi ha avís de galetes (vegeu «Consentiment»). **Cal tenir activat
+  el mode sense galetes a la configuració del projecte de PostHog**; si no, PostHog
+  descarta aquests esdeveniments.
+- **Res automàtic**: ni clics (`autocapture`, que podria portar text de l'usuari),
+  ni vistes de pàgina, ni sortides de pàgina, ni gravacions de sessió, ni mapes de
+  calor, ni enquestes, ni errors, ni indicadors de funcionalitat. Només el que envia
+  `trackEvent`. El projecte de PostHog també té les IP anonimitzades.
+- **Els navegadors automàtics no compten**: PostHog descarta els esdeveniments
+  quan el navegador s'identifica com a robot (Playwright inclòs). Per veure'ls en
+  una prova, cal un agent d'usuari normal i `navigator.webdriver` a `false`.
+- **A PostHog no cal registrar res**: els paràmetres hi surten sols com a
+  propietats de l'esdeveniment. El que diu «Al panell de GA4» només és per a GA4.
 
 ## Els esdeveniments
 
@@ -107,7 +144,7 @@ noms i 26 dimensions.
 
 ## El taulell
 
-Les exploracions de GA4 que responen les preguntes d'ús, pas a pas, són a
+A PostHog, el taulell es pot fer des de Claude amb el connector. Les exploracions de GA4 que responen les preguntes d'ús, pas a pas, són a
 `docs/estandards/analitica-exploracions.md`.
 
 ## Consentiment
