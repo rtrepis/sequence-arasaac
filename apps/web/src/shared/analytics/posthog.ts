@@ -13,7 +13,14 @@
 
 import type { PostHog } from "posthog-js";
 
-type Pending = { name: string; properties?: Record<string, unknown> };
+// Un esdeveniment arribat abans que PostHog acabi de carregar. Es guarda amb
+// l'hora i l'adreça d'aquell moment: si s'enviés amb les de quan carrega, una
+// vista de pàgina feta mentrestant sortiria amb l'adreça de la pàgina següent
+type Pending = {
+  name: string;
+  properties: Record<string, unknown>;
+  timestamp: Date;
+};
 
 // El projecte de PostHog de l'app. El testimoni és públic (el navegador el porta
 // a cada petició i només serveix per enviar esdeveniments): va al codi perquè la
@@ -61,8 +68,8 @@ export const initPostHog = (): void => {
         advanced_disable_flags: true,
       });
       client = posthog;
-      pending?.forEach(({ name, properties }) =>
-        posthog.capture(name, properties),
+      pending?.forEach(({ name, properties, timestamp }) =>
+        posthog.capture(name, properties, { timestamp }),
       );
       pending = null;
     })
@@ -78,5 +85,14 @@ export const captureInPostHog = (
   properties?: Record<string, unknown>,
 ): void => {
   if (client !== null) client.capture(name, properties);
-  else if (pending !== null) pending.push({ name, properties });
+  else if (pending !== null)
+    pending.push({
+      name,
+      properties: {
+        $current_url: window.location.href,
+        $pathname: window.location.pathname,
+        ...properties,
+      },
+      timestamp: new Date(),
+    });
 };
