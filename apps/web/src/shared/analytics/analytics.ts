@@ -82,6 +82,38 @@ export interface AnalyticsEvents {
   /** La direcció o l'espai entre seqüències d'una pàgina concreta */
   page_setting_change: { setting: "direction" | "gap" };
 
+  // --- Els blocs (columna de la vista, nivell «Bloc», i el full) ---
+  /**
+   * La mida, l'espai o l'alineació dels pictogrames, en deixar anar el control.
+   * `scope`: d'una seqüència (pàgina automàtica), d'un bloc, o de tots els
+   * blocs de la pàgina («Igual a tots els blocs»).
+   */
+  pictogram_view_change: {
+    setting: "size" | "space" | "alignment_h" | "alignment_v";
+    scope: "sequence" | "block" | "page";
+  };
+  /** Un ajust d'un bloc de text. `text`: s'hi ha escrit (mai què) */
+  text_block_change: {
+    setting: "text" | "font_size" | "bold" | "alignment_h" | "alignment_v";
+  };
+  /** Una acció sobre un bloc del full o de la columna */
+  block_action: {
+    action:
+      | "move"
+      | "resize"
+      | "columns"
+      | "make_common"
+      | "remove_common"
+      | "copy_to_page"
+      | "remove"
+      | "reset_pictograms"
+      | "add_to_page"
+      | "uniform_on"
+      | "uniform_off";
+    /** `unknown`: un bloc d'un fitxer més nou, que aquesta versió no entén */
+    block_kind: "sequence" | "text" | "unknown";
+  };
+
   // --- Fitxers ---
   file_save: { kind: "document" | "style" };
   /** `intent`, què s'ha volgut obrir; `result`, què s'hi ha trobat */

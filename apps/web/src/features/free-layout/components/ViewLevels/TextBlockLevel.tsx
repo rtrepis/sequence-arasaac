@@ -1,4 +1,5 @@
-import React from "react";
+import { trackEvent } from "@shared/analytics/analytics";
+import React, { useRef } from "react";
 import { Slider, Switch, TextField } from "@mui/material";
 import { MdTitle } from "react-icons/md";
 import { FormattedMessage, useIntl } from "react-intl";
@@ -48,6 +49,7 @@ const TextBlockLevel = ({
   const intl = useIntl();
   const dispatch = useAppDispatch();
   const retouch = placement.textStyle ?? {};
+  const textOnFocus = useRef(placement.text);
   const changeStyle = (change: TextBlockStyle) =>
     dispatch(
       setTextPlacementThunk(placement.id, {
@@ -80,6 +82,14 @@ const TextBlockLevel = ({
               }),
             )
           }
+          // Per a l'analítica d'ús: s'hi ha escrit, en sortir del camp; mai què
+          onFocus={() => {
+            textOnFocus.current = placement.text;
+          }}
+          onBlur={() => {
+            if (placement.text !== textOnFocus.current)
+              trackEvent("text_block_change", { setting: "text" });
+          }}
           multiline
           minRows={1}
           maxRows={4}
@@ -109,6 +119,9 @@ const TextBlockLevel = ({
               },
             })
           }
+          onChangeCommitted={() =>
+            trackEvent("text_block_change", { setting: "font_size" })
+          }
           aria-labelledby={`${LABEL_ID}-size`}
         />
       </SettingRow>
@@ -120,7 +133,10 @@ const TextBlockLevel = ({
       >
         <Switch
           checked={style.bold}
-          onChange={(_, bold) => changeStyle({ bold })}
+          onChange={(_, bold) => {
+            changeStyle({ bold });
+            trackEvent("text_block_change", { setting: "bold" });
+          }}
           inputProps={{ "aria-labelledby": `${LABEL_ID}-bold` }}
         />
       </SettingRow>
@@ -136,6 +152,11 @@ const TextBlockLevel = ({
         }}
         labelId={LABEL_ID}
         rows={["alignmentH", "alignmentV"]}
+        onCommit={(row) =>
+          trackEvent("text_block_change", {
+            setting: row === "alignmentH" ? "alignment_h" : "alignment_v",
+          })
+        }
         onChange={({ alignmentH, alignmentV }) =>
           changeStyle({
             ...(alignmentH && { alignmentH }),

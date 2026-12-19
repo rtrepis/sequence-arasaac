@@ -1,3 +1,4 @@
+import { trackEvent } from "@shared/analytics/analytics";
 import React, { useEffect, useId, useState } from "react";
 import {
   Checkbox,
@@ -110,6 +111,10 @@ const AddSequenceDialog = ({
         slot,
       ),
     );
+    trackEvent("block_action", {
+      action: "add_to_page",
+      block_kind: "sequence",
+    });
     onClose();
   };
 

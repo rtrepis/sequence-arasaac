@@ -1,3 +1,4 @@
+import { trackEvent, type AnalyticsEvents } from "@shared/analytics/analytics";
 import React, { useEffect, useId, useState } from "react";
 import {
   Box,
@@ -167,7 +168,16 @@ const PlacementBox = ({
   const handlePx = HANDLE_PX / Math.max(scale, 0.01);
   // Seleccionat en una pàgina en blocs, el bloc es mou i se'n canvia la mida
   const movable = selected && area !== undefined;
-  const drag = useBlockDrag(placement.id, placement, area, scale);
+  const drag = useBlockDrag(
+    placement.id,
+    placement,
+    area,
+    scale,
+    placement.kind,
+  );
+  // Per a l'analítica d'ús: una acció del menú o del teclat sobre aquest bloc
+  const track = (action: AnalyticsEvents["block_action"]["action"]): void =>
+    trackEvent("block_action", { action, block_kind: placement.kind });
   const shown = drag.live ?? placement;
 
   // Amb el bloc seleccionat, Supr o la tecla d'esborrar el treuen de la pàgina,
@@ -187,10 +197,14 @@ const PlacementBox = ({
         return;
       event.preventDefault();
       dispatch(removePlacementThunk(placement.id));
+      trackEvent("block_action", {
+        action: "remove",
+        block_kind: placement.kind,
+      });
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [selected, dispatch, placement.id]);
+  }, [selected, dispatch, placement.id, placement.kind]);
 
   return (
     <Box
@@ -401,6 +415,7 @@ const PlacementBox = ({
               dispatch(
                 setPlacementCommonThunk(placement.id, !common, sheetIndex),
               );
+              track(common ? "remove_common" : "make_common");
               // Treure-la de totes té el seu propi snackbar, amb «Desfés»
               if (!common)
                 showSnackbar({
@@ -436,9 +451,10 @@ const PlacementBox = ({
         {placement.kind === "sequence" && (
           <MenuItem
             onClick={() =>
-              run(() =>
-                dispatch(resetSequencePictogramsThunk(placement.sequenceKey)),
-              )
+              run(() => {
+                dispatch(resetSequencePictogramsThunk(placement.sequenceKey));
+                track("reset_pictograms");
+              })
             }
           >
             <ListItemIcon>
@@ -464,6 +480,7 @@ const PlacementBox = ({
                 onClick={() =>
                   run(() => {
                     dispatch(copyPlacementToSheetThunk(placement.id, index));
+                    track("copy_to_page");
                     showSnackbar({
                       message: intl.formatMessage(messages.copiedToPage, {
                         name,
@@ -487,7 +504,10 @@ const PlacementBox = ({
         <Divider />
         <MenuItem
           onClick={() =>
-            run(() => dispatch(removePlacementThunk(placement.id)))
+            run(() => {
+              dispatch(removePlacementThunk(placement.id));
+              track("remove");
+            })
           }
           sx={{ color: "error.main" }}
         >
