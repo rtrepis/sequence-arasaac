@@ -15,6 +15,7 @@ import { Link } from "react-router-dom";
 import { AiOutlineArrowRight } from "react-icons/ai";
 import { carouselNews, localizedNewsSrc } from "../../data/newsItems";
 import messages from "./NewsCarousel.lang";
+import visuallyHidden from "@/style/visuallyHidden";
 
 const NewsCarousel = (): React.ReactElement => {
   const intl = useIntl();
@@ -84,7 +85,8 @@ const NewsCarousel = (): React.ReactElement => {
                   }}
                 />
                 <CardContent sx={{ flexGrow: 1 }}>
-                  <Typography variant="h6" gutterBottom>
+                  {/* h3: va dins de la secció de Novetats, que és un h2 */}
+                  <Typography variant="h6" component="h3" gutterBottom>
                     <FormattedMessage id={item.titleId} />
                   </Typography>
                   <Typography
@@ -96,12 +98,19 @@ const NewsCarousel = (): React.ReactElement => {
                   </Typography>
                 </CardContent>
                 <CardActions>
+                  {/* Text, no verd (`colors.md`); i amb el títol amagat, perquè
+                      l'enllaç digui on porta encara que es llegeixi sol */}
                   <Button
                     size="small"
+                    color="inherit"
                     component={Link}
                     to={`/news/${item.slug}`}
                   >
                     <FormattedMessage {...messages.moreInfo} />
+                    <Box component="span" sx={visuallyHidden}>
+                      {" "}
+                      <FormattedMessage id={item.titleId} />
+                    </Box>
                   </Button>
                 </CardActions>
               </Card>
@@ -147,6 +156,7 @@ const NewsCarousel = (): React.ReactElement => {
           to="/changelog"
           endIcon={<AiOutlineArrowRight />}
           variant="text"
+          color="inherit"
           size="small"
         >
           <FormattedMessage {...messages.seeAll} />

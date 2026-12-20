@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { useParams, Navigate } from "react-router-dom";
 import { Box, Container, Divider, Stack, Typography } from "@mui/material";
 import { FormattedMessage, useIntl } from "react-intl";
+import { applyPageMeta } from "@shared/hooks/usePageMeta";
 import { localizedNewsSrc, NewsImage, newsItems } from "../../data/newsItems";
 import { newsRichText } from "./newsRichText";
 import SupersededNotice from "./SupersededNotice";
@@ -60,12 +61,17 @@ const NewsDetailPage = (): React.ReactElement => {
   // Buscar la notícia pel slug
   const newsItem = newsItems.find((item) => item.slug === slug);
 
-  // Estableix el títol del document quan es carrega la notícia
+  // Títol i descripció de la notícia, els mateixos que l'HTML estàtic
   useEffect(() => {
     if (newsItem) {
-      document.title = `${intl.formatMessage({ id: newsItem.titleId })} — SequenciAAC`;
+      applyPageMeta({
+        title: `${intl.formatMessage({ id: newsItem.titleId })} — SequenciAAC`,
+        description: intl.formatMessage({ id: newsItem.summaryId }),
+        indexable: true,
+        path: `/${locale ?? intl.locale}/news/${newsItem.slug}/`,
+      });
     }
-  }, [newsItem, intl]);
+  }, [newsItem, intl, locale]);
 
   // Si no es troba, redirigir a la llista de notícies
   if (!newsItem) {

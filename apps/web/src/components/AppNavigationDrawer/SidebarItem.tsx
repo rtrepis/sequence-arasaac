@@ -20,6 +20,8 @@ interface SidebarItemProps {
   onClick?: () => void;
   /** Un destí: es pinta com a enllaç */
   to?: string;
+  /** Un destí fora de l'app (una pàgina estàtica): enllaç normal, que la carrega sencera */
+  href?: string;
   /** On ets (Edició o Vista) */
   selected?: boolean;
   disabled?: boolean;
@@ -33,11 +35,16 @@ const SidebarItem = ({
   collapsed,
   onClick,
   to,
+  href,
   selected = false,
   disabled = false,
   alignStart = false,
 }: SidebarItemProps): React.ReactElement => {
-  const linkProps = to ? { component: Link, to } : {};
+  const linkProps = to
+    ? { component: Link, to }
+    : href
+      ? { component: "a", href }
+      : {};
   const button = (
     <ListItemButton
       {...linkProps}

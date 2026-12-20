@@ -19,6 +19,7 @@ import {
   AiOutlineEye,
   AiOutlineFolderOpen,
   AiOutlineHome,
+  AiOutlineQuestionCircle,
   AiOutlineRead,
   AiOutlineFileAdd,
   AiOutlineSafety,
@@ -55,6 +56,7 @@ import ConfirmDialog from "@components/ConfirmDialog/ConfirmDialog";
 import UserAvatar from "@components/UserAvatar/UserAvatar";
 import { selectIsLoggedIn } from "@features/backend/auth/store/authSelectors";
 import { ACCOUNTS_ENABLED } from "@/configs/accountsConfig";
+import { helpPath } from "@/configs/siteConfig";
 import { logoutThunk } from "@features/backend/auth/store/authSlice";
 import { useFeedback } from "../../context/FeedbackContext";
 
@@ -284,6 +286,14 @@ const AppNavigationDrawerClassic = ({
                 <AiOutlineRead />
               </ListItemIcon>
               <ListItemText primary={intl.formatMessage(messages.news)} />
+            </ListItemButton>
+
+            {/* L'ajuda és una pàgina estàtica: enllaç normal, no del router */}
+            <ListItemButton component="a" href={helpPath(locale)}>
+              <ListItemIcon>
+                <AiOutlineQuestionCircle />
+              </ListItemIcon>
+              <ListItemText primary={intl.formatMessage(messages.help)} />
             </ListItemButton>
 
             <ListItemButton

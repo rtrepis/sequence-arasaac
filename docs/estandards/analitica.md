@@ -44,7 +44,10 @@ saber **qui** fa res.
   en local, cal obrir el build amb una adreça que no sigui local (`vite preview
   --host` i la IP de l'ordinador); llavors sí que s'envien a GA.
 - **Les vistes de pàgina les envia només `usePageTracking`**, a cada canvi de
-  ruta. `index.html` configura GA amb `send_page_view: false`.
+  ruta. L'única excepció són les pàgines d'ajuda, estàtiques i sense l'app:
+  `scripts/seo/prerender.ts` hi posa el fragment de GA de la plantilla i
+  `src/staticPageTracking.ts`, que n'envia una en carregar, amb les mateixes
+  condicions (només a la web publicada). `index.html` configura GA amb `send_page_view: false`.
   *Per què*: abans la càrrega de la pàgina ja en comptava una i el hook una altra.
 - **Una vista de pàgina es compta quan l'adreça s'ha estabilitzat** (300 ms
   sense canviar). L'adreça de pas d'una redirecció (`/create-sequence` →
@@ -95,14 +98,14 @@ saber **qui** fa res.
 
 | Esdeveniment | Paràmetres | Quan |
 |---|---|---|
-| `page_view` | `page_path`, `page_location`, `page_title`, `edit_layout` (`new`/`classic`: la pantalla d'edició que es veu; al mòbil, sempre `new`) | A cada ruta. `edit_layout` diu quanta gent fa servir encara la pantalla d'abans (B42); el tria `App` amb `useEditLayout`, i canviar de pantalla no compta cap pàgina |
+| `page_view` | `page_path`, `page_location`, `page_title`, `edit_layout` (`new`/`classic`: la pantalla d'edició que es veu; al mòbil, sempre `new`) | A cada ruta. `edit_layout` diu quanta gent fa servir encara la pantalla d'abans (B42); el tria `App` amb `useEditLayout`, i canviar de pantalla no compta cap pàgina. Les pàgines d'ajuda, estàtiques, l'envien sense `edit_layout` (`src/staticPageTracking.ts`). `page_path` no porta mai els paràmetres de l'enllaç de passos (`steps`, `pictos`, `title`, `lang`): són text escrit per algú |
 | `magic_search` | `search_mode` (`words`/`ai`), `word_count` | Cerca màgica |
-| `pictogram_search` | `origin` (`magic`/`card`), `result` (`arasaac`/`vocabulary`/`not_found`) | Cada paraula cercada a ARASAAC |
+| `pictogram_search` | `origin` (`magic`/`card`/`link`), `result` (`arasaac`/`vocabulary`/`not_found`) | Cada paraula cercada a ARASAAC; `link`, cada pas d'un enllaç de passos (`?steps=`) |
 | `image_upload` | — | Imatge pròpia posada |
 | `pictogram_edit` | — | Editor d'un pictograma obert i tancat |
 | `pictogram_text_edit` | `via` (`editor`/`card`) | El text d'un pictograma ha canviat (a l'editor, comptat en tancar-lo, o a la targeta) |
 | `vocabulary_word_save` | `custom_image` | Paraula desada al vocabulari personal |
-| `sequence_add` | `method` (`new`/`duplicate`), `sequence_count` | Seqüència nova o duplicada |
+| `sequence_add` | `method` (`new`/`duplicate`/`link`), `sequence_count` | Seqüència nova o duplicada, o la d'un enllaç de passos (`link`, també quan omple el document buit) |
 | `template_apply` | `template` | Plantilla aplicada a una pàgina |
 | `text_block_add` | — | Bloc de text afegit |
 | `style_choose` | `target` (`sequence`/`block`), `style` (`base`/`mine`/`file`/`app_<clau>`) | Estil triat a la Galeria |

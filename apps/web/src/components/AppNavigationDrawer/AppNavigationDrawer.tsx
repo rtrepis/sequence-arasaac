@@ -22,6 +22,7 @@ import {
   AiOutlineEye,
   AiOutlineFolderOpen,
   AiOutlineHome,
+  AiOutlineQuestionCircle,
   AiOutlineRead,
   AiOutlineFileAdd,
   AiOutlineSafety,
@@ -82,6 +83,7 @@ import ConfirmDialog from "@components/ConfirmDialog/ConfirmDialog";
 import UserAvatar from "@components/UserAvatar/UserAvatar";
 import { selectIsLoggedIn } from "@features/backend/auth/store/authSelectors";
 import { ACCOUNTS_ENABLED } from "@/configs/accountsConfig";
+import { helpPath } from "@/configs/siteConfig";
 import { logoutThunk } from "@features/backend/auth/store/authSlice";
 import { useFeedback } from "../../context/FeedbackContext";
 
@@ -412,6 +414,12 @@ const AppNavigationDrawer = ({
                 label={intl.formatMessage(messages.news)}
                 to={`/${locale}/news`}
                 onClick={onClose}
+              />
+              <SidebarItem
+                collapsed={false}
+                icon={<AiOutlineQuestionCircle aria-hidden />}
+                label={intl.formatMessage(messages.help)}
+                href={helpPath(locale)}
               />
             </>
           )}

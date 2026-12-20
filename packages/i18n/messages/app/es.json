@@ -1100,5 +1100,18 @@
   "features.guidedTour.edit.nav.title": "Edición y Vista",
   "features.guidedTour.edit.nav.body": "Con estos dos botones de abajo pasas de la Edición a la Vista y vuelves.",
   "features.guidedTour.view.nav.title": "Vuelve a la Edición",
-  "features.guidedTour.view.nav.body": "Toca Edición, abajo, para volver a las secuencias. Al lado está el botón que te dice dónde se guarda el trabajo."
+  "features.guidedTour.view.nav.body": "Toca Edición, abajo, para volver a las secuencias. Al lado está el botón que te dice dónde se guarda el trabajo.",
+  "seo.home.title": "SequenciAAC — Crea e imprime secuencias de pictogramas ARASAAC (gratis)",
+  "seo.home.description": "Crea, imprime y comparte secuencias visuales con pictogramas de ARASAAC para la comunicación aumentativa (CAA). Gratis, sin cuenta y en el navegador.",
+  "seo.news.description": "Las novedades de SequenciAAC, la aplicación gratuita para hacer secuencias de pictogramas de ARASAAC: qué hay de nuevo y cómo usarlo, paso a paso.",
+  "seo.edit.description": "Edición de SequenciAAC: busca pictogramas de ARASAAC, ordénalos y escribe su texto para hacer tu secuencia visual.",
+  "seo.view.description": "Vista de SequenciAAC: ajusta el tamaño de los pictogramas y la página, e imprime la secuencia o descárgala en PDF.",
+  "features.pictogram.sequenceLink.created": "Se ha creado una secuencia de {count, plural, one {# paso} other {# pasos}} desde el enlace. Revísala y guárdala cuando quieras.",
+  "features.pictogram.sequenceLink.notFound": "No se ha encontrado ningún pictograma para: {steps}. Toca su tarjeta en blanco para elegir uno.",
+  "features.pictogram.sequenceLink.truncated": "El enlace traía más de {max}: solo se han añadido los {max} primeros.",
+  "features.pictogram.sequenceLink.loading": "Buscando los pictogramas del enlace…",
+  "features.pictogram.sequenceLink.empty": "El enlace no trae ningún paso, y no se ha añadido nada a la secuencia.",
+  "view.welcome.start.hint": "(crea una secuencia de pictogramas)",
+  "components.appNavigationDrawer.help": "Ayuda",
+  "view.welcome.helpLink": "Lee la ayuda paso a paso y las preguntas frecuentes"
 }

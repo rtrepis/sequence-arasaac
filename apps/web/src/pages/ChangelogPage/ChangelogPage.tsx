@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   Box,
@@ -10,6 +10,8 @@ import {
   Typography,
 } from "@mui/material";
 import { FormattedMessage, useIntl } from "react-intl";
+import usePageMeta from "@shared/hooks/usePageMeta";
+import seoMessages from "@shared/messages/seo.lang";
 import { AiOutlineArrowRight } from "react-icons/ai";
 import { newsItems, NewsCategory } from "../../data/newsItems";
 import messages from "./ChangelogPage.lang";
@@ -74,10 +76,13 @@ const ChangelogPage = (): React.ReactElement => {
   const { locale } = useParams<{ locale: string }>();
   const groups = groupByMonth(newsItems);
 
-  // Títol del document
-  useEffect(() => {
-    document.title = `${intl.formatMessage(messages.pageTitle)} — SequenciAAC`;
-  }, [intl]);
+  // Títol i descripció, els mateixos que l'HTML estàtic de la pàgina
+  usePageMeta({
+    title: `${intl.formatMessage(messages.pageTitle)} — SequenciAAC`,
+    description: intl.formatMessage(seoMessages.newsDescription),
+    indexable: true,
+    path: `/${locale ?? intl.locale}/news/`,
+  });
 
   return (
     <Container component="main" id="main-content" maxWidth="md" sx={{ py: 6 }}>

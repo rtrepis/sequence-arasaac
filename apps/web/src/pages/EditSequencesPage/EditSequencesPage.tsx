@@ -11,6 +11,7 @@ import EditBottomBar from "@features/sequence/components/EditBottomBar/EditBotto
 import EditLayoutSwitch from "@features/sequence/components/EditLayoutSwitch/EditLayoutSwitch";
 import useEditLayout from "@features/sequence/hooks/useEditLayout";
 import { NewViewTour } from "@features/guided-tour";
+import useSequenceLink from "@features/pictogram/hooks/useSequenceLink";
 
 const EditSequencesPage = (): React.ReactElement => {
   const [info, setInfo] = useState(false);
@@ -18,6 +19,9 @@ const EditSequencesPage = (): React.ReactElement => {
 
   // Manté les paraules clau de l'ARASAAC sincronitzades amb l'idioma de cerca
   useArasaacKeywords();
+
+  // Un enllaç amb passos (`?steps=`) en fa una seqüència, en totes dues pantalles
+  useSequenceLink();
 
   const toggleValue = () => {
     setInfo((previous) => !previous);

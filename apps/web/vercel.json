@@ -1,13 +1,38 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/:locale(ca|es|en|fr|it)/:page(create-sequence|view-sequence|signup|forgot-password)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/:page(edit|create-sequence|view-sequence|admin|set-password|app.html)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/:file(llms.txt|llms-full.txt)",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/:path*",
       "destination": "https://seq-saac-back.onrender.com/api/:path*"
     },
     {
+      "source": "/:lang(ca|es|en|fr|it)/help",
+      "destination": "/:lang/help/index.html"
+    },
+    { "source": "/ajuda", "destination": "/ca/help/index.html" },
+    { "source": "/ayuda", "destination": "/es/help/index.html" },
+    { "source": "/help", "destination": "/en/help/index.html" },
+    { "source": "/aide", "destination": "/fr/help/index.html" },
+    { "source": "/aiuto", "destination": "/it/help/index.html" },
+    {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/app.html"
     }
   ]
 }

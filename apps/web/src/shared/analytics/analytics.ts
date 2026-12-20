@@ -23,24 +23,26 @@ export interface AnalyticsEvents {
   /**
    * Una vista de pàgina: l'envia `usePageTracking` a cada canvi de ruta.
    * `edit_layout`: la pantalla que es veu, la nova o la d'abans (B42); al mòbil,
-   * sempre la nova.
+   * sempre la nova. Les pàgines d'ajuda, estàtiques, l'envien sense
+   * (`staticPageTracking.ts`): no hi ha cap pantalla d'edició.
    */
   page_view: {
     page_path: string;
     page_location: string;
     page_title: string;
-    edit_layout: EditLayoutName;
+    edit_layout?: EditLayoutName;
   };
 
   // --- Pictogrames ---
   /** La cerca màgica: una frase que es converteix en pictogrames */
   magic_search: { search_mode: "words" | "ai"; word_count: number };
   /**
-   * Una paraula cercada a ARASAAC. `origin`: des de la cerca màgica o des
-   * d'una targeta; `result`: d'on surt el pictograma.
+   * Una paraula cercada a ARASAAC. `origin`: des de la cerca màgica, des
+   * d'una targeta o un pas d'un enllaç de passos (`?steps=`); `result`: d'on
+   * surt el pictograma.
    */
   pictogram_search: {
-    origin: "magic" | "card";
+    origin: "magic" | "card" | "link";
     result: "arasaac" | "vocabulary" | "not_found";
   };
   /** S'ha posat una imatge pròpia (a una targeta o al vocabulari personal) */
@@ -57,7 +59,11 @@ export interface AnalyticsEvents {
 
   // --- Seqüències, pàgines i estils ---
   /** Una seqüència nova o duplicada; `sequence_count`, quantes en té ara el document */
-  sequence_add: { method: "new" | "duplicate"; sequence_count: number };
+  /** `link`: la seqüència d'un enllaç de passos (`?steps=`) */
+  sequence_add: {
+    method: "new" | "duplicate" | "link";
+    sequence_count: number;
+  };
   /** Una plantilla aplicada a una pàgina (`template`, l'identificador de la plantilla) */
   template_apply: { template: string };
   /** Un bloc de text afegit a una pàgina */

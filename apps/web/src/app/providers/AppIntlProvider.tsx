@@ -29,6 +29,12 @@ const AppIntlProvider = ({
 }: AppIntlProviderProps): ReactElement | null => {
   const lang = isLangsApp(locale) ? locale : null;
 
+  // L'idioma de la pàgina (`<html lang>`) és el de la ruta: els lectors de
+  // pantalla pronuncien amb ell, i l'HTML estàtic només en pot dir un
+  useEffect(() => {
+    document.documentElement.lang = lang ?? locale;
+  }, [lang, locale]);
+
   const [loaded, setLoaded] = useState<LoadedCatalog | null>(() => {
     const messages = lang ? getLoadedAppMessages(lang) : undefined;
     return lang && messages ? { lang, messages } : null;

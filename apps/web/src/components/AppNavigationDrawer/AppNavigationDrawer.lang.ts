@@ -30,6 +30,12 @@ const messages = defineMessages({
     defaultMessage: "Novetats",
     description: "Ítem de navegació a la llista de novetats",
   },
+  help: {
+    id: "components.appNavigationDrawer.help",
+    defaultMessage: "Ajuda",
+    description:
+      "Ítem de navegació a la pàgina d'ajuda (la guia d'ús i les preguntes freqüents)",
+  },
   download: {
     id: "components.appNavigationDrawer.download",
     defaultMessage: "Descarrega",
