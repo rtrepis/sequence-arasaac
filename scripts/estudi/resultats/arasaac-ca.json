@@ -1,0 +1,145 @@
+{
+ "font": "API d'ARASAAC, /v1/pictograms/all/ca (CC BY-NC-SA, Sergio Palao / Gobierno de Aragón)",
+ "data": "2026-12-20",
+ "pictogrames": 13947,
+ "paraulesClau": 20404,
+ "tipusPerParaula": {
+  "1": 860,
+  "2": 12389,
+  "3": 4412,
+  "4": 1479,
+  "5": 331,
+  "6": 841,
+  "sense": 92
+ },
+ "tipusDeLaPrimera": {
+  "1": 693,
+  "2": 8726,
+  "3": 2877,
+  "4": 901,
+  "5": 182,
+  "6": 379,
+  "sense": 189
+ },
+ "percentPictogramesAmbPrimeraVerb": 20.6,
+ "percentParaulesVerb": 21.6,
+ "camps": {
+  "plural": 8103,
+  "hasLocution": 9788,
+  "schematic": 3768,
+  "aac": 861,
+  "aacColor": 159
+ },
+ "categoriesNuclears": {
+  "core vocabulary-feeding": 89,
+  "core vocabulary-object": 133,
+  "core vocabulary-living being": 139,
+  "core vocabulary-time": 73,
+  "core vocabulary-place": 55,
+  "core vocabulary-work": 58,
+  "core vocabulary-movement": 27,
+  "core vocabulary-leisure": 40,
+  "core vocabulary-knowledge": 138,
+  "core vocabulary-communication": 357,
+  "core vocabulary-education": 40,
+  "core vocabulary-miscellaneous": 24,
+  "core vocabulary-religion": 7,
+  "core vocabulary-document": 3
+ },
+ "verbs": {
+  "paraules": 4412,
+  "patrons": {
+   "infinitiu sol": 2591,
+   "infinitiu + complement": 1583,
+   "pronominal (-se, 's)": 172,
+   "no comença per infinitiu": 62,
+   "pronominal amb en (-se'n)": 2,
+   "altres pronoms (-hi, -ho, -li, 'n...)": 2
+  },
+  "percentPatrons": {
+   "infinitiu sol": 58.7,
+   "infinitiu + complement": 35.9,
+   "pronominal (-se, 's)": 3.9,
+   "no comença per infinitiu": 1.4,
+   "pronominal amb en (-se'n)": 0,
+   "altres pronoms (-hi, -ho, -li, 'n...)": 0
+  },
+  "exemples": {
+   "infinitiu sol": [
+    "banyar",
+    "beure",
+    "prendre",
+    "esborrar",
+    "cantar",
+    "cuinar",
+    "pintar",
+    "acolorir"
+   ],
+   "infinitiu + complement": [
+    "raspallar les dents",
+    "ensabonar les mans",
+    "assecar les mans",
+    "baixar les escales",
+    "escoltar música",
+    "sentir música",
+    "veure la televisió",
+    "veure la tele"
+   ],
+   "pronominal (-se, 's)": [
+    "eixugar-se les mans",
+    "posar-se crema",
+    "desmaiar-se",
+    "casar-se",
+    "mocar-se",
+    "enfilar-se",
+    "sonar-se el nas",
+    "despertar-se"
+   ],
+   "pronominal amb en (-se'n)": [
+    "recordar-se'n"
+   ],
+   "altres pronoms (-hi, -ho, -li, 'n...)": [
+    "haver-hi una tempesta",
+    "fer-ho bé"
+   ]
+  },
+  "lemesDiferents": 1008
+ },
+ "nomsQueSonInfinitius": {
+  "paraules": 30,
+  "exemples": [
+   "militar",
+   "sopar",
+   "menjar",
+   "esmorzar",
+   "berenar",
+   "coure",
+   "somriure",
+   "metre",
+   "basar",
+   "matar",
+   "fossar",
+   "desfilar"
+  ]
+ },
+ "problemes": {
+  "senseTipus": 79,
+  "ambEspaisDeSobres": 244,
+  "ambMajuscula": 5,
+  "significatMalCodificat": 7315,
+  "queNoComencenPerInfinitiu": [
+   "capvespre",
+   "taladrar",
+   "no creuar amb semàfor vermell",
+   "juntar",
+   "no voler",
+   "no agradar",
+   "encorrer",
+   "desplar",
+   "adelantar",
+   "alba",
+   "no tocar",
+   "cossejar"
+  ]
+ }
+}
