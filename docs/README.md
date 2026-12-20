@@ -49,6 +49,7 @@ mou a `plans/fets/`.
 | `estudis/COMPARATIVA-opcions-infraestructura.md` | El full de decisió: les sis opcions d'infraestructura de costat, amb cost en diners i hores. Resum dels dos anteriors | Per decidir l'allotjament |
 | `estudis/ESTUDI-limit-sequencies.md` | Quantes seqüències hi caben amb tot el que l'app desa al navegador (el document és a IndexedDB, no a `localStorage`), quins sostres arriben abans (la vista, el núvol) i l'estratègia d'avís (2026-12-04). Decidit: límit estricte de 20 (B45, resolta) | Abans de posar cap límit a les seqüències o de tocar com s'afegeixen |
 | `estudis/ESTUDI-estils-de-targetes.md` | Quines formes de targeta es fan de debò (vores, text, lletra, número, color de Fitzgerald), com queda «Sense vores», i la llista d'estils de l'app per a la galeria: quatre, tots amb Atkinson Hyperlegible (2026-11-22, **revisat per l'usuari**: §6, D30–D33 del pla) | Abans d'afegir, treure o canviar un estil de l'app de la Galeria d'estils |
+| `estudis/ESTUDI-documents-amb-ia.md` | Com una IA de l'usuari (amb una foto o una petició) pot preparar un document: un `.saac` mínim amb paraula i text per pictograma i l'estil per nom, que l'app obre i omple de pictogrames; les preguntes que ha de fer la IA, les instruccions i el pla per fases (2026-12-20, **pendent de decidir D1–D10**) | Abans de tocar el JSON `ia` de la Cerca màgica, l'enllaç de passos, `llms.txt` o com s'obre un `.saac` sense imatges |
 
 ## Esbossos
 
