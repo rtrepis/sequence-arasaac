@@ -1,0 +1,19 @@
+{
+  "name": "@sequence-arasaac/linguistics",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SPIKE (no fusionar): motor de nivells lingüístics. Vegeu docs/estudis/ESTUDI-nivells-linguistics.md",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^3"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "vitest": "^4.1.10"
+  }
+}

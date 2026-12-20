@@ -1,0 +1,84 @@
+{
+  "versio": 1,
+  "estat": "esborrany-spike: nivells i exemples pendents de validar amb logopedes",
+  "parametres": {
+    "persona": [
+      { "id": "1s", "descripcio": "Primera persona: l'agenda de la mateixa persona («Em rento les mans»)" },
+      { "id": "2s", "descripcio": "Segona persona: instruccions. En present és l'imperatiu («Renta't les mans»); en els altres temps, l'indicatiu («T'has rentat les mans»)" },
+      { "id": "3s", "descripcio": "Tercera persona: narracions («Es renta les mans»)" }
+    ],
+    "temps": [
+      { "id": "present", "descripcio": "Present d'indicatiu" },
+      { "id": "perfet", "descripcio": "Pretèrit perfet: «m'he rentat»" },
+      { "id": "perifrastic", "descripcio": "Passat perifràstic: «em vaig rentar»" },
+      { "id": "futur", "descripcio": "Futur sintètic: «em rentaré» (mai «anar a + infinitiu»)" }
+    ],
+    "varietat": [
+      { "id": "central", "descripcio": "Català central" },
+      { "id": "valencia", "descripcio": "Valencià" },
+      { "id": "balear", "descripcio": "Balear" }
+    ]
+  },
+  "nivells": [
+    {
+      "id": "N0",
+      "etiqueta": "Només imatge",
+      "descripcio": "La targeta no porta text.",
+      "exemple": "",
+      "base": "Comunicador emergent (Dowden, 1999)",
+      "fiable": true,
+      "fase": 1
+    },
+    {
+      "id": "N1",
+      "etiqueta": "Una paraula",
+      "descripcio": "La paraula principal: el verb en infinitiu, sense pronom, o el nom.",
+      "exemple": "rentar",
+      "base": "Etapa I de Brown (1973): paraules de contingut",
+      "fiable": true,
+      "fase": 1
+    },
+    {
+      "id": "N2",
+      "etiqueta": "Dues o tres paraules",
+      "descripcio": "El verb en infinitiu i les paraules de contingut que l'acompanyen, sense articles ni preposicions.",
+      "exemple": "rentar mans",
+      "base": "Combinacions telegràfiques (Binger i col., 2020)",
+      "fiable": true,
+      "fase": 1
+    },
+    {
+      "id": "N3",
+      "etiqueta": "Frase curta",
+      "descripcio": "Una frase en present, amb els pronoms i els articles.",
+      "exemple": "Em rento les mans",
+      "base": "El present i el perfet són els primers temps en català (Serrat i Aparici, 2001)",
+      "fiable": true,
+      "fase": 1
+    },
+    {
+      "id": "N4",
+      "etiqueta": "Frase amb temps",
+      "descripcio": "Una frase en passat o en futur, per explicar què ha passat o què passarà.",
+      "exemple": "M'he rentat les mans",
+      "base": "Perfet abans que el perifràstic i el futur (Serra i col.)",
+      "fiable": true,
+      "fase": 2
+    },
+    {
+      "id": "N5",
+      "etiqueta": "Lectura fàcil",
+      "descripcio": "Una frase completa i clara. No es genera: l'escriu la persona, o un assistent i la persona la revisa.",
+      "exemple": "Abans de dinar, em rento les mans amb sabó.",
+      "base": "Norma UNE 153101:2018 EX",
+      "fiable": false,
+      "fase": 3
+    }
+  ],
+  "regles": [
+    "El nivell el tria una persona adulta per a una persona concreta; no depèn del pictograma ni de cap edat.",
+    "El text generat és una proposta: mai no substitueix un text escrit a mà.",
+    "Si el motor no està segur, baixa al nivell anterior i ho diu.",
+    "El futur és sintètic («em rentaré»); «anar a + infinitiu» no és futur en català."
+  ]
+}
