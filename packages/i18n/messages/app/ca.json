@@ -4277,5 +4277,49 @@
   "features.guidedTour.view.nav.body": {
     "message": "Toca Edició, a baix, per tornar a les seqüències. Al costat hi ha el botó que et diu on es desa la feina.",
     "description": "Visita de la vista, al mòbil: el pas de la barra de baix, amb el botó Edició i el botó d'estat"
+  },
+  "seo.home.title": {
+    "message": "SequenciAAC — Crea i imprimeix seqüències de pictogrames ARASAAC (gratuït)",
+    "description": "Títol de la portada per a Google i la pestanya del navegador. Ha de dir què és l'app i que és gratuïta. Millor per sota de 70 caràcters"
+  },
+  "seo.home.description": {
+    "message": "Crea, imprimeix i comparteix seqüències visuals amb pictogrames d'ARASAAC per a la comunicació augmentativa (CAA). Gratuït, sense compte i al navegador.",
+    "description": "Descripció de la portada que surt sota l'enllaç a Google i en compartir-lo. Entre 140 i 160 caràcters: què és, per a qui i que és gratuïta"
+  },
+  "seo.news.description": {
+    "message": "Les novetats de SequenciAAC, l'aplicació gratuïta per fer seqüències de pictogrames d'ARASAAC: què hi ha de nou i com fer-ho servir, pas a pas.",
+    "description": "Descripció de la pàgina de Novetats per a Google i en compartir-la. Entre 140 i 160 caràcters"
+  },
+  "seo.edit.description": {
+    "message": "Edició de SequenciAAC: busca pictogrames d'ARASAAC, ordena'ls i escriu-hi el text per fer la teva seqüència visual.",
+    "description": "Descripció de la pantalla d'Edició (no s'indexa a Google, però és la de la pestanya i en compartir l'enllaç)"
+  },
+  "seo.view.description": {
+    "message": "Vista de SequenciAAC: ajusta la mida dels pictogrames i la pàgina, i imprimeix la seqüència o descarrega-la en PDF.",
+    "description": "Descripció de la pantalla de Vista (no s'indexa a Google, però és la de la pestanya i en compartir l'enllaç)"
+  },
+  "features.pictogram.sequenceLink.created": {
+    "message": "S'ha creat una seqüència de {count, plural, one {# pas} other {# passos}} des de l'enllaç. Revisa-la i desa-la quan vulguis.",
+    "description": "Confirmació quan s'obre l'edició amb un enllaç que porta passos (`?steps=`). No s'ha desat res: la persona revisa la seqüència i la desa ella"
+  },
+  "features.pictogram.sequenceLink.notFound": {
+    "message": "No s'ha trobat cap pictograma per a: {steps}. Toca'n la targeta en blanc per triar-ne un.",
+    "description": "Va darrere de la confirmació quan algun pas de l'enllaç no té pictograma. {steps} és la llista dels passos, separats per comes"
+  },
+  "features.pictogram.sequenceLink.truncated": {
+    "message": "L'enllaç en portava més de {max}: només s'han afegit els {max} primers.",
+    "description": "Va darrere de la confirmació quan l'enllaç porta més passos dels que s'hi admeten"
+  },
+  "features.pictogram.sequenceLink.loading": {
+    "message": "Buscant els pictogrames de l'enllaç…",
+    "description": "Missatge de progrés mentre es busquen a ARASAAC els pictogrames dels passos d'un enllaç"
+  },
+  "features.pictogram.sequenceLink.empty": {
+    "message": "L'enllaç no porta cap pas, i no s'ha afegit res a la seqüència.",
+    "description": "Avís quan s'obre l'edició amb un enllaç de passos buit (`?steps=` sense res)"
+  },
+  "view.welcome.start.hint": {
+    "message": "(crea una seqüència de pictogrames)",
+    "description": "Text amagat a la vista que completa el botó «Inicia» per als lectors de pantalla i els cercadors: diu on porta"
   }
 }

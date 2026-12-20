@@ -36,6 +36,7 @@ import { usePageTracking } from "@shared/analytics/usePageTracking";
 import useEditLayout from "@features/sequence/hooks/useEditLayout";
 import { ACCOUNTS_ENABLED } from "./configs/accountsConfig";
 import { useAppSelector } from "./app/hooks";
+import { isLangsApp } from "@sequence-arasaac/i18n";
 
 // Fallback mentre es carrega un chunk de ruta
 const PageLoadingFallback = (): ReactElement => (
@@ -80,6 +81,20 @@ const RedirectNews = ({ appLang }: { appLang: string }): ReactElement => {
   return <Navigate to={`/${appLang}/news/${slug ?? ""}`} replace />;
 };
 
+/**
+ * Porta a l'edició amb idioma sense perdre els paràmetres de l'adreça: un
+ * enllaç amb passos (`?steps=…`) els ha de conservar. L'idioma és el de
+ * l'enllaç (`lang`), si és de l'app; si no, el de l'usuari.
+ */
+const RedirectToEdit = ({ appLang }: { appLang: string }): ReactElement => {
+  const { search } = useLocation();
+  const lang = new URLSearchParams(search).get("lang")?.toLowerCase();
+  const locale = isLangsApp(lang) ? lang : appLang;
+  return (
+    <Navigate to={{ pathname: `/${locale}/create-sequence`, search }} replace />
+  );
+};
+
 const App = (): ReactElement => {
   // Quina pantalla d'edició es veu va amb cada vista de pàgina: és la que diu
   // quanta gent fa servir encara la d'abans (B42)
@@ -112,8 +127,10 @@ const App = (): ReactElement => {
         <Route path="news/:slug" element={<RedirectNews appLang={appLang} />} />
         <Route
           path="create-sequence"
-          element={<Navigate to={`../${appLang}/create-sequence`} replace />}
+          element={<RedirectToEdit appLang={appLang} />}
         />
+        {/* L'adreça curta de l'enllaç «frase → seqüència» (`/edit?steps=…`) */}
+        <Route path="edit" element={<RedirectToEdit appLang={appLang} />} />
         <Route
           path="view-sequence"
           element={<Navigate to={`../${appLang}/create-sequence`} replace />}

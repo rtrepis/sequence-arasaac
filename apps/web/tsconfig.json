@@ -26,7 +26,7 @@
       "@components/*": ["src/components/*"]
     }
   },
-  "include": ["src", ".private/mocks"],
+  "include": ["src", "scripts/seo", ".private/mocks"],
   // Els tests que corren **sí** que es comproven: són codi del projecte i la
   // seva font de veritat (`src/test/`) ha d'anar al dia amb l'store real.
   // Només queden fora els de la quarantena de `vitest.config.ts` (C10 de

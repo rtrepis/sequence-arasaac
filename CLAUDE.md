@@ -89,7 +89,7 @@ apps/
 
 - Ordres a l'arrel del monorepo (`npm run dev|build|lint|test|typecheck`) les reparteix **Turbo** a tots els workspaces; `--filter=web` o `--filter=api` acota a un de sol.
 - **`npm run typecheck` és l'única barrera de tipus, i cal passar-la abans de donar res per bo.** `vite build` **no** comprova tipus: `@vitejs/plugin-react-swc` els llença sense mirar-los, i ESLint no els mira tampoc. Un `✓ built` verd al web no vol dir que el TypeScript quadri. (Aquest apartat deia el contrari fins a la branca `claude/document-limit-users-sjig8o`; hi havia codi de producció amb tipus trencats que passava el build cada dia.)
-- **Front** (`apps/web`): `npm run typecheck` = `tsc --noEmit`; `npm run lint` = `eslint ./src`; `npm run build` = `vite build` (que només empaqueta; les traduccions no es compilen, vegeu ADR-004). `npm test` = `vitest run` (jsdom + Testing Library, config a `vitest.config.ts`, que hereta els alias del `vite.config.ts`); `npm run test:watch` per anar-hi treballant. Els tests e2e (captures/vídeos de funcionalitats) van amb **Playwright** (`apps/web/playwright.config.ts`, carpeta `e2e/`).
+- **Front** (`apps/web`): `npm run typecheck` = `tsc --noEmit`; `npm run lint` = `eslint ./src`; `npm run build` = `vite build` (que només empaqueta; les traduccions no es compilen, vegeu ADR-004) i després `tsx scripts/seo/prerender.ts`, que escriu al `dist/` les pàgines estàtiques (portada, Novetats, ajuda), `app.html`, `sitemap.xml` i `llms.txt`. `npm test` = `vitest run` (jsdom + Testing Library, config a `vitest.config.ts`, que hereta els alias del `vite.config.ts`); `npm run test:watch` per anar-hi treballant. Els tests e2e (captures/vídeos de funcionalitats) van amb **Playwright** (`apps/web/playwright.config.ts`, carpeta `e2e/`).
 - **Back** (`apps/api`): `npm run typecheck` i `npm run lint` són tots dos `tsc --noEmit` (el nom `lint` hi era abans); `npm test` = `vitest run` (usa `mongodb-memory-server`, per això els fitxers `*.test.ts` i `src/test/` queden exclosos del `tsconfig.json` de build/producció).
 - **Els tests que corren entren al `typecheck`**: són codi del projecte i la barrera de tipus també els mira. L'única cosa que queda fora és la **quarantena**: una dotzena de fitxers heretats de Create React App que no compilen ni passen contra el codi d'avui, llistats a `vitest.config.ts` i al `exclude` del `tsconfig.json` amb el mateix comentari. Vegeu C10 de `docs/BACKLOG-ux.md`; reviure'n un vol dir portar-lo a `src/test/renderWithProviders`.
 - **`npm run lint` del web surt vermell amb errors preexistents** (3, apòstrofs sense escapar a `features/admin/`): quan s'hi passa, cal filtrar la sortida amb grep pels fitxers tocats per verificar que els errors nous no són nostres. El `typecheck`, en canvi, ha d'estar **net**: si en surt un, és nostre.
@@ -252,7 +252,8 @@ tanca, s'actualitza l'índex en el mateix commit.**
   compartir: què veu Google avui (una SPA buida sense JavaScript), les pàgines estàtiques, el
   sitemap i les etiquetes per compartir (fase 1), les **guies** pensades per a cerques reals
   (fase 2) i com mesurar-ho (fase 3). **Consultar-lo abans de tocar `index.html`, `vercel.json`,
-  `robots.txt` o la manera com es publiquen les notícies.** No s'ha començat.
+  `robots.txt` o la manera com es publiquen les notícies.** Fase 1 feta el 2026-12-20 (vegeu-ne
+  l'apartat «Què s'ha fet»): `npm run build` del web passa després per `scripts/seo/prerender.ts`.
 - `docs/estudis/ESTANDARD-capes-flotants.md` és l'estudi que hi ha darrere de l'estàndard de capes
   flotants: l'inventari del que hi havia, les tretze divergències numerades (F1–F13) amb fitxer i
   motiu, i el pla de migració. L'estàndard viu a `docs/estandards/capes-flotants.md`; **aquest

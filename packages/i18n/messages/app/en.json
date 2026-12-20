@@ -1100,5 +1100,16 @@
   "features.guidedTour.edit.nav.title": "Edit and View",
   "features.guidedTour.edit.nav.body": "With these two buttons at the bottom you go from Edit to View and back.",
   "features.guidedTour.view.nav.title": "Back to Edit",
-  "features.guidedTour.view.nav.body": "Tap Edit, at the bottom, to go back to the sequences. Next to it is the button that tells you where your work is saved."
+  "features.guidedTour.view.nav.body": "Tap Edit, at the bottom, to go back to the sequences. Next to it is the button that tells you where your work is saved.",
+  "seo.home.title": "SequenciAAC — Create and print ARASAAC pictogram sequences (free)",
+  "seo.home.description": "Create, print and share visual sequences with ARASAAC pictograms for augmentative and alternative communication (AAC). Free, no account, in your browser.",
+  "seo.news.description": "What's new in SequenciAAC, the free app for making ARASAAC pictogram sequences: the latest changes and how to use them, step by step.",
+  "seo.edit.description": "SequenciAAC editor: search ARASAAC pictograms, put them in order and write their text to build your visual sequence.",
+  "seo.view.description": "SequenciAAC view: adjust the pictogram size and the page, then print the sequence or download it as a PDF.",
+  "features.pictogram.sequenceLink.created": "A sequence with {count, plural, one {# step} other {# steps}} was created from the link. Review it and save it whenever you like.",
+  "features.pictogram.sequenceLink.notFound": "No pictogram was found for: {steps}. Tap its blank card to choose one.",
+  "features.pictogram.sequenceLink.truncated": "The link had more than {max}: only the first {max} were added.",
+  "features.pictogram.sequenceLink.loading": "Looking up the pictograms in the link…",
+  "features.pictogram.sequenceLink.empty": "The link has no steps, so nothing was added to the sequence.",
+  "view.welcome.start.hint": "(create a pictogram sequence)"
 }

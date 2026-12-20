@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="notranslate" translate="no">
+<html lang="ca" class="notranslate" translate="no">
   <head>
     <meta charset="utf-8" />
     <meta name="google" content="notranslate" />
@@ -7,10 +7,47 @@
     <link rel="icon" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site crate for make pictograms sequence"
-    />
+    <meta name="description" content="Crea, imprimeix i comparteix seqüències visuals amb pictogrames d'ARASAAC per a la comunicació augmentativa (CAA). Gratuït, sense compte i al navegador." />
+    <!-- Per compartir l'enllaç. Les pàgines de notícies i d'ajuda porten les
+         seves (scripts/seo/prerender.ts, que també posa el canonical) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SequenciAAC" />
+    <meta property="og:title" content="SequenciAAC — Crea i imprimeix seqüències de pictogrames ARASAAC (gratuït)" />
+    <meta property="og:description" content="Crea, imprimeix i comparteix seqüències visuals amb pictogrames d'ARASAAC per a la comunicació augmentativa (CAA). Gratuït, sense compte i al navegador." />
+    <meta property="og:url" content="https://sequenciaac.arasaac.org/" />
+    <meta property="og:image" content="https://sequenciaac.arasaac.org/img/og/sequenciaac.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "SequenciAAC",
+        "url": "https://sequenciaac.arasaac.org/",
+        "description": "Aplicació web gratuïta per crear, imprimir i compartir seqüències visuals amb pictogrames d'ARASAAC per a la comunicació augmentativa i alternativa (CAA).",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "browserRequirements": "Requereix JavaScript",
+        "inLanguage": ["ca", "es", "en", "fr", "it"],
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "author": { "@type": "Organization", "name": "SequenciAAC", "url": "https://sequenciaac.arasaac.org/" },
+        "isBasedOn": {
+          "@type": "CreativeWork",
+          "name": "Pictogrames d'ARASAAC",
+          "url": "https://arasaac.org",
+          "creator": { "@type": "Person", "name": "Sergio Palao" },
+          "publisher": { "@type": "Organization", "name": "ARASAAC, Gobierno de Aragón" },
+          "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+        }
+      }
+    </script>
+    <!-- El text estàtic de la portada i de les notícies només es veu sense
+         JavaScript: amb, React el substitueix i així no parpelleja -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
     <script>
       // Google Analytics només a la web publicada: ni amb `vite` (mode de
       // desenvolupament) ni obrint un build a l'ordinador (`vite preview`, els
@@ -35,10 +72,34 @@
         gtag("config", id, { send_page_view: false });
       })();
     </script>
-    <title>SequenciAAC</title>
+    <title>SequenciAAC — Crea i imprimeix seqüències de pictogrames ARASAAC (gratuït)</title>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      <h1>SequenciAAC</h1>
+      <p>
+        SequenciAAC és una aplicació web gratuïta per crear, imprimir i
+        compartir seqüències visuals amb pictogrames d'ARASAAC, per a la
+        comunicació augmentativa i alternativa (CAA). Funciona al navegador,
+        sense compte. Per fer-la servir cal activar JavaScript.
+      </p>
+      <ol>
+        <li>Obre l'Edició i escriu una paraula o una frase a la Cerca màgica.</li>
+        <li>Ordena els pictogrames arrossegant-los i canvia'n el text.</li>
+        <li>Passa a la Vista per triar la mida dels pictogrames i la pàgina.</li>
+        <li>Imprimeix la seqüència, descarrega-la en PDF o desa-la en un fitxer .saac.</li>
+      </ol>
+      <p>
+        <a href="/ca/help">Ajuda</a> ·
+        <a href="/es/help" hreflang="es" lang="es">Ayuda</a> ·
+        <a href="/en/help" hreflang="en" lang="en">Help</a> ·
+        <a href="/ca/news">Novetats</a>
+      </p>
+      <p>
+        Pictogrames: Sergio Palao. Origen: ARASAAC (https://arasaac.org).
+        Llicència: CC BY-NC-SA.
+      </p>
+    </noscript>
     <div id="root"></div>
 
     <script type="module" src="/src/index.tsx"></script>

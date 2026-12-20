@@ -5,6 +5,10 @@ faria venir gent nova. No és cap tasca començada: és el pla per a la sessió 
 
 Data de l'estudi: octubre del 2026 (branca `ccr-a1cb09af-trao52`, després del paper Carta).
 
+> **Estat (2026-12-20): fase 1 feta**, i una mica més (vegeu «Què s'ha fet», al final). La taula
+> d'estat de sota és la d'octubre. Queden la fase 2 (guies), la 3 (mesurar) i les passes manuals de
+> Search Console.
+
 ---
 
 ## Estat: què veu Google avui
@@ -137,3 +141,56 @@ el **document d'exemple** per descarregar (`.saac`) i fer-lo servir o adaptar-lo
 - **No prerenderitzar l'editor (`/create-sequence`) ni la vista.** No hi ha contingut a indexar,
   i depenen de l'estat del navegador.
 - **No escriure guies abans de la fase 1.** Contingut que Google no pot llegir no posiciona.
+
+## Què s'ha fet (2026-12-20)
+
+El símptoma que ho va engegar: a Google, «sequenciaac» sortia amb els enllaços de lloc «Edit»,
+«View», «Vista» i «Novedades», el fragment «You need to enable JavaScript to run this app» i la
+descripció «Web site crate for make pictograms sequence».
+
+- **`index.html`**: `lang="ca"` (l'idioma per defecte, `DEFAULT_LANGS_APP`), títol i descripció de
+  debò, Open Graph i Twitter, JSON-LD `WebApplication` (gratuïta, `EducationalApplication`, amb els
+  pictogrames d'ARASAAC com a `isBasedOn`) i un `<noscript>` amb text, passos i enllaços.
+- **`scripts/seo/prerender.ts`**, després de `vite build`, escriu al `dist/`:
+  - `index.html` (la portada) amb el text dins de `#root`, i `app.html`, la mateixa app amb
+    `noindex`, que és la que `vercel.json` serveix a totes les rutes sense fitxer (abans era
+    `index.html`, i per això l'edició i la vista s'indexaven amb el títol de la portada).
+  - Novetats i cada notícia en els cinc idiomes (`canonical`, `hreflang` amb `x-default` a l'anglès,
+    Open Graph, JSON-LD `BlogPosting`).
+  - **L'ajuda** (`/<idioma>/help`, i `/ajuda`, `/ayuda`, `/help`): una guia estàtica sencera, sense
+    l'app, amb JSON-LD `HowTo` i `FAQPage`. El contingut és a `scripts/seo/help/<idioma>.ts`, en
+    català, castellà i anglès; francès i italià, pendents.
+  - `sitemap.xml`, `llms.txt` (en anglès: què és, com es fa servir i l'enllaç de passos) i
+    `llms-full.txt` (l'ajuda sencera en Markdown, en els tres idiomes).
+  - El text estàtic de la portada i de les notícies només es veu sense JavaScript (classe `js` a
+    `<html>`): amb JavaScript, React el substitueix sense parpelleig.
+- **Títols i metadades per ruta** (`usePageMeta`, `shared/hooks/`): la portada, Novetats i les
+  notícies posen títol, descripció i `canonical`; l'edició i la vista, `noindex`. Els textos són a
+  `seo.*` del catàleg, i els fa servir tant l'app com el generador. `<html lang>` segueix l'idioma de
+  la ruta (`AppIntlProvider`).
+- **`vercel.json`**: `X-Robots-Tag: noindex, follow` a l'edició, la vista, el compte i
+  l'administració; `llms*.txt` amb `text/plain; charset=utf-8`. `robots.txt` no bloqueja res (si
+  ho fes, Google no veuria el `noindex`) i apunta al sitemap.
+- **L'enllaç «frase → seqüència»** (decisió 4 de la fase 2, aquí demanada a part):
+  `/<idioma>/create-sequence?steps=A|B|C` (o `/edit?…`, que hi redirigeix) amb `pictos`, `title` i
+  `lang` opcionals. `useSequenceLink` (`features/pictogram/hooks/`) espera l'esborrany, omple el
+  document si és buit o hi afegeix una seqüència (amb el límit de 20), no desa res i avisa dels
+  passos sense pictograma. La lectura i els límits (20 passos, 60 caràcters) són a
+  `features/sequence/utils/sequenceLink.ts`, amb proves.
+- **Lighthouse** (local, amb `vite preview`): ajuda i notícies, 100/100 en SEO i accessibilitat; la
+  portada, 100 i 98, després d'arreglar el carrusel de notícies (text verd, títols `h6` sota un
+  `h2`, enllaços «Més info» sense dir on porten).
+
+### Pendent
+
+- **Search Console**: donar d'alta `sequenciaac.arasaac.org` (i, si es vol, `sequenciaac.vercel.app`
+  com a propietat a part), enviar el `sitemap.xml`, demanar la reindexació de la portada i treure
+  amb «Retirades» les URL velles de l'edició i la vista si no cauen soles en unes setmanes.
+- Comprovar en producció que Vercel serveix `/<idioma>/news/<slug>` des de la carpeta
+  (`curl -s https://sequenciaac.arasaac.org/es/news/new-layout | grep '<h1>'`). Si no, caldrà una
+  regla a `vercel.json` com la de l'ajuda.
+- L'ajuda en francès i italià; un enllaç a l'ajuda des del menú de l'app.
+- El JSON-LD de l'app valida, però Google no en mostra resultat enriquit de programari sense
+  valoracions (`aggregateRating`), i no se n'han d'inventar. Els de `HowTo` i `FAQPage` tampoc no
+  sortiran a Google (vegeu «Què no s'ha de fer»): hi són per als models d'IA i altres cercadors.
+- Les pàgines estàtiques de l'ajuda no envien vistes a l'analítica.

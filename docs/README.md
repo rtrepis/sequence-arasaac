@@ -40,7 +40,7 @@ mou a `plans/fets/`.
 |---|---|---|
 | `estudis/ESTUDI-limits-serveis-gratuits.md` | Els límits gratuïts d'Atlas, Cloudinary, Render, Vercel, Resend, ARASAAC i GA4, contra el que l'app en gasta (L1–L8) | Abans d'afegir res que desi, pugi o enviï correu |
 | `estudis/ESTUDI-treballs-amb-pictogrames.md` | Quins documents es fan de debò amb pictogrames i les plantilles de pàgina que en surten | Abans de dissenyar o canviar una plantilla |
-| `estudis/ESTUDI-seo-noticies.md` | Com fer que les notícies es trobin als cercadors. **No s'ha començat** | Abans de tocar `index.html`, `vercel.json`, `robots.txt` o com es publiquen les notícies |
+| `estudis/ESTUDI-seo-noticies.md` | Com fer que les notícies es trobin als cercadors. **Fase 1 feta** (2026-12-20): pàgines estàtiques, sitemap, ajuda, `llms.txt`; queden la fase 2 (guies) i la 3 (mesurar) | Abans de tocar `index.html`, `vercel.json`, `robots.txt` o com es publiquen les notícies |
 | `estudis/ESTANDARD-capes-flotants.md` | L'estudi darrere de `estandards/capes-flotants.md` (F1–F14). Migració feta | Quan una regla de capes sembla arbitrària o se'n vol canviar una |
 | `estudis/INVENTARI-funcionalitats-des-de-2.0.2.md` | Tot el que l'app fa i no feia a la 2.0.2 | Per explicar la versió a algú de fora |
 | `estudis/NOTICIES-candidates-des-de-2.0.2.md` | Quines funcionalitats són notícia i què no s'hi ha de dir | Abans d'escriure una entrada de `newsItems.ts` |

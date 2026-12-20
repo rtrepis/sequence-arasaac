@@ -1100,5 +1100,16 @@
   "features.guidedTour.edit.nav.title": "Édition et Vue",
   "features.guidedTour.edit.nav.body": "Avec ces deux boutons en bas, vous passez de l'Édition à la Vue et vous revenez.",
   "features.guidedTour.view.nav.title": "Revenir à l'Édition",
-  "features.guidedTour.view.nav.body": "Touchez Édition, en bas, pour revenir aux séquences. À côté, un bouton vous indique où votre travail est enregistré."
+  "features.guidedTour.view.nav.body": "Touchez Édition, en bas, pour revenir aux séquences. À côté, un bouton vous indique où votre travail est enregistré.",
+  "seo.home.title": "SequenciAAC — Créez et imprimez des séquences de pictogrammes ARASAAC (gratuit)",
+  "seo.home.description": "Créez, imprimez et partagez des séquences visuelles avec les pictogrammes ARASAAC pour la communication alternative et améliorée (CAA). Gratuit et sans compte.",
+  "seo.news.description": "Les nouveautés de SequenciAAC, l'application gratuite pour créer des séquences de pictogrammes ARASAAC : ce qui change et comment l'utiliser, pas à pas.",
+  "seo.edit.description": "Édition de SequenciAAC : cherchez des pictogrammes ARASAAC, mettez-les dans l'ordre et écrivez leur texte pour créer votre séquence visuelle.",
+  "seo.view.description": "Aperçu de SequenciAAC : réglez la taille des pictogrammes et la page, puis imprimez la séquence ou téléchargez-la en PDF.",
+  "features.pictogram.sequenceLink.created": "Une séquence de {count, plural, one {# étape} other {# étapes}} a été créée à partir du lien. Vérifiez-la et enregistrez-la quand vous voulez.",
+  "features.pictogram.sequenceLink.notFound": "Aucun pictogramme trouvé pour : {steps}. Touchez sa carte vide pour en choisir un.",
+  "features.pictogram.sequenceLink.truncated": "Le lien en contenait plus de {max} : seules les {max} premières ont été ajoutées.",
+  "features.pictogram.sequenceLink.loading": "Recherche des pictogrammes du lien…",
+  "features.pictogram.sequenceLink.empty": "Le lien ne contient aucune étape : rien n'a été ajouté à la séquence.",
+  "view.welcome.start.hint": "(créer une séquence de pictogrammes)"
 }

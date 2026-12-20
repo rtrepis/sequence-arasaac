@@ -1100,5 +1100,16 @@
   "features.guidedTour.edit.nav.title": "Modifica e Vista",
   "features.guidedTour.edit.nav.body": "Con questi due pulsanti in basso passi da Modifica a Vista e torni indietro.",
   "features.guidedTour.view.nav.title": "Torna a Modifica",
-  "features.guidedTour.view.nav.body": "Tocca Modifica, in basso, per tornare alle sequenze. Accanto c'è il pulsante che ti dice dove viene salvato il lavoro."
+  "features.guidedTour.view.nav.body": "Tocca Modifica, in basso, per tornare alle sequenze. Accanto c'è il pulsante che ti dice dove viene salvato il lavoro.",
+  "seo.home.title": "SequenciAAC — Crea e stampa sequenze di pittogrammi ARASAAC (gratis)",
+  "seo.home.description": "Crea, stampa e condividi sequenze visive con i pittogrammi ARASAAC per la comunicazione aumentativa e alternativa (CAA). Gratis, senza account, nel browser.",
+  "seo.news.description": "Le novità di SequenciAAC, l'app gratuita per creare sequenze di pittogrammi ARASAAC: cosa c'è di nuovo e come usarlo, passo dopo passo.",
+  "seo.edit.description": "Modifica di SequenciAAC: cerca pittogrammi ARASAAC, mettili in ordine e scrivi il loro testo per creare la tua sequenza visiva.",
+  "seo.view.description": "Vista di SequenciAAC: regola la dimensione dei pittogrammi e la pagina, poi stampa la sequenza o scaricala in PDF.",
+  "features.pictogram.sequenceLink.created": "È stata creata una sequenza di {count, plural, one {# passo} other {# passi}} dal link. Controllala e salvala quando vuoi.",
+  "features.pictogram.sequenceLink.notFound": "Nessun pittogramma trovato per: {steps}. Tocca la sua scheda vuota per sceglierne uno.",
+  "features.pictogram.sequenceLink.truncated": "Il link ne conteneva più di {max}: sono stati aggiunti solo i primi {max}.",
+  "features.pictogram.sequenceLink.loading": "Ricerca dei pittogrammi del link…",
+  "features.pictogram.sequenceLink.empty": "Il link non contiene nessun passo, quindi non è stato aggiunto nulla alla sequenza.",
+  "view.welcome.start.hint": "(crea una sequenza di pittogrammi)"
 }

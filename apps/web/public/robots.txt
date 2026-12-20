@@ -1,3 +1,8 @@
 # https://www.robotstxt.org/robotstxt.html
+# Tot és visitable. L'edició i la vista no s'indexen, però no es bloquegen
+# aquí: Google ha de poder-hi entrar per llegir-ne el `noindex` (la capçalera
+# X-Robots-Tag de vercel.json i l'etiqueta `robots` de l'app)
 User-agent: *
-Disallow:
+Allow: /
+
+Sitemap: https://sequenciaac.arasaac.org/sitemap.xml

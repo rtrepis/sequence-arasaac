@@ -73,6 +73,14 @@
 - **Regenerar les captures d'una notícia no toca les de les altres.** Si en
   executar la carpeta sencera canvien imatges d'altres notícies, es descarten.
 
+## Als cercadors
+
+Cada notícia, en cada idioma, té una pàgina estàtica a `/<idioma>/news/<slug>` que escriu
+`apps/web/scripts/seo/prerender.ts` en compilar: el títol, el resum com a descripció, la portada per
+compartir i el text sencer. Surt sola de `newsItems.ts` i dels catàlegs, i entra sola al
+`sitemap.xml`: no cal fer res més. Per això el `summary` ha de llegir-se bé sol, sota l'enllaç a
+Google (vegeu `docs/estudis/ESTUDI-seo-noticies.md`).
+
 ## Abans de publicar
 
 - Els cinc idiomes tenen totes les claus, i `npm run prepare` compila sense
