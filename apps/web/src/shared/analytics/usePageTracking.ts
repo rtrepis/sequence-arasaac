@@ -1,6 +1,18 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { trackEvent, type EditLayoutName } from "./analytics";
+import { SEQUENCE_LINK_PARAMS } from "@shared/constants/sequenceLinkParams";
+
+/**
+ * La consulta de l'adreça sense els paràmetres de l'enllaç de passos: porten
+ * text escrit per una persona, que no pot anar a l'analítica
+ */
+const trackedSearch = (search: string): string => {
+  const params = new URLSearchParams(search);
+  SEQUENCE_LINK_PARAMS.forEach((name) => params.delete(name));
+  const query = params.toString();
+  return query === "" ? "" : `?${query}`;
+};
 
 // Quant ha de durar una adreça per comptar-la com a pàgina vista. Una
 // redirecció (`/create-sequence` → `/ca/create-sequence`) canvia l'adreça
@@ -26,7 +38,7 @@ export const usePageTracking = (editLayout: EditLayoutName): void => {
   editLayoutRef.current = editLayout;
 
   useEffect(() => {
-    const path = location.pathname + location.search;
+    const path = location.pathname + trackedSearch(location.search);
     const timer = window.setTimeout(() => {
       trackEvent("page_view", {
         page_path: path,

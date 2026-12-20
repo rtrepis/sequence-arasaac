@@ -22,12 +22,14 @@
       "destination": "https://seq-saac-back.onrender.com/api/:path*"
     },
     {
-      "source": "/:lang(ca|es|en)/help",
+      "source": "/:lang(ca|es|en|fr|it)/help",
       "destination": "/:lang/help/index.html"
     },
     { "source": "/ajuda", "destination": "/ca/help/index.html" },
     { "source": "/ayuda", "destination": "/es/help/index.html" },
     { "source": "/help", "destination": "/en/help/index.html" },
+    { "source": "/aide", "destination": "/fr/help/index.html" },
+    { "source": "/aiuto", "destination": "/it/help/index.html" },
     {
       "source": "/(.*)",
       "destination": "/app.html"

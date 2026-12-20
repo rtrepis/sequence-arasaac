@@ -68,7 +68,7 @@ const NewsDetailPage = (): React.ReactElement => {
         title: `${intl.formatMessage({ id: newsItem.titleId })} — SequenciAAC`,
         description: intl.formatMessage({ id: newsItem.summaryId }),
         indexable: true,
-        path: `/${locale ?? intl.locale}/news/${newsItem.slug}`,
+        path: `/${locale ?? intl.locale}/news/${newsItem.slug}/`,
       });
     }
   }, [newsItem, intl, locale]);

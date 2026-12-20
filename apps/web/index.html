@@ -47,6 +47,25 @@
          JavaScript: amb, React el substitueix i així no parpelleja -->
     <script>
       document.documentElement.classList.add("js");
+      // Una pàgina estàtica sap la seva adreça (`data-page`, la posa
+      // scripts/seo/prerender.ts). Si el servidor la serveix a una altra adreça
+      // (el d'ARASAAC no és nostre, i pot tornar la portada a qualsevol ruta de
+      // l'app), aquella adreça no s'ha d'indexar ni dir-se la portada
+      (function () {
+        var page = document.documentElement.getAttribute("data-page");
+        var trim = function (path) {
+          return path.replace(/\/+$/, "");
+        };
+        if (!page || trim(page) === trim(location.pathname)) return;
+        var robots = document.createElement("meta");
+        robots.name = "robots";
+        robots.content = "noindex, follow";
+        document.head.appendChild(robots);
+        document.addEventListener("DOMContentLoaded", function () {
+          var canonical = document.querySelector('link[rel="canonical"]');
+          if (canonical) canonical.remove();
+        });
+      })();
     </script>
     <script>
       // Google Analytics només a la web publicada: ni amb `vite` (mode de
@@ -90,10 +109,12 @@
         <li>Imprimeix la seqüència, descarrega-la en PDF o desa-la en un fitxer .saac.</li>
       </ol>
       <p>
-        <a href="/ca/help">Ajuda</a> ·
-        <a href="/es/help" hreflang="es" lang="es">Ayuda</a> ·
-        <a href="/en/help" hreflang="en" lang="en">Help</a> ·
-        <a href="/ca/news">Novetats</a>
+        <a href="/ca/help/">Ajuda</a> ·
+        <a href="/es/help/" hreflang="es" lang="es">Ayuda</a> ·
+        <a href="/en/help/" hreflang="en" lang="en">Help</a> ·
+        <a href="/fr/help/" hreflang="fr" lang="fr">Aide</a> ·
+        <a href="/it/help/" hreflang="it" lang="it">Aiuto</a> ·
+        <a href="/ca/news/">Novetats</a>
       </p>
       <p>
         Pictogrames: Sergio Palao. Origen: ARASAAC (https://arasaac.org).

@@ -4321,5 +4321,13 @@
   "view.welcome.start.hint": {
     "message": "(crea una seqüència de pictogrames)",
     "description": "Text amagat a la vista que completa el botó «Inicia» per als lectors de pantalla i els cercadors: diu on porta"
+  },
+  "components.appNavigationDrawer.help": {
+    "message": "Ajuda",
+    "description": "Ítem de navegació a la pàgina d'ajuda (la guia d'ús i les preguntes freqüents)"
+  },
+  "view.welcome.helpLink": {
+    "message": "Llegeix l'ajuda pas a pas i les preguntes freqüents",
+    "description": "Enllaç de la portada, sota el títol de la guia interactiva, a la pàgina d'ajuda escrita"
   }
 }

@@ -2,6 +2,7 @@
 // d'una seqüència (`?steps=Despertar-se|Vestir-se`), perquè una persona o un
 // assistent d'IA puguin obrir-ne una de començada. Aquí només es llegeix i es
 // valida; qui la posa al document és `useSequenceLink`.
+import { SEQUENCE_LINK_PARAMS } from "@shared/constants/sequenceLinkParams";
 
 /** Els passos que pot portar un enllaç, com a molt; els de més es tallen */
 export const MAX_SEQUENCE_LINK_STEPS = 20;
@@ -12,13 +13,8 @@ export const MAX_SEQUENCE_LINK_STEP_LENGTH = 60;
 /** Els caràcters del nom de la seqüència, com a molt */
 export const MAX_SEQUENCE_LINK_TITLE_LENGTH = 80;
 
-/** Els paràmetres que llegeix l'enllaç; la resta de l'adreça no es toca */
-export const SEQUENCE_LINK_PARAMS = [
-  "steps",
-  "pictos",
-  "title",
-  "lang",
-] as const;
+// Els paràmetres que llegeix l'enllaç; la resta de l'adreça no es toca
+export { SEQUENCE_LINK_PARAMS };
 
 export interface SequenceLinkStep {
   /** El text del pas, ja net; buit si només n'hi ha l'identificador */

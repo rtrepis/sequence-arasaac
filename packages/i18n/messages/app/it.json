@@ -1111,5 +1111,7 @@
   "features.pictogram.sequenceLink.truncated": "Il link ne conteneva più di {max}: sono stati aggiunti solo i primi {max}.",
   "features.pictogram.sequenceLink.loading": "Ricerca dei pittogrammi del link…",
   "features.pictogram.sequenceLink.empty": "Il link non contiene nessun passo, quindi non è stato aggiunto nulla alla sequenza.",
-  "view.welcome.start.hint": "(crea una sequenza di pittogrammi)"
+  "view.welcome.start.hint": "(crea una sequenza di pittogrammi)",
+  "components.appNavigationDrawer.help": "Aiuto",
+  "view.welcome.helpLink": "Leggi l'aiuto passo passo e le domande frequenti"
 }

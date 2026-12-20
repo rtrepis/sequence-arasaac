@@ -79,10 +79,23 @@ const LANGUAGE_NAMES: Record<LangsApp, string> = {
 };
 
 const absolute = (pathname: string): string => `${SITE_URL}${pathname}`;
-const newsListPath = (lang: LangsApp): string => `/${lang}/news`;
+// Les pàgines estàtiques són carpetes amb un `index.html`, i les adreces porten
+// la barra final: és l'adreça que qualsevol servidor serveix tal qual. Sense la
+// barra, segons el servidor (el d'ARASAAC no és nostre), hi pot haver una
+// redirecció, i el `canonical` no pot apuntar a una adreça que redirigeix
+const newsListPath = (lang: LangsApp): string => `/${lang}/news/`;
 const newsPath = (lang: LangsApp, slug: string): string =>
-  `/${lang}/news/${slug}`;
-const helpPath = (lang: LangsApp): string => `/${lang}/help`;
+  `/${lang}/news/${slug}/`;
+const helpPath = (lang: LangsApp): string => `/${lang}/help/`;
+
+/** Les adreces curtes de l'ajuda: una còpia de la pàgina, amb el `canonical` a la bona */
+const HELP_ALIASES: { alias: string; lang: LangsApp }[] = [
+  { alias: "ajuda", lang: "ca" },
+  { alias: "ayuda", lang: "es" },
+  { alias: "help", lang: "en" },
+  { alias: "aide", lang: "fr" },
+  { alias: "aiuto", lang: "it" },
+];
 const helpLangs = LANGS_APP.filter((lang) => HELP[lang] !== undefined);
 
 // --- Textos ---
@@ -232,7 +245,13 @@ const headTags = ({
  */
 const appPage = (template: string, head: HeadOptions, body: string): string =>
   template
-    .replace(/<html lang="[^"]*"/, `<html lang="${head.lang}"`)
+    // `data-page`: l'adreça pròpia de la pàgina. Si un servidor la torna a una
+    // altra adreça (la portada a totes les rutes de l'app), l'script d'`index.html`
+    // la marca `noindex`
+    .replace(
+      /<html lang="[^"]*"/,
+      `<html lang="${head.lang}" data-page="${head.path}"`,
+    )
     .replace(
       /<title>[\s\S]*?<\/title>/,
       `<title>${escapeHtml(head.title)}</title>`,
@@ -418,7 +437,37 @@ const helpFaq = (lang: LangsApp, help: HelpContent) => ({
   })),
 });
 
-const helpPage = (lang: LangsApp, help: HelpContent): string => {
+/**
+ * La vista de pàgina de l'ajuda, que no carrega l'app: el fragment de GA de la
+ * plantilla (ja amb l'identificador i el mode que hi ha posat `vite build`) i
+ * l'entrada `src/staticPageTracking.ts`, pel nom que li ha donat el build
+ */
+const analyticsTags = (template: string): string => {
+  const ga = template.match(
+    /<script>(?:(?!<\/script>)[\s\S])*googletagmanager[\s\S]*?<\/script>/,
+  );
+  if (!ga) throw new Error("No hi ha el fragment de GA a la plantilla");
+  const manifest: unknown = JSON.parse(
+    readFileSync(path.join(DIST, ".vite", "manifest.json"), "utf8"),
+  );
+  const entry =
+    typeof manifest === "object" && manifest !== null
+      ? (manifest as Record<string, { file?: unknown }>)[
+          "src/staticPageTracking.ts"
+        ]
+      : undefined;
+  if (typeof entry?.file !== "string")
+    throw new Error(
+      "El manifest de vite build no té src/staticPageTracking.ts",
+    );
+  return `${ga[0]}\n    <script type="module" src="/${entry.file}"></script>`;
+};
+
+const helpPage = (
+  lang: LangsApp,
+  help: HelpContent,
+  analytics: string,
+): string => {
   const head = headTags({
     lang,
     title: `${help.title} — ${SITE_NAME}`,
@@ -467,6 +516,7 @@ const helpPage = (lang: LangsApp, help: HelpContent): string => {
     <meta name="description" content="${escapeHtml(help.description)}">
     ${head}
     <style>${staticCss(false)}</style>
+    ${analytics}
   </head>
   <body class="static-page">
 <a class="skip" href="#contingut">${escapeHtml(help.ui.skipLink)}</a>
@@ -651,6 +701,8 @@ const main = (): void => {
   if (!template.includes(EMPTY_ROOT))
     throw new Error("No hi ha la plantilla de vite build a dist/");
 
+  const analytics = analyticsTags(template);
+
   // L'app per a totes les rutes sense fitxer propi: no s'indexa
   write("app.html", template.replace("</head>", `${NOINDEX}</head>`));
 
@@ -745,7 +797,10 @@ const main = (): void => {
   for (const lang of helpLangs) {
     const help = HELP[lang];
     if (!help) continue;
-    write(`${lang}/help/index.html`, helpPage(lang, help));
+    write(`${lang}/help/index.html`, helpPage(lang, help, analytics));
+    HELP_ALIASES.filter((alias) => alias.lang === lang).forEach(({ alias }) =>
+      write(`${alias}/index.html`, helpPage(lang, help, analytics)),
+    );
     entries.push({
       path: helpPath(lang),
       lastmod: HELP_UPDATED,

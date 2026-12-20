@@ -5,5 +5,13 @@ import type { HelpContent } from "./types";
 import ca from "./ca";
 import en from "./en";
 import es from "./es";
+import fr from "./fr";
+import it from "./it";
 
-export const HELP: Partial<Record<LangsApp, HelpContent>> = { ca, es, en };
+export const HELP: Partial<Record<LangsApp, HelpContent>> = {
+  ca,
+  es,
+  en,
+  fr,
+  it,
+};

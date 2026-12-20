@@ -81,7 +81,7 @@ const ChangelogPage = (): React.ReactElement => {
     title: `${intl.formatMessage(messages.pageTitle)} — SequenciAAC`,
     description: intl.formatMessage(seoMessages.newsDescription),
     indexable: true,
-    path: `/${locale ?? intl.locale}/news`,
+    path: `/${locale ?? intl.locale}/news/`,
   });
 
   return (

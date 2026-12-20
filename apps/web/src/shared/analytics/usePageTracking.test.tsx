@@ -84,4 +84,19 @@ describe("usePageTracking", () => {
     expect(sent).toHaveLength(1);
     expect(sent[0].edit_layout).toBe("classic");
   });
+
+  it("no envia mai el text de l'enllaç de passos", () => {
+    render(
+      <MemoryRouter
+        initialEntries={[
+          "/ca/create-sequence?steps=Nom%20d'un%20infant|b&title=x&lang=ca&y=1",
+        ]}
+      >
+        <Tracker />
+      </MemoryRouter>,
+    );
+    act(() => vi.advanceTimersByTime(300));
+
+    expect(sentPaths()).toEqual(["/ca/create-sequence?y=1"]);
+  });
 });

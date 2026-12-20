@@ -157,11 +157,12 @@ descripció «Web site crate for make pictograms sequence».
     `index.html`, i per això l'edició i la vista s'indexaven amb el títol de la portada).
   - Novetats i cada notícia en els cinc idiomes (`canonical`, `hreflang` amb `x-default` a l'anglès,
     Open Graph, JSON-LD `BlogPosting`).
-  - **L'ajuda** (`/<idioma>/help`, i `/ajuda`, `/ayuda`, `/help`): una guia estàtica sencera, sense
-    l'app, amb JSON-LD `HowTo` i `FAQPage`. El contingut és a `scripts/seo/help/<idioma>.ts`, en
-    català, castellà i anglès; francès i italià, pendents.
+  - **L'ajuda** (`/<idioma>/help/`, i les còpies `/ajuda/`, `/ayuda/`, `/help/`, `/aide/` i
+    `/aiuto/`, amb el `canonical` a la bona): una guia estàtica sencera, sense l'app, amb JSON-LD
+    `HowTo` i `FAQPage`. El contingut és a `scripts/seo/help/<idioma>.ts`, en els cinc idiomes. S'hi
+    arriba des del menú lateral (els dos) i des de la portada.
   - `sitemap.xml`, `llms.txt` (en anglès: què és, com es fa servir i l'enllaç de passos) i
-    `llms-full.txt` (l'ajuda sencera en Markdown, en els tres idiomes).
+    `llms-full.txt` (l'ajuda sencera en Markdown, en tots els idiomes).
   - El text estàtic de la portada i de les notícies només es veu sense JavaScript (classe `js` a
     `<html>`): amb JavaScript, React el substitueix sense parpelleig.
 - **Títols i metadades per ruta** (`usePageMeta`, `shared/hooks/`): la portada, Novetats i les
@@ -181,16 +182,34 @@ descripció «Web site crate for make pictograms sequence».
   portada, 100 i 98, després d'arreglar el carrusel de notícies (text verd, títols `h6` sota un
   `h2`, enllaços «Més info» sense dir on porten).
 
+### On es publica: el servidor d'ARASAAC no és nostre
+
+`sequenciaac.vercel.app` és la web **de proves**; la de producció, `sequenciaac.arasaac.org`, la
+publica ARASAAC al seu servidor amb `npm run build` (el generador hi corre), i no hi podem
+configurar res: ni capçaleres, ni redireccions, ni quin fitxer torna a cada ruta. Per això:
+
+- **Tot el que importa és dins dels fitxers**, i `vercel.json` només fa que les proves s'hi
+  assemblin. El `noindex` de l'edició i la vista va a l'HTML (`usePageMeta`); la capçalera
+  `X-Robots-Tag` i el `charset` de `llms*.txt` només els té Vercel.
+- **Les pàgines estàtiques són carpetes amb `index.html`, i les adreces porten la barra final**
+  (`/ca/help/`, `/ca/news/<slug>/`): és l'adreça que qualsevol servidor serveix tal qual, i el
+  `canonical`, el sitemap i els enllaços no apunten mai a una adreça que redirigeix.
+- **Les adreces curtes de l'ajuda són còpies** (`/ajuda/` …), no redireccions.
+- **Si el servidor torna la portada a les rutes de l'app** (el més habitual en una SPA), aquella
+  adreça no s'indexaria com a portada: cada pàgina estàtica porta la seva adreça a
+  `<html data-page>`, i un script d'`index.html` hi posa `noindex` i en treu el `canonical` quan
+  l'adreça no coincideix. Comprovat amb un servidor que torna `index.html` a qualsevol ruta.
+
 ### Pendent
 
 - **Search Console**: donar d'alta `sequenciaac.arasaac.org` (i, si es vol, `sequenciaac.vercel.app`
   com a propietat a part), enviar el `sitemap.xml`, demanar la reindexació de la portada i treure
   amb «Retirades» les URL velles de l'edició i la vista si no cauen soles en unes setmanes.
-- Comprovar en producció que Vercel serveix `/<idioma>/news/<slug>` des de la carpeta
-  (`curl -s https://sequenciaac.arasaac.org/es/news/new-layout | grep '<h1>'`). Si no, caldrà una
-  regla a `vercel.json` com la de l'ajuda.
-- L'ajuda en francès i italià; un enllaç a l'ajuda des del menú de l'app.
+- Comprovar a la web d'ARASAAC, quan s'hi publiqui, que `curl -s
+  https://sequenciaac.arasaac.org/es/news/new-layout/ | grep '<h1>'` i `…/ca/help/` tornen la
+  pàgina, i que `/llms.txt` i `/sitemap.xml` hi són.
 - El JSON-LD de l'app valida, però Google no en mostra resultat enriquit de programari sense
   valoracions (`aggregateRating`), i no se n'han d'inventar. Els de `HowTo` i `FAQPage` tampoc no
   sortiran a Google (vegeu «Què no s'ha de fer»): hi són per als models d'IA i altres cercadors.
-- Les pàgines estàtiques de l'ajuda no envien vistes a l'analítica.
+- L'ajuda envia la vista de pàgina (`src/staticPageTracking.ts`, segona entrada del build), sense
+  `edit_layout`; vegeu `docs/estandards/analitica.md`.

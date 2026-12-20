@@ -4,10 +4,23 @@ import path from "path";
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  build: { chunkSizeWarningLimit: 2000 },
-  plugins: [
-    react(),
-  ],
+  build: {
+    chunkSizeWarningLimit: 2000,
+    // Dues entrades: l'app (`index.html`) i la vista de pàgina de l'ajuda, que
+    // és estàtica i no carrega l'app. El manifest diu a
+    // `scripts/seo/prerender.ts` com es diu el fitxer de la segona
+    manifest: true,
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, "index.html"),
+        staticPageTracking: path.resolve(
+          __dirname,
+          "src/staticPageTracking.ts",
+        ),
+      },
+    },
+  },
+  plugins: [react()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),

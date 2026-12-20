@@ -1,4 +1,11 @@
-import { Box, CardMedia, Divider, Stack, Typography } from "@mui/material";
+import {
+  Box,
+  CardMedia,
+  Divider,
+  Link as MuiLink,
+  Stack,
+  Typography,
+} from "@mui/material";
 
 import { FormattedMessage, useIntl } from "react-intl";
 import { messages } from "./WelcomePage.lang";
@@ -10,6 +17,7 @@ import HeaderControls from "../../components/HeaderControls/HeaderControls";
 import StyledButton from "@/style/StyledButton";
 import visuallyHidden from "@/style/visuallyHidden";
 import usePageMeta from "@shared/hooks/usePageMeta";
+import { helpPath } from "@/configs/siteConfig";
 import seoMessages from "@shared/messages/seo.lang";
 
 const WelcomePage = (): React.ReactElement => {
@@ -103,6 +111,11 @@ const WelcomePage = (): React.ReactElement => {
               <FormattedMessage {...messages.learning} />
             </Typography>
           </Divider>
+          {/* L'ajuda escrita, per a qui no pot o no vol seguir la guia
+              interactiva. És una pàgina estàtica: enllaç normal */}
+          <MuiLink href={helpPath(intl.locale)} color="text.primary">
+            <FormattedMessage {...messages.helpLink} />
+          </MuiLink>
           <CardMedia
             title="SequenciAAC"
             src={linkArcadeGuide}

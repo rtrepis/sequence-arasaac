@@ -22,6 +22,12 @@ export const messages = defineMessages({
     defaultMessage: "Learning to use...",
     description: "Start button",
   },
+  helpLink: {
+    id: "view.welcome.helpLink",
+    defaultMessage: "Llegeix l'ajuda pas a pas i les preguntes freqüents",
+    description:
+      "Enllaç de la portada, sota el títol de la guia interactiva, a la pàgina d'ajuda escrita",
+  },
   arcadeLink: {
     id: "view.welcome.arcadeLink",
     defaultMessage: "https://demo.arcade.software/oTarQPTesgFaBcLzXTFd?embed",

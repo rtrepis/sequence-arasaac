@@ -32,6 +32,7 @@ import {
   orderBySchematic,
   searchPictogramByWord,
 } from "../api/arasaacClient";
+import { trackEvent } from "@shared/analytics/analytics";
 import messages from "./useSequenceLink.lang";
 
 type LinkPictogram = PictSequence["img"];
@@ -250,6 +251,19 @@ const useSequenceLink = (): void => {
       if (link.title !== undefined)
         dispatch(sequenceRenamedActionCreator({ key, name: link.title }));
       dispatch(changeActiveSAACActionCreator(key));
+
+      // Cap text de l'enllaç a l'analítica: només si cada pas ha trobat
+      // pictograma i quantes seqüències té ara el document
+      found.forEach(({ found: hasPictogram }) =>
+        trackEvent("pictogram_search", {
+          origin: "link",
+          result: hasPictogram ? "arasaac" : "not_found",
+        }),
+      );
+      trackEvent("sequence_add", {
+        method: "link",
+        sequence_count: Object.keys(store.getState().document.content).length,
+      });
 
       const missing = link.steps
         .filter((_, index) => !found[index].found)

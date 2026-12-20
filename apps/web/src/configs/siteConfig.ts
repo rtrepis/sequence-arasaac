@@ -6,3 +6,10 @@
 export const SITE_URL = "https://sequenciaac.arasaac.org";
 
 export const SITE_NAME = "SequenciAAC";
+
+/**
+ * L'adreça de la pàgina d'ajuda, estàtica (la fa `scripts/seo/prerender.ts`).
+ * Amb la barra final: és una carpeta amb un `index.html`, i així la serveix
+ * qualsevol servidor sense configurar-hi res
+ */
+export const helpPath = (locale: string): string => `/${locale}/help/`;
