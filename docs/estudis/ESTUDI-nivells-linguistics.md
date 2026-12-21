@@ -1,6 +1,9 @@
 # Estudi: nivells lingüístics i conjugació en català
 
 > **Estat**: estudi de viabilitat (2026-12-20). No hi ha res implementat a l'app.
+> **Decisió d'en Ramon (2026-12-21)**: la implementació es fa en una branca a part, i després
+> es decideix què va a `master`. **La part MCP queda aparcada**: la fase 1 és només l'opció A
+> (regles al navegador); l'opció D queda per quan es reprengui l'MCP.
 > El prototip és a la branca `spike/nivells-linguistics` (paquet `packages/linguistics`) i **no
 > s'ha de fusionar**. Els scripts d'anàlisi són a `scripts/estudi/` i els resultats agregats a
 > `scripts/estudi/resultats/arasaac-ca.json`.
@@ -26,6 +29,7 @@
    (LLM) amb revisió humana.
 6. **Recomanació: opció D (híbrid)** — el motor de regles al client (opció A) és la font de
    veritat i l'únic que escriu text a l'app; un LLM, via MCP, només proposa i el motor el valida.
+   **L'MCP està aparcat (2026-12-21)**: de moment, només l'opció A.
    Fase 1: N0–N3 en central. Abans de res cal: la validació de dues logopedes, la llicència del
    lèxic (LGPL) i la decisió d'en Ramon sobre on viu el nivell (§8.4).
 
@@ -89,7 +93,7 @@ puguin importar:
 | Enllaç profund | `useSequenceLink` | Els passos que arriben amb `nivell=` |
 | Acció «Text al nivell…» | un thunk de `documentSlice` | Regenerar els textos automàtics d'una seqüència |
 | `llms.txt` | `scripts/seo/prerender.ts` | La secció de nivells, generada de la definició |
-| Servidor MCP (futur) | `apps/api` o un servei a part | El paràmetre `nivell` de `crear_sequencia` i la validació de propostes d'un LLM |
+| Servidor MCP (futur, **aparcat**) | `apps/api` o un servei a part | El paràmetre `nivell` de `crear_sequencia` i la validació de propostes d'un LLM |
 
 ## 3. Dades d'ARASAAC en català [Fet]
 
@@ -315,7 +319,7 @@ era 95/99 i l'imperatiu 96/99, per «trac», «moc», «trau»). No és una mesu
   `crear_sequencia`. Amb l'opció D, l'eina accepta el text que proposi l'assistent només si el
   motor el reconeix com a forma del mateix verb (validació pel lèxic); si no, posa la del motor.
 
-### 8.3 La versió de l'especificació MCP [No verificat]
+### 8.3 La versió de l'especificació MCP [No verificat; aparcat el 2026-12-21]
 
 L'encàrrec diu que la revisió 2026-07-28 és sense estat i demana `server/discover`.
 **No s'ha pogut comprovar**: `modelcontextprotocol.io` no és accessible des d'aquesta sessió.
@@ -363,7 +367,8 @@ defensa; (2) el lèxic queda vell si ARASAAC afegeix verbs (es baixa de nivell, 
 | 0 | Validació: referència de 300 passos, dues logopedes, kappa, llindars (§6). Resposta de Softcatalà sobre la llicència | 2–3 setmanes de calendari, 2 dies de feina |
 | 1 | N0–N3 en central, 1a i 3a persona (imperatiu si passa el llindar). Paquet `linguistics`, camp `textSource`, nivell al document, fila a la columna, missatge i desfer, enllaç profund i `llms.txt` | 6–8 dies |
 | 2 | N4 (perfet, perifràstic, futur), persona i temps a la interfície, marcadors de temps d'ARASAAC | 4–5 dies |
-| 3 | Varietats (valencià, balear; el lèxic ja les porta), castellà (amb l'API de correcció d'ARASAAC o un lèxic propi), N5 via MCP amb validació | per estimar després de la fase 2 |
+| 3 | Varietats (valencià, balear; el lèxic ja les porta), castellà (amb l'API de correcció d'ARASAAC o un lèxic propi) | per estimar després de la fase 2 |
+| Aparcada | MCP: el paràmetre `nivell` de `crear_sequencia` i N5 amb un LLM validat pel motor (opció D) | quan es reprengui l'MCP |
 
 ## 11. Preguntes obertes
 
