@@ -217,6 +217,12 @@ const messages = defineMessages({
     description:
       "Snackbar amb «Desfés» després de «Treu els retocs»: el «Desfés» torna també l'estil d'abans",
   },
+  changedSequenceTextLevel: {
+    id: "features.sequence.style.changed.sequenceTextLevel",
+    defaultMessage: "S'ha canviat el text de les targetes de la seqüència.",
+    description:
+      "Snackbar amb «Desfés» després de canviar el nivell del text d'una seqüència (diàleg del «⋯» o columna de la vista)",
+  },
 });
 
 export default messages;

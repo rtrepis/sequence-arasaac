@@ -44,6 +44,8 @@ export type StyleChangeSource =
   | "sequenceStyle"
   | "blockStyle"
   | "sequenceRetouchesRemoved"
+  // El nivell del text d'una seqüència: no és estil, però es desfà igual
+  | "sequenceTextLevel"
   | FreeLayoutChangeSource;
 
 /**
@@ -229,6 +231,7 @@ const sameSnapshot = (
   a.styles === b.styles &&
   a.sequenceStyleIds === b.sequenceStyleIds &&
   a.sequenceNames === b.sequenceNames &&
+  a.sequenceTextLevels === b.sequenceTextLevels &&
   // La pàgina del document només compta si la instantània la porta
   (!("layout" in a) || a.layout === b.layout);
 

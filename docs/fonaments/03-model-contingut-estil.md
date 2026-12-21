@@ -82,6 +82,8 @@ al codi nou i als documents.
 | Estil del document, estil i distribució de cada seqüència, estil reassignat de cada bloc | Del document | `.saac` |
 | Retocs d'un pictograma | Del document | `.saac` |
 | Pàgina (mida, orientació, direcció, espai entre seqüències) | Del document | `.saac` |
+| Nivell del text de cada seqüència (com s'escriu el text de les targetes a partir de la paraula d'ARASAAC) | Del document | `.saac`, a `sequences[].textLevel`. No és estil: canvia el text, que és contingut. Es desfà amb el mateix snackbar que l'estil |
+| Nivell del text per defecte de les seqüències noves | De l'usuari | Preferències (panell d'usuari, «Idiomes»; `ui.defaultTextLevel`) |
 | Pàgines i blocs, la plantilla de cada pàgina | Del document | `.saac`, a `page` (fonament 06, §1.1) |
 | Estils amb nom que fa servir el document | Del document | `.saac`, a `styles` (fonament 06, §1.2) |
 | Estils de l'app de la Galeria d'estils | De l'app, fixos | Al codi; aplicar-ne un el **copia** al document. Si l'app el canvia, els documents no canvien |
@@ -354,6 +356,10 @@ mida que s'havia triat. Ho avisa, i qui prepara el document tria.
   pròpia). Amb feina, ja no canvia mai sola. Les pàgines que s'hi afegeixen («Afegeix una pàgina»)
   també neixen amb la disposició de les preferències, a qualsevol document. Donar la disposició a
   un document buit no el marca com a canviat.
+- **El nivell del text**: tota seqüència nova («Afegeix una seqüència», a qualsevol document) neix
+  amb una **còpia** del nivell per defecte de les preferències, si n'hi ha. La primera seqüència
+  d'un document nou el segueix en viu mentre el document és buit (com la disposició), sense
+  marcar-lo com a canviat (`NewDocumentTextLevelSync`). Una seqüència duplicada s'emporta el seu.
 
 ## 8. Per què
 

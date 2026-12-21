@@ -1,5 +1,11 @@
 // Esquemes Zod per validar els cossos de les peticions de user-settings
 import { z } from "zod";
+import type {
+  TextLevelId,
+  TextPerson,
+  TextTense,
+  TextVariety,
+} from "@sequence-arasaac/shared-types";
 import { defaultSettingsZodSchema } from "../../shared/zodSchemas";
 import { MAX_IMAGE_DATA_URL_LENGTH } from "../../shared/imageAssets";
 
@@ -17,6 +23,20 @@ const viewSettingsZodSchema = z.object({
   licence: z.boolean().optional(),
   // Opcional: el que ja hi ha desat no la porta, i sense valor vol dir simple
   disposition: z.enum(["auto", "columns", "rows", "free"]).optional(),
+});
+
+// El nivell del text per defecte (vegeu packages/shared-types/src/textLevel.ts).
+// Les llistes es repeteixen aquí perquè l'API no carrega el paquet del motor;
+// `satisfies` comprova que no se'n surten dels tipus compartits
+const textLevelZodSchema = z.object({
+  level: z.enum(["N0", "N1", "N2", "N3", "N4", "N5"] as const satisfies readonly TextLevelId[]),
+  person: z.enum(["1s", "2s", "3s"] as const satisfies readonly TextPerson[]).optional(),
+  tense: z
+    .enum(["present", "perfet", "perifrastic", "futur"] as const satisfies readonly TextTense[])
+    .optional(),
+  variety: z
+    .enum(["central", "valencia", "balear"] as const satisfies readonly TextVariety[])
+    .optional(),
 });
 
 const wordProfileZodSchema = z.object({
@@ -44,6 +64,8 @@ export const updateUiSettingsSchema = z.object({
   searchOrder: z
     .enum(["arasaac", "schematic-first", "schematic-last"])
     .optional(),
+  // `null`: cap nivell. Sense el camp (clients d'abans), no es toca
+  defaultTextLevel: textLevelZodSchema.nullable().optional(),
 });
 
 export type UpdateUiSettingsInput = z.infer<typeof updateUiSettingsSchema>;

@@ -178,6 +178,7 @@ const AutoSheetFlow = ({
                 defaults={cardDefaults}
                 variant="plane"
                 size={{ pictSize: view.sizePict, scale: 1 }}
+                sequenceKey={placement.sequenceKey}
               />
             ))}
           </SelectableSequence>

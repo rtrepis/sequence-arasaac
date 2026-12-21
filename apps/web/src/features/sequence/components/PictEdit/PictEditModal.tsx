@@ -33,6 +33,7 @@ import {
 } from "@features/sequence/store/styleSlice";
 import { fitSequenceTextThunk } from "@features/sequence/store/sequenceStyleThunks";
 import React from "react";
+import usePictogramText from "@features/text-level/hooks/usePictogramText";
 import { trackEvent } from "@shared/analytics/analytics";
 
 interface PictEditProps {
@@ -246,7 +247,7 @@ const PictEditModal = ({
   const moreActionsLabel = intl.formatMessage(messages.moreActions);
 
   // Nom accessible de la targeta: «esmorzar, pictograma 3, personalitzat»
-  const cardText = pictogram.text || pictogram.img.searched.word;
+  const { text: cardText } = usePictogramText(pictogram, sequenceKey);
   const cardNumber = pictogram.indexSequence + 1;
   const cardName = cardText
     ? intl.formatMessage(messages.cardName, {
@@ -280,6 +281,7 @@ const PictEditModal = ({
               pictogram={pictogram}
               defaults={defaults}
               size={{ pictSize: 0.75 }}
+              sequenceKey={sequenceKey}
             />
           </Box>
         </Button>

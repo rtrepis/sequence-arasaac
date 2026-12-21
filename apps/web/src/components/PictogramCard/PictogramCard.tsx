@@ -20,6 +20,7 @@ import { EMPTY_PICTOGRAM_URL } from "@features/pictogram/api/arasaacClient";
 // la serif per defecte del navegador (vegeu `fontAvailability.ts`)
 import { fontStack } from "@features/sequence/style/styleModel";
 import { resolvePictogram } from "@features/sequence/style/pictogramStyle";
+import usePictogramText from "@features/text-level/hooks/usePictogramText";
 
 interface PictogramCardProps {
   pictogram: PictSequence;
@@ -27,6 +28,11 @@ interface PictogramCardProps {
   defaults: PictogramCardDefaults;
   variant?: "plane";
   size?: { pictSize?: number; scale?: number };
+  /**
+   * La seqüència del pictograma: amb ella, la targeta fa servir el nivell del
+   * text de la seqüència. Sense, la paraula d'ARASAAC (les mostres d'estil)
+   */
+  sequenceKey?: number;
 }
 
 const PictogramCard = ({
@@ -35,6 +41,7 @@ const PictogramCard = ({
   defaults,
   variant,
   size,
+  sequenceKey,
 }: PictogramCardProps): React.ReactElement => {
   const { buildPictogramUrl } = usePictogramUrl();
   const intl = useIntl();
@@ -46,17 +53,17 @@ const PictogramCard = ({
     indexSequence,
     img: {
       selectedId,
-      searched: { word },
       url,
     },
-    text: customText,
     cross,
   } = pictogram;
   const { settings: resolved, img } = resolvePictogram(pictogram, defaults);
   const resolvedImage = img.settings;
   const textPosition = resolved.textPosition;
 
-  const text = customText ? customText : word;
+  // El text escrit a mà; si no n'hi ha, el que proposa el nivell de la
+  // seqüència, o la paraula d'ARASAAC
+  const { text } = usePictogramText(pictogram, sequenceKey);
 
   const borderIn: Border = fitzgeraldToBorder(
     resolvedImage.fitzgerald,

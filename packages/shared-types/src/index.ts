@@ -69,3 +69,10 @@ export type {
   AdminSecurityEvent,
   AdminPasswordLink,
 } from "./admin";
+export type {
+  TextLevel,
+  TextLevelId,
+  TextPerson,
+  TextTense,
+  TextVariety,
+} from "./textLevel";

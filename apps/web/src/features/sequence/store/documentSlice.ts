@@ -20,6 +20,7 @@ import {
   SequenceStyleView,
   SequenceViewSettings,
 } from "@/types/document";
+import type { TextLevel } from "@sequence-arasaac/shared-types";
 import { DefaultSettings, ViewSettings } from "@/types/ui";
 import {
   applyStyleToDocument,
@@ -175,6 +176,8 @@ const documentSlice = createSlice({
       // Una seqüència nova no té nom ni estil propi: fa servir el del document
       delete previousDocument.sequenceNames?.[action.payload];
       delete previousDocument.sequenceStyleIds?.[action.payload];
+      // El nivell del text el posa qui la crea (el de les preferències)
+      delete previousDocument.sequenceTextLevels?.[action.payload];
       // I no va a cap pàgina: es col·loca des de la vista («Les seqüències
       // que no són a cap pàgina»). Vegeu `addNewSequenceThunk`
     },
@@ -447,6 +450,7 @@ const documentSlice = createSlice({
         styles,
         sequenceStyleIds,
         sequenceNames,
+        sequenceTextLevels,
       } = action.payload;
       previousDocument.content = content;
       previousDocument.viewSettings = viewSettings;
@@ -463,6 +467,7 @@ const documentSlice = createSlice({
       previousDocument.styles = styles;
       previousDocument.sequenceStyleIds = sequenceStyleIds;
       previousDocument.sequenceNames = sequenceNames;
+      previousDocument.sequenceTextLevels = sequenceTextLevels;
     },
 
     // Fa explícit l'estil que el document heretava, en desar-lo: el que s'ha
@@ -630,6 +635,37 @@ const documentSlice = createSlice({
       previousDocument.sequenceNames = names;
     },
 
+    // El nivell del text d'una seqüència. Sense nivell, la targeta torna a
+    // ensenyar la paraula d'ARASAAC tal com és. Els textos escrits a mà no
+    // canvien mai: el nivell només decideix el text de les targetes que no en
+    // tenen
+    sequenceTextLevelChanged: (
+      previousDocument,
+      action: PayloadAction<{ key: number; textLevel?: TextLevel }>,
+    ) => {
+      const { key, textLevel } = action.payload;
+      const levels = { ...previousDocument.sequenceTextLevels };
+      if (textLevel === undefined) delete levels[key];
+      else levels[key] = textLevel;
+      previousDocument.sequenceTextLevels = levels;
+    },
+
+    // El nivell del text que una seqüència d'un document nou i buit pren de les
+    // preferències, i que segueix mentre el document és buit (com la
+    // disposició, fonament 03, §7). No és un canvi de l'usuari
+    newSequenceTextLevelInherited: (
+      previousDocument,
+      action: PayloadAction<{ key: number; textLevel?: TextLevel }>,
+    ) => {
+      const { key, textLevel } = action.payload;
+      const levels = { ...previousDocument.sequenceTextLevels };
+      if (textLevel === undefined) delete levels[key];
+      else levels[key] = { ...textLevel };
+      if (Object.keys(levels).length === 0)
+        delete previousDocument.sequenceTextLevels;
+      else previousDocument.sequenceTextLevels = levels;
+    },
+
     // Copia una seqüència a una altra clau, que ja ha de ser-hi (una de nova,
     // feta amb `addNewSequence`): els pictogrames, amb identificadors nous
     // del fitxer v3, la vista i l'estil. El nom el posa qui duplica
@@ -654,6 +690,13 @@ const documentSlice = createSlice({
             ...previousDocument.sequenceStyleIds,
             [to]: styleId,
           };
+        // El nivell també: la còpia és igual, encara que les preferències
+        // en diguin un altre per a les seqüències noves
+        const textLevel = previousDocument.sequenceTextLevels?.[from];
+        const levels = { ...previousDocument.sequenceTextLevels };
+        if (textLevel === undefined) delete levels[to];
+        else levels[to] = { ...textLevel };
+        previousDocument.sequenceTextLevels = levels;
       },
       prepare: (payload: { from: number; to: number; count: number }) => ({
         payload: {
@@ -736,6 +779,7 @@ const documentSlice = createSlice({
         delete previousDocument.viewSettings[Number(lastKey)];
         delete previousDocument.sequenceNames?.[Number(lastKey)];
         delete previousDocument.sequenceStyleIds?.[Number(lastKey)];
+        delete previousDocument.sequenceTextLevels?.[Number(lastKey)];
         // I els seus blocs: no poden apuntar a una seqüència que no hi és
         if (previousDocument.pages)
           previousDocument.pages = removeSequencePlacements(
@@ -782,6 +826,8 @@ export interface DocumentStyleSnapshot {
    * no es pugui desfer, perquè desfer el tornaria enrere
    */
   sequenceNames: DocumentSAAC["sequenceNames"];
+  /** El nivell del text de cada seqüència: canviar-lo es desfà amb el mateix desfer */
+  sequenceTextLevels: DocumentSAAC["sequenceTextLevels"];
   /**
    * La pàgina del document, només quan el canvi la toca (adaptar la pantalla
    * sencera). Sense la clau, desfer no la toca
@@ -801,6 +847,7 @@ export const takeDocumentStyleSnapshot = (
   styles: document.styles,
   sequenceStyleIds: document.sequenceStyleIds,
   sequenceNames: document.sequenceNames,
+  sequenceTextLevels: document.sequenceTextLevels,
 });
 
 /**
@@ -1024,6 +1071,8 @@ export const {
   deleteLastSequence: deleteLastSequenceActionCreator,
   sequenceStyleChanged: sequenceStyleChangedActionCreator,
   sequenceRenamed: sequenceRenamedActionCreator,
+  sequenceTextLevelChanged: sequenceTextLevelChangedActionCreator,
+  newSequenceTextLevelInherited: newSequenceTextLevelInheritedActionCreator,
   removeSequence: removeSequenceActionCreator,
   sequenceCopied: sequenceCopiedActionCreator,
   removeCloudImage: removeCloudImageActionCreator,

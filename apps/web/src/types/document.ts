@@ -14,6 +14,7 @@ import type {
   SequenceStyleView as SharedSequenceStyleView,
   SheetMode,
   TextBlockStyle,
+  TextLevel,
   TextPlacement,
   UnknownPlacement,
 } from "@sequence-arasaac/shared-types";
@@ -144,6 +145,11 @@ export interface DocumentSAAC {
    * document. El reben tots els seus blocs que no en tenen un de reassignat
    */
   sequenceStyleIds?: { [key: number]: string };
+  /**
+   * El nivell del text de cada seqüència que en té un (`sequences[].textLevel`).
+   * Sense, la targeta ensenya la paraula d'ARASAAC tal com és
+   */
+  sequenceTextLevels?: { [key: number]: TextLevel };
   /** El que el fitxer portava i l'app no fa servir: vegeu `SaacDocumentExtras` */
   saacExtra?: SaacDocumentExtras;
 }

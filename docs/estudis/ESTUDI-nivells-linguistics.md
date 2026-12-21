@@ -4,6 +4,15 @@
 > **Decisió d'en Ramon (2026-12-21)**: la implementació es fa en una branca a part, i després
 > es decideix què va a `master`. **La part MCP queda aparcada**: la fase 1 és només l'opció A
 > (regles al navegador); l'opció D queda per quan es reprengui l'MCP.
+> **Implementació (2026-12-21, branca `feature/nivells-linguistics`, no fusionada)**. En Ramon
+> va decidir: la paraula d'ARASAAC no canvia i el text es calcula a partir d'ella, com l'estil;
+> el nivell és **de cada seqüència** (`sequences[].textLevel`), no del document; el nivell per
+> defecte de les seqüències noves és una preferència del **panell d'usuari** (secció d'idiomes);
+> es canvia al «⋯» de la seqüència i a la columna de la vista. El lèxic va com a fitxer a part
+> amb la LGPL (`packages/linguistics/NOTICE.md`); els detalls de llicència es tanquen si es tira
+> endavant. Hi ha N0–N4 amb persona, temps i variant. Per tant, **la pregunta 1 de l'apartat 11
+> ja té resposta** (per seqüència, no per document), i el camp `textSource` de l'apartat 2 no
+> cal: el text automàtic no es desa, i un text escrit a mà és el `text` de sempre.
 > El prototip és a la branca `spike/nivells-linguistics` (paquet `packages/linguistics`) i **no
 > s'ha de fusionar**. Els scripts d'anàlisi són a `scripts/estudi/` i els resultats agregats a
 > `scripts/estudi/resultats/arasaac-ca.json`.

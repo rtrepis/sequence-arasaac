@@ -1,4 +1,5 @@
 import { Border, Font, Hair, Skin, TextPosition } from "./sequence";
+import type { TextLevel } from "@sequence-arasaac/shared-types";
 import { PageSize, PageOrientation } from "@features/print/utils/pageFormat";
 import { WordProfile } from "@features/word-profile/model/WordProfile";
 import type {
@@ -39,6 +40,11 @@ export interface Ui {
   imageQuality: ImageQuality;
   /** Quins pictogrames surten primer en cercar: esquemàtics o no. */
   searchOrder: PictogramSearchOrder;
+  /**
+   * El nivell del text que reben les seqüències noves (una còpia). `null`:
+   * cap, la paraula d'ARASAAC tal com és
+   */
+  defaultTextLevel: TextLevel | null;
   tier: UserTier;
 }
 
@@ -58,6 +64,8 @@ export interface UserUiSettings {
   wordProfiles?: WordProfile[];
   imageQuality?: ImageQuality;
   searchOrder?: PictogramSearchOrder;
+  /** `null`: cap nivell. Sense el camp (configuració d'abans), cap */
+  defaultTextLevel?: TextLevel | null;
   tier?: UserTier;
   emailVerified?: boolean;
   role?: UserRole;

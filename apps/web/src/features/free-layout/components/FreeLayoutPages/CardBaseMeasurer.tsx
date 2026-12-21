@@ -11,6 +11,8 @@ export type CardBaseSize = CardPx;
 export interface MeasuredSequence {
   /** `cardMeasureKey`: la seqüència, o la seqüència amb un estil amb nom */
   key: string;
+  /** La seqüència: el seu nivell de text canvia el text, i amb ell la mida */
+  sequenceKey: number;
   pictograms: Sequence;
   defaults: PictogramCardDefaults;
 }
@@ -82,7 +84,7 @@ const CardBaseMeasurer = ({
         "@media print": { display: "none" },
       }}
     >
-      {sequences.map(({ key, pictograms, defaults }) => (
+      {sequences.map(({ key, sequenceKey, pictograms, defaults }) => (
         <Box
           key={key}
           data-measure-key={key}
@@ -96,6 +98,7 @@ const CardBaseMeasurer = ({
               defaults={defaults}
               variant="plane"
               size={{ pictSize: 1, scale: 1 }}
+              sequenceKey={sequenceKey}
             />
           ))}
         </Box>

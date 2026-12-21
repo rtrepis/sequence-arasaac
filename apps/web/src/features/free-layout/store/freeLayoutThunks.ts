@@ -21,6 +21,7 @@ import {
   documentLayoutAndPagesChangedActionCreator,
   documentLayoutChangedActionCreator,
   newDocumentPagesInheritedActionCreator,
+  sequenceTextLevelChangedActionCreator,
   takeDocumentStyleSnapshot,
   pagesChangedActionCreator,
   userLayoutOf,
@@ -671,4 +672,14 @@ export const addNewSequenceThunk =
         ),
       );
     dispatch(addNewSequenceActionCreator(sequenceKey));
+    // Neix amb una còpia del nivell del text de les preferències, si n'hi ha
+    // (no el segueix: és seu). Una còpia d'una altra seqüència el reescriu
+    const textLevel = getState().ui.defaultTextLevel;
+    if (textLevel !== null)
+      dispatch(
+        sequenceTextLevelChangedActionCreator({
+          key: sequenceKey,
+          textLevel: { ...textLevel },
+        }),
+      );
   };

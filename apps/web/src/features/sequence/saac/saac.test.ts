@@ -1176,3 +1176,42 @@ describe("l'estil de la seqüència (20)", () => {
     );
   });
 });
+
+// El nivell del text de cada seqüència (docs/estudis/ESTUDI-nivells-linguistics.md):
+// va al fitxer i torna igual; el text no s'hi desa, es genera de la paraula
+describe("el nivell del text (21)", () => {
+  const TEXT_LEVEL = "21-nivell-del-text.saac";
+
+  it("anada i tornada idèntica", () => {
+    const { file, document } = parseDocument(TEXT_LEVEL);
+    expect(JSON.parse(serializeSaac(file))).toEqual(
+      JSON.parse(readText(TEXT_LEVEL)),
+    );
+    const again = documentToV3(document, serializeContext);
+    expect(again).toEqual({
+      ...file,
+      savedWith: again.savedWith,
+      meta: { ...file.meta, updatedAt: NOW },
+    });
+    expect(documentFromV3(again)).toEqual(document);
+  });
+
+  it("el nivell de cada seqüència es llegeix, i la que no en té no en porta", () => {
+    const { document } = parseDocument(TEXT_LEVEL);
+    expect(document.sequenceTextLevels).toEqual({
+      0: { level: "N3" },
+      1: { level: "N4", person: "3s", tense: "perifrastic", variety: "valencia" },
+    });
+    expect(document.saacExtra?.sequences).toBeUndefined();
+  });
+
+  it("un nivell que no s'entén es descarta, i la seqüència ensenya la paraula", () => {
+    const raw = JSON.parse(readText(TEXT_LEVEL));
+    raw.sequences[0].textLevel = { level: "N9" };
+    raw.sequences[1].textLevel = "N3";
+    const parsed = parseSaac(JSON.stringify(raw), context);
+    if (parsed.kind !== "document") throw new Error();
+    expect(parsed.document.sequenceTextLevels).toBeUndefined();
+  });
+});
+

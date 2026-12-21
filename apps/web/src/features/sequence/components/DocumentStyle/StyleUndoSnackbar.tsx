@@ -81,6 +81,7 @@ const CHANGED_MESSAGE: Record<StyleChangeSource, MessageDescriptor> = {
   sequenceStyle: messages.changedSequenceStyle,
   blockStyle: messages.changedBlockStyle,
   sequenceRetouchesRemoved: messages.changedSequenceRetouchesRemoved,
+  sequenceTextLevel: messages.changedSequenceTextLevel,
   layoutTemplate: messages.changedLayoutTemplate,
   layoutAddSequences: messages.changedLayoutAddSequences,
   layoutRemoveSheet: messages.changedLayoutRemoveSheet,

@@ -2,6 +2,7 @@ import { FormattedMessage } from "react-intl";
 import SettingCardLang from "@components/SettingsCards/SettingCardOptions/lang/SettingCardLang";
 import SettingCardLangAppToggle from "@components/SettingsCards/SettingCardOptions/lang/SettingCardLangAppToggle";
 import SettingCardSearchOrder from "@components/SettingsCards/SettingCardSearchOrder/SettingCardSearchOrder";
+import SettingCardTextLevel from "@features/text-level/components/SettingCardTextLevel";
 import SettingCardTheme from "@components/SettingsCards/SettingCardTheme/SettingCardTheme";
 import SettingCardImageQuality from "@components/SettingsCards/SettingCardImageQuality/SettingCardImageQuality";
 import {
@@ -39,6 +40,9 @@ const UserSettingsPanel = (): React.ReactElement => {
         {/* Al costat de l'idioma de cerca: totes dues decideixen què torna
             una cerca, i cap de les dues no toca el document */}
         <SettingCardSearchOrder />
+        {/* El text de les targetes de les seqüències noves: surt de la
+            paraula que dona la cerca, en català */}
+        <SettingCardTextLevel />
       </SectionTitle>
 
       <SectionTitle

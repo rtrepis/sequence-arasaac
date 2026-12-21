@@ -5,6 +5,7 @@
 //
 // La migració es fa en memòria: el fitxer original no es toca, i el format v3
 // només s'escriu quan l'usuari desa.
+import { llegeixNivellDeText } from "@sequence-arasaac/linguistics";
 import type { DocumentSAAC, SequenceStyle } from "@/types/document";
 import { parseSaacFile } from "@features/sequence/style/saacFile";
 import { resolveDocumentStyle } from "@features/sequence/style/styleModel";
@@ -529,6 +530,7 @@ const readV3Document = (
           | undefined)
       : undefined;
     const { title, namedStyle } = sequence;
+    const textLevel = llegeixNivellDeText(sequence.textLevel);
     return {
       ...unknownFields(sequence, SEQUENCE_KEYS),
       id:
@@ -540,6 +542,7 @@ const readV3Document = (
       // del document
       ...(typeof namedStyle === "string" &&
         styleIds.has(namedStyle) && { namedStyle }),
+      ...(textLevel && { textLevel }),
       ...(view && { style: { view } }),
       pictograms: Array.isArray(sequence.pictograms)
         ? sequence.pictograms.map((pictogram: unknown) =>

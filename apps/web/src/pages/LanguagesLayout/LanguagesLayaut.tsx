@@ -7,6 +7,7 @@ import BackendWakeUpNotice from "@features/backend/api/BackendWakeUpNotice";
 import DocumentDraftSync from "@features/sequence/components/DocumentDraftSync";
 import NewDocumentPagesSync from "@features/free-layout/components/NewDocumentPagesSync/NewDocumentPagesSync";
 import NewDocumentStyleSync from "@features/sequence/components/NewDocumentStyleSync/NewDocumentStyleSync";
+import NewDocumentTextLevelSync from "@features/sequence/components/NewDocumentTextLevelSync/NewDocumentTextLevelSync";
 import SessionExpiredNotice from "@features/backend/auth/components/SessionExpiredNotice";
 import DocumentStatusFab from "@features/sequence/components/DocumentStatusFab/DocumentStatusFab";
 import DocumentStyleNotice from "@features/sequence/components/DocumentStyle/DocumentStyleNotice";
@@ -30,6 +31,8 @@ const LanguageLayout = ({ localeBrowser }: { localeBrowser: string }) => {
       <NewDocumentPagesSync />
       {/* I amb una còpia del meu estil, que no segueix mai (D1) */}
       <NewDocumentStyleSync />
+      {/* I amb el nivell del text de les preferències, mentre és buit */}
+      <NewDocumentTextLevelSync />
       {/* Al mòbil, el botó d'estat és a la barra de baix, amb Edició i Vista */}
       <LayoutShell bottomNavEnd={<DocumentStatusFab placement="bar" />}>
         {/* L'avís de verificació va aquí i no dins de cada pàgina: així apareix
