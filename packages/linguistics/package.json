@@ -1,0 +1,25 @@
+{
+  "name": "@sequence-arasaac/linguistics",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Nivells lingüístics del text de les targetes: definició única i motor pur. Vegeu docs/estudis/ESTUDI-nivells-linguistics.md",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^3",
+    "@sequence-arasaac/shared-types": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "vitest": "^4.1.10"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./src/catala/lexic-ca.json": "./src/catala/lexic-ca.json"
+  },
+  "license": "SEE LICENSE IN NOTICE.md"
+}

@@ -5,6 +5,7 @@
 // mateixa cascada que fa servir la targeta, perquè Redux els vol sencers, i el
 // que el fitxer porta i l'app no fa servir es guarda a `saacExtra` per
 // tornar-lo a escriure.
+import type { TextLevel } from "@sequence-arasaac/shared-types";
 import type {
   DocumentPages,
   DocumentSAAC,
@@ -115,6 +116,7 @@ export const SEQUENCE_KEYS = [
   "id",
   "title",
   "namedStyle",
+  "textLevel",
   "style",
   "pictograms",
 ] as const;
@@ -371,6 +373,7 @@ export const documentFromV3 = (document: SaacDocumentV3): DocumentSAAC => {
   const sequenceExtras: { [key: number]: SaacExtraFields } = {};
   const sequenceNames: { [key: number]: string } = {};
   const sequenceStyleIds: { [key: number]: string } = {};
+  const sequenceTextLevels: { [key: number]: TextLevel } = {};
 
   document.sequences.forEach((sequence, key) => {
     const sequenceStyle = sequenceStyleOfV3(document, sequence.id);
@@ -383,6 +386,8 @@ export const documentFromV3 = (document: SaacDocumentV3): DocumentSAAC => {
     // El lector ja n'ha tret els que apunten a un estil que no hi és
     if (sequence.namedStyle !== undefined)
       sequenceStyleIds[key] = sequence.namedStyle;
+    if (sequence.textLevel !== undefined)
+      sequenceTextLevels[key] = sequence.textLevel;
     const extra = unknownFields(sequence, SEQUENCE_KEYS);
     if (extra) sequenceExtras[key] = extra;
   });
@@ -434,6 +439,7 @@ export const documentFromV3 = (document: SaacDocumentV3): DocumentSAAC => {
     sequenceIds,
     ...(Object.keys(sequenceNames).length > 0 && { sequenceNames }),
     ...(Object.keys(sequenceStyleIds).length > 0 && { sequenceStyleIds }),
+    ...(Object.keys(sequenceTextLevels).length > 0 && { sequenceTextLevels }),
     saacExtra: {
       ...(rootExtra && { root: rootExtra }),
       ...(metaExtra && { meta: metaExtra }),

@@ -16,6 +16,7 @@ import type {
   QuotaLimits,
   ImageQuality,
   PictogramSearchOrder,
+  TextLevel,
 } from "@sequence-arasaac/shared-types";
 import {
   cloudinaryAssetSchema,
@@ -46,6 +47,8 @@ export interface IUser extends Document {
   wordProfileAssets: CloudinaryAsset[];
   imageQuality: ImageQuality;
   searchOrder: PictogramSearchOrder;
+  /** El nivell del text que reben les seqüències noves; `null`, cap */
+  defaultTextLevel?: TextLevel | null;
   tier: UserTier;
   // --- Identitat i estat del compte ---
   emailVerified: boolean;
@@ -236,6 +239,21 @@ const userSchema = new Schema<IUser>(
       enum: ["arasaac", "schematic-first", "schematic-last"],
       required: true,
       default: "arasaac",
+    },
+    // El nivell del text per defecte de les seqüències noves. Sense valor o
+    // `null`, cap: la paraula d'ARASAAC. Els valors els valida el zod de la
+    // petició (user-settings/validators.ts)
+    defaultTextLevel: {
+      type: new Schema(
+        {
+          level: { type: String, required: true },
+          person: String,
+          tense: String,
+          variety: String,
+        },
+        { _id: false }
+      ),
+      default: null,
     },
     tier: {
       type: String,

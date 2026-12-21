@@ -4329,5 +4329,141 @@
   "view.welcome.helpLink": {
     "message": "Llegeix l'ajuda pas a pas i les preguntes freqüents",
     "description": "Enllaç de la portada, sota el títol de la guia interactiva, a la pàgina d'ajuda escrita"
+  },
+  "features.textLevel.level": {
+    "message": "Text de les targetes",
+    "description": "Títol de la fila que tria com s'escriu el text de cada targeta a partir de la paraula d'ARASAAC (el nivell del text)"
+  },
+  "features.textLevel.levelNone": {
+    "message": "La paraula d'ARASAAC",
+    "description": "Opció del nivell del text: sense nivell, la targeta porta la paraula tal com la dona ARASAAC (el de sempre)"
+  },
+  "features.textLevel.levelN0": {
+    "message": "Només la imatge",
+    "description": "Opció del nivell del text: la targeta no porta text"
+  },
+  "features.textLevel.levelN1": {
+    "message": "Una paraula",
+    "description": "Opció del nivell del text: només la paraula principal («rentar»)"
+  },
+  "features.textLevel.levelN2": {
+    "message": "Dues o tres paraules",
+    "description": "Opció del nivell del text: les paraules principals, sense articles («rentar mans»)"
+  },
+  "features.textLevel.levelN3": {
+    "message": "Frase curta",
+    "description": "Opció del nivell del text: una frase en present («Em rento les mans»)"
+  },
+  "features.textLevel.levelN4": {
+    "message": "Frase amb temps",
+    "description": "Opció del nivell del text: una frase en passat o en futur («M'he rentat les mans»)"
+  },
+  "features.textLevel.levelN5": {
+    "message": "Lectura fàcil",
+    "description": "Nom del nivell «lectura fàcil», que l'app no genera però que un fitxer pot portar. Només es mostra, no es pot triar"
+  },
+  "features.textLevel.person": {
+    "message": "Qui ho fa",
+    "description": "Títol de la fila que tria la persona gramatical de les frases del nivell del text"
+  },
+  "features.textLevel.person1s": {
+    "message": "Jo",
+    "description": "Persona del nivell del text: la primera («Em rento»), per a l'agenda de la mateixa persona"
+  },
+  "features.textLevel.person2s": {
+    "message": "Tu",
+    "description": "Persona del nivell del text: la segona; en present són instruccions («Renta't»)"
+  },
+  "features.textLevel.person3s": {
+    "message": "Ell o ella",
+    "description": "Persona del nivell del text: la tercera («Es renta»), per a narracions"
+  },
+  "features.textLevel.tense": {
+    "message": "Quan",
+    "description": "Títol de la fila que tria el temps verbal de les frases del nivell «Frase amb temps»"
+  },
+  "features.textLevel.tensePerfet": {
+    "message": "Ja ha passat",
+    "description": "Temps del nivell del text: pretèrit perfet («m'he rentat»). Ha de ser curt: va dins d'un desplegable"
+  },
+  "features.textLevel.tensePerifrastic": {
+    "message": "Va passar",
+    "description": "Temps del nivell del text: passat perifràstic («em vaig rentar»). Ha de ser curt"
+  },
+  "features.textLevel.tenseFutur": {
+    "message": "Passarà",
+    "description": "Temps del nivell del text: futur («em rentaré»). Ha de ser curt"
+  },
+  "features.textLevel.variety": {
+    "message": "Variant",
+    "description": "Títol de la fila que tria la variant del català de les frases (central, valencià, balear)"
+  },
+  "features.textLevel.varietyCentral": {
+    "message": "Central",
+    "description": "Variant del català: la central"
+  },
+  "features.textLevel.varietyValencia": {
+    "message": "Valencià",
+    "description": "Variant del català: el valencià"
+  },
+  "features.textLevel.varietyBalear": {
+    "message": "Balear",
+    "description": "Variant del català: el balear"
+  },
+  "features.textLevel.example": {
+    "message": "Exemple: «{text}»",
+    "description": "Exemple en directe del nivell triat, amb el pictograma «rentar-se les mans». {text} és el text en català"
+  },
+  "features.textLevel.exampleNoText": {
+    "message": "Les targetes no porten text.",
+    "description": "Exemple del nivell «Només la imatge»"
+  },
+  "features.textLevel.exampleWord": {
+    "message": "Cada targeta porta la paraula tal com la dona ARASAAC, com sempre.",
+    "description": "Explicació de l'opció «La paraula d'ARASAAC»"
+  },
+  "features.textLevel.exampleLoading": {
+    "message": "Preparant l'exemple…",
+    "description": "Mentre arriba el diccionari de formes verbals per fer l'exemple del nivell"
+  },
+  "features.textLevel.onlyCatalan": {
+    "message": "Les frases es fan en català. Un text escrit a mà no canvia mai. Si una paraula no se sap conjugar, la targeta en porta una de més senzilla.",
+    "description": "Ajuda fixa sota el nivell del text: només funciona en català, no toca els textos escrits a mà i baixa de nivell quan no sap fer-ho"
+  },
+  "features.textLevel.defaultHelp": {
+    "message": "El que reben les seqüències noves. Cada seqüència el pot canviar al seu menú «⋯».",
+    "description": "Ajuda de la preferència del nivell del text, al panell d'usuari: és el valor per defecte de les seqüències noves"
+  },
+  "features.textLevel.credits": {
+    "message": "Les formes verbals surten del diccionari de Softcatalà (LGPL).",
+    "description": "Atribució del diccionari de formes verbals que fa servir el nivell del text. És un enllaç al codi del lèxic"
+  },
+  "features.textLevel.menuEntry": {
+    "message": "Text: {name} — Canvia…",
+    "description": "Acció del menú «⋯» de la seqüència: diu el nivell del text de la seqüència i obre el diàleg per canviar-lo"
+  },
+  "features.textLevel.dialogTitle": {
+    "message": "Text de «{name}»",
+    "description": "Títol del diàleg que canvia el nivell del text d'una seqüència. {name} és el nom de la seqüència"
+  },
+  "features.textLevel.apply": {
+    "message": "Aplica",
+    "description": "Botó que aplica el nivell del text triat a la seqüència"
+  },
+  "features.textLevel.unchanged": {
+    "message": "La seqüència ja tenia aquest text.",
+    "description": "Snackbar en aplicar al diàleg del nivell del text el mateix que ja hi havia"
+  },
+  "features.textLevel.sequenceHelp": {
+    "message": "És de la seqüència: el text és igual a tots els seus blocs.",
+    "description": "Ajuda de la fila del nivell del text a la columna de la vista: el nivell és de la seqüència, no del bloc"
+  },
+  "features.textLevel.lowered": {
+    "message": "{count, plural, one {# targeta porta} other {# targetes porten}} un text més senzill: no se n'ha sabut fer la frase.",
+    "description": "Avís (es llegeix amb el lector de pantalla) quan el motor ha hagut de baixar de nivell en algunes targetes de la seqüència"
+  },
+  "features.sequence.style.changed.sequenceTextLevel": {
+    "message": "S'ha canviat el text de les targetes de la seqüència.",
+    "description": "Snackbar amb «Desfés» després de canviar el nivell del text d'una seqüència (diàleg del «⋯» o columna de la vista)"
   }
 }

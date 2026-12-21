@@ -1,6 +1,7 @@
 // Component que centralitza tots els side effects d'inicialització de l'app.
 // S'ha d'ubicar dins de <Provider> per poder accedir a dispatch,
 // però no necessita BrowserRouter ni ThemeProvider.
+import { llegeixNivellDeText } from "@sequence-arasaac/linguistics";
 import { ReactNode, ReactElement, useEffect } from "react";
 import { useAppDispatch } from "../hooks";
 import {
@@ -10,6 +11,7 @@ import {
   applyUserViewSettingsActionCreator,
   updateImageQualityActionCreator,
   updateSearchOrderActionCreator,
+  updateDefaultTextLevelActionCreator,
   regionalPageSizeDetectedActionCreator,
 } from "@features/user-settings/store/uiSlice";
 import { regionalPaperSize } from "@features/print/utils/pageFormat";
@@ -60,6 +62,13 @@ const AppBootstrap = ({ children }: AppBootstrapProps): ReactElement => {
       }
       if (storedUi.searchOrder) {
         dispatch(updateSearchOrderActionCreator(storedUi.searchOrder));
+      }
+      if (storedUi.defaultTextLevel !== undefined) {
+        dispatch(
+          updateDefaultTextLevelActionCreator(
+            llegeixNivellDeText(storedUi.defaultTextLevel) ?? null,
+          ),
+        );
       }
     } else {
       // Fallback: detecta l'idioma del navegador

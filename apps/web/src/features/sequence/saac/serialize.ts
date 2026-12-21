@@ -479,6 +479,7 @@ export const documentToV3 = (
 
   const sequences: V3Sequence[] = keys.map((key) => {
     const title = document.sequenceNames?.[key];
+    const textLevel = document.sequenceTextLevels?.[key];
     // Un estil que no hi és no es pot fer servir: la seqüència fa servir el
     // del document
     const styleId = document.sequenceStyleIds?.[key];
@@ -510,6 +511,7 @@ export const documentToV3 = (
       id: sequenceIdOf(key),
       ...(title !== undefined && { title }),
       ...(named && { namedStyle: named.id }),
+      ...(textLevel && { textLevel }),
       ...(viewDiff && { style: { view: viewDiff } }),
       pictograms,
     };

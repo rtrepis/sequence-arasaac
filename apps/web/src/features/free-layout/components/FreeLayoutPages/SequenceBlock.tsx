@@ -89,6 +89,7 @@ const SequenceBlock = ({
           defaults={defaults}
           variant="plane"
           size={{ pictSize: grid.size, scale: 1 }}
+          sequenceKey={placement.sequenceKey}
         />
       ))}
     </PlacementBox>

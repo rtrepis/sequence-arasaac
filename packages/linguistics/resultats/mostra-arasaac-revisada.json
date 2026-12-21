@@ -1,0 +1,805 @@
+{
+ "estat": "Revisió PROVISIONAL feta per l'agent el 2026-12-20, no per logopedes. Paraules clau d'ARASAAC (CC BY-NC-SA, Sergio Palao / Gobierno de Aragón)",
+ "mostra": [
+  {
+   "clau": "renyar",
+   "nivell": "N3",
+   "n3_1s": "Renyo",
+   "n3_2s": "Renya",
+   "n4_perfet": "He renyat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "cuinar",
+   "nivell": "N3",
+   "n3_1s": "Cuino",
+   "n3_2s": "Cuina",
+   "n4_perfet": "He cuinat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "espiar per un pany",
+   "nivell": "N3",
+   "n3_1s": "Espio per un pany",
+   "n3_2s": "Espia per un pany",
+   "n4_perfet": "He espiat per un pany",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "dosificar",
+   "nivell": "N3",
+   "n3_1s": "Dosifico",
+   "n3_2s": "Dosifica",
+   "n4_perfet": "He dosificat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "enutjar",
+   "nivell": "N3",
+   "n3_1s": "Enutjo",
+   "n3_2s": "Enutja",
+   "n4_perfet": "He enutjat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "prestar un llibre",
+   "nivell": "N3",
+   "n3_1s": "Presto un llibre",
+   "n3_2s": "Presta un llibre",
+   "n4_perfet": "He prestat un llibre",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "moure's",
+   "nivell": "N3",
+   "n3_1s": "Em moc",
+   "n3_2s": "Mou-te",
+   "n4_perfet": "M'he mogut",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "pelar una patata",
+   "nivell": "N3",
+   "n3_1s": "Pelo una patata",
+   "n3_2s": "Pela una patata",
+   "n4_perfet": "He pelat una patata",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "enllumenar",
+   "nivell": "N3",
+   "n3_1s": "Enllumeno",
+   "n3_2s": "Enllumena",
+   "n4_perfet": "He enllumenat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "llançar un dard",
+   "nivell": "N3",
+   "n3_1s": "Llanço un dard",
+   "n3_2s": "Llança un dard",
+   "n4_perfet": "He llançat un dard",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "pujar la cadira",
+   "nivell": "N3",
+   "n3_1s": "Pujo la cadira",
+   "n3_2s": "Puja la cadira",
+   "n4_perfet": "He pujat la cadira",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "tenir la cama estirada",
+   "nivell": "N3",
+   "n3_1s": "Tinc la cama estirada",
+   "n3_2s": "Tingues la cama estirada",
+   "n4_perfet": "He tingut la cama estirada",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "pelar patates",
+   "nivell": "N3",
+   "n3_1s": "Pelo patates",
+   "n3_2s": "Pela patates",
+   "n4_perfet": "He pelat patates",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "fer marxa nòrdica",
+   "nivell": "N3",
+   "n3_1s": "Faig marxa nòrdica",
+   "n3_2s": "Fes marxa nòrdica",
+   "n4_perfet": "He fet marxa nòrdica",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "pensar",
+   "nivell": "N3",
+   "n3_1s": "Penso",
+   "n3_2s": "Pensa",
+   "n4_perfet": "He pensat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "mossegar",
+   "nivell": "N3",
+   "n3_1s": "Mossego",
+   "n3_2s": "Mossega",
+   "n4_perfet": "He mossegat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "comprendre",
+   "nivell": "N3",
+   "n3_1s": "Comprenc",
+   "n3_2s": "Comprèn",
+   "n4_perfet": "He comprès",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "demanar silenci",
+   "nivell": "N3",
+   "n3_1s": "Demano silenci",
+   "n3_2s": "Demana silenci",
+   "n4_perfet": "He demanat silenci",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "enrotllar",
+   "nivell": "N3",
+   "n3_1s": "Enrotllo",
+   "n3_2s": "Enrotlla",
+   "n4_perfet": "He enrotllat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "confessar",
+   "nivell": "N3",
+   "n3_1s": "Confesso",
+   "n3_2s": "Confessa",
+   "n4_perfet": "He confessat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "recollir les caques",
+   "nivell": "N3",
+   "n3_1s": "Recullo les caques",
+   "n3_2s": "Recull les caques",
+   "n4_perfet": "He recollit les caques",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "esmolar",
+   "nivell": "N3",
+   "n3_1s": "Esmolo",
+   "n3_2s": "Esmola",
+   "n4_perfet": "He esmolat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "gratar la ferida",
+   "nivell": "N3",
+   "n3_1s": "Grato la ferida",
+   "n3_2s": "Grata la ferida",
+   "n4_perfet": "He gratat la ferida",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "inclinar la cadira",
+   "nivell": "N3",
+   "n3_1s": "Inclino la cadira",
+   "n3_2s": "Inclina la cadira",
+   "n4_perfet": "He inclinat la cadira",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "creuar la passarel·la",
+   "nivell": "N3",
+   "n3_1s": "Creuo la passarel·la",
+   "n3_2s": "Creua la passarel·la",
+   "n4_perfet": "He creuat la passarel·la",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "eixir",
+   "nivell": "N3",
+   "n3_1s": "Ixo",
+   "n3_2s": "Ix",
+   "n4_perfet": "He eixit",
+   "revisio": "DUBTE: correcte, però «eixir» és valencià; en central es diria «sortir»"
+  },
+  {
+   "clau": "no entendre",
+   "nivell": "N2",
+   "n3_1s": "no entendre",
+   "n3_2s": "no entendre",
+   "n4_perfet": "no entendre",
+   "revisio": "baixada correcta (negació)"
+  },
+  {
+   "clau": "entretenir el nadó",
+   "nivell": "N3",
+   "n3_1s": "Entretinc el nadó",
+   "n3_2s": "Entreté el nadó",
+   "n4_perfet": "He entretingut el nadó",
+   "revisio": "DUBTE n3_2s: «entreté» (3a persona); l'imperatiu esperable és «entretén» o «entretingues»"
+  },
+  {
+   "clau": "pujar a una atracció",
+   "nivell": "N3",
+   "n3_1s": "Pujo a una atracció",
+   "n3_2s": "Puja a una atracció",
+   "n4_perfet": "He pujat a una atracció",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "tenir les cames en alt",
+   "nivell": "N3",
+   "n3_1s": "Tinc les cames en alt",
+   "n3_2s": "Tingues les cames en alt",
+   "n4_perfet": "He tingut les cames en alt",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "eixir de l'autobús",
+   "nivell": "N3",
+   "n3_1s": "Ixo de l'autobús",
+   "n3_2s": "Ix de l'autobús",
+   "n4_perfet": "He eixit de l'autobús",
+   "revisio": "DUBTE: correcte, però «eixir» és valencià"
+  },
+  {
+   "clau": "fer el pont",
+   "nivell": "N3",
+   "n3_1s": "Faig el pont",
+   "n3_2s": "Fes el pont",
+   "n4_perfet": "He fet el pont",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "recollir residus",
+   "nivell": "N3",
+   "n3_1s": "Recullo residus",
+   "n3_2s": "Recull residus",
+   "n4_perfet": "He recollit residus",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "compartir una idea",
+   "nivell": "N3",
+   "n3_1s": "Comparteixo una idea",
+   "n3_2s": "Comparteix una idea",
+   "n4_perfet": "He compartit una idea",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "empènyer",
+   "nivell": "N3",
+   "n3_1s": "Empenyo",
+   "n3_2s": "Empeny",
+   "n4_perfet": "He empès",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "sucar",
+   "nivell": "N3",
+   "n3_1s": "Suco",
+   "n3_2s": "Suca",
+   "n4_perfet": "He sucat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "gatejar",
+   "nivell": "N3",
+   "n3_1s": "Gatejo",
+   "n3_2s": "Gateja",
+   "n4_perfet": "He gatejat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "drogar",
+   "nivell": "N3",
+   "n3_1s": "Drogo",
+   "n3_2s": "Droga",
+   "n4_perfet": "He drogat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "aplicar crema a una ferida",
+   "nivell": "N3",
+   "n3_1s": "Aplico crema a una ferida",
+   "n3_2s": "Aplica crema a una ferida",
+   "n4_perfet": "He aplicat crema a una ferida",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "desbotonar",
+   "nivell": "N3",
+   "n3_1s": "Desbotono",
+   "n3_2s": "Desbotona",
+   "n4_perfet": "He desbotonat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "muntar a cavall",
+   "nivell": "N3",
+   "n3_1s": "Munto a cavall",
+   "n3_2s": "Munta a cavall",
+   "n4_perfet": "He muntat a cavall",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "escriure",
+   "nivell": "N3",
+   "n3_1s": "Escric",
+   "n3_2s": "Escriu",
+   "n4_perfet": "He escrit",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "seure al vàter",
+   "nivell": "N3",
+   "n3_1s": "Sec al vàter",
+   "n3_2s": "Seu al vàter",
+   "n4_perfet": "He segut al vàter",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "assumir",
+   "nivell": "N3",
+   "n3_1s": "Assumeixo",
+   "n3_2s": "Assumeix",
+   "n4_perfet": "He assumit",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "rentar el vàter",
+   "nivell": "N3",
+   "n3_1s": "Rento el vàter",
+   "n3_2s": "Renta el vàter",
+   "n4_perfet": "He rentat el vàter",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "cop de cap",
+   "nivell": "N2",
+   "n3_1s": "cop cap",
+   "n3_2s": "cop cap",
+   "n4_perfet": "cop cap",
+   "revisio": "baixada correcta (és un nom tipat com a verb)"
+  },
+  {
+   "clau": "baixar d'una atracció",
+   "nivell": "N3",
+   "n3_1s": "Baixo d'una atracció",
+   "n3_2s": "Baixa d'una atracció",
+   "n4_perfet": "He baixat d'una atracció",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "no agradar",
+   "nivell": "N2",
+   "n3_1s": "no agradar",
+   "n3_2s": "no agradar",
+   "n4_perfet": "no agradar",
+   "revisio": "baixada correcta (negació)"
+  },
+  {
+   "clau": "desmaiar-se",
+   "nivell": "N3",
+   "n3_1s": "Em desmaio",
+   "n3_2s": "Desmaia't",
+   "n4_perfet": "M'he desmaiat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "posar-se el cosset",
+   "nivell": "N3",
+   "n3_1s": "Em poso el cosset",
+   "n3_2s": "Posa't el cosset",
+   "n4_perfet": "M'he posat el cosset",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "respirar",
+   "nivell": "N3",
+   "n3_1s": "Respiro",
+   "n3_2s": "Respira",
+   "n4_perfet": "He respirat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "recollir els plats",
+   "nivell": "N3",
+   "n3_1s": "Recullo els plats",
+   "n3_2s": "Recull els plats",
+   "n4_perfet": "He recollit els plats",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "anar a palpentes",
+   "nivell": "N3",
+   "n3_1s": "Vaig a palpentes",
+   "n3_2s": "Vés a palpentes",
+   "n4_perfet": "He anat a palpentes",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "seure a taula",
+   "nivell": "N3",
+   "n3_1s": "Sec a taula",
+   "n3_2s": "Seu a taula",
+   "n4_perfet": "He segut a taula",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "veure una pel·lícula",
+   "nivell": "N3",
+   "n3_1s": "Veig una pel·lícula",
+   "n3_2s": "Ves una pel·lícula",
+   "n4_perfet": "He vist una pel·lícula",
+   "revisio": "ERROR n3_2s: «Ves» és l'imperatiu d'anar; el de veure és «veges» (o, més natural, «mira»)"
+  },
+  {
+   "clau": "cultivar",
+   "nivell": "N3",
+   "n3_1s": "Cultivo",
+   "n3_2s": "Cultiva",
+   "n4_perfet": "He cultivat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "córrer de la mà",
+   "nivell": "N3",
+   "n3_1s": "Corro de la mà",
+   "n3_2s": "Corre de la mà",
+   "n4_perfet": "He corregut de la mà",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "arrendar",
+   "nivell": "N3",
+   "n3_1s": "Arrendo",
+   "n3_2s": "Arrenda",
+   "n4_perfet": "He arrendat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "traure de l'aigua",
+   "nivell": "N2",
+   "n3_1s": "traure aigua",
+   "n3_2s": "traure aigua",
+   "n4_perfet": "traure aigua",
+   "revisio": "baixada: «traure» és valencià i no és al lèxic central"
+  },
+  {
+   "clau": "treballar amb mampara",
+   "nivell": "N3",
+   "n3_1s": "Treballo amb mampara",
+   "n3_2s": "Treballa amb mampara",
+   "n4_perfet": "He treballat amb mampara",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "prendre l'aire",
+   "nivell": "N3",
+   "n3_1s": "Prenc l'aire",
+   "n3_2s": "Pren l'aire",
+   "n4_perfet": "He pres l'aire",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "embussar",
+   "nivell": "N3",
+   "n3_1s": "Embusso",
+   "n3_2s": "Embussa",
+   "n4_perfet": "He embussat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "anul·lar",
+   "nivell": "N3",
+   "n3_1s": "Anul·lo",
+   "n3_2s": "Anul·la",
+   "n4_perfet": "He anul·lat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "bufar l'espelma",
+   "nivell": "N3",
+   "n3_1s": "Bufo l'espelma",
+   "n3_2s": "Bufa l'espelma",
+   "n4_perfet": "He bufat l'espelma",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "sortir",
+   "nivell": "N3",
+   "n3_1s": "Surto",
+   "n3_2s": "Surt",
+   "n4_perfet": "He sortit",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "preparar",
+   "nivell": "N3",
+   "n3_1s": "Preparo",
+   "n3_2s": "Prepara",
+   "n4_perfet": "He preparat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "ensabonar el cabell",
+   "nivell": "N3",
+   "n3_1s": "Ensabono el cabell",
+   "n3_2s": "Ensabona el cabell",
+   "n4_perfet": "He ensabonat el cabell",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "tatuar",
+   "nivell": "N3",
+   "n3_1s": "Tatuo",
+   "n3_2s": "Tatua",
+   "n4_perfet": "He tatuat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "col·locar en cercle",
+   "nivell": "N3",
+   "n3_1s": "Col·loco en cercle",
+   "n3_2s": "Col·loca en cercle",
+   "n4_perfet": "He col·locat en cercle",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "mentir",
+   "nivell": "N3",
+   "n3_1s": "Menteixo",
+   "n3_2s": "Ment",
+   "n4_perfet": "He mentit",
+   "revisio": "DUBTE: «menteixo» (incoatiu) i «ment» (pur) barrejats; totes dues formes són vàlides"
+  },
+  {
+   "clau": "plorar del riure",
+   "nivell": "N3",
+   "n3_1s": "Ploro del riure",
+   "n3_2s": "Plora del riure",
+   "n4_perfet": "He plorat del riure",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "ventilar",
+   "nivell": "N3",
+   "n3_1s": "Ventilo",
+   "n3_2s": "Ventila",
+   "n4_perfet": "He ventilat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "reglotar",
+   "nivell": "N3",
+   "n3_1s": "Regloto",
+   "n3_2s": "Reglota",
+   "n4_perfet": "He reglotat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "imitar",
+   "nivell": "N3",
+   "n3_1s": "Imito",
+   "n3_2s": "Imita",
+   "n4_perfet": "He imitat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "suturar",
+   "nivell": "N3",
+   "n3_1s": "Suturo",
+   "n3_2s": "Sutura",
+   "n4_perfet": "He suturat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "deixar",
+   "nivell": "N3",
+   "n3_1s": "Deixo",
+   "n3_2s": "Deixa",
+   "n4_perfet": "He deixat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "ficar el cap",
+   "nivell": "N3",
+   "n3_1s": "Fico el cap",
+   "n3_2s": "Fica el cap",
+   "n4_perfet": "He ficat el cap",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "volar estels",
+   "nivell": "N3",
+   "n3_1s": "Volo estels",
+   "n3_2s": "Vola estels",
+   "n4_perfet": "He volat estels",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "baixar el cap",
+   "nivell": "N3",
+   "n3_1s": "Baixo el cap",
+   "n3_2s": "Baixa el cap",
+   "n4_perfet": "He baixat el cap",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "burlar",
+   "nivell": "N3",
+   "n3_1s": "Burlo",
+   "n3_2s": "Burla",
+   "n4_perfet": "He burlat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "posar el babi",
+   "nivell": "N3",
+   "n3_1s": "Poso el babi",
+   "n3_2s": "Posa el babi",
+   "n4_perfet": "He posat el babi",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "inscriure's",
+   "nivell": "N3",
+   "n3_1s": "M'inscric",
+   "n3_2s": "Inscriu-te",
+   "n4_perfet": "M'he inscrit",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "parir",
+   "nivell": "N3",
+   "n3_1s": "Pareixo",
+   "n3_2s": "Pareix",
+   "n4_perfet": "He parit",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "ajupir-se",
+   "nivell": "N3",
+   "n3_1s": "M'ajupo",
+   "n3_2s": "Ajup-te",
+   "n4_perfet": "M'he ajupit",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "talar",
+   "nivell": "N3",
+   "n3_1s": "Talo",
+   "n3_2s": "Tala",
+   "n4_perfet": "He talat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "treure grapes",
+   "nivell": "N3",
+   "n3_1s": "Trec grapes",
+   "n3_2s": "Treu grapes",
+   "n4_perfet": "He tret grapes",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "passejar pel camp",
+   "nivell": "N3",
+   "n3_1s": "Passejo pel camp",
+   "n3_2s": "Passeja pel camp",
+   "n4_perfet": "He passejat pel camp",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "integrar",
+   "nivell": "N3",
+   "n3_1s": "Integro",
+   "n3_2s": "Integra",
+   "n4_perfet": "He integrat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "medicar",
+   "nivell": "N3",
+   "n3_1s": "Medico",
+   "n3_2s": "Medica",
+   "n4_perfet": "He medicat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "cancel·lar",
+   "nivell": "N3",
+   "n3_1s": "Cancel·lo",
+   "n3_2s": "Cancel·la",
+   "n4_perfet": "He cancel·lat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "posar la taula",
+   "nivell": "N3",
+   "n3_1s": "Poso la taula",
+   "n3_2s": "Posa la taula",
+   "n4_perfet": "He posat la taula",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "desemmotllar",
+   "nivell": "N3",
+   "n3_1s": "Desemmotllo",
+   "n3_2s": "Desemmotlla",
+   "n4_perfet": "He desemmotllat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "posar xarop de xocolata",
+   "nivell": "N3",
+   "n3_1s": "Poso xarop de xocolata",
+   "n3_2s": "Posa xarop de xocolata",
+   "n4_perfet": "He posat xarop de xocolata",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "odiar",
+   "nivell": "N3",
+   "n3_1s": "Odio",
+   "n3_2s": "Odia",
+   "n4_perfet": "He odiat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "modelar",
+   "nivell": "N3",
+   "n3_1s": "Modelo",
+   "n3_2s": "Modela",
+   "n4_perfet": "He modelat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "ploure",
+   "nivell": "N2",
+   "n3_1s": "ploure",
+   "n3_2s": "ploure",
+   "n4_perfet": "ploure",
+   "revisio": "baixada: «ploure» és impersonal i no té 1a persona"
+  },
+  {
+   "clau": "baixar els leotards",
+   "nivell": "N3",
+   "n3_1s": "Baixo els leotards",
+   "n3_2s": "Baixa els leotards",
+   "n4_perfet": "He baixat els leotards",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "donar voltes",
+   "nivell": "N3",
+   "n3_1s": "Dono voltes",
+   "n3_2s": "Dona voltes",
+   "n4_perfet": "He donat voltes",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "netejar-se",
+   "nivell": "N3",
+   "n3_1s": "Em netejo",
+   "n3_2s": "Neteja't",
+   "n4_perfet": "M'he netejat",
+   "revisio": "correcte"
+  },
+  {
+   "clau": "salar",
+   "nivell": "N3",
+   "n3_1s": "Salo",
+   "n3_2s": "Sala",
+   "n4_perfet": "He salat",
+   "revisio": "correcte"
+  }
+ ]
+}

@@ -49,6 +49,7 @@ const buildUserUiFromState = (state: RootState): UserUiSettings => ({
   wordProfiles: sanitizeWordProfiles(state.ui.wordProfiles),
   imageQuality: state.ui.imageQuality,
   searchOrder: state.ui.searchOrder,
+  defaultTextLevel: state.ui.defaultTextLevel,
 });
 
 export const saveUserUiThunk = createAsyncThunk<

@@ -1,0 +1,103 @@
+{
+ "passos": 109,
+ "ambTipus": {
+  "taula": {
+   "n1": {
+    "encert": 109,
+    "baixada": 0,
+    "error": 0
+   },
+   "n2": {
+    "encert": 109,
+    "baixada": 0,
+    "error": 0
+   },
+   "n3_1s": {
+    "encert": 99,
+    "baixada": 0,
+    "error": 0
+   },
+   "n3_2s": {
+    "encert": 98,
+    "baixada": 0,
+    "error": 1
+   },
+   "n4_perfet": {
+    "encert": 99,
+    "baixada": 0,
+    "error": 0
+   },
+   "n4_perifrastic": {
+    "encert": 99,
+    "baixada": 0,
+    "error": 0
+   },
+   "n4_futur": {
+    "encert": 99,
+    "baixada": 0,
+    "error": 0
+   }
+  },
+  "errors": [
+   {
+    "clau": "veure la televisió",
+    "camp": "n3_2s",
+    "esperat": [
+     "Veges la televisió",
+     "Mira la televisió"
+    ],
+    "obtingut": "Ves la televisió"
+   }
+  ]
+ },
+ "senseTipus": {
+  "taula": {
+   "n1": {
+    "encert": 109,
+    "baixada": 0,
+    "error": 0
+   },
+   "n2": {
+    "encert": 109,
+    "baixada": 0,
+    "error": 0
+   },
+   "n3_1s": {
+    "encert": 92,
+    "baixada": 7,
+    "error": 0
+   },
+   "n3_2s": {
+    "encert": 91,
+    "baixada": 7,
+    "error": 1
+   },
+   "n4_perfet": {
+    "encert": 92,
+    "baixada": 7,
+    "error": 0
+   },
+   "n4_perifrastic": {
+    "encert": 92,
+    "baixada": 7,
+    "error": 0
+   },
+   "n4_futur": {
+    "encert": 92,
+    "baixada": 7,
+    "error": 0
+   }
+  },
+  "errors": [
+   {
+    "clau": "veure la televisió",
+    "camp": "n3_2s",
+    "esperat": [
+     "Veges la televisió",
+     "Mira la televisió"
+    ],
+    "obtingut": "Ves la televisió"
+   }
+  ]
+ }
+}

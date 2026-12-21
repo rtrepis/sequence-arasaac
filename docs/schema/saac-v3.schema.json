@@ -301,6 +301,17 @@
           "type": "string",
           "description": "L'id de l'estil amb nom (styles) de la seqüència: el reben tots els seus blocs que no en tenen un de reassignat. Sense valor, l'estil del document. Opcional: no puja schemaVersion (docs/plans/PLA-estils.md §10.2)."
         },
+        "textLevel": {
+          "type": "object",
+          "description": "El nivell del text de les targetes de la seqüència que no en tenen d'escrit a mà: el text es genera de la paraula (word) en obrir el document; no es desa. Sense valor, la targeta ensenya la paraula tal com és. Opcional: no puja schemaVersion (docs/estudis/ESTUDI-nivells-linguistics.md). Els valors són els de packages/linguistics.",
+          "required": ["level"],
+          "properties": {
+            "level": { "enum": ["N0", "N1", "N2", "N3", "N4", "N5"], "description": "N0 sense text, N1 una paraula, N2 dues o tres, N3 frase en present, N4 frase amb temps, N5 lectura fàcil (no es genera: es mostra com N3 o N4)." },
+            "person": { "enum": ["1s", "2s", "3s"], "description": "Qui ho diu, a N3 i N4. Sense valor, 1s. 2s en present és l'imperatiu." },
+            "tense": { "enum": ["present", "perfet", "perifrastic", "futur"], "description": "El temps, a N4. Sense valor, perfet." },
+            "variety": { "enum": ["central", "valencia", "balear"], "description": "La varietat de les formes verbals. Sense valor, central." }
+          }
+        },
         "style": {
           "type": "object",
           "description": "Només view (la distribució). L'estil de la seqüència va a namedStyle. Només les diferències amb l'estil del document.",

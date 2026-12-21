@@ -1,4 +1,5 @@
 // Slice Redux per a l'estat d'autenticació de l'usuari.
+import { llegeixNivellDeText } from "@sequence-arasaac/linguistics";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { setAccessToken } from "../../api/apiClient";
 import * as authService from "../services/authService";
@@ -12,6 +13,7 @@ import {
   setTierActionCreator,
   updateImageQualityActionCreator,
   updateSearchOrderActionCreator,
+  updateDefaultTextLevelActionCreator,
 } from "@features/user-settings/store/uiSlice";
 import {
   clearQuotaActionCreator,
@@ -68,6 +70,7 @@ const syncSettingsAfterAuth = async (
       wordProfiles,
       imageQuality,
       searchOrder,
+      defaultTextLevel,
       tier,
       emailVerified,
       role,
@@ -90,6 +93,13 @@ const syncSettingsAfterAuth = async (
     if (wordProfiles) dispatch(setWordProfilesActionCreator(wordProfiles));
     if (imageQuality) dispatch(updateImageQualityActionCreator(imageQuality));
     if (searchOrder) dispatch(updateSearchOrderActionCreator(searchOrder));
+    // `null` també és una tria (cap nivell); sense el camp, no es toca
+    if (defaultTextLevel !== undefined)
+      dispatch(
+        updateDefaultTextLevelActionCreator(
+          llegeixNivellDeText(defaultTextLevel) ?? null,
+        ),
+      );
     if (tier) dispatch(setTierActionCreator(tier));
     // El consum arriba amb la configuració: cap petició de més, i és el moment
     // en què l'app sap del cert com està el compte

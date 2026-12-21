@@ -83,6 +83,7 @@ const ViewSequencePage = (): React.ReactElement => {
                       view={"complete"}
                       defaults={defaultsOf(seqKey)}
                       variant="plane"
+                      sequenceKey={seqKey}
                       size={{
                         pictSize: seqView.sizePict,
                         scale: scale,

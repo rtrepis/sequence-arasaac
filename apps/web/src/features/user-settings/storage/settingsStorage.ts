@@ -68,6 +68,7 @@ export const saveAccountUi = (settings: UserUiSettings): void => {
       viewSettings,
       imageQuality,
       searchOrder,
+      defaultTextLevel,
     } = settings;
 
     writeToStorage(
@@ -79,6 +80,7 @@ export const saveAccountUi = (settings: UserUiSettings): void => {
         viewSettings,
         imageQuality,
         searchOrder,
+        defaultTextLevel,
         wordProfiles: [],
       }),
     );

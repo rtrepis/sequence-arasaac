@@ -75,6 +75,8 @@ export const removeSequenceFromDocument = (
   if (sequenceNames) next.sequenceNames = sequenceNames;
   const sequenceStyleIds = shiftKeys(document.sequenceStyleIds, key);
   if (sequenceStyleIds) next.sequenceStyleIds = sequenceStyleIds;
+  const sequenceTextLevels = shiftKeys(document.sequenceTextLevels, key);
+  if (sequenceTextLevels) next.sequenceTextLevels = sequenceTextLevels;
   const sequenceIds = shiftKeys(document.sequenceIds, key);
   if (sequenceIds) next.sequenceIds = sequenceIds;
   if (document.saacExtra?.sequences)

@@ -295,6 +295,7 @@ const FreeLayoutPages = ({
       if (!looks.has(measureKey))
         looks.set(measureKey, {
           key: measureKey,
+          sequenceKey,
           pictograms,
           defaults: cardDefaults,
         });

@@ -174,6 +174,12 @@ export interface UserUiSettings {
   wordProfiles?: WordProfile[];
   imageQuality?: ImageQuality;
   searchOrder?: PictogramSearchOrder;
+  /**
+   * El nivell del text que reben les seqüències noves (una còpia). `null`:
+   * cap, la paraula d'ARASAAC tal com és. Sense valor (clients d'abans), no
+   * es toca el que hi hagi desat
+   */
+  defaultTextLevel?: import("./textLevel").TextLevel | null;
   tier?: UserTier;
   // Estat del compte. Viatja amb les preferències perquè el frontend el sàpiga
   // en restaurar la sessió, sense una crida addicional: decideix si cal

@@ -98,6 +98,14 @@ i una fixture (`apps/web/test/fixtures/saac/`).
 - **`sequences[].namedStyle`** (opcional) és l'**estil de la seqüència**: l'`id` d'un estil amb nom
   (§1.2). El reben tots els blocs de la seqüència que no en tenen un de reassignat. Sense valor, la
   seqüència fa servir l'estil del document.
+- **`sequences[].textLevel`** (opcional) és el **nivell del text** de la seqüència:
+  `{ level, person?, tense?, variety? }` (`N0`–`N5`; `1s`/`2s`/`3s`; `present`, `perfet`,
+  `perifrastic`, `futur`; `central`, `valencia`, `balear`). Diu com s'escriu el text de cada
+  targeta a partir de la paraula d'ARASAAC (`pictograms[].searched`), que **no canvia**: el text es
+  calcula en pintar, no es desa. Un `text` escrit a mà sempre mana. Sense valor, la paraula tal
+  com és, com sempre. Un valor que no s'entén es descarta en llegir-lo. És opcional i additiu: no
+  puja `schemaVersion` (ADR-005, decisió 10). Fixture: `21-nivell-del-text.saac`. Vegeu
+  `docs/estudis/ESTUDI-nivells-linguistics.md`.
 - **`sequences[].style`** porta **només `view`**, la distribució. L'estil de la seqüència no hi va:
   va a `namedStyle`, perquè és sempre un estil sencer de la galeria, amb nom, i no un retoc.
 - **`sequences[].frame`** ja no està reservat. Cap versió de l'app no l'ha escrit mai, i les

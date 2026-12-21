@@ -1,5 +1,6 @@
 // El «⋯» d'una seqüència al menú lateral (`SequenceNavList`): «Estil: _nom_ —
-// Canvia…» (la Galeria d'estils), «Canvia el nom», «Duplica», «Restableix els
+// Canvia…» (la Galeria d'estils), «Text: _nivell_ — Canvia…» (el nivell del
+// text, si s'ofereix), «Canvia el nom», «Duplica», «Restableix els
 // pictogrames» (només si n'hi ha de retocats) i «Elimina la seqüència», que
 // és sola i l'última (`feedback-i-accions.md`). Abans era el «⋯» de la
 // capçalera de l'edició, que l'edició d'abans conserva.
@@ -16,6 +17,7 @@ import {
   MdOutlineDriveFileRenameOutline,
   MdOutlinePalette,
   MdOutlineRemoveCircleOutline,
+  MdOutlineShortText,
   MdSettingsBackupRestore,
 } from "react-icons/md";
 import { useIntl } from "react-intl";
@@ -28,6 +30,11 @@ import { resetSequencePictogramsThunk } from "@features/sequence/store/styleSlic
 import StyleGallery from "@features/sequence/components/StyleGallery/StyleGallery";
 import messages from "@features/sequence/components/SequenceHeader/SequenceHeader.lang";
 import { useDuplicateSequence } from "@features/sequence/hooks/useAddSequence";
+import SequenceTextLevelDialog from "@features/text-level/components/SequenceTextLevelDialog";
+import useTextLevelOffered from "@features/text-level/hooks/useTextLevelOffered";
+import { selectSequenceTextLevel } from "@features/text-level/store/textLevelSelectors";
+import { textLevelNameMessage } from "@features/text-level/utils/textLevelName";
+import textLevelMessages from "@features/text-level/textLevel.lang";
 import RenameSequenceDialog from "./RenameSequenceDialog";
 import useSequenceStyleInfo from "./useSequenceStyleInfo";
 
@@ -67,6 +74,11 @@ const SequenceActionsMenu = ({
 
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [renaming, setRenaming] = useState(false);
+  const [textLevelOpen, setTextLevelOpen] = useState(false);
+  const textLevelOffered = useTextLevelOffered(sequenceKey);
+  const textLevel = useAppSelector((state) =>
+    selectSequenceTextLevel(state, sequenceKey),
+  );
   const [confirmRemove, setConfirmRemove] = useState(false);
 
   const run = (action: () => void) => {
@@ -122,6 +134,21 @@ const SequenceActionsMenu = ({
             {intl.formatMessage(messages.changeStyle, { name: shownStyleName })}
           </ListItemText>
         </MenuItem>
+        {textLevelOffered && (
+          <MenuItem
+            sx={{ minHeight: APP_TOUCH_TARGET_MIN }}
+            onClick={() => run(() => setTextLevelOpen(true))}
+          >
+            <ListItemIcon>
+              <MdOutlineShortText aria-hidden />
+            </ListItemIcon>
+            <ListItemText>
+              {intl.formatMessage(textLevelMessages.menuEntry, {
+                name: intl.formatMessage(textLevelNameMessage(textLevel)),
+              })}
+            </ListItemText>
+          </MenuItem>
+        )}
         <MenuItem
           sx={{ minHeight: APP_TOUCH_TARGET_MIN }}
           onClick={() => run(() => setRenaming(true))}
@@ -176,6 +203,13 @@ const SequenceActionsMenu = ({
           target={{ kind: "sequence", sequenceKey, name }}
         />
       )}
+
+      <SequenceTextLevelDialog
+        sequenceKey={sequenceKey}
+        name={name}
+        open={textLevelOpen}
+        onClose={() => setTextLevelOpen(false)}
+      />
 
       <RenameSequenceDialog
         sequenceKey={sequenceKey}

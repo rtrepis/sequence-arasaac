@@ -22,6 +22,8 @@ import { documentChangedActionCreator } from "./documentStatusSlice";
  *   les preferències: el document encara no té res de l'usuari.
  * - `documentStyleAdopted` dona a un document nou la còpia del meu estil amb
  *   què neix (pla dels estils, D1): tampoc no és res que l'usuari hi hagi fet.
+ * - `newSequenceTextLevelInherited` dona a la seqüència d'un document nou i
+ *   buit el nivell del text de les preferències, igual que la disposició.
  */
 const NOT_A_CONTENT_CHANGE = new Set([
   "document/changeActiveSAAC",
@@ -32,6 +34,7 @@ const NOT_A_CONTENT_CHANGE = new Set([
   "document/documentStyleMaterialized",
   "document/newDocumentPagesInherited",
   "document/documentStyleAdopted",
+  "document/newSequenceTextLevelInherited",
 ]);
 
 /**

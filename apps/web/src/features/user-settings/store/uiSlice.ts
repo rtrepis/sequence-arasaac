@@ -1,4 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import type { TextLevel } from "@sequence-arasaac/shared-types";
 import {
   DefaultSettings,
   DefaultSettingsPictApiAraForEdit,
@@ -97,6 +98,8 @@ const uiInitialState: Ui = {
   imageQuality: DEFAULT_IMAGE_QUALITY,
   // Per defecte, l'ordre d'ARASAAC tal com arriba: és el que hi havia abans
   searchOrder: "arasaac",
+  // Per defecte, cap nivell: la targeta ensenya la paraula, com sempre
+  defaultTextLevel: null,
   tier: "free",
 };
 
@@ -267,6 +270,15 @@ const uiSlice = createSlice({
     ) => {
       previousUi.searchOrder = action.payload;
     },
+
+    // El nivell del text que reben les seqüències noves. Com l'ordre de la
+    // cerca, és una preferència: es desa quan l'usuari desa la configuració
+    updateDefaultTextLevel: (
+      previousUi,
+      action: PayloadAction<TextLevel | null>,
+    ) => {
+      previousUi.defaultTextLevel = action.payload;
+    },
   },
 });
 
@@ -291,4 +303,5 @@ export const {
   setTier: setTierActionCreator,
   updateImageQuality: updateImageQualityActionCreator,
   updateSearchOrder: updateSearchOrderActionCreator,
+  updateDefaultTextLevel: updateDefaultTextLevelActionCreator,
 } = uiSlice.actions;

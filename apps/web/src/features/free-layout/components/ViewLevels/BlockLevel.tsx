@@ -30,6 +30,7 @@ import {
 import { useSelectedBlock } from "@features/free-layout/hooks/useSelectedBlock";
 import TextBlockLevel from "./TextBlockLevel";
 import BlockStyleRow from "./BlockStyleRow";
+import SequenceTextLevelRow from "@features/text-level/components/SequenceTextLevelRow";
 import messages from "./ViewLevels.lang";
 
 /** La icona del nivell: un bloc dins de la pàgina. */
@@ -106,6 +107,8 @@ const BlockLevel = ({
         onExpandedChange={onExpandedChange}
       >
         <PagePictograms sheetIndex={0} view={block.view} onChange={change} />
+        {/* El text de les targetes: és de la seqüència */}
+        <SequenceTextLevelRow sequenceKey={block.sequenceKey} />
       </SettingsLevel>
     );
   }
@@ -155,6 +158,10 @@ const BlockLevel = ({
       {/* L'estil que pinta aquest bloc: el de la seqüència o un de
           reassignat (pla dels estils, pas 6) */}
       <BlockStyleRow placement={placement} name={name} />
+
+      {/* El text de les targetes: és de la seqüència, igual a tots els seus
+          blocs */}
+      <SequenceTextLevelRow sequenceKey={placement.sequenceKey} />
 
       {/* La mida, l'espai i l'alineació: d'aquest bloc, o de tots els de la
           pàgina amb «Igual a tots els blocs» */}

@@ -5,6 +5,7 @@ import type { Border, Font, Hair, Skin, TextPosition } from "@/types/sequence";
 import type { SequenceAlignmentH, SequenceAlignmentV } from "@/types/document";
 import type { PageOrientation, PageSize, SequenceDirection } from "@/types/ui";
 import type { FitzgeraldCategory, FitzgeraldColors } from "./fitzgerald";
+import type { TextLevel } from "@sequence-arasaac/shared-types";
 
 export const SAAC_FORMAT = "sequenciaac";
 export const SAAC_V3 = 3;
@@ -236,6 +237,11 @@ export interface V3Sequence {
   title?: string;
   /** L'estil de la seqüència: l'`id` d'un estil de `styles` */
   namedStyle?: string;
+  /**
+   * El nivell del text de les targetes que no en tenen d'escrit a mà. Sense,
+   * la paraula d'ARASAAC tal com és
+   */
+  textLevel?: TextLevel;
   style?: { view?: Partial<V3View> };
   pictograms: V3Pictogram[];
   [unknown: string]: unknown;

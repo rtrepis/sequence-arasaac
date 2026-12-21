@@ -109,6 +109,8 @@ const PictEditForm = ({
     // document), no les preferències de qui l'edita
   } = useAppSelector(selectActiveSequenceCardDefaults);
   const inherited = useAppSelector(selectActiveSequenceCardDefaults);
+  // La mostra fa servir el nivell del text de la seqüència, com la targeta
+  const sequenceKey = useAppSelector((state) => state.document.activeSAAC);
   // El formulari ensenya els valors resolts: el retoc si n'hi ha, i si no el
   // de l'estil. En desar, només s'escriu el que es diferencia (solució A)
   const resolvedStart = resolvePictogram(pictogram, inherited);
@@ -414,6 +416,7 @@ const PictEditForm = ({
       variant="plane"
       view="complete"
       size={{ scale: 0.8 }}
+      sequenceKey={sequenceKey}
     />
   );
 
