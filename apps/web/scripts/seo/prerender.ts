@@ -279,7 +279,7 @@ const staticHeader = (lang: LangsApp): string => {
   const help = HELP[lang] ?? HELP[X_DEFAULT];
   const helpLang = HELP[lang] ? lang : X_DEFAULT;
   return `<header class="band">
-  <a class="brand" href="/"><img src="/favicon.png" alt="" width="35" height="25"> ${SITE_NAME}</a>
+  <a class="brand" href="/"><img src="/img/logo.svg" alt="" width="35" height="25"> ${SITE_NAME}</a>
   <nav aria-label="${SITE_NAME}"><ul>
     <li><a href="/${lang}/create-sequence">${escapeHtml(help?.ui.openApp ?? SITE_NAME)}</a></li>
     <li><a href="${newsListPath(lang)}">${escapeHtml(text(lang, "changelog.page.title"))}</a></li>

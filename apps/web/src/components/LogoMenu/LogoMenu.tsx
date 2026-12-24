@@ -18,7 +18,7 @@ const LogoMenu = (): React.ReactElement => {
         aria-haspopup="true"
         sx={{ padding: 0 }}
       >
-        <img src="/favicon.png" alt="logo" height={25} width={34.16} />
+        <img src="/img/logo.svg" alt="logo" height={25} width={34.16} />
       </IconButton>
 
       <AppNavigationDrawerClassic
