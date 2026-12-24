@@ -215,7 +215,7 @@ for (const locale of LOCALES) {
         group.locator("xpath=../.."),
         locale,
         "2.5.0-6-ordre-cerca.png",
-        { width: 570, height: 220 },
+        { width: 598, height: 236 },
       );
     });
   });

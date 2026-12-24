@@ -4,8 +4,11 @@ Sis publicacions per a la pàgina de SequenciAAC, en castellà i anglès. Cada u
 de Novetats i hi enllaça. Les imatges (1200 × 1200) són a `img/es/` i `img/en/`, i les fa
 `linkedin-2.5.0.spec.ts`. Les dates són una proposta: dues per setmana, passades les festes.
 
-Abans de publicar la primera, comprovar que la 2.5.0 és a sequenciaac.arasaac.org i que els enllaços
-obren la notícia.
+Comprovat el 2026-12-24: a sequenciaac.arasaac.org hi ha la 2.5.0 amb aquestes notícies, però encara
+no les pàgines estàtiques ni l'ajuda del 20 de desembre. Fins que s'hi pugin:
+
+- L'enllaç no porta títol ni imatge propis: cal adjuntar sempre la imatge a la publicació.
+- La imatge 1 ensenya «Ayuda» / «Help» al menú, que allà encara no hi és.
 
 ## 1. Edició i Vista, renovades (dimarts 12 de gener)
 
