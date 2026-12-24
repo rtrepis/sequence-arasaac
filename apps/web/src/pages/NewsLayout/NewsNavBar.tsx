@@ -92,7 +92,7 @@ const NewsNavBar = (props: BarProps): React.ReactElement => {
                 sx={{ p: 0.5 }}
               >
                 <img
-                  src="/favicon.png"
+                  src="/img/logo.svg"
                   alt="SequenciAAC"
                   height={25}
                   width={34}

@@ -381,7 +381,7 @@ const AppNavigationDrawer = ({
             flexShrink: 0,
           }}
         >
-          <img src="/favicon.png" alt="" height={25} width={34.16} />
+          <img src="/img/logo.svg" alt="" height={25} width={34.16} />
           {!collapsed && (
             <Typography
               component="span"
